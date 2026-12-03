@@ -1,0 +1,693 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
+import FigmaFrame from "./figma-frame";
+import { ArrowUpIcon, ArrowUpRightIcon } from "./icons";
+
+function useRevealOnce<T extends HTMLElement>(initiallyRevealed = false) {
+  const ref = useRef<T | null>(null);
+  const [revealed, setRevealed] = useState(initiallyRevealed);
+
+  useEffect(() => {
+    if (initiallyRevealed) return;
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [initiallyRevealed]);
+
+  return { ref, revealed };
+}
+
+const FLAT_CARD_CLASS =
+  "group relative flex h-full flex-col justify-between rounded-[16px] border border-black/[0.06] bg-white/95 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.1)] dark:border-white/[0.08] dark:bg-zinc-900/80 dark:hover:border-white/[0.14]";
+
+/* -------------------------------------------------------------------------- */
+/* 1. SalesGoalGauge (Flat Modern 14-Wedge Segmented Semi-Circular Gauge)     */
+/* -------------------------------------------------------------------------- */
+
+function buildWedgePath(
+  cx: number,
+  cy: number,
+  rInner: number,
+  rOuter: number,
+  a1: number,
+  a2: number
+) {
+  const padAngle = 0.044;
+  const start = a1 + padAngle;
+  const end = a2 - padAngle;
+  const x1 = cx + rOuter * Math.cos(start);
+  const y1 = cy + rOuter * Math.sin(start);
+  const x2 = cx + rOuter * Math.cos(end);
+  const y2 = cy + rOuter * Math.sin(end);
+  const x3 = cx + rInner * Math.cos(end);
+  const y3 = cy + rInner * Math.sin(end);
+  const x4 = cx + rInner * Math.cos(start);
+  const y4 = cy + rInner * Math.sin(start);
+
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rInner} ${rInner} 0 0 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+}
+
+const WEDGE_COUNT = 14;
+const DEFAULT_ACTIVE_WEDGES = 10; // ~72.5%
+
+export function SalesGoalGauge({
+  href,
+  bare = false,
+}: {
+  href?: string;
+  bare?: boolean;
+}) {
+  const gaugeId = useId();
+  const { ref, revealed } = useRevealOnce<HTMLElement>(bare);
+  const [activeCount, setActiveCount] = useState(DEFAULT_ACTIVE_WEDGES);
+
+  const displayPercent =
+    activeCount === DEFAULT_ACTIVE_WEDGES
+      ? "72.5"
+      : ((activeCount / WEDGE_COUNT) * 100).toFixed(1);
+
+  const wedges = Array.from({ length: WEDGE_COUNT }, (_, i) => {
+    const startAngle = Math.PI + (i / WEDGE_COUNT) * Math.PI;
+    const endAngle = Math.PI + ((i + 1) / WEDGE_COUNT) * Math.PI;
+    return {
+      index: i,
+      path: buildWedgePath(128, 122, 56, 94, startAngle, endAngle),
+    };
+  });
+
+  const innerContent = (
+    <>
+      <header className="flex items-baseline justify-between gap-2">
+        <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+          Quarterly goal
+        </h3>
+        {href ? (
+          <Link
+            href={href}
+            className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 underline decoration-zinc-400/70 decoration-dotted underline-offset-[4px] transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            <span>Gauge</span>
+            <ArrowUpRightIcon className="h-3 w-3" />
+          </Link>
+        ) : (
+          <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+            Gauge
+          </span>
+        )}
+      </header>
+
+      <div
+        onMouseLeave={() => setActiveCount(DEFAULT_ACTIVE_WEDGES)}
+        className="relative my-3 flex flex-col items-center justify-center pt-3 pb-1"
+      >
+        {/* Flat floating badge matching screenshot */}
+        <div className="pointer-events-none absolute top-1 left-2 z-10 inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-2.5 py-0.5 text-[10px] font-medium text-zinc-900 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.08)] tabular-nums dark:border-white/[0.1] dark:bg-zinc-800 dark:text-zinc-100">
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: "var(--chart-4)" }}
+          />
+          <span>{displayPercent}%</span>
+        </div>
+
+        <svg
+          viewBox="0 0 256 144"
+          className="block w-full max-w-[244px] overflow-hidden"
+          role="img"
+          aria-label={`Sales goals at ${displayPercent}%`}
+        >
+          <defs>
+            <linearGradient
+              id={`${gaugeId}-lit`}
+              x1="0"
+              y1="0"
+              x2="1"
+              y2="0.4"
+            >
+              <stop offset="0%" stopColor="#a3e635" />
+              <stop offset="100%" stopColor="var(--chart-1)" />
+            </linearGradient>
+          </defs>
+
+          {wedges.map((w) => {
+            const isLit = w.index < activeCount;
+            return (
+              <path
+                key={w.index}
+                d={w.path}
+                strokeLinejoin="round"
+                strokeWidth="2"
+                onMouseEnter={() => setActiveCount(w.index + 1)}
+                onClick={() => setActiveCount(w.index + 1)}
+                fill={isLit ? `url(#${gaugeId}-lit)` : "var(--chart-1)"}
+                fillOpacity={isLit ? 1 : 0.14}
+                stroke={isLit ? `url(#${gaugeId}-lit)` : "var(--chart-1)"}
+                strokeOpacity={isLit ? 1 : 0.14}
+                style={{ animationDelay: `${w.index * 32}ms` }}
+                className={`cursor-pointer transition-opacity duration-200 hover:opacity-80 ${
+                  revealed ? "chart-wedge-pop" : "opacity-0"
+                }`}
+              />
+            );
+          })}
+
+          <text
+            x="128"
+            y="108"
+            textAnchor="middle"
+            key={displayPercent}
+            className="micro-pop fill-zinc-950 text-[26px] font-semibold tracking-tight tabular-nums dark:fill-zinc-50"
+          >
+            {displayPercent}%
+          </text>
+          <text
+            x="128"
+            y="128"
+            textAnchor="middle"
+            className="fill-zinc-500 text-[11px] font-medium dark:fill-zinc-400"
+          >
+            sales goals
+          </text>
+        </svg>
+      </div>
+
+      {/* Compact flat stat cards matching screenshot */}
+      <div className="grid grid-cols-2 gap-2.5 pt-1">
+        <div className="rounded-[10px] bg-zinc-50 px-3 py-2 dark:bg-zinc-800/50">
+          <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+            Milestones
+          </p>
+          <div className="mt-1 flex items-center justify-between gap-1">
+            <span className="text-xs font-semibold text-zinc-950 tabular-nums dark:text-zinc-50">
+              {activeCount} / {WEDGE_COUNT}
+            </span>
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-700 dark:text-emerald-400">
+              <ArrowUpIcon className="h-2 w-2" />
+              <span>4.2%</span>
+            </span>
+          </div>
+        </div>
+
+        <div className="rounded-[10px] bg-zinc-50 px-3 py-2 dark:bg-zinc-800/50">
+          <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+            Revenue
+          </p>
+          <div className="mt-1 flex items-center justify-between gap-1">
+            <span className="text-xs font-semibold text-zinc-950 tabular-nums dark:text-zinc-50">
+              $31.4k
+            </span>
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-orange-500/15 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-orange-700 dark:text-orange-400">
+              <ArrowUpIcon className="h-2 w-2" />
+              <span>5.1%</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+
+  if (bare) {
+    return <div className="w-full max-w-[340px]">{innerContent}</div>;
+  }
+
+  return (
+    <article ref={ref} className={FLAT_CARD_CLASS}>
+      <FigmaFrame radiusLabel="R 16" showDimensions />
+      {innerContent}
+    </article>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. HatchedRevenueChart (Flat Diagonal-Hatched Bars + Floating Tooltip)     */
+/* -------------------------------------------------------------------------- */
+
+const REVENUE_MONTHS = [
+  { month: "Jul", full: "July 2026", base: 28, cap: 15, count: "41,280", rev: "$38,410.20" },
+  { month: "Aug", full: "August 2026", base: 24, cap: 13, count: "34,120", rev: "$31,940.55" },
+  { month: "Sep", full: "September 2026", base: 48, cap: 17, count: "73,940", rev: "$63,773.83" },
+  { month: "Oct", full: "October 2026", base: 70, cap: 20, count: "91,400", rev: "$84,190.00" },
+  { month: "Nov", full: "November 2026", base: 38, cap: 13, count: "52,810", rev: "$46,205.10" },
+  { month: "Dec", full: "December 2026", base: 58, cap: 18, count: "80,150", rev: "$71,320.45" },
+] as const;
+
+export function HatchedRevenueChart({
+  href,
+  bare = false,
+}: {
+  href?: string;
+  bare?: boolean;
+}) {
+  const id = useId();
+  const { ref, revealed } = useRevealOnce<HTMLElement>(bare);
+  const [activeIdx, setActiveIdx] = useState(2); // Sep
+
+  const active = REVENUE_MONTHS[activeIdx];
+  const barCenters = REVENUE_MONTHS.map((_, i) => 22 + i * 42);
+  const activeCenter = barCenters[activeIdx];
+  const tooltipLeftPct = Math.min(72, Math.max(24, (activeCenter / 256) * 100));
+
+  const innerContent = (
+    <>
+      <div>
+        <header className="flex items-baseline justify-between gap-2">
+          <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+            Monthly revenue
+          </h3>
+          {href ? (
+            <Link
+              href={href}
+              className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 underline decoration-zinc-400/70 decoration-dotted underline-offset-[4px] transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              <span>Hatched</span>
+              <ArrowUpRightIcon className="h-3 w-3" />
+            </Link>
+          ) : (
+            <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              Hatched
+            </span>
+          )}
+        </header>
+
+        {/* Clean flat legend */}
+        <div className="mt-2 flex items-center gap-3 text-[10px] text-zinc-500 dark:text-zinc-400">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-zinc-200 dark:bg-zinc-700" />
+            <span>Total Sales</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ background: "var(--chart-4)" }}
+            />
+            <span>Total Revenue</span>
+          </span>
+        </div>
+      </div>
+
+      <div className="relative my-2 pt-16 pb-1">
+        {/* Flat gliding floating tooltip */}
+        <div
+          className="pointer-events-none absolute top-1 z-20 -translate-x-1/2 rounded-[10px] border border-black/[0.07] bg-white px-2.5 py-1.5 shadow-[0_6px_18px_-6px_rgba(0,0,0,0.12)] transition-[left] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/[0.1] dark:bg-zinc-800"
+          style={{ left: `${tooltipLeftPct}%` }}
+        >
+          <p className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
+            {active.full}
+          </p>
+          <div className="mt-1 flex items-center gap-1.5 font-mono text-[10px] text-zinc-600 tabular-nums dark:text-zinc-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-600" />
+            <span>{active.count}</span>
+          </div>
+          <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold text-zinc-950 tabular-nums dark:text-zinc-50">
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ background: "var(--chart-4)" }}
+            />
+            <span>{active.rev}</span>
+          </div>
+        </div>
+
+        <svg
+          viewBox="0 0 256 148"
+          className="block w-full overflow-hidden"
+          role="img"
+          aria-label="Monthly revenue hatched bar chart"
+        >
+          <defs>
+            <pattern
+              id={`${id}-hatch-muted`}
+              width="6"
+              height="6"
+              patternTransform="rotate(42 0 0)"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="6" height="6" fill="currentColor" fillOpacity="0.06" />
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="6"
+                stroke="currentColor"
+                strokeOpacity="0.11"
+                strokeWidth="2"
+              />
+            </pattern>
+            <pattern
+              id={`${id}-hatch-orange`}
+              width="6"
+              height="6"
+              patternTransform="rotate(42 0 0)"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="6" height="6" fill="var(--chart-4)" />
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="6"
+                stroke="#ffffff"
+                strokeOpacity="0.22"
+                strokeWidth="2"
+              />
+            </pattern>
+          </defs>
+
+          {[24, 60, 96, 134].map((yPos) => (
+            <line
+              key={yPos}
+              x1="6"
+              y1={yPos}
+              x2="250"
+              y2={yPos}
+              stroke="currentColor"
+              strokeOpacity="0.08"
+              strokeDasharray="3 4"
+            />
+          ))}
+
+          {REVENUE_MONTHS.map((m, i) => {
+            const isSelected = i === activeIdx;
+            const cx = barCenters[i];
+            const barW = 30;
+            const x = cx - barW / 2;
+            const baseline = 134;
+            const baseY = baseline - m.base;
+            const capY = baseY - 4 - m.cap;
+            const fill = isSelected
+              ? `url(#${id}-hatch-orange)`
+              : `url(#${id}-hatch-muted)`;
+
+            return (
+              <g
+                key={m.month}
+                onMouseEnter={() => setActiveIdx(i)}
+                onClick={() => setActiveIdx(i)}
+                className={`cursor-pointer ${
+                  revealed ? "chart-bar-rise" : "opacity-0"
+                }`}
+                style={{ animationDelay: `${i * 55}ms` }}
+              >
+                <g
+                  className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    transform: isSelected ? "translateY(-2px)" : "translateY(0)",
+                  }}
+                >
+                  <rect
+                    x={x}
+                    y={baseY}
+                    width={barW}
+                    height={m.base}
+                    rx="5"
+                    fill={fill}
+                  />
+                  <rect
+                    x={x}
+                    y={capY}
+                    width={barW}
+                    height={m.cap}
+                    rx="5"
+                    fill={fill}
+                  />
+                  {isSelected && (
+                    <circle
+                      cx={cx}
+                      cy={capY - 6}
+                      r="3"
+                      fill="var(--chart-4)"
+                      stroke="var(--background)"
+                      strokeWidth="1.5"
+                    />
+                  )}
+                </g>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div className="grid grid-cols-6 justify-items-center">
+        {REVENUE_MONTHS.map((m, i) => (
+          <button
+            key={m.month}
+            type="button"
+            onClick={() => setActiveIdx(i)}
+            onMouseEnter={() => setActiveIdx(i)}
+            className={`cursor-pointer rounded-full px-2 py-0.5 font-mono text-[11px] transition-all ${
+              i === activeIdx
+                ? "micro-pop bg-zinc-900 font-medium text-white dark:bg-zinc-100 dark:text-zinc-950"
+                : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            }`}
+          >
+            {m.month}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+
+  if (bare) {
+    return <div className="w-full max-w-[340px]">{innerContent}</div>;
+  }
+
+  return (
+    <article ref={ref} className={FLAT_CARD_CLASS}>
+      <FigmaFrame radiusLabel="R 16" showDimensions />
+      {innerContent}
+    </article>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. SegmentedMetricsChart (Clean Flat Ticks & Velocity Meters)              */
+/* -------------------------------------------------------------------------- */
+
+const ALLOCATION_GROUPS = [
+  {
+    id: "compute",
+    label: "Compute",
+    amount: "$201",
+    bars: 10,
+    color: "var(--chart-3)",
+    share: "40.78%",
+  },
+  {
+    id: "inference",
+    label: "Inference",
+    amount: "$303",
+    bars: 8,
+    color: "var(--chart-4)",
+    share: "28.24%",
+  },
+  {
+    id: "storage",
+    label: "Storage",
+    amount: "$101",
+    bars: 6,
+    color: "var(--chart-2)",
+    share: "21.16%",
+  },
+  {
+    id: "edge",
+    label: "Edge",
+    amount: "$34",
+    bars: 4,
+    color: "var(--chart-1)",
+    share: "9.82%",
+  },
+] as const;
+
+const METER_ROWS = [
+  {
+    label: "Adoption Rate",
+    delta: "4.8%",
+    percent: "84%",
+    filled: 28,
+    total: 34,
+    color: "var(--chart-1)",
+  },
+  {
+    label: "Target Sales",
+    delta: "2.2%",
+    percent: "67%",
+    filled: 22,
+    total: 34,
+    color: "var(--chart-2)",
+  },
+] as const;
+
+export function SegmentedMetricsChart({
+  href,
+  bare = false,
+}: {
+  href?: string;
+  bare?: boolean;
+}) {
+  const { ref, revealed } = useRevealOnce<HTMLElement>(bare);
+  const [hoveredGroup, setHoveredGroup] = useState<string | null>(null);
+
+  const spotlight = ALLOCATION_GROUPS.find((g) => g.id === hoveredGroup);
+
+  const innerContent = (
+    <>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+            Resource allocation &amp; velocity
+          </h3>
+          <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+            {spotlight
+              ? `${spotlight.label}: ${spotlight.amount} (${spotlight.share})`
+              : "Hover any allocation segment to inspect spend distribution."}
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+            $639 total
+          </span>
+          {href && (
+            <Link
+              href={href}
+              className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 underline decoration-zinc-400/70 decoration-dotted underline-offset-[4px] transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              <span>Inspect</span>
+              <ArrowUpRightIcon className="h-3 w-3" />
+            </Link>
+          )}
+        </div>
+      </div>
+
+      {/* Top flat metric columns (matching Image 1 Sales Overview) */}
+      <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {ALLOCATION_GROUPS.map((grp) => {
+          const isActive = hoveredGroup === grp.id;
+          const isDimmed = hoveredGroup !== null && !isActive;
+          return (
+            <button
+              key={grp.id}
+              type="button"
+              onMouseEnter={() => setHoveredGroup(grp.id)}
+              onMouseLeave={() => setHoveredGroup(null)}
+              onClick={() =>
+                setHoveredGroup((prev) => (prev === grp.id ? null : grp.id))
+              }
+              className={`cursor-pointer text-left transition-opacity duration-200 ${
+                isDimmed ? "opacity-40" : "opacity-100"
+              }`}
+            >
+              <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-[3px]"
+                  style={{ background: grp.color }}
+                />
+                <span>{grp.label}</span>
+              </div>
+              <p className="mt-1 text-lg font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
+                {grp.share}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Clean flat vertical pill ticks */}
+      <div className="mt-3.5 flex h-11 items-stretch gap-1 overflow-hidden py-0.5">
+        {ALLOCATION_GROUPS.map((grp) => {
+          const isActive = hoveredGroup === grp.id;
+          const isDimmed = hoveredGroup !== null && !isActive;
+          return (
+            <div
+              key={grp.id}
+              onMouseEnter={() => setHoveredGroup(grp.id)}
+              onMouseLeave={() => setHoveredGroup(null)}
+              style={{ flex: grp.bars }}
+              className={`flex cursor-pointer items-stretch gap-[3px] transition-opacity duration-200 ${
+                isDimmed ? "opacity-25" : "opacity-100"
+              }`}
+            >
+              {Array.from({ length: grp.bars }, (_, bIdx) => (
+                <span
+                  key={bIdx}
+                  style={{
+                    animationDelay: `${bIdx * 18}ms`,
+                    background: grp.color,
+                  }}
+                  className={`flex-1 rounded-full opacity-75 transition-transform duration-150 hover:scale-y-110 hover:opacity-100 ${
+                    revealed ? "chart-tick-in" : "opacity-0"
+                  }`}
+                />
+              ))}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Dual Flat Pill Velocity Meters */}
+      <div className="mt-5 space-y-3 border-t border-black/[0.05] pt-4 dark:border-white/[0.06]">
+        {METER_ROWS.map((row, rowIdx) => (
+          <div key={row.label} className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                {row.label}
+              </span>
+              <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums">
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:text-emerald-400">
+                  <ArrowUpIcon className="h-2.5 w-2.5" />
+                  <span>{row.delta}</span>
+                </span>
+                <span className="font-semibold text-zinc-950 dark:text-zinc-50">
+                  {row.percent}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex h-7 items-stretch gap-[3px] overflow-hidden py-0.5">
+              {Array.from({ length: row.total }, (_, i) => {
+                const filled = i < row.filled;
+                return (
+                  <span
+                    key={i}
+                    style={{
+                      animationDelay: `${rowIdx * 120 + i * 16}ms`,
+                      background: filled ? row.color : undefined,
+                    }}
+                    className={`flex-1 rounded-full transition-transform duration-150 hover:scale-y-110 ${
+                      revealed ? "chart-tick-in" : "opacity-0"
+                    } ${
+                      filled
+                        ? "opacity-80"
+                        : "bg-zinc-200/75 dark:bg-zinc-800/80"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+
+  if (bare) {
+    return <div className="w-full max-w-[440px]">{innerContent}</div>;
+  }
+
+  return (
+    <article ref={ref} className={`${FLAT_CARD_CLASS} sm:col-span-2`}>
+      <FigmaFrame radiusLabel="R 16" showDimensions />
+      {innerContent}
+    </article>
+  );
+}

@@ -1,0 +1,489 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { useTheme } from "@/lib/theme-store";
+import FigmaFrame from "./figma-frame";
+import Image from "next/image";
+
+const links = [
+  {
+    label: "Components",
+    href: "/components",
+    matchPrefix: "/components",
+    sectionId: "components",
+  },
+  {
+    label: "Charts",
+    href: "/charts",
+    matchPrefix: "/charts",
+    sectionId: "blocks",
+  },
+  {
+    label: "Blocks",
+    href: "/blocks",
+    matchPrefix: "/blocks",
+    sectionId: "ai-native",
+  },
+  {
+    label: "Docs",
+    href: "/docs",
+    matchPrefix: "/docs",
+    sectionId: "documentation",
+  },
+] as const;
+
+type SectionId = (typeof links)[number]["sectionId"] | "";
+
+function clamp01(v: number) {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
+function smoothstep(edge0: number, edge1: number, x: number) {
+  const t = clamp01((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+const rayAngles = [0, 45, 90, 135, 180, 225, 270, 315] as const;
+
+function ThemeToggleIcon({ isDark }: { isDark: boolean }) {
+  const maskId = useId();
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      className={`h-[18px] w-[18px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-12 ${
+        isDark
+          ? "text-zinc-200 group-hover:text-sky-300"
+          : "text-zinc-700 group-hover:text-amber-500"
+      }`}
+    >
+      <defs>
+        <mask id={maskId}>
+          <rect x="0" y="0" width="24" height="24" fill="white" />
+          <circle
+            cx={isDark ? 17 : 24}
+            cy={isDark ? 7 : 4}
+            r={isDark ? 7 : 0}
+            fill="black"
+            className="transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          />
+        </mask>
+      </defs>
+
+      <circle
+        cx="12"
+        cy="12"
+        r={isDark ? 8.5 : 5}
+        fill="currentColor"
+        mask={`url(#${maskId})`}
+        className="transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      />
+
+      <g
+        className={`origin-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isDark ? "scale-0 rotate-45 opacity-0" : "scale-100 rotate-0 opacity-100"
+        }`}
+      >
+        {rayAngles.map((angle) => (
+          <line
+            key={angle}
+            x1="12"
+            y1="2.25"
+            x2="12"
+            y2="4.25"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            transform={`rotate(${angle} 12 12)`}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [activeSection, setActiveSection] = useState<SectionId>("");
+  const { isDark, toggleTheme } = useTheme();
+
+  const outerRef = useRef<HTMLDivElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
+  const outerSvgRef = useRef<SVGSVGElement | null>(null);
+  const outerRectRef = useRef<SVGRectElement | null>(null);
+  const innerSvgRef = useRef<SVGSVGElement | null>(null);
+  const innerRectRef = useRef<SVGRectElement | null>(null);
+  const dimLabelRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    const sectionIds = links.map((link) => link.sectionId);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id as SectionId);
+        } else if (window.scrollY < 80) {
+          setActiveSection("");
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+
+    const updateSizes = () => {
+      const ow = Math.max(1, Math.round(outer.offsetWidth));
+      const oh = Math.max(1, Math.round(outer.offsetHeight));
+      if (outerSvgRef.current && outerRectRef.current) {
+        outerSvgRef.current.setAttribute("viewBox", `0 0 ${ow} ${oh}`);
+        outerRectRef.current.setAttribute("width", String(Math.max(0, ow - 1)));
+        outerRectRef.current.setAttribute("height", String(Math.max(0, oh - 1)));
+      }
+
+      const iw = Math.max(1, Math.round(inner.offsetWidth));
+      const ih = Math.max(1, Math.round(inner.offsetHeight));
+      if (innerSvgRef.current && innerRectRef.current) {
+        innerSvgRef.current.setAttribute("viewBox", `0 0 ${iw} ${ih}`);
+        innerRectRef.current.setAttribute("width", String(Math.max(0, iw - 1)));
+        innerRectRef.current.setAttribute("height", String(Math.max(0, ih - 1)));
+      }
+
+      if (dimLabelRef.current) {
+        dimLabelRef.current.textContent = `${ow} × ${oh}`;
+      }
+    };
+
+    updateSizes();
+    const ro = new ResizeObserver(updateSizes);
+    ro.observe(outer);
+    ro.observe(inner);
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const applyProgress = (p: number) => {
+      // Stage 1: Smooth float & concentric rim padding expansion
+      const padP = smoothstep(0.0, 0.36, p);
+      // Stage 2: Inner 8px ring traces animatedly, then inner bevel surface fades in
+      const innerDraw = smoothstep(0.24, 0.66, p);
+      const innerSurface = smoothstep(0.42, 0.72, p);
+      const innerTraceOp = innerDraw * (1 - smoothstep(0.68, 0.86, p));
+      // Stage 3: Outer 12px ring traces animatedly later, then outer bevel shell fades in
+      const outerDraw = smoothstep(0.56, 0.96, p);
+      const outerSurface = smoothstep(0.7, 1.0, p);
+      const outerTraceOp = outerDraw * (1 - smoothstep(0.92, 1.0, p));
+      // Stage 4: Figma corner & length measurement overlay disappears once fully animated
+      const figmaOp = smoothstep(0.04, 0.18, p) * (1 - smoothstep(0.88, 0.99, p));
+      const rulerScale = smoothstep(0.05, 0.32, p);
+      const r8Op =
+        smoothstep(0.22, 0.34, p) * (1 - smoothstep(0.54, 0.66, p));
+      const r12Op =
+        smoothstep(0.54, 0.68, p) * (1 - smoothstep(0.88, 0.98, p));
+      const gapOp =
+        smoothstep(0.16, 0.34, p) * (1 - smoothstep(0.84, 0.97, p));
+
+      outer.style.setProperty("--pad-p", padP.toFixed(4));
+      outer.style.setProperty("--inner-surface", innerSurface.toFixed(4));
+      outer.style.setProperty("--outer-surface", outerSurface.toFixed(4));
+      outer.style.setProperty("--figma-op", figmaOp.toFixed(4));
+      outer.style.setProperty("--ruler-scale", rulerScale.toFixed(4));
+      outer.style.setProperty("--r8-op", r8Op.toFixed(4));
+      outer.style.setProperty("--r12-op", r12Op.toFixed(4));
+      outer.style.setProperty("--gap-op", gapOp.toFixed(4));
+
+      if (innerRectRef.current) {
+        innerRectRef.current.style.strokeDashoffset = (1 - innerDraw).toFixed(4);
+        innerRectRef.current.style.opacity = innerTraceOp.toFixed(4);
+      }
+      if (outerRectRef.current) {
+        outerRectRef.current.style.strokeDashoffset = (1 - outerDraw).toFixed(4);
+        outerRectRef.current.style.opacity = outerTraceOp.toFixed(4);
+      }
+    };
+
+    const SCROLL_SPAN = 220;
+    let currentP = clamp01(window.scrollY / SCROLL_SPAN);
+    let targetP = currentP;
+    let lastY = window.scrollY;
+    let lastEventTime = performance.now();
+    let scrollVelocity = 0;
+    let rafId = 0;
+    let lastFrameTime = performance.now();
+
+    applyProgress(currentP);
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+      lastFrameTime = now;
+
+      scrollVelocity *= Math.exp(-dt * 8);
+      const diff = targetP - currentP;
+
+      if (Math.abs(diff) < 0.0008) {
+        currentP = targetP;
+        applyProgress(currentP);
+        rafId = 0;
+        return;
+      }
+
+      // Speed-responsive damping: slow scroll lets you watch every stage, fast scroll sweeps crisply
+      const speedFactor = 5.5 + Math.min(scrollVelocity / 180, 14);
+      currentP += diff * (1 - Math.exp(-speedFactor * dt));
+      applyProgress(currentP);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      const now = performance.now();
+      const y = window.scrollY;
+      const dt = Math.max(now - lastEventTime, 8) / 1000;
+      const instantVelocity = Math.abs(y - lastY) / dt;
+      scrollVelocity = scrollVelocity * 0.45 + instantVelocity * 0.55;
+      lastY = y;
+      lastEventTime = now;
+
+      targetP = clamp01(y / SCROLL_SPAN);
+
+      if (prefersReducedMotion) {
+        currentP = targetP >= 0.5 ? 1 : 0;
+        applyProgress(currentP);
+        return;
+      }
+
+      if (!rafId) {
+        lastFrameTime = now;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      ro.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <nav
+      aria-label="Primary"
+      className="sticky top-0 z-50 w-full px-4 sm:px-0"
+    >
+      <div
+        ref={outerRef}
+        className="relative mx-auto max-w-2xl rounded-[12px]"
+        style={{
+          transform: "translate3d(0, calc(var(--pad-p, 0) * 12px), 0)",
+          padding: "calc(var(--pad-p, 0) * 4px)",
+        }}
+      >
+        {/* Outer translucent beveled shell (fades in after outer ring traces) */}
+        <div
+          aria-hidden="true"
+          className="bevel-nav-outer-surface pointer-events-none absolute inset-0 rounded-[12px]"
+        />
+
+        {/* Animated outer 12px ring tracer */}
+        <svg
+          ref={outerSvgRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+        >
+          <rect
+            ref={outerRectRef}
+            x="0.5"
+            y="0.5"
+            width="100"
+            height="48"
+            rx="11.5"
+            fill="none"
+            pathLength={1}
+            strokeDasharray="1"
+            strokeDashoffset="1"
+            strokeWidth="1.25"
+            className="stroke-zinc-900/55 dark:stroke-zinc-100/60"
+            style={{ opacity: 0 }}
+          />
+        </svg>
+
+        {/* Figma-style corner & length measurement overlay (fades out once complete) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ opacity: "var(--figma-op, 0)" }}
+        >
+          {/* Bounding box guide */}
+          <div className="absolute inset-0 border border-zinc-500/45 dark:border-zinc-400/45" />
+
+          {/* Corner extension crosshairs */}
+          <span className="absolute -top-1.5 left-0 h-1.5 w-px bg-zinc-500/40 dark:bg-zinc-400/40" />
+          <span className="absolute top-0 -left-1.5 h-px w-1.5 bg-zinc-500/40 dark:bg-zinc-400/40" />
+          <span className="absolute -top-1.5 right-0 h-1.5 w-px bg-zinc-500/40 dark:bg-zinc-400/40" />
+          <span className="absolute top-0 -right-1.5 h-px w-1.5 bg-zinc-500/40 dark:bg-zinc-400/40" />
+          <span className="absolute -bottom-1.5 left-0 h-1.5 w-px bg-zinc-500/40 dark:bg-zinc-400/40" />
+          <span className="absolute bottom-0 -left-1.5 h-px w-1.5 bg-zinc-500/40 dark:bg-zinc-400/40" />
+          <span className="absolute right-0 -bottom-1.5 h-1.5 w-px bg-zinc-500/40 dark:bg-zinc-400/40" />
+          <span className="absolute -right-1.5 bottom-0 h-px w-1.5 bg-zinc-500/40 dark:bg-zinc-400/40" />
+
+          {/* 4 corner handles */}
+          <span className="absolute -top-[2.5px] -left-[2.5px] h-[5px] w-[5px] border border-zinc-600 bg-white dark:border-zinc-300 dark:bg-zinc-950" />
+          <span className="absolute -top-[2.5px] -right-[2.5px] h-[5px] w-[5px] border border-zinc-600 bg-white dark:border-zinc-300 dark:bg-zinc-950" />
+          <span className="absolute -bottom-[2.5px] -left-[2.5px] h-[5px] w-[5px] border border-zinc-600 bg-white dark:border-zinc-300 dark:bg-zinc-950" />
+          <span className="absolute -right-[2.5px] -bottom-[2.5px] h-[5px] w-[5px] border border-zinc-600 bg-white dark:border-zinc-300 dark:bg-zinc-950" />
+
+          {/* Dynamic corner-radius callouts (positioned below frame so never clipped at top) */}
+          <span
+            className="absolute top-full left-2 mt-1 rounded-[3px] bg-zinc-800 px-1 py-[1px] font-mono text-[9px] leading-none font-medium text-zinc-50 shadow-xs dark:bg-zinc-200 dark:text-zinc-950"
+            style={{ opacity: "var(--r8-op, 0)" }}
+          >
+            R 8
+          </span>
+          <span
+            className="absolute top-full right-2 mt-1 rounded-[3px] bg-zinc-800 px-1 py-[1px] font-mono text-[9px] leading-none font-medium text-zinc-50 shadow-xs dark:bg-zinc-200 dark:text-zinc-950"
+            style={{ opacity: "var(--r12-op, 0)" }}
+          >
+            R 12
+          </span>
+
+          {/* Concentric 4px rim spacing callout */}
+          <div
+            className="absolute top-1/2 -right-6 flex -translate-y-1/2 items-center gap-1"
+            style={{ opacity: "var(--gap-op, 0)" }}
+          >
+            <span className="h-px w-2 bg-zinc-600 dark:bg-zinc-400" />
+            <span className="rounded-[2px] bg-zinc-800 px-1 py-[1px] font-mono text-[8px] leading-none font-medium text-zinc-50 dark:bg-zinc-200 dark:text-zinc-950">
+              4
+            </span>
+          </div>
+
+          {/* Bottom width × height measurement ruler */}
+          <div
+            className="absolute right-0 -bottom-[22px] left-0 flex items-center justify-center"
+            style={{
+              transform: "scaleX(var(--ruler-scale, 0))",
+              transformOrigin: "center",
+            }}
+          >
+            <div className="relative h-px w-full bg-zinc-500/75 dark:bg-zinc-400/75">
+              <span className="absolute -top-[2.5px] left-0 h-1.5 w-px bg-zinc-600 dark:bg-zinc-300" />
+              <span className="absolute -top-[2.5px] right-0 h-1.5 w-px bg-zinc-600 dark:bg-zinc-300" />
+            </div>
+            <span
+              ref={dimLabelRef}
+              className="absolute rounded-[3px] bg-zinc-800 px-1.5 py-[1.5px] font-mono text-[9px] leading-none font-medium whitespace-nowrap text-zinc-50 shadow-xs dark:bg-zinc-200 dark:text-zinc-950"
+            >
+              672 × 54
+            </span>
+          </div>
+        </div>
+
+        <div
+          ref={innerRef}
+          className="relative rounded-[8px]"
+          style={{
+            paddingInline: "calc(16px - var(--pad-p, 0) * 4px)",
+            paddingBlock: "calc(16px - var(--pad-p, 0) * 6px)",
+          }}
+        >
+          {/* Inner translucent beveled surface (fades in as inner ring draws) */}
+          <div
+            aria-hidden="true"
+            className="bevel-nav-inner-surface pointer-events-none absolute inset-0 rounded-[8px]"
+          />
+
+          {/* Animated inner 8px ring tracer */}
+          <svg
+            ref={innerSvgRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+          >
+            <rect
+              ref={innerRectRef}
+              x="0.5"
+              y="0.5"
+              width="100"
+              height="40"
+              rx="7.5"
+              fill="none"
+              pathLength={1}
+              strokeDasharray="1"
+              strokeDashoffset="1"
+              strokeWidth="1.25"
+              className="stroke-zinc-900/65 dark:stroke-zinc-100/70"
+              style={{ opacity: 0 }}
+            />
+          </svg>
+
+          <div className="relative z-10 flex items-center justify-between gap-4">
+            <Link
+              href="/"
+              className="group flex cursor-pointer items-center gap-2 text-sm font-semibold tracking-tight text-zinc-950 transition-opacity duration-200 hover:opacity-80 dark:text-zinc-50"
+            >
+             <Image src="/icon.png" alt="" width={800} height={800} className="w-8 h-8 object-cover" />
+              <span className="font-medium italic">ComposeUI</span>
+            </Link>
+
+            <div className="flex items-center gap-1 sm:gap-1.5">
+              {links.map((link) => {
+                const isActive =
+                  pathname.startsWith(link.matchPrefix) ||
+                  (pathname === "/" && activeSection === link.sectionId);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={
+                      isActive
+                        ? "bevel-btn group relative cursor-pointer rounded-lg px-2 py-1.5 text-xs font-medium text-zinc-950 sm:px-2.5 dark:text-zinc-50"
+                        : "group relative cursor-pointer rounded-lg px-2 py-1.5 text-xs font-medium text-zinc-600 transition-all duration-200 ease-out hover:-translate-y-[0.5px] hover:bg-black/[0.05] hover:text-zinc-950 active:translate-y-0 sm:px-2.5 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-50"
+                    }
+                  >
+                    <FigmaFrame compact />
+                    {link.label}
+                  </Link>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  isDark ? "Switch to light mode" : "Switch to dark mode"
+                }
+                aria-pressed={isDark}
+                className="bevel-btn group relative ml-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-[10px]"
+              >
+                <FigmaFrame compact />
+                <ThemeToggleIcon isDark={isDark} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
