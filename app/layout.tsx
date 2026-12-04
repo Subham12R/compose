@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="relative min-h-full flex flex-col bg-background text-[#111113] font-sans dark:bg-[#0c0c0f] dark:text-[#f5f5f7]">
         <Navbar />
-        <main className="relative z-10 flex-1">{children}</main>
+        <main className="relative z-10 flex-1 overflow-x-clip">{children}</main>
         <Footer />
       </body>
     </html>

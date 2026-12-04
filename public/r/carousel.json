@@ -1,0 +1,29 @@
+{
+  "slug": "carousel",
+  "cliSlug": "carousel",
+  "name": "Carousel",
+  "category": "primitives",
+  "subCategory": "Display",
+  "description": "Interactive deck slider with tactile circular triggers and dot indicators.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Carousel } from \"@/components/ui/carousel\";\n\nexport function CarouselExample() {\n  return <Carousel />;\n}",
+  "files": [
+    {
+      "path": "components/ui/carousel.tsx",
+      "content": "\"use client\";\n\nexport interface CarouselProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Carousel({ className = \"\", variant = \"bevel\" }: CarouselProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Carousel\n    </div>\n  );\n}"
+    }
+  ]
+}

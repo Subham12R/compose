@@ -1,0 +1,29 @@
+{
+  "slug": "task-rows",
+  "cliSlug": "task-rows",
+  "name": "Task Rows",
+  "category": "ai-native",
+  "subCategory": "Workflow",
+  "description": "Multi-step agent checklist expandable between tactile capsules and clean list rows.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "tasks",
+      "type": "AgentTask[]",
+      "description": "Ordered steps containing title, status badge, and expandable substeps."
+    },
+    {
+      "name": "view",
+      "type": "\"capsules\" | \"list\"",
+      "defaultValue": "\"capsules\"",
+      "description": "Switches between individual beveled capsules and a connected flat list."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { TaskRows } from \"@/components/ui/task-rows\";\n\nexport function ChecklistExample() {\n  return (\n    <TaskRows\n      view=\"capsules\"\n      tasks={[\n        { id: \"1\", title: \"Verified token records\", status: \"Completed\" },\n        { id: \"2\", title: \"Build AI-native task list\", status: \"Running\" },\n      ]}\n    />\n  );\n}",
+  "files": [
+    {
+      "path": "components/ui/task-rows.tsx",
+      "content": "import { useState } from \"react\";\n\nexport function TaskRows({\n  tasks,\n  view = \"capsules\",\n}: {\n  tasks: readonly { id: string; title: string; status: \"Running\" | \"Completed\" }[];\n  view?: \"capsules\" | \"list\";\n}) {\n  const [openId, setOpenId] = useState<string | null>(tasks[1]?.id ?? null);\n\n  return (\n    <div className={view === \"capsules\" ? \"space-y-2\" : \"divide-y divide-zinc-200/70\"}>\n      {tasks.map((task) => (\n        <button\n          key={task.id}\n          type=\"button\"\n          onClick={() => setOpenId(openId === task.id ? null : task.id)}\n          className=\"bevel-surface flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs\"\n        >\n          <span>{task.title}</span>\n          <span className=\"font-mono text-[10px] text-zinc-500\">{task.status}</span>\n        </button>\n      ))}\n    </div>\n  );\n}"
+    }
+  ]
+}

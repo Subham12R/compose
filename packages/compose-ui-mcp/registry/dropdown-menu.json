@@ -1,0 +1,29 @@
+{
+  "slug": "dropdown-menu",
+  "cliSlug": "dropdown-menu",
+  "name": "Dropdown Menu",
+  "category": "primitives",
+  "subCategory": "Overlay",
+  "description": "Floating account and action menu triggered cleanly from a bevel button.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { DropdownMenu } from \"@/components/ui/dropdown-menu\";\n\nexport function DropdownMenuExample() {\n  return <DropdownMenu />;\n}",
+  "files": [
+    {
+      "path": "components/ui/dropdown-menu.tsx",
+      "content": "\"use client\";\n\nexport interface DropdownMenuProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function DropdownMenu({ className = \"\", variant = \"bevel\" }: DropdownMenuProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Dropdown Menu\n    </div>\n  );\n}"
+    }
+  ]
+}

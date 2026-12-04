@@ -80,7 +80,7 @@ export default function Explore() {
       id="components"
       className="w-full scroll-mt-24 px-4 py-10 sm:px-0"
     >
-      <div className="mx-auto max-w-2xl px-0 sm:px-4">
+      <div className="mx-auto max-w-4xl px-0 sm:px-4">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">

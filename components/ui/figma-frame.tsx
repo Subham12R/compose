@@ -6,12 +6,16 @@ interface FigmaFrameProps {
   radiusLabel?: string;
   showDimensions?: boolean;
   compact?: boolean;
+  alwaysVisible?: boolean;
+  accent?: "neutral" | "figma";
 }
 
 export default function FigmaFrame({
   radiusLabel,
   showDimensions = false,
   compact = false,
+  alwaysVisible = false,
+  accent = "neutral",
 }: FigmaFrameProps) {
   const overlayRef = useRef<HTMLSpanElement | null>(null);
   const dimRef = useRef<HTMLSpanElement | null>(null);
@@ -40,22 +44,55 @@ export default function FigmaFrame({
   const tickOffsetL = compact ? "-left-1" : "-left-1.5";
   const tickOffsetR = compact ? "-right-1" : "-right-1.5";
 
-  const handleSize = compact ? "h-[4px] w-[4px]" : "h-[5px] w-[5px]";
-  const handleOffset = compact ? "2px" : "2.5px";
+  const handleSize = compact ? "h-[4px] w-[4px]" : "h-[6px] w-[6px]";
+  const handleOffset = compact ? "2px" : "3px";
 
-  const crosshairClass =
-    "bg-zinc-500/40 dark:bg-zinc-400/40 opacity-0 scale-50 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-[95ms] group-hover:duration-300 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none";
-  const handleClass =
-    "border border-zinc-600 bg-white dark:border-zinc-300 dark:bg-zinc-950 opacity-0 scale-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-[145ms] group-hover:duration-300 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none";
+  const isFigmaAccent = accent === "figma";
+
+  const borderColorClass = isFigmaAccent
+    ? "border-[#0d99ff]/80"
+    : "border-zinc-500/45 dark:border-zinc-400/45";
+
+  const crosshairBgClass = isFigmaAccent
+    ? "bg-[#0d99ff]/55"
+    : "bg-zinc-500/40 dark:bg-zinc-400/40";
+
+  const handleColorClass = isFigmaAccent
+    ? "border-[#0d99ff] bg-white"
+    : "border-zinc-600 bg-white dark:border-zinc-300 dark:bg-zinc-950";
+
+  const badgeColorClass = isFigmaAccent
+    ? "bg-[#0d99ff] text-white"
+    : "bg-zinc-800 text-zinc-50 dark:bg-zinc-200 dark:text-zinc-950";
+
+  const rulerColorClass = isFigmaAccent
+    ? "bg-[#0d99ff]/70"
+    : "bg-zinc-500/70 dark:bg-zinc-400/70";
+
+  const rulerCapClass = isFigmaAccent
+    ? "bg-[#0d99ff]"
+    : "bg-zinc-600 dark:bg-zinc-300";
+
+  const crosshairClass = alwaysVisible
+    ? `${crosshairBgClass} opacity-100 scale-100`
+    : `${crosshairBgClass} opacity-0 scale-50 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-[95ms] group-hover:duration-300 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none`;
+
+  const handleClass = alwaysVisible
+    ? `border ${handleColorClass} opacity-100 scale-100`
+    : `border ${handleColorClass} opacity-0 scale-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-[145ms] group-hover:duration-300 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none`;
+
+  const containerVisibilityClass = alwaysVisible
+    ? "scale-100 opacity-100"
+    : "scale-[0.975] opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-[40ms] group-hover:duration-300 motion-reduce:transition-none";
 
   return (
     <span
       ref={overlayRef}
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-[2px] z-20 scale-[0.975] opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-[40ms] group-hover:duration-300 motion-reduce:transition-none"
+      className={`pointer-events-none absolute -inset-[2px] z-20 ${containerVisibilityClass}`}
     >
       {/* Bounding box hairline */}
-      <span className="absolute inset-0 border border-zinc-500/45 dark:border-zinc-400/45" />
+      <span className={`absolute inset-0 border ${borderColorClass}`} />
 
       {/* Corner extension crosshairs */}
       <span
@@ -103,21 +140,37 @@ export default function FigmaFrame({
 
       {/* Optional corner-radius callout */}
       {radiusLabel && (
-        <span className="absolute -top-[15px] right-0 translate-y-1.5 rounded-[2px] bg-zinc-800 px-1 py-[1px] font-mono text-[8px] leading-none font-medium text-zinc-50 opacity-0 shadow-xs transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-[210ms] group-hover:duration-300 motion-reduce:transition-none dark:bg-zinc-200 dark:text-zinc-950">
+        <span
+          className={`absolute -top-[16px] right-0 rounded-[2px] px-1 py-[1px] font-mono text-[8px] leading-none font-medium shadow-xs ${badgeColorClass} ${
+            alwaysVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-1.5 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-[210ms] group-hover:duration-300 motion-reduce:transition-none"
+          }`}
+        >
           {radiusLabel}
         </span>
       )}
 
       {/* Optional live W × H measurement ruler */}
       {showDimensions && (
-        <span className="absolute right-0 -bottom-[14px] left-0 flex items-center justify-center">
-          <span className="relative h-px w-full origin-center scale-x-0 bg-zinc-500/70 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 group-hover:delay-[180ms] group-hover:duration-[350ms] motion-reduce:transition-none dark:bg-zinc-400/70">
-            <span className="absolute -top-[2px] left-0 h-[5px] w-px bg-zinc-600 dark:bg-zinc-300" />
-            <span className="absolute -top-[2px] right-0 h-[5px] w-px bg-zinc-600 dark:bg-zinc-300" />
+        <span className="absolute right-0 -bottom-[15px] left-0 flex items-center justify-center">
+          <span
+            className={`relative h-px w-full origin-center ${rulerColorClass} ${
+              alwaysVisible
+                ? "scale-x-100 opacity-100"
+                : "scale-x-0 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 group-hover:delay-[180ms] group-hover:duration-[350ms] motion-reduce:transition-none"
+            }`}
+          >
+            <span className={`absolute -top-[2px] left-0 h-[5px] w-px ${rulerCapClass}`} />
+            <span className={`absolute -top-[2px] right-0 h-[5px] w-px ${rulerCapClass}`} />
           </span>
           <span
             ref={dimRef}
-            className="absolute scale-90 rounded-[2px] bg-zinc-800 px-1 py-[1px] font-mono text-[8px] leading-none font-medium whitespace-nowrap text-zinc-50 opacity-0 shadow-xs transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-[250ms] group-hover:duration-300 motion-reduce:transition-none dark:bg-zinc-200 dark:text-zinc-950"
+            className={`absolute rounded-[2px] px-1.5 py-[1.5px] font-mono text-[8px] leading-none font-medium whitespace-nowrap shadow-xs ${badgeColorClass} ${
+              alwaysVisible
+                ? "scale-100 opacity-100"
+                : "scale-90 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-[250ms] group-hover:duration-300 motion-reduce:transition-none"
+            }`}
           />
         </span>
       )}

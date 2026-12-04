@@ -1,0 +1,37 @@
+# `compose-ui`
+
+Official CLI for installing **ComposeUI** primitives, charts, full-screen blocks, and concentric bevel design tokens into Next.js + Tailwind CSS v4 applications.
+
+## Quick Start
+
+```bash
+# Initialize tokens, lib/utils.ts, and compose.json
+npx compose-ui init
+
+# Configure your AI coding agent (MCP + SKILL.md)
+npx compose-ui init --agent claude   # or grok, codex, agy
+
+# Install flagship components, primitives, charts, or blocks
+npx compose-ui add liquid-glass signature button sidebar-01
+
+# Browse all registry entries
+npx compose-ui list
+
+# Check local changes against the registry
+npx compose-ui diff
+```
+
+## Supported `--agent` Targets
+
+| Flag | Agent | MCP Config Path |
+| --- | --- | --- |
+| `--agent claude` | Claude Code | `.mcp.json` |
+| `--agent grok` | Grok Build | `.grok/mcp.json` |
+| `--agent codex` | Codex | `.codex/mcp.json` |
+| `--agent agy` | Antigravity | `.gemini/mcp_config.json` |
+
+All `--agent` options also generate `.compose-ui/SKILL.md` with concentric geometry and optical styling rules.
+
+## Registry Resolution
+
+By default, `compose-ui` fetches the latest files from `https://composeui.dev/r` (override via `COMPOSE_UI_REGISTRY_URL`) and automatically falls back to its bundled offline snapshot so every command keeps working even without network access or with `--offline`.

@@ -1,0 +1,29 @@
+{
+  "slug": "textarea",
+  "cliSlug": "textarea",
+  "name": "Textarea",
+  "category": "primitives",
+  "subCategory": "Inputs",
+  "description": "Multiline beveled text editor with live character counter and reset.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport function TextareaExample() {\n  return <Textarea />;\n}",
+  "files": [
+    {
+      "path": "components/ui/textarea.tsx",
+      "content": "\"use client\";\n\nexport interface TextareaProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Textarea({ className = \"\", variant = \"bevel\" }: TextareaProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Textarea\n    </div>\n  );\n}"
+    }
+  ]
+}

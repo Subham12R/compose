@@ -1,0 +1,29 @@
+{
+  "slug": "typography",
+  "cliSlug": "typography",
+  "name": "Typography",
+  "category": "primitives",
+  "subCategory": "Display",
+  "description": "Geist Sans and Geist Mono scale pairings for clear hierarchy.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Typography } from \"@/components/ui/typography\";\n\nexport function TypographyExample() {\n  return <Typography />;\n}",
+  "files": [
+    {
+      "path": "components/ui/typography.tsx",
+      "content": "\"use client\";\n\nexport interface TypographyProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Typography({ className = \"\", variant = \"bevel\" }: TypographyProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Typography\n    </div>\n  );\n}"
+    }
+  ]
+}

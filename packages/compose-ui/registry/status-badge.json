@@ -1,0 +1,30 @@
+{
+  "slug": "badge",
+  "cliSlug": "status-badge",
+  "name": "Status Badge",
+  "category": "primitives",
+  "subCategory": "Feedback",
+  "description": "Interactive beveled telemetry pill cycling live status indicators with soft glow dots.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "status",
+      "type": "\"operational\" | \"syncing\" | \"idle\"",
+      "defaultValue": "\"operational\"",
+      "description": "Controls dot color, glow intensity, and status copy."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Allows clicking the pill to cycle cleanly through telemetry states."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { StatusBadge, type BadgeStatus } from \"@/components/ui/status-badge\";\n\nexport function HealthIndicator() {\n  const [status, setStatus] = useState<BadgeStatus>(\"operational\");\n  return <StatusBadge status={status} onCycle={setStatus} />;\n}",
+  "files": [
+    {
+      "path": "components/ui/status-badge.tsx",
+      "content": "export type BadgeStatus = \"operational\" | \"syncing\" | \"idle\";\n\nconst STATUS_MAP = {\n  operational: { label: \"Operational\", dot: \"bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.55)]\" },\n  syncing: { label: \"Syncing\", dot: \"bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.55)]\" },\n  idle: { label: \"Idle\", dot: \"bg-zinc-400\" },\n} as const;\n\nexport function StatusBadge({\n  status = \"operational\",\n  onClick,\n}: {\n  status?: BadgeStatus;\n  onClick?: () => void;\n}) {\n  const item = STATUS_MAP[status];\n  return (\n    <button\n      type=\"button\"\n      onClick={onClick}\n      className=\"bevel-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5\"\n    >\n      <span className={`h-2 w-2 rounded-full ${item.dot}`} />\n      <span className=\"font-mono text-[11px] font-medium\">{item.label}</span>\n    </button>\n  );\n}"
+    }
+  ]
+}

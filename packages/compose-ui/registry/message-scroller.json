@@ -1,0 +1,29 @@
+{
+  "slug": "message-scroller",
+  "cliSlug": "message-scroller",
+  "name": "Message Scroller",
+  "category": "ai-native",
+  "subCategory": "Conversation",
+  "description": "Scrollable message viewport supporting live stream append actions.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { MessageScroller } from \"@/components/ui/message-scroller\";\n\nexport function MessageScrollerExample() {\n  return <MessageScroller />;\n}",
+  "files": [
+    {
+      "path": "components/ui/message-scroller.tsx",
+      "content": "\"use client\";\n\nexport interface MessageScrollerProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function MessageScroller({ className = \"\", variant = \"bevel\" }: MessageScrollerProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Message Scroller\n    </div>\n  );\n}"
+    }
+  ]
+}

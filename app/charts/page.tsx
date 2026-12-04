@@ -23,7 +23,7 @@ const week = (values: number[]) =>
 
 export default function ChartsPage() {
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-12 pb-20 sm:pt-16">
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:pt-16">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="mb-3 flex items-center gap-2">
@@ -59,23 +59,21 @@ export default function ChartsPage() {
           data={week([42, 58, 46, 81, 62, 71, 54])}
           href="/components/daily-sessions"
         />
-        <article className="bevel-frame-outer bevel-frame-interactive group relative rounded-[12px] p-1">
-          <FigmaFrame radiusLabel="R 12" showDimensions />
-          <div className="bevel-frame-inner h-full rounded-[8px] p-4">
-            <header className="mb-4 flex items-baseline justify-between gap-2">
-              <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-                Visitors by browser
-              </h3>
-              <Link
-                href="/components/visitors-donut"
-                className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 underline decoration-zinc-400/70 decoration-dotted underline-offset-[4px] transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-              >
-                <span>Donut</span>
-                <ArrowUpRightIcon className="h-3 w-3" />
-              </Link>
-            </header>
-            <DonutChartDemo />
-          </div>
+        <article className="group relative flex h-full flex-col justify-between rounded-[16px] border border-black/[0.06] bg-white/95 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.1)] dark:border-white/[0.08] dark:bg-zinc-900/80 dark:hover:border-white/[0.14]">
+          <FigmaFrame radiusLabel="R 16" showDimensions />
+          <header className="mb-3 flex items-baseline justify-between gap-2">
+            <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+              Visitors by browser
+            </h3>
+            <Link
+              href="/components/visitors-donut"
+              className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 underline decoration-zinc-400/70 decoration-dotted underline-offset-[4px] transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              <span>Donut</span>
+              <ArrowUpRightIcon className="h-3 w-3" />
+            </Link>
+          </header>
+          <DonutChartDemo />
         </article>
         <SalesGoalGauge href="/components/sales-goal-gauge" />
         <HatchedRevenueChart href="/components/hatched-revenue" />

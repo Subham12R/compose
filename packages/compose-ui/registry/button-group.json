@@ -1,0 +1,29 @@
+{
+  "slug": "button-group",
+  "cliSlug": "button-group",
+  "name": "Button Group",
+  "category": "primitives",
+  "subCategory": "Controls",
+  "description": "Attached multi-action beveled group sharing a unified recessed rail.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { ButtonGroup } from \"@/components/ui/button-group\";\n\nexport function ButtonGroupExample() {\n  return <ButtonGroup />;\n}",
+  "files": [
+    {
+      "path": "components/ui/button-group.tsx",
+      "content": "\"use client\";\n\nexport interface ButtonGroupProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function ButtonGroup({ className = \"\", variant = \"bevel\" }: ButtonGroupProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Button Group\n    </div>\n  );\n}"
+    }
+  ]
+}

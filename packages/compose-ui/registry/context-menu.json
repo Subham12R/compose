@@ -1,0 +1,29 @@
+{
+  "slug": "context-menu",
+  "cliSlug": "context-menu",
+  "name": "Context Menu",
+  "category": "primitives",
+  "subCategory": "Overlay",
+  "description": "Right-click triggered action menu sculpted in concentric frames.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { ContextMenu } from \"@/components/ui/context-menu\";\n\nexport function ContextMenuExample() {\n  return <ContextMenu />;\n}",
+  "files": [
+    {
+      "path": "components/ui/context-menu.tsx",
+      "content": "\"use client\";\n\nexport interface ContextMenuProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function ContextMenu({ className = \"\", variant = \"bevel\" }: ContextMenuProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Context Menu\n    </div>\n  );\n}"
+    }
+  ]
+}

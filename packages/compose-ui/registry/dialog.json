@@ -1,0 +1,29 @@
+{
+  "slug": "dialog",
+  "cliSlug": "dialog",
+  "name": "Dialog",
+  "category": "primitives",
+  "subCategory": "Overlay",
+  "description": "Focused modal container overlaid over inactive page surfaces.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Dialog } from \"@/components/ui/dialog\";\n\nexport function DialogExample() {\n  return <Dialog />;\n}",
+  "files": [
+    {
+      "path": "components/ui/dialog.tsx",
+      "content": "\"use client\";\n\nexport interface DialogProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Dialog({ className = \"\", variant = \"bevel\" }: DialogProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Dialog\n    </div>\n  );\n}"
+    }
+  ]
+}

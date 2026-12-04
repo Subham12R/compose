@@ -1,0 +1,1275 @@
+[
+  {
+    "slug": "liquid-glass",
+    "cliSlug": "liquid-glass",
+    "name": "Liquid Glass",
+    "category": "composed",
+    "subCategory": "Surface",
+    "description": "Apple-inspired optical liquid glass primitive with Snell's law edge refraction, chromatic rim dispersion, and specular bevels for pills, buttons, and docks.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/liquid-glass.tsx",
+      "components/ui/figma-frame.tsx"
+    ]
+  },
+  {
+    "slug": "gooey-hover",
+    "cliSlug": "gooey-hover",
+    "name": "Gooey Hover",
+    "category": "composed",
+    "subCategory": "Motion",
+    "description": "Two-layer SVG metaball liquid spring hover preview fusing trigger pills into crisp floating cards.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/gooey-hover.tsx",
+      "components/ui/figma-frame.tsx"
+    ]
+  },
+  {
+    "slug": "github-heatmap",
+    "cliSlug": "github-heatmap",
+    "name": "GitHub Heatmap",
+    "category": "composed",
+    "subCategory": "Activity",
+    "description": "52-week contribution matrix with gooey liquid hover tooltip, glow lights, and twinkle mode.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/github-heatmap.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "insights-block",
+    "cliSlug": "insights-block",
+    "name": "Insights Block",
+    "category": "composed",
+    "subCategory": "Analytics",
+    "description": "Cookie-free analytics summary paired with a dual-series monotone spline scrubbing chart.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/insights-block.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "signature",
+    "cliSlug": "signature",
+    "name": "Signature",
+    "category": "composed",
+    "subCategory": "Typography",
+    "description": "Customizable calligraphy SVG reveal combining nib outline drawing with stroke-masked ink fill across any custom text.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/signature.tsx",
+      "lib/signature-paths.ts",
+      "components/ui/figma-frame.tsx"
+    ]
+  },
+  {
+    "slug": "rolling-counter",
+    "cliSlug": "rolling-counter",
+    "name": "Rolling Counter",
+    "category": "composed",
+    "subCategory": "Inputs",
+    "description": "Tactile odometer stepper with vertical digit slot transitions, press-and-hold repeat, and edge-fade masking.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/rolling-counter.tsx",
+      "components/ui/figma-frame.tsx"
+    ]
+  },
+  {
+    "slug": "logo-cloud",
+    "cliSlug": "logo-cloud",
+    "name": "Blur Sweep Logos",
+    "category": "composed",
+    "subCategory": "Marketing",
+    "description": "Social-proof partner strip over a faded dot matrix with staggered left-to-right blur-sweep transitions.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/logo-cloud.tsx",
+      "components/ui/figma-frame.tsx"
+    ]
+  },
+  {
+    "slug": "prompt-bar",
+    "cliSlug": "prompt-bar",
+    "name": "Prompt Bar",
+    "category": "ai-native",
+    "subCategory": "Composer",
+    "description": "Multi-source @mention prompt bar with sculpted connector icons and concentric model selector.",
+    "dependencies": [],
+    "files": [
+      "components/ui/prompt-bar.tsx",
+      "components/ui/figma-frame.tsx"
+    ]
+  },
+  {
+    "slug": "loading-state",
+    "cliSlug": "loading-state",
+    "name": "Loading State",
+    "category": "ai-native",
+    "subCategory": "Traces",
+    "description": "3×3 animated pixel-grid matrix with linear shimmer status text and live elapsed timer.",
+    "dependencies": [],
+    "files": [
+      "components/ui/loading-state.tsx"
+    ]
+  },
+  {
+    "slug": "thinking",
+    "cliSlug": "thinking",
+    "name": "Thinking",
+    "category": "ai-native",
+    "subCategory": "Traces",
+    "description": "Collapsible reasoning trace accordion with staggered step entrance and trace-mode tabs.",
+    "dependencies": [],
+    "files": [
+      "components/ui/thinking.tsx"
+    ]
+  },
+  {
+    "slug": "streaming-text",
+    "cliSlug": "streaming-text",
+    "name": "Streaming Text",
+    "category": "ai-native",
+    "subCategory": "Traces",
+    "description": "Word-by-word token reveal with inline citation pills, action bar, and follow-up prompts.",
+    "dependencies": [],
+    "files": [
+      "components/ui/streaming-text.tsx"
+    ]
+  },
+  {
+    "slug": "approval-card",
+    "cliSlug": "approval-card",
+    "name": "Approval Card",
+    "category": "ai-native",
+    "subCategory": "Workflow",
+    "description": "Multi-step human-in-the-loop confirmation card with keyboard shortcuts and custom fallback input.",
+    "dependencies": [],
+    "files": [
+      "components/ui/approval-card.tsx"
+    ]
+  },
+  {
+    "slug": "tool-chips",
+    "cliSlug": "tool-chips",
+    "name": "Tool Chips",
+    "category": "ai-native",
+    "subCategory": "Workflow",
+    "description": "Structured agent execution trace with SVG tool indicators and clickable +/- file diff chips.",
+    "dependencies": [],
+    "files": [
+      "components/ui/tool-chips.tsx"
+    ]
+  },
+  {
+    "slug": "task-rows",
+    "cliSlug": "task-rows",
+    "name": "Task Rows",
+    "category": "ai-native",
+    "subCategory": "Workflow",
+    "description": "Multi-step agent checklist expandable between tactile capsules and clean list rows.",
+    "dependencies": [],
+    "files": [
+      "components/ui/task-rows.tsx"
+    ]
+  },
+  {
+    "slug": "button",
+    "cliSlug": "button",
+    "name": "Button",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Tactile primary & secondary beveled triggers with subtle bottom noise illumination.",
+    "dependencies": [],
+    "files": [
+      "components/ui/button.tsx"
+    ]
+  },
+  {
+    "slug": "switch",
+    "cliSlug": "switch",
+    "name": "Switch",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Accessible binary toggle with recessed well track and sculpted beveled thumb.",
+    "dependencies": [],
+    "files": [
+      "components/ui/switch.tsx"
+    ]
+  },
+  {
+    "slug": "segmented-control",
+    "cliSlug": "segmented-tabs",
+    "name": "Segmented",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Recessed rail with spring-gliding beveled active thumb and non-overlapping shadow hover pill.",
+    "dependencies": [],
+    "files": [
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "input",
+    "cliSlug": "input",
+    "name": "Input",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Recessed bevel search and command input with inline tactile keycap shortcut hint.",
+    "dependencies": [],
+    "files": [
+      "components/ui/input.tsx"
+    ]
+  },
+  {
+    "slug": "slider",
+    "cliSlug": "slider",
+    "name": "Slider",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Smooth range track with wide beveled squircle thumb and overlapping scale hover feedback.",
+    "dependencies": [],
+    "files": [
+      "components/ui/slider.tsx"
+    ]
+  },
+  {
+    "slug": "badge",
+    "cliSlug": "status-badge",
+    "name": "Status Badge",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Interactive beveled telemetry pill cycling live status indicators with soft glow dots.",
+    "dependencies": [],
+    "files": [
+      "components/ui/status-badge.tsx"
+    ]
+  },
+  {
+    "slug": "visitor-traffic",
+    "cliSlug": "visitor-area",
+    "name": "Visitor Traffic",
+    "category": "charts",
+    "subCategory": "Area Chart",
+    "description": "Stacked interactive Recharts area graph with 7d/30d/90d segmented range switcher and gliding tooltip.",
+    "dependencies": [
+      "clsx",
+      "recharts",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/visitor-area.tsx",
+      "components/ui/chart.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/reduced-motion.ts"
+    ]
+  },
+  {
+    "slug": "daily-sessions",
+    "cliSlug": "bar-chart",
+    "name": "Daily sessions",
+    "category": "charts",
+    "subCategory": "Bar Chart",
+    "description": "Luminous active-bar chart featuring a live 1 Week Avg. dashed rule and pointer-scrubbing marker.",
+    "dependencies": [],
+    "files": [
+      "components/ui/charts.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "visitors-donut",
+    "cliSlug": "donut-chart",
+    "name": "Visitors by browser",
+    "category": "charts",
+    "subCategory": "Donut Chart",
+    "description": "Sculpted 3D-beveled donut chart with SVG inset lighting, interactive slices, and compact center metric.",
+    "dependencies": [
+      "clsx",
+      "recharts",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/dashboardcn-donut-chart.tsx",
+      "lib/reduced-motion.ts",
+      "components/ui/chart.tsx"
+    ]
+  },
+  {
+    "slug": "sales-goal-gauge",
+    "cliSlug": "sales-goal-gauge",
+    "name": "Quarterly goal",
+    "category": "charts",
+    "subCategory": "Radial Gauge",
+    "description": "Segmented 14-wedge semi-circular progress gauge with crisp pad angles and sculpted 3D bevels.",
+    "dependencies": [],
+    "files": [
+      "components/ui/extra-charts.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "hatched-revenue",
+    "cliSlug": "hatched-revenue-chart",
+    "name": "Monthly revenue",
+    "category": "charts",
+    "subCategory": "Hatched Bar",
+    "description": "Dual-segment diagonal-hatched monthly revenue chart with gliding floating tooltip.",
+    "dependencies": [],
+    "files": [
+      "components/ui/extra-charts.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "segmented-metrics",
+    "cliSlug": "segmented-metrics-chart",
+    "name": "Resource allocation & velocity",
+    "category": "charts",
+    "subCategory": "Micro-Bar Strip",
+    "description": "Segmented allocation strip paired with dual micro-bar adoption and sales target meters.",
+    "dependencies": [],
+    "files": [
+      "components/ui/extra-charts.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "accordion",
+    "cliSlug": "accordion",
+    "name": "Accordion",
+    "category": "primitives",
+    "subCategory": "Disclosure",
+    "description": "Vertically stacked interactive headings expanding recessed content panels.",
+    "dependencies": [],
+    "files": [
+      "components/ui/accordion.tsx"
+    ]
+  },
+  {
+    "slug": "aspect-ratio",
+    "cliSlug": "aspect-ratio",
+    "name": "Aspect Ratio",
+    "category": "primitives",
+    "subCategory": "Layout",
+    "description": "Maintains locked geometric proportions across responsive containers.",
+    "dependencies": [],
+    "files": [
+      "components/ui/aspect-ratio.tsx"
+    ]
+  },
+  {
+    "slug": "avatar",
+    "cliSlug": "avatar",
+    "name": "Avatar",
+    "category": "primitives",
+    "subCategory": "Display",
+    "description": "Circular user identity frame with live status indicator and fallback.",
+    "dependencies": [],
+    "files": [
+      "components/ui/avatar.tsx"
+    ]
+  },
+  {
+    "slug": "breadcrumb",
+    "cliSlug": "breadcrumb",
+    "name": "Breadcrumb",
+    "category": "primitives",
+    "subCategory": "Navigation",
+    "description": "Interactive hierarchy trail revealing current route depth.",
+    "dependencies": [],
+    "files": [
+      "components/ui/breadcrumb.tsx"
+    ]
+  },
+  {
+    "slug": "card",
+    "cliSlug": "card",
+    "name": "Card",
+    "category": "primitives",
+    "subCategory": "Container",
+    "description": "Concentric 12px/8px surface container for headers, wells, and footers.",
+    "dependencies": [],
+    "files": [
+      "components/ui/card.tsx"
+    ]
+  },
+  {
+    "slug": "carousel",
+    "cliSlug": "carousel",
+    "name": "Carousel",
+    "category": "primitives",
+    "subCategory": "Display",
+    "description": "Interactive deck slider with tactile circular triggers and dot indicators.",
+    "dependencies": [],
+    "files": [
+      "components/ui/carousel.tsx"
+    ]
+  },
+  {
+    "slug": "collapsible",
+    "cliSlug": "collapsible",
+    "name": "Collapsible",
+    "category": "primitives",
+    "subCategory": "Disclosure",
+    "description": "Smooth animated container expanding or hiding secondary details.",
+    "dependencies": [],
+    "files": [
+      "components/ui/collapsible.tsx"
+    ]
+  },
+  {
+    "slug": "direction",
+    "cliSlug": "direction",
+    "name": "Direction",
+    "category": "primitives",
+    "subCategory": "Layout",
+    "description": "Toggles directional LTR / RTL context across UI subtrees.",
+    "dependencies": [],
+    "files": [
+      "components/ui/direction.tsx"
+    ]
+  },
+  {
+    "slug": "empty",
+    "cliSlug": "empty",
+    "name": "Empty",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Dashed blank-state surface prompting creation or recovery actions.",
+    "dependencies": [],
+    "files": [
+      "components/ui/empty.tsx"
+    ]
+  },
+  {
+    "slug": "item",
+    "cliSlug": "item",
+    "name": "Item",
+    "category": "primitives",
+    "subCategory": "Container",
+    "description": "Compact actionable list row pairing metadata with trailing bevel triggers.",
+    "dependencies": [],
+    "files": [
+      "components/ui/item.tsx"
+    ]
+  },
+  {
+    "slug": "kbd",
+    "cliSlug": "kbd",
+    "name": "Kbd",
+    "category": "primitives",
+    "subCategory": "Display",
+    "description": "Keycap badge rendering sculpted shortcut combinations.",
+    "dependencies": [],
+    "files": [
+      "components/ui/kbd.tsx"
+    ]
+  },
+  {
+    "slug": "label",
+    "cliSlug": "label",
+    "name": "Label",
+    "category": "primitives",
+    "subCategory": "Forms",
+    "description": "Accessible form label paired seamlessly with recessed text inputs.",
+    "dependencies": [],
+    "files": [
+      "components/ui/label.tsx"
+    ]
+  },
+  {
+    "slug": "resizable",
+    "cliSlug": "resizable",
+    "name": "Resizable",
+    "category": "primitives",
+    "subCategory": "Layout",
+    "description": "Adjustable multi-pane split container with preset ratio triggers.",
+    "dependencies": [],
+    "files": [
+      "components/ui/resizable.tsx"
+    ]
+  },
+  {
+    "slug": "scroll-area",
+    "cliSlug": "scroll-area",
+    "name": "Scroll Area",
+    "category": "primitives",
+    "subCategory": "Layout",
+    "description": "Tactile wheel-blur scrollable container with progressive edge depth.",
+    "dependencies": [],
+    "files": [
+      "components/ui/scroll-area.tsx"
+    ]
+  },
+  {
+    "slug": "separator",
+    "cliSlug": "separator",
+    "name": "Separator",
+    "category": "primitives",
+    "subCategory": "Layout",
+    "description": "Subtle 1px horizontal and vertical hairline dividers.",
+    "dependencies": [],
+    "files": [
+      "components/ui/separator.tsx"
+    ]
+  },
+  {
+    "slug": "typography",
+    "cliSlug": "typography",
+    "name": "Typography",
+    "category": "primitives",
+    "subCategory": "Display",
+    "description": "Geist Sans and Geist Mono scale pairings for clear hierarchy.",
+    "dependencies": [],
+    "files": [
+      "components/ui/typography.tsx"
+    ]
+  },
+  {
+    "slug": "button-group",
+    "cliSlug": "button-group",
+    "name": "Button Group",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Attached multi-action beveled group sharing a unified recessed rail.",
+    "dependencies": [],
+    "files": [
+      "components/ui/button-group.tsx"
+    ]
+  },
+  {
+    "slug": "calendar",
+    "cliSlug": "calendar",
+    "name": "Calendar",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Interactive day grid selector for scheduling and range workflows.",
+    "dependencies": [],
+    "files": [
+      "components/ui/calendar.tsx"
+    ]
+  },
+  {
+    "slug": "checkbox",
+    "cliSlug": "checkbox",
+    "name": "Checkbox",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Tactile square control with animated SVG checkmark transition.",
+    "dependencies": [],
+    "files": [
+      "components/ui/checkbox.tsx"
+    ]
+  },
+  {
+    "slug": "combobox",
+    "cliSlug": "combobox",
+    "name": "Combobox",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Filterable autocomplete dropdown menu with live keyboard search.",
+    "dependencies": [],
+    "files": [
+      "components/ui/combobox.tsx"
+    ]
+  },
+  {
+    "slug": "date-picker",
+    "cliSlug": "date-picker",
+    "name": "Date Picker",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Popover calendar trigger updating formatted date strings live.",
+    "dependencies": [],
+    "files": [
+      "components/ui/date-picker.tsx"
+    ]
+  },
+  {
+    "slug": "range-picker",
+    "cliSlug": "range-picker",
+    "name": "Range Picker",
+    "category": "primitives",
+    "subCategory": "Date",
+    "description": "Dual-endpoint calendar range selector with live hover span preview and quick presets.",
+    "dependencies": [],
+    "files": [
+      "components/ui/range-picker.tsx"
+    ]
+  },
+  {
+    "slug": "field",
+    "cliSlug": "field",
+    "name": "Field",
+    "category": "primitives",
+    "subCategory": "Forms",
+    "description": "Complete form input wrapper with label and live validation copy.",
+    "dependencies": [],
+    "files": [
+      "components/ui/field.tsx"
+    ]
+  },
+  {
+    "slug": "input-group",
+    "cliSlug": "input-group",
+    "name": "Input Group",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Recessed input paired with inline leading protocol prefix and suffix.",
+    "dependencies": [],
+    "files": [
+      "components/ui/input-group.tsx"
+    ]
+  },
+  {
+    "slug": "input-otp",
+    "cliSlug": "input-otp",
+    "name": "Input OTP",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Multi-digit one-time verification code slots with auto-advance focus.",
+    "dependencies": [],
+    "files": [
+      "components/ui/input-otp.tsx"
+    ]
+  },
+  {
+    "slug": "native-select",
+    "cliSlug": "native-select",
+    "name": "Native Select",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Accessible browser-native select wrapped in tactile ComposeUI styling.",
+    "dependencies": [],
+    "files": [
+      "components/ui/native-select.tsx"
+    ]
+  },
+  {
+    "slug": "radio-group",
+    "cliSlug": "radio-group",
+    "name": "Radio Group",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Mutually exclusive beveled option cards with animated dot selection.",
+    "dependencies": [],
+    "files": [
+      "components/ui/radio-group.tsx"
+    ]
+  },
+  {
+    "slug": "select",
+    "cliSlug": "select",
+    "name": "Select",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Custom floating menu selector with animated checkmark state.",
+    "dependencies": [],
+    "files": [
+      "components/ui/select.tsx"
+    ]
+  },
+  {
+    "slug": "textarea",
+    "cliSlug": "textarea",
+    "name": "Textarea",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Multiline beveled text editor with live character counter and reset.",
+    "dependencies": [],
+    "files": [
+      "components/ui/textarea.tsx"
+    ]
+  },
+  {
+    "slug": "toggle",
+    "cliSlug": "toggle",
+    "name": "Toggle",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Two-state pressed button for toolbar modes and pin toggles.",
+    "dependencies": [],
+    "files": [
+      "components/ui/toggle.tsx"
+    ]
+  },
+  {
+    "slug": "toggle-group",
+    "cliSlug": "toggle-group",
+    "name": "Toggle Group",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Multi-select formatting bar with active beveled thumb pills.",
+    "dependencies": [],
+    "files": [
+      "components/ui/toggle-group.tsx"
+    ]
+  },
+  {
+    "slug": "theme-toggle",
+    "cliSlug": "theme-toggle",
+    "name": "Theme Toggle",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "View Transitions powered theme switcher with selectable geometric reveal effects.",
+    "dependencies": [],
+    "files": [
+      "components/ui/theme-toggle.tsx",
+      "lib/theme-store.ts",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "pagination",
+    "cliSlug": "pagination",
+    "name": "Pagination",
+    "category": "primitives",
+    "subCategory": "Navigation",
+    "description": "Page index switcher with directional previous and next triggers.",
+    "dependencies": [],
+    "files": [
+      "components/ui/pagination.tsx"
+    ]
+  },
+  {
+    "slug": "chart",
+    "cliSlug": "chart",
+    "name": "Chart",
+    "category": "charts",
+    "subCategory": "Primitives",
+    "description": "Composable flat bar chart container powered by ComposeUI palette tokens.",
+    "dependencies": [
+      "clsx",
+      "recharts",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/chart.tsx"
+    ]
+  },
+  {
+    "slug": "alert",
+    "cliSlug": "alert",
+    "name": "Alert",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Flat callout banner communicating neutral, success, or error states.",
+    "dependencies": [],
+    "files": [
+      "components/ui/alert.tsx"
+    ]
+  },
+  {
+    "slug": "alert-dialog",
+    "cliSlug": "alert-dialog",
+    "name": "Alert Dialog",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Blocking confirmation modal requiring explicit user confirmation.",
+    "dependencies": [],
+    "files": [
+      "components/ui/alert-dialog.tsx"
+    ]
+  },
+  {
+    "slug": "command",
+    "cliSlug": "command",
+    "name": "Command",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Fast filterable command menu with shortcut badges and action rows.",
+    "dependencies": [],
+    "files": [
+      "components/ui/command.tsx"
+    ]
+  },
+  {
+    "slug": "context-menu",
+    "cliSlug": "context-menu",
+    "name": "Context Menu",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Right-click triggered action menu sculpted in concentric frames.",
+    "dependencies": [],
+    "files": [
+      "components/ui/context-menu.tsx"
+    ]
+  },
+  {
+    "slug": "dialog",
+    "cliSlug": "dialog",
+    "name": "Dialog",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Focused modal container overlaid over inactive page surfaces.",
+    "dependencies": [],
+    "files": [
+      "components/ui/dialog.tsx"
+    ]
+  },
+  {
+    "slug": "drawer",
+    "cliSlug": "drawer",
+    "name": "Drawer",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Bottom slide-up drawer surface suited for mobile and quick edits.",
+    "dependencies": [],
+    "files": [
+      "components/ui/drawer.tsx"
+    ]
+  },
+  {
+    "slug": "dropdown-menu",
+    "cliSlug": "dropdown-menu",
+    "name": "Dropdown Menu",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Floating account and action menu triggered cleanly from a bevel button.",
+    "dependencies": [],
+    "files": [
+      "components/ui/dropdown-menu.tsx"
+    ]
+  },
+  {
+    "slug": "hover-card",
+    "cliSlug": "hover-card",
+    "name": "Hover Card",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Preview card surfacing rich context on pointer hover or focus.",
+    "dependencies": [],
+    "files": [
+      "components/ui/hover-card.tsx"
+    ]
+  },
+  {
+    "slug": "menubar",
+    "cliSlug": "menubar",
+    "name": "Menubar",
+    "category": "primitives",
+    "subCategory": "Navigation",
+    "description": "Desktop-style persistent top menu bar with expandable sub-options.",
+    "dependencies": [],
+    "files": [
+      "components/ui/menubar.tsx"
+    ]
+  },
+  {
+    "slug": "navigation-menu",
+    "cliSlug": "navigation-menu",
+    "name": "Navigation Menu",
+    "category": "primitives",
+    "subCategory": "Navigation",
+    "description": "Horizontal navigation links with expandable multi-column descriptions.",
+    "dependencies": [],
+    "files": [
+      "components/ui/navigation-menu.tsx"
+    ]
+  },
+  {
+    "slug": "popover",
+    "cliSlug": "popover",
+    "name": "Popover",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Floating concentric container for compact inline editing.",
+    "dependencies": [],
+    "files": [
+      "components/ui/popover.tsx"
+    ]
+  },
+  {
+    "slug": "progress",
+    "cliSlug": "progress",
+    "name": "Progress",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Smooth animated completion bar tracking async tasks and builds.",
+    "dependencies": [],
+    "files": [
+      "components/ui/progress.tsx"
+    ]
+  },
+  {
+    "slug": "sheet",
+    "cliSlug": "sheet",
+    "name": "Sheet",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Slide-out side panel extending the main dialog pattern cleanly.",
+    "dependencies": [],
+    "files": [
+      "components/ui/sheet.tsx"
+    ]
+  },
+  {
+    "slug": "sidebar",
+    "cliSlug": "sidebar",
+    "name": "Sidebar",
+    "category": "primitives",
+    "subCategory": "Navigation",
+    "description": "Collapsible vertical workspace navigation rail with active item pills.",
+    "dependencies": [],
+    "files": [
+      "components/ui/sidebar.tsx"
+    ]
+  },
+  {
+    "slug": "skeleton",
+    "cliSlug": "skeleton",
+    "name": "Skeleton",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Pulsing placeholder frame displayed while async content hydrates.",
+    "dependencies": [],
+    "files": [
+      "components/ui/skeleton.tsx"
+    ]
+  },
+  {
+    "slug": "spinner",
+    "cliSlug": "spinner",
+    "name": "Spinner",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Crisp SVG radial activity ring across small, medium, and large sizes.",
+    "dependencies": [],
+    "files": [
+      "components/ui/spinner.tsx"
+    ]
+  },
+  {
+    "slug": "toast",
+    "cliSlug": "toast",
+    "name": "Toast",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Transient notification pill with inline Undo trigger.",
+    "dependencies": [],
+    "files": [
+      "components/ui/toast.tsx"
+    ]
+  },
+  {
+    "slug": "tooltip",
+    "cliSlug": "tooltip",
+    "name": "Tooltip",
+    "category": "primitives",
+    "subCategory": "Overlay",
+    "description": "Compact high-contrast helper label shown on hover or keyboard focus.",
+    "dependencies": [],
+    "files": [
+      "components/ui/tooltip.tsx"
+    ]
+  },
+  {
+    "slug": "attachment",
+    "cliSlug": "attachment",
+    "name": "Attachment",
+    "category": "ai-native",
+    "subCategory": "Composer",
+    "description": "Removable file chips displaying filename, size, and quick restore.",
+    "dependencies": [],
+    "files": [
+      "components/ui/attachment.tsx"
+    ]
+  },
+  {
+    "slug": "bubble",
+    "cliSlug": "bubble",
+    "name": "Bubble",
+    "category": "ai-native",
+    "subCategory": "Conversation",
+    "description": "Opposing user and assistant message bubbles tuned for chat threads.",
+    "dependencies": [],
+    "files": [
+      "components/ui/bubble.tsx"
+    ]
+  },
+  {
+    "slug": "code-block",
+    "cliSlug": "code-block",
+    "name": "Code Block",
+    "category": "primitives",
+    "subCategory": "Display",
+    "description": "Syntax-framed code card with language dot, filename header, and copy trigger.",
+    "dependencies": [],
+    "files": [
+      "components/ui/code-block.tsx"
+    ]
+  },
+  {
+    "slug": "data-table",
+    "cliSlug": "data-table",
+    "name": "Data Table",
+    "category": "primitives",
+    "subCategory": "Data",
+    "description": "Filterable and sortable invoice grid wrapped in concentric frames.",
+    "dependencies": [],
+    "files": [
+      "components/ui/data-table.tsx"
+    ]
+  },
+  {
+    "slug": "marker",
+    "cliSlug": "marker",
+    "name": "Marker",
+    "category": "ai-native",
+    "subCategory": "Traces",
+    "description": "Inline numbered citation markers revealing clickable source cards.",
+    "dependencies": [],
+    "files": [
+      "components/ui/marker.tsx"
+    ]
+  },
+  {
+    "slug": "message",
+    "cliSlug": "message",
+    "name": "Message",
+    "category": "ai-native",
+    "subCategory": "Conversation",
+    "description": "Structured assistant response block with inline helpful action.",
+    "dependencies": [],
+    "files": [
+      "components/ui/message.tsx"
+    ]
+  },
+  {
+    "slug": "message-scroller",
+    "cliSlug": "message-scroller",
+    "name": "Message Scroller",
+    "category": "ai-native",
+    "subCategory": "Conversation",
+    "description": "Scrollable message viewport supporting live stream append actions.",
+    "dependencies": [],
+    "files": [
+      "components/ui/message-scroller.tsx"
+    ]
+  },
+  {
+    "slug": "questionnaire",
+    "cliSlug": "questionnaire",
+    "name": "Questionnaire",
+    "category": "ai-native",
+    "subCategory": "Workflow",
+    "description": "Interactive single- or multi-step intake card with submission state.",
+    "dependencies": [],
+    "files": [
+      "components/ui/questionnaire.tsx"
+    ]
+  },
+  {
+    "slug": "table",
+    "cliSlug": "table",
+    "name": "Table",
+    "category": "primitives",
+    "subCategory": "Data",
+    "description": "Responsive flat hairline table for structured metrics and inventories.",
+    "dependencies": [],
+    "files": [
+      "components/ui/table.tsx"
+    ]
+  },
+  {
+    "slug": "tabs",
+    "cliSlug": "tabs",
+    "name": "Tabs",
+    "category": "primitives",
+    "subCategory": "Navigation",
+    "description": "Beveled tab bar switching cleanly between stacked content views.",
+    "dependencies": [],
+    "files": [
+      "components/ui/tabs.tsx"
+    ]
+  },
+  {
+    "slug": "trace",
+    "cliSlug": "trace",
+    "name": "Trace",
+    "category": "ai-native",
+    "subCategory": "Traces",
+    "description": "Nested execution span waterfall showing timing bars across agent phases.",
+    "dependencies": [],
+    "files": [
+      "components/ui/trace.tsx"
+    ]
+  },
+  {
+    "slug": "sidebar-01",
+    "cliSlug": "sidebar-01",
+    "name": "Workspace Sidebar",
+    "category": "blocks",
+    "subCategory": "Sidebar",
+    "description": "Collapsible application navigation rail with workspace switcher, grouped routes, and user footer.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/blocks/sidebar-block.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "chat-01",
+    "cliSlug": "chat-01",
+    "name": "AI Chat Interface",
+    "category": "blocks",
+    "subCategory": "AI Chat",
+    "description": "Full conversational workspace with model selector, citation chips, quick prompts, and streaming state.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/blocks/ai-chat-block.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "otp-01",
+    "cliSlug": "otp-01",
+    "name": "OTP Verification",
+    "category": "blocks",
+    "subCategory": "Auth",
+    "description": "Focused 6-digit verification card supporting auto-advance focus, full paste, and resend timer.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/blocks/otp-block.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "login-01",
+    "cliSlug": "login-01",
+    "name": "Sign In",
+    "category": "blocks",
+    "subCategory": "Auth",
+    "description": "Authentication card with OAuth providers, password visibility toggle, and email sign-in state.",
+    "dependencies": [],
+    "files": [
+      "components/blocks/login-block.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "table-01",
+    "cliSlug": "table-01",
+    "name": "Deployments Data Table",
+    "category": "blocks",
+    "subCategory": "Data Table",
+    "description": "Searchable, sortable, and paginated table with status filters and multi-row selection.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/blocks/table-block.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "insights-01",
+    "cliSlug": "insights-01",
+    "name": "Analytics Insights",
+    "category": "blocks",
+    "subCategory": "Analytics",
+    "description": "Cookie-free traffic overview paired with a monotonic cubic dual-series scrubbing chart.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/insights-block.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "github-01",
+    "cliSlug": "github-01",
+    "name": "Contribution Heatmap",
+    "category": "blocks",
+    "subCategory": "Analytics",
+    "description": "52-week activity calendar with interactive gooey hover tooltip, glow lights, and twinkle mode.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/github-heatmap.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "logos-01",
+    "cliSlug": "logos-01",
+    "name": "Blur Sweeping Logo Cloud",
+    "category": "blocks",
+    "subCategory": "Marketing",
+    "description": "Social-proof partner strip over a faded dot matrix with staggered left-to-right blur sweep.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/logo-cloud.tsx",
+      "components/ui/figma-frame.tsx"
+    ]
+  },
+  {
+    "slug": "faq-01",
+    "cliSlug": "faq-01",
+    "name": "FAQ Section",
+    "category": "blocks",
+    "subCategory": "Marketing",
+    "description": "Accessible single-open accordion section with smooth height expansion and rotating plus triggers.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/faq-section.tsx",
+      "components/ui/figma-frame.tsx"
+    ]
+  }
+]

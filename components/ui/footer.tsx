@@ -1,10 +1,13 @@
 "use client";
 
+import { getCalApi } from "@calcom/embed-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import BottomScrollGlow from "./bottom-scroll-glow";
 import FigmaFrame from "./figma-frame";
-import { ArrowUpRightIcon } from "./icons";
+import { ArrowUpRightIcon, CalendarIcon } from "./icons";
+import { Signature } from "./signature";
 
 export default function Footer() {
   const engraveLightId = useId();
@@ -38,6 +41,22 @@ export default function Footer() {
     };
   }, []);
 
+  useEffect(() => {
+    let mounted = true;
+    (async function initCal() {
+      try {
+        const cal = await getCalApi({ namespace: "composeui" });
+        if (!mounted) return;
+        cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
+      } catch {
+        // Ignore embed script errors if third-party host is unreachable.
+      }
+    })();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText("hello@subham12r.dev");
@@ -54,8 +73,8 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative z-10 w-full px-4 pt-12 pb-12 sm:px-0">
-      <div className="mx-auto max-w-2xl px-0 sm:px-4">
+    <footer className="relative z-10 w-full overflow-hidden px-4 pt-12 pb-12 sm:px-0">
+      <div className="relative z-10 mx-auto max-w-4xl px-0 sm:px-4">
         <h2 className="text-[26px] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[30px] dark:text-zinc-50">
           Let&apos;s have coffee?
         </h2>
@@ -128,11 +147,57 @@ export default function Footer() {
                 <ArrowUpRightIcon className="h-3.5 w-3.5" />
               </Link>
             </div>
+
+            {/* Message Bubble 3: Cal.com Coffee Chat Embed Trigger */}
+            <div
+              style={{ animationDelay: "220ms" }}
+              className={`flex flex-wrap items-center gap-2 ${
+                revealed ? "ai-fade-up" : "opacity-0"
+              }`}
+            >
+              <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
+                <Image
+                  src="/icon.png"
+                  alt="Subham avatar"
+                  width={32}
+                  height={32}
+                  className="h-full w-full object-cover"
+                />
+              </span>
+
+              <div className="bevel-well rounded-[18px] px-3.5 py-2 text-xs text-zinc-800 sm:text-[13px] dark:text-zinc-200">
+                Or grab 15 mins on my calendar:
+              </div>
+
+              <button
+                type="button"
+                data-cal-namespace="composeui"
+                data-cal-link="subham12r/composeui"
+                data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+                className="bevel-btn-primary inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium"
+              >
+                <CalendarIcon className="h-3.5 w-3.5" />
+                <span>Book a coffee</span>
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Clean Hairline Key-Value Rows */}
         <div className="mt-7 divide-y divide-black/[0.06] border-b border-black/[0.06] text-xs sm:text-[13px] dark:divide-white/[0.08] dark:border-white/[0.08]">
+          <div className="flex items-center justify-between gap-4 py-3.5">
+            <span className="text-zinc-500 dark:text-zinc-400">Coffee chat</span>
+            <button
+              type="button"
+              data-cal-namespace="composeui"
+              data-cal-link="subham12r/composeui"
+              data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
+              className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-zinc-900 underline decoration-zinc-400/70 underline-offset-[4px] transition-colors hover:text-zinc-950 hover:decoration-zinc-950 dark:text-zinc-100 dark:hover:decoration-zinc-100"
+            >
+              <CalendarIcon className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
+              <span>cal.com/subham12r/composeui</span>
+            </button>
+          </div>
           <div className="flex items-center justify-between gap-4 py-3.5">
             <span className="text-zinc-500 dark:text-zinc-400">Portfolio</span>
             <Link
@@ -281,8 +346,13 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Animated Calligraphy Signature */}
+        <div className="mt-7 mb-1 flex justify-center text-zinc-800 dark:text-zinc-200">
+          <Signature text="Subham" size="sm" duration={1.3} inView once />
+        </div>
+
         {/* Centered Credit Line */}
-        <p className="mt-7 text-center text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="text-center text-xs text-zinc-500 dark:text-zinc-400">
           Designed and built by{" "}
           <Link
             href="https://subham12r.dev"
@@ -447,6 +517,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <BottomScrollGlow />
     </footer>
   );
 }

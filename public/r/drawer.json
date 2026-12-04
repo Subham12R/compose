@@ -1,0 +1,29 @@
+{
+  "slug": "drawer",
+  "cliSlug": "drawer",
+  "name": "Drawer",
+  "category": "primitives",
+  "subCategory": "Overlay",
+  "description": "Bottom slide-up drawer surface suited for mobile and quick edits.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Drawer } from \"@/components/ui/drawer\";\n\nexport function DrawerExample() {\n  return <Drawer />;\n}",
+  "files": [
+    {
+      "path": "components/ui/drawer.tsx",
+      "content": "\"use client\";\n\nexport interface DrawerProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Drawer({ className = \"\", variant = \"bevel\" }: DrawerProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Drawer\n    </div>\n  );\n}"
+    }
+  ]
+}

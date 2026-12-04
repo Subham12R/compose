@@ -36,27 +36,55 @@ const FLAT_CARD_CLASS =
 /* 1. SalesGoalGauge (Flat Modern 14-Wedge Segmented Semi-Circular Gauge)     */
 /* -------------------------------------------------------------------------- */
 
-function buildWedgePath(
+function polarPoint(cx: number, cy: number, r: number, a: number) {
+  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+}
+
+function buildRoundedWedgePath(
   cx: number,
   cy: number,
   rInner: number,
   rOuter: number,
   a1: number,
-  a2: number
+  a2: number,
+  cornerR = 3.5
 ) {
-  const padAngle = 0.044;
+  const padAngle = 0.048;
   const start = a1 + padAngle;
   const end = a2 - padAngle;
-  const x1 = cx + rOuter * Math.cos(start);
-  const y1 = cy + rOuter * Math.sin(start);
-  const x2 = cx + rOuter * Math.cos(end);
-  const y2 = cy + rOuter * Math.sin(end);
-  const x3 = cx + rInner * Math.cos(end);
-  const y3 = cy + rInner * Math.sin(end);
-  const x4 = cx + rInner * Math.cos(start);
-  const y4 = cy + rInner * Math.sin(start);
+  const cr = Math.min(cornerR, (rOuter - rInner) * 0.35);
+  const daOuter = cr / rOuter;
+  const daInner = cr / rInner;
 
-  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rInner} ${rInner} 0 0 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+  // 4 corners clockwise: outer-start -> outer-end -> inner-end -> inner-start
+  const pOuterStartArc = polarPoint(cx, cy, rOuter, start + daOuter);
+  const pOuterEndArc = polarPoint(cx, cy, rOuter, end - daOuter);
+  const pOuterEndCorner = polarPoint(cx, cy, rOuter, end);
+  const pOuterEndRad = polarPoint(cx, cy, rOuter - cr, end);
+
+  const pInnerEndRad = polarPoint(cx, cy, rInner + cr, end);
+  const pInnerEndCorner = polarPoint(cx, cy, rInner, end);
+  const pInnerEndArc = polarPoint(cx, cy, rInner, end - daInner);
+
+  const pInnerStartArc = polarPoint(cx, cy, rInner, start + daInner);
+  const pInnerStartCorner = polarPoint(cx, cy, rInner, start);
+  const pInnerStartRad = polarPoint(cx, cy, rInner + cr, start);
+
+  const pOuterStartRad = polarPoint(cx, cy, rOuter - cr, start);
+  const pOuterStartCorner = polarPoint(cx, cy, rOuter, start);
+
+  return [
+    `M ${pOuterStartArc.x.toFixed(2)} ${pOuterStartArc.y.toFixed(2)}`,
+    `A ${rOuter} ${rOuter} 0 0 1 ${pOuterEndArc.x.toFixed(2)} ${pOuterEndArc.y.toFixed(2)}`,
+    `Q ${pOuterEndCorner.x.toFixed(2)} ${pOuterEndCorner.y.toFixed(2)} ${pOuterEndRad.x.toFixed(2)} ${pOuterEndRad.y.toFixed(2)}`,
+    `L ${pInnerEndRad.x.toFixed(2)} ${pInnerEndRad.y.toFixed(2)}`,
+    `Q ${pInnerEndCorner.x.toFixed(2)} ${pInnerEndCorner.y.toFixed(2)} ${pInnerEndArc.x.toFixed(2)} ${pInnerEndArc.y.toFixed(2)}`,
+    `A ${rInner} ${rInner} 0 0 0 ${pInnerStartArc.x.toFixed(2)} ${pInnerStartArc.y.toFixed(2)}`,
+    `Q ${pInnerStartCorner.x.toFixed(2)} ${pInnerStartCorner.y.toFixed(2)} ${pInnerStartRad.x.toFixed(2)} ${pInnerStartRad.y.toFixed(2)}`,
+    `L ${pOuterStartRad.x.toFixed(2)} ${pOuterStartRad.y.toFixed(2)}`,
+    `Q ${pOuterStartCorner.x.toFixed(2)} ${pOuterStartCorner.y.toFixed(2)} ${pOuterStartArc.x.toFixed(2)} ${pOuterStartArc.y.toFixed(2)}`,
+    "Z",
+  ].join(" ");
 }
 
 const WEDGE_COUNT = 14;
@@ -72,6 +100,7 @@ export function SalesGoalGauge({
   const gaugeId = useId();
   const { ref, revealed } = useRevealOnce<HTMLElement>(bare);
   const [activeCount, setActiveCount] = useState(DEFAULT_ACTIVE_WEDGES);
+  const [hoveredWedge, setHoveredWedge] = useState<number | null>(null);
 
   const displayPercent =
     activeCount === DEFAULT_ACTIVE_WEDGES
@@ -83,7 +112,7 @@ export function SalesGoalGauge({
     const endAngle = Math.PI + ((i + 1) / WEDGE_COUNT) * Math.PI;
     return {
       index: i,
-      path: buildWedgePath(128, 122, 56, 94, startAngle, endAngle),
+      path: buildRoundedWedgePath(128, 122, 56, 94, startAngle, endAngle, 3.6),
     };
   });
 
@@ -109,10 +138,13 @@ export function SalesGoalGauge({
       </header>
 
       <div
-        onMouseLeave={() => setActiveCount(DEFAULT_ACTIVE_WEDGES)}
+        onMouseLeave={() => {
+          setActiveCount(DEFAULT_ACTIVE_WEDGES);
+          setHoveredWedge(null);
+        }}
         className="relative my-3 flex flex-col items-center justify-center pt-3 pb-1"
       >
-        {/* Flat floating badge matching screenshot */}
+        {/* Flat floating badge */}
         <div className="pointer-events-none absolute top-1 left-2 z-10 inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-2.5 py-0.5 text-[10px] font-medium text-zinc-900 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.08)] tabular-nums dark:border-white/[0.1] dark:bg-zinc-800 dark:text-zinc-100">
           <span
             className="h-1.5 w-1.5 rounded-full"
@@ -135,30 +167,51 @@ export function SalesGoalGauge({
               x2="1"
               y2="0.4"
             >
-              <stop offset="0%" stopColor="#a3e635" />
+              <stop offset="0%" stopColor="color-mix(in srgb, var(--chart-1) 70%, #d9f99d)" />
               <stop offset="100%" stopColor="var(--chart-1)" />
             </linearGradient>
           </defs>
 
           {wedges.map((w) => {
             const isLit = w.index < activeCount;
+            const isFocused = hoveredWedge === w.index;
+            const hasHover = hoveredWedge !== null;
+            const scale = isFocused ? 1.065 : hasHover ? 0.985 : 1;
+            const baseOpacity = isLit ? 1 : 0.14;
+            const targetOpacity = hasHover
+              ? isFocused
+                ? 1
+                : isLit
+                  ? 0.42
+                  : 0.08
+              : baseOpacity;
+
             return (
-              <path
+              <g
                 key={w.index}
-                d={w.path}
-                strokeLinejoin="round"
-                strokeWidth="2"
-                onMouseEnter={() => setActiveCount(w.index + 1)}
+                onMouseEnter={() => {
+                  setHoveredWedge(w.index);
+                  setActiveCount(w.index + 1);
+                }}
                 onClick={() => setActiveCount(w.index + 1)}
-                fill={isLit ? `url(#${gaugeId}-lit)` : "var(--chart-1)"}
-                fillOpacity={isLit ? 1 : 0.14}
-                stroke={isLit ? `url(#${gaugeId}-lit)` : "var(--chart-1)"}
-                strokeOpacity={isLit ? 1 : 0.14}
-                style={{ animationDelay: `${w.index * 32}ms` }}
-                className={`cursor-pointer transition-opacity duration-200 hover:opacity-80 ${
-                  revealed ? "chart-wedge-pop" : "opacity-0"
-                }`}
-              />
+                style={{
+                  transform: `scale(${scale})`,
+                  transformOrigin: "128px 122px",
+                  transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
+                className="cursor-pointer"
+              >
+                <path
+                  d={w.path}
+                  fill={isLit ? `url(#${gaugeId}-lit)` : "var(--chart-1)"}
+                  fillOpacity={targetOpacity}
+                  style={{
+                    animationDelay: `${w.index * 32}ms`,
+                    transition: "fill-opacity 200ms ease",
+                  }}
+                  className={revealed ? "chart-wedge-pop" : "opacity-0"}
+                />
+              </g>
             );
           })}
 
@@ -399,9 +452,11 @@ export function HatchedRevenueChart({
                 style={{ animationDelay: `${i * 55}ms` }}
               >
                 <g
-                  className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="transition-[transform,opacity] duration-240 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{
-                    transform: isSelected ? "translateY(-2px)" : "translateY(0)",
+                    transform: isSelected ? "scale(1.04)" : "scale(0.985)",
+                    transformOrigin: `${cx}px ${baseline}px`,
+                    opacity: isSelected ? 1 : 0.5,
                   }}
                 >
                   <rect
@@ -409,7 +464,7 @@ export function HatchedRevenueChart({
                     y={baseY}
                     width={barW}
                     height={m.base}
-                    rx="5"
+                    rx="7"
                     fill={fill}
                   />
                   <rect
@@ -417,7 +472,7 @@ export function HatchedRevenueChart({
                     y={capY}
                     width={barW}
                     height={m.cap}
-                    rx="5"
+                    rx="7"
                     fill={fill}
                   />
                   {isSelected && (
@@ -624,9 +679,9 @@ export function SegmentedMetricsChart({
                     animationDelay: `${bIdx * 18}ms`,
                     background: grp.color,
                   }}
-                  className={`flex-1 rounded-full opacity-75 transition-transform duration-150 hover:scale-y-110 hover:opacity-100 ${
-                    revealed ? "chart-tick-in" : "opacity-0"
-                  }`}
+                  className={`flex-1 rounded-full transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-y-115 hover:opacity-100 ${
+                    isActive ? "scale-y-110 opacity-100" : "opacity-75"
+                  } ${revealed ? "chart-tick-in" : "opacity-0"}`}
                 />
               ))}
             </div>

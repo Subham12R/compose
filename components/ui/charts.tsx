@@ -176,9 +176,10 @@ function Chart({
                   style={{ animationDelay: `${i * 45}ms` }}
                 >
                   <g
-                    className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="transition-[transform,opacity] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{
-                      transform: isActive ? "translateY(-2px)" : "translateY(0)",
+                      transform: isActive ? "scale(1.045)" : "scale(0.985)",
+                      transformOrigin: `${x(i)}px ${y(0)}px`,
                     }}
                   >
                     <rect
@@ -186,9 +187,9 @@ function Chart({
                       y={barY}
                       width={barW}
                       height={barH}
-                      rx="7"
+                      rx="8"
                       fill={isActive ? `url(#${id}bar-active)` : "currentColor"}
-                      opacity={isActive ? 1 : 0.09}
+                      opacity={isActive ? 1 : 0.08}
                       className="transition-opacity duration-200 hover:opacity-25"
                     />
                   </g>
@@ -295,13 +296,16 @@ function Chart({
                   onClick={() => select(i)}
                   transform={
                     i === index
-                      ? `translate(${3 * Math.cos(mid)} ${3 * Math.sin(mid)})`
+                      ? `translate(${4 * Math.cos(mid)} ${4 * Math.sin(mid)})`
                       : undefined
                   }
                   d={`M128 78 L${point(start)} A56 56 0 ${d.value / total > 0.5 ? 1 : 0} 1 ${point(angle)} Z`}
-                  fill={fill}
+                  fill={tones[i % tones.length]}
+                  fillOpacity={i === index ? 1 : 0.35}
                   stroke="var(--background)"
-                  strokeWidth="1.5"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  className="cursor-pointer transition-[fill-opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
               );
             })}

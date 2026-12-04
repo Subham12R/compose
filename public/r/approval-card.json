@@ -1,0 +1,34 @@
+{
+  "slug": "approval-card",
+  "cliSlug": "approval-card",
+  "name": "Approval Card",
+  "category": "ai-native",
+  "subCategory": "Workflow",
+  "description": "Multi-step human-in-the-loop confirmation card with keyboard shortcuts and custom fallback input.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "questions",
+      "type": "ApprovalQuestion[]",
+      "description": "Sequential decision prompts presented with option rows and index badges."
+    },
+    {
+      "name": "allowCustom",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Shows an inline fallback text input when preset options are skipped."
+    },
+    {
+      "name": "onComplete",
+      "type": "(answers: Record<number, string>) => void",
+      "description": "Fires after the user confirms the final step."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { ApprovalCard } from \"@/components/ui/approval-card\";\n\nexport function HumanGate() {\n  return (\n    <ApprovalCard\n      questions={[\n        {\n          prompt: \"How many variants should we launch?\",\n          options: [\"Three (core line)\", \"Five (full suite)\"],\n        },\n      ]}\n      onComplete={(answers) => console.log(\"Approved:\", answers)}\n    />\n  );\n}",
+  "files": [
+    {
+      "path": "components/ui/approval-card.tsx",
+      "content": "import { useState } from \"react\";\n\nexport interface ApprovalQuestion {\n  prompt: string;\n  options: readonly string[];\n}\n\nexport function ApprovalCard({\n  questions,\n  onComplete,\n}: {\n  questions: readonly ApprovalQuestion[];\n  onComplete?: (answers: Record<number, string>) => void;\n}) {\n  const [step, setStep] = useState(0);\n  const [answers, setAnswers] = useState<Record<number, string>>({});\n  const current = questions[step];\n\n  if (!current) return null;\n\n  return (\n    <div className=\"bevel-surface rounded-xl p-4\">\n      <p className=\"text-xs font-medium\">{current.prompt}</p>\n      <div className=\"mt-3 space-y-2\">\n        {current.options.map((opt) => (\n          <button\n            key={opt}\n            type=\"button\"\n            onClick={() => {\n              const next = { ...answers, [step]: opt };\n              setAnswers(next);\n              if (step + 1 >= questions.length) onComplete?.(next);\n            }}\n            className=\"bevel-btn block w-full rounded-lg px-3 py-2 text-left text-xs\"\n          >\n            {opt}\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}"
+    }
+  ]
+}

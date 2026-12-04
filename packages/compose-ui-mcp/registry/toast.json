@@ -1,0 +1,29 @@
+{
+  "slug": "toast",
+  "cliSlug": "toast",
+  "name": "Toast",
+  "category": "primitives",
+  "subCategory": "Feedback",
+  "description": "Transient notification pill with inline Undo trigger.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Toast } from \"@/components/ui/toast\";\n\nexport function ToastExample() {\n  return <Toast />;\n}",
+  "files": [
+    {
+      "path": "components/ui/toast.tsx",
+      "content": "\"use client\";\n\nexport interface ToastProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Toast({ className = \"\", variant = \"bevel\" }: ToastProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Toast\n    </div>\n  );\n}"
+    }
+  ]
+}

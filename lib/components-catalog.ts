@@ -1,6 +1,6 @@
 import { BASE_PRIMITIVES_CATALOG } from "./base-primitives-catalog";
 
-export type ComponentCategory = "ai-native" | "primitives" | "charts";
+export type ComponentCategory = "composed" | "ai-native" | "primitives" | "charts";
 
 export interface PropDoc {
   name: string;
@@ -28,6 +28,443 @@ export interface ComponentItem {
 
 const SOT_CATALOG: readonly ComponentItem[] = [
   /* ------------------------------------------------------------------------ */
+  /* COMPOSED FLAGSHIPS (4)                                                   */
+  /* ------------------------------------------------------------------------ */
+  {
+    slug: "liquid-glass",
+    name: "Liquid Glass",
+    category: "composed",
+    subCategory: "Surface",
+    description:
+      "Apple-inspired optical liquid glass primitive with Snell's law edge refraction, chromatic rim dispersion, and specular bevels for pills, buttons, and docks.",
+    isNew: true,
+    featured: true,
+    updatedAt: "December 2026",
+    cliSlug: "liquid-glass",
+    defaultFill: "surface",
+    usageCode: `"use client";
+
+import {
+  LiquidGlass,
+  LiquidGlassButton,
+  LiquidGlassPill,
+} from "@/components/ui/liquid-glass";
+
+export function LiquidControls() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <LiquidGlassPill>IOR 1.52</LiquidGlassPill>
+      <LiquidGlassButton size="md">Get Started</LiquidGlassButton>
+      <LiquidGlass radius={16} className="px-4 py-2 text-xs text-white">
+        Refractive Card
+      </LiquidGlass>
+    </div>
+  );
+}`,
+    sourceCode: `"use client";
+
+import { LiquidGlass, LiquidGlassButton, LiquidGlassPill } from "@/components/ui/liquid-glass";
+
+export function AppleLiquidSurface() {
+  return (
+    <div className="relative flex flex-wrap items-center gap-3 rounded-2xl bg-gradient-to-br from-blue-600 via-violet-600 to-rose-500 p-8">
+      <LiquidGlassPill>Optical Rim</LiquidGlassPill>
+      <LiquidGlassButton>Liquid Action</LiquidGlassButton>
+      <LiquidGlass radius={18} dispersion={0.18} frost={2} className="px-4 py-2 text-white">
+        Refractive Surface
+      </LiquidGlass>
+    </div>
+  );
+}`,
+    props: [
+      {
+        name: "radius",
+        type: 'number | "full"',
+        defaultValue: '"full"',
+        description: "Corner radius in pixels or pill capsule geometry used for the SDF bevel map.",
+      },
+      {
+        name: "bevel",
+        type: "number",
+        defaultValue: "14",
+        description: "Rim width in pixels along which Snell's law optical bending occurs.",
+      },
+      {
+        name: "refraction",
+        type: "number",
+        defaultValue: "1",
+        description: "Intensity multiplier applied to the displacement scale.",
+      },
+      {
+        name: "dispersion",
+        type: "number",
+        defaultValue: "0.14",
+        description: "RGB chromatic wavelength separation along the glass bevel.",
+      },
+      {
+        name: "frost",
+        type: "number",
+        defaultValue: "3",
+        description: "Backdrop blur radius in pixels paired with 185% color saturation.",
+      },
+      {
+        name: "tint",
+        type: "string",
+        description: "Optional accent hex color blended subtly through the glass body.",
+      },
+    ],
+    relatedSlugs: ["gooey-hover", "github-heatmap", "insights-block"],
+  },
+  {
+    slug: "gooey-hover",
+    name: "Gooey Hover",
+    category: "composed",
+    subCategory: "Motion",
+    description:
+      "Two-layer SVG metaball liquid spring hover preview fusing trigger pills into crisp floating cards.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "gooey-hover",
+    defaultFill: "surface",
+    usageCode: `"use client";
+
+import { GooeyHoverItem } from "@/components/ui/gooey-hover";
+
+export function GooeyTriggerRow() {
+  return (
+    <GooeyHoverItem
+      label="ComposeUI"
+      icon={<span className="h-2.5 w-2.5 rounded-full bg-current" />}
+      preview={<div className="text-xs font-medium">Refined preview card</div>}
+    />
+  );
+}`,
+    sourceCode: `"use client";
+
+import { GooeyHoverDemo } from "@/components/ui/gooey-hover";
+
+export function GooeyShowcase() {
+  return <GooeyHoverDemo />;
+}`,
+    props: [
+      {
+        name: "variant",
+        type: '"pill" | "tile"',
+        defaultValue: '"pill"',
+        description: "Switches trigger geometry between pill chip and 42px icon tile.",
+      },
+      {
+        name: "align",
+        type: '"start" | "center" | "end"',
+        defaultValue: '"center"',
+        description: "Horizontal anchor of the expanded preview card relative to the trigger.",
+      },
+      {
+        name: "cardWidth",
+        type: "number",
+        defaultValue: "228",
+        description: "Expanded preview card width in pixels.",
+      },
+      {
+        name: "defaultOpen",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Keeps the metaball preview expanded initially.",
+      },
+    ],
+    relatedSlugs: ["liquid-glass", "github-heatmap", "hover-card"],
+  },
+  {
+    slug: "github-heatmap",
+    name: "GitHub Heatmap",
+    category: "composed",
+    subCategory: "Activity",
+    description:
+      "52-week contribution matrix with gooey liquid hover tooltip, glow lights, and twinkle mode.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "github-heatmap",
+    defaultFill: "surface",
+    usageCode: `"use client";
+
+import { GithubHeatmap } from "@/components/ui/github-heatmap";
+
+export function ActivityHeatmap() {
+  return <GithubHeatmap username="subham12r" />;
+}`,
+    sourceCode: `"use client";
+
+import { GithubHeatmap } from "@/components/ui/github-heatmap";
+
+export function ActivityCard() {
+  return (
+    <div className="mx-auto max-w-2xl">
+      <GithubHeatmap username="subham12r" />
+    </div>
+  );
+}`,
+    props: [
+      {
+        name: "username",
+        type: "string",
+        defaultValue: '"subham12r"',
+        description: "Handle displayed alongside total annual contribution count.",
+      },
+      {
+        name: "bare",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Renders only the grid and controls without the outer ComposeUI frame.",
+      },
+      {
+        name: "compact",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Uses a denser 36-week preview layout for compact directories.",
+      },
+    ],
+    relatedSlugs: ["insights-block", "liquid-glass", "segmented-metrics"],
+  },
+  {
+    slug: "insights-block",
+    name: "Insights Block",
+    category: "composed",
+    subCategory: "Analytics",
+    description:
+      "Cookie-free analytics summary paired with a dual-series monotone spline scrubbing chart.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "insights-block",
+    defaultFill: "surface",
+    usageCode: `"use client";
+
+import { InsightsBlock } from "@/components/ui/insights-block";
+
+export function AnalyticsSection() {
+  return <InsightsBlock />;
+}`,
+    sourceCode: `"use client";
+
+import { InsightsBlock } from "@/components/ui/insights-block";
+
+export function SiteTelemetry() {
+  return (
+    <div className="mx-auto max-w-2xl">
+      <InsightsBlock />
+    </div>
+  );
+}`,
+    props: [
+      {
+        name: "bare",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Omits the outer card shell when embedding inside another workbench or frame.",
+      },
+      {
+        name: "compact",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Hides series filter pills and reduces chart height for previews.",
+      },
+      {
+        name: "href",
+        type: "string",
+        description: "Optional inspect link rendered in the card header.",
+      },
+    ],
+    relatedSlugs: ["github-heatmap", "visitor-traffic", "daily-sessions"],
+  },
+  {
+    slug: "signature",
+    name: "Signature",
+    category: "composed",
+    subCategory: "Typography",
+    description:
+      "Customizable calligraphy SVG reveal combining nib outline drawing with stroke-masked ink fill across any custom text.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "signature",
+    defaultFill: "surface",
+    usageCode: `"use client";
+
+import { Signature } from "@/components/ui/signature";
+
+export function ColophonSignature() {
+  return (
+    <Signature
+      text="Subham"
+      inkMode="calligraphy"
+      duration={1.25}
+      strokeWidth={1.2}
+      size="lg"
+      inView
+      once
+    />
+  );
+}`,
+    sourceCode: `"use client";
+
+import { Signature } from "@/components/ui/signature";
+
+export function FooterSignoff() {
+  return (
+    <div className="flex flex-col items-center py-6">
+      <Signature text="Subham" size="md" duration={1.25} />
+      <p className="mt-1 text-xs text-zinc-500">thanks for visiting.</p>
+    </div>
+  );
+}`,
+    props: [
+      {
+        name: "text",
+        type: "string",
+        defaultValue: '"Subham"',
+        description: "Any custom word or name laid out cleanly using the built-in Lastoria glyph atlas.",
+      },
+      {
+        name: "inkMode",
+        type: '"calligraphy" | "outline"',
+        defaultValue: '"calligraphy"',
+        description: "Switches between full masked ink fill and crisp architectural nib outline.",
+      },
+      {
+        name: "duration",
+        type: "number",
+        defaultValue: "1.25",
+        description: "Stroke drawing duration in seconds per glyph.",
+      },
+      {
+        name: "strokeWidth",
+        type: "number",
+        defaultValue: "1.2",
+        description: "Non-scaling nib outline weight in pixels.",
+      },
+      {
+        name: "inView",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Delays drawing until scrolled into viewport via IntersectionObserver.",
+      },
+    ],
+    relatedSlugs: ["liquid-glass", "github-heatmap", "typography"],
+  },
+  {
+    slug: "rolling-counter",
+    name: "Rolling Counter",
+    category: "composed",
+    subCategory: "Inputs",
+    description:
+      "Tactile odometer stepper with vertical digit slot transitions, press-and-hold repeat, and edge-fade masking.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "rolling-counter",
+    defaultFill: "dark",
+    usageCode: `"use client";
+
+import { useState } from "react";
+import { RollingCounter } from "@/components/ui/rolling-counter";
+
+export function QuantityStepper() {
+  const [value, setValue] = useState(100);
+  return <RollingCounter value={value} onChange={setValue} min={0} max={999} />;
+}`,
+    sourceCode: `"use client";
+
+import { RollingCounter } from "@/components/ui/rolling-counter";
+
+export function RollingCounterCard() {
+  return (
+    <div className="flex items-center justify-center p-6">
+      <RollingCounter defaultValue={100} />
+    </div>
+  );
+}`,
+    props: [
+      {
+        name: "value",
+        type: "number",
+        description: "Controlled numeric value animating vertically across digit columns.",
+      },
+      {
+        name: "defaultValue",
+        type: "number",
+        defaultValue: "100",
+        description: "Initial value when uncontrolled.",
+      },
+      {
+        name: "min",
+        type: "number",
+        defaultValue: "0",
+        description: "Lower bound clamping decrement holds and arrow keys.",
+      },
+      {
+        name: "max",
+        type: "number",
+        defaultValue: "9999",
+        description: "Upper bound clamping increment holds and arrow keys.",
+      },
+    ],
+    relatedSlugs: ["slider", "input", "signature"],
+  },
+  {
+    slug: "logo-cloud",
+    name: "Blur Sweep Logos",
+    category: "composed",
+    subCategory: "Marketing",
+    description:
+      "Social-proof partner strip over a faded dot matrix with staggered left-to-right blur-sweep transitions.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "logo-cloud",
+    defaultFill: "dark",
+    usageCode: `"use client";
+
+import { BlurSweepLogos } from "@/components/ui/logo-cloud";
+
+export function TrustedBySection() {
+  return (
+    <BlurSweepLogos
+      eyebrowCount="16,573"
+      eyebrowLabel="designers and developers at"
+    />
+  );
+}`,
+    sourceCode: `"use client";
+
+import { BlurSweepLogosDemo } from "@/components/ui/logo-cloud";
+
+export function CustomerLogosBlock() {
+  return (
+    <div className="mx-auto max-w-2xl">
+      <BlurSweepLogosDemo />
+    </div>
+  );
+}`,
+    props: [
+      {
+        name: "eyebrowCount",
+        type: "string",
+        defaultValue: '"16,573"',
+        description: "Highlighted tabular count displayed above the sweeping logo row.",
+      },
+      {
+        name: "eyebrowLabel",
+        type: "string",
+        defaultValue: '"designers and developers at"',
+        description: "Supporting phrase rendered beside the highlighted count.",
+      },
+      {
+        name: "intervalMs",
+        type: "number",
+        defaultValue: "3400",
+        description: "Auto-cycle interval in milliseconds between logo groups (pauses on hover).",
+      },
+    ],
+    relatedSlugs: ["insights-block", "github-heatmap", "liquid-glass"],
+  },
+
+  /* ------------------------------------------------------------------------ */
   /* AI-NATIVE (7)                                                            */
   /* ------------------------------------------------------------------------ */
   {
@@ -38,7 +475,6 @@ const SOT_CATALOG: readonly ComponentItem[] = [
     description:
       "Multi-source @mention prompt bar with sculpted connector icons and concentric model selector.",
     isNew: true,
-    featured: true,
     updatedAt: "December 2026",
     cliSlug: "prompt-bar",
     defaultFill: "surface",

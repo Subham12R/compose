@@ -65,9 +65,8 @@ export function SwitchDemo() {
         aria-checked={isToggled}
         aria-label="Toggle sample switch"
         onClick={() => setIsToggled((prev) => !prev)}
-        className={`bevel-well relative flex h-7 w-12 cursor-pointer items-center rounded-full p-1 transition-colors duration-200 ${
-          isToggled ? "!bg-zinc-900 dark:!bg-zinc-100" : ""
-        }`}
+        style={isToggled ? { background: "var(--comp-solid)" } : undefined}
+        className="bevel-well relative flex h-7 w-12 cursor-pointer items-center rounded-full p-1 transition-colors duration-200"
       >
         <span
           className={`bevel-btn block h-5 w-5 rounded-full transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -117,7 +116,7 @@ export function InputDemo() {
           clear
         </button>
       ) : (
-        <kbd className="bevel-btn shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
+        <kbd className="bevel-btn motion-keycap shrink-0 rounded-[6px] px-1.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
           ⌘K
         </kbd>
       )}
@@ -137,9 +136,10 @@ export function SliderDemo() {
       <div className="relative flex h-6 items-center">
         <div className="bevel-well h-2.5 w-full overflow-hidden rounded-full">
           <div
-            className="h-full rounded-full bg-zinc-800 dark:bg-zinc-200"
+            className="h-full rounded-full transition-colors duration-200"
             style={{
               width: `calc(${sliderVal}% - ${(sliderVal / 100) * 26}px + 13px)`,
+              background: "var(--comp-solid)",
             }}
           />
         </div>

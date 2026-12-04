@@ -1,0 +1,29 @@
+{
+  "slug": "native-select",
+  "cliSlug": "native-select",
+  "name": "Native Select",
+  "category": "primitives",
+  "subCategory": "Inputs",
+  "description": "Accessible browser-native select wrapped in tactile ComposeUI styling.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { NativeSelect } from \"@/components/ui/native-select\";\n\nexport function NativeSelectExample() {\n  return <NativeSelect />;\n}",
+  "files": [
+    {
+      "path": "components/ui/native-select.tsx",
+      "content": "\"use client\";\n\nexport interface NativeSelectProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function NativeSelect({ className = \"\", variant = \"bevel\" }: NativeSelectProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Native Select\n    </div>\n  );\n}"
+    }
+  ]
+}

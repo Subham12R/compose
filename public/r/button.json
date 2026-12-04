@@ -1,0 +1,36 @@
+{
+  "slug": "button",
+  "cliSlug": "button",
+  "name": "Button",
+  "category": "primitives",
+  "subCategory": "Controls",
+  "description": "Tactile primary & secondary beveled triggers with subtle bottom noise illumination.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\"",
+      "defaultValue": "\"secondary\"",
+      "description": "Selects dark obsidian primary fill or crisp brushed light bevel."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "defaultValue": "\"md\"",
+      "description": "Controls horizontal padding and typographic scale."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables pointer interaction and softens specular elevation."
+    }
+  ],
+  "usageCode": "import { Button } from \"@/components/ui/button\";\n\nexport function ActionRow() {\n  return (\n    <div className=\"flex items-center gap-2\">\n      <Button variant=\"primary\">Trigger</Button>\n      <Button variant=\"secondary\">Reset</Button>\n    </div>\n  );\n}",
+  "files": [
+    {
+      "path": "components/ui/button.tsx",
+      "content": "import type { ButtonHTMLAttributes } from \"react\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"primary\" | \"secondary\";\n}\n\nexport function Button({\n  variant = \"secondary\",\n  className = \"\",\n  children,\n  ...props\n}: ButtonProps) {\n  const variantClass =\n    variant === \"primary\" ? \"bevel-btn-primary\" : \"bevel-btn text-zinc-800 dark:text-zinc-100\";\n\n  return (\n    <button\n      type=\"button\"\n      className={`relative inline-flex cursor-pointer items-center justify-center rounded-[10px] px-3.5 py-2 text-xs font-medium ${variantClass} ${className}`}\n      {...props}\n    >\n      {children}\n    </button>\n  );\n}"
+    }
+  ]
+}

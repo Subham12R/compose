@@ -3,26 +3,26 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ComponentItem } from "@/lib/components-catalog";
-import ComponentPreview, { type StudioStroke } from "./component-preview";
+import ComponentPreview, {
+  type StudioColor,
+  type StudioStroke,
+} from "./component-preview";
 import CopyButton from "./copy-button";
 import FigmaFrame from "./figma-frame";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
+  CheckIcon,
   ChevronDownIcon,
 } from "./icons";
 import SegmentedTabs from "./segmented-tabs";
+import type { SignatureConfig } from "./signature";
 
-type StageMode = "preview" | "code";
 type CodeTab = "usage" | "code";
 type InstallMode = "cli" | "manual";
 type PackageManager = "bun" | "npm" | "pnpm" | "yarn";
 type StudioFill = "surface" | "dark" | "light";
-
-const STAGE_MODE_OPTIONS: readonly { id: StageMode; label: string }[] = [
-  { id: "preview", label: "Preview" },
-  { id: "code", label: "Code" },
-];
+type InspectorMenu = "fill" | "stroke" | "color" | null;
 
 const CODE_TAB_OPTIONS: readonly { id: CodeTab; label: string }[] = [
   { id: "usage", label: "Usage" },
@@ -51,6 +51,19 @@ const STROKE_OPTIONS: readonly { id: StudioStroke; label: string }[] = [
   { id: "bevel", label: "Bevel" },
   { id: "flat", label: "Flat" },
   { id: "figma", label: "Figma" },
+];
+
+const COLOR_OPTIONS: readonly {
+  id: StudioColor;
+  label: string;
+  swatch: string;
+}[] = [
+  { id: "neutral", label: "Neutral", swatch: "bg-zinc-400" },
+  { id: "blue", label: "Blue", swatch: "bg-[#2874ff]" },
+  { id: "emerald", label: "Emerald", swatch: "bg-[#19ba62]" },
+  { id: "amber", label: "Amber", swatch: "bg-[#f97316]" },
+  { id: "violet", label: "Violet", swatch: "bg-[#9333ea]" },
+  { id: "rose", label: "Rose", swatch: "bg-[#e11d48]" },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -192,12 +205,20 @@ export default function ComponentWorkbench({
   previous,
   next,
 }: ComponentWorkbenchProps) {
-  const [stageMode, setStageMode] = useState<StageMode>("preview");
   const [inspectorOpen, setInspectorOpen] = useState(true);
   const [fill, setFill] = useState<StudioFill>(item.defaultFill ?? "surface");
   const [stroke, setStroke] = useState<StudioStroke>("bevel");
-  const [scale, setScale] = useState(100);
+  const [componentColor, setComponentColor] = useState<StudioColor>("neutral");
+  const [openMenu, setOpenMenu] = useState<InspectorMenu>(null);
   const [replayKey, setReplayKey] = useState(0);
+  const [signatureConfig, setSignatureConfig] = useState<SignatureConfig>({
+    text: "Subham",
+    duration: 1.25,
+    strokeWidth: 1.2,
+    inkMode: "calligraphy",
+    showCaption: true,
+  });
+  const inspectorControlsRef = useRef<HTMLDivElement | null>(null);
 
   const [codeTab, setCodeTab] = useState<CodeTab>("usage");
   const [codeExpanded, setCodeExpanded] = useState(false);
@@ -232,6 +253,32 @@ export default function ComponentWorkbench({
     };
   }, []);
 
+  useEffect(() => {
+    if (!openMenu) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        inspectorControlsRef.current &&
+        !inspectorControlsRef.current.contains(e.target as Node)
+      ) {
+        setOpenMenu(null);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+      }
+    };
+
+    window.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [openMenu]);
+
   async function handleCopyLink() {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -247,8 +294,29 @@ export default function ComponentWorkbench({
     }
   }
 
+  const effectiveUsageCode =
+    item.slug === "signature"
+      ? `"use client";
+
+import { Signature } from "@/components/ui/signature";
+
+export function ColophonSignature() {
+  return (
+    <Signature
+      text=${JSON.stringify(signatureConfig.text.trim() || "Subham")}
+      inkMode="${signatureConfig.inkMode}"
+      duration={${signatureConfig.duration.toFixed(2)}}
+      strokeWidth={${signatureConfig.strokeWidth.toFixed(1)}}
+      size="lg"
+      inView
+      once
+    />
+  );
+}`
+      : item.usageCode;
+
   async function handleCopyPrompt() {
-    const aiPrompt = `Build the ComposeUI "${item.name}" component (${item.description}).\n\nInstall:\nnpx compose-ui add ${item.cliSlug}\n\nUsage:\n${item.usageCode}\n\nSource:\n${item.sourceCode}`;
+    const aiPrompt = `Build the ComposeUI "${item.name}" component (${item.description}).\n\nInstall:\nnpx compose-ui add ${item.cliSlug}\n\nUsage:\n${effectiveUsageCode}\n\nSource:\n${item.sourceCode}`;
     try {
       await navigator.clipboard.writeText(aiPrompt);
       setPromptCopied(true);
@@ -265,7 +333,7 @@ export default function ComponentWorkbench({
 
   async function handleCopyUsage() {
     try {
-      await navigator.clipboard.writeText(item.usageCode);
+      await navigator.clipboard.writeText(effectiveUsageCode);
       setUsageCopied(true);
       if (usageTimerRef.current !== null) {
         window.clearTimeout(usageTimerRef.current);
@@ -287,31 +355,39 @@ export default function ComponentWorkbench({
   const activeCli = cliCommandMap[pm];
   const fullCliCommand = `${activeCli.prefix} ${activeCli.args}`;
 
-  const displayedCode = codeTab === "usage" ? item.usageCode : item.sourceCode;
+  const displayedCode =
+    codeTab === "usage" ? effectiveUsageCode : item.sourceCode;
   const lineCount = displayedCode.split("\n").length;
-  const scalePct = ((scale - 85) / 30) * 100;
+  const durationPct = ((signatureConfig.duration - 0.6) / 1.8) * 100;
+  const nibPct = ((signatureConfig.strokeWidth - 0.6) / 1.8) * 100;
   const activeFillMeta = FILL_OPTIONS.find((f) => f.id === fill) ?? FILL_OPTIONS[0];
+  const activeColorMeta =
+    COLOR_OPTIONS.find((c) => c.id === componentColor) ?? COLOR_OPTIONS[0];
+
+  const themeScope =
+    fill === "dark" ? "dark" : fill === "light" ? "light" : undefined;
 
   const stageFillClass =
     fill === "dark"
-      ? "dark bg-[#101012] text-zinc-100"
+      ? "bg-[#0e0e11] text-zinc-100"
       : fill === "light"
-        ? "bg-[#fafafa] text-zinc-950"
+        ? "bg-[#f8f8fa] text-zinc-950"
         : "bevel-well";
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-6 pb-20 sm:pt-10">
+    <div className="mx-auto max-w-4xl px-4 pt-6 pb-20 sm:pt-10">
       {/* ==================================================================== */}
       {/* 1. Studio Workbench (Crisp width + Zero Horizontal Overflow)         */}
       {/* ==================================================================== */}
       <section aria-label={`${item.name} interactive workbench`}>
         <div className="bevel-frame-outer rounded-[16px] p-1">
-          <div className="bevel-frame-inner flex flex-col overflow-hidden rounded-[12px] md:flex-row">
-            {/* Left Main Stage (min-w-0 + overflow-hidden prevents code overflow) */}
+          <div className="bevel-frame-inner flex flex-col rounded-[12px] md:flex-row">
+            {/* Left Main Stage (Full section adopts Fill theme scope & allows unclipped popovers) */}
             <div
-              className={`relative flex min-h-[380px] min-w-0 flex-1 flex-col justify-between overflow-hidden p-4 sm:min-h-[430px] sm:p-5 ${stageFillClass}`}
+              data-theme-scope={themeScope}
+              className={`relative flex min-h-[460px] min-w-0 flex-1 flex-col justify-between rounded-t-[11px] p-4 transition-colors duration-300 sm:min-h-[540px] sm:p-5 md:rounded-l-[11px] md:rounded-tr-none ${stageFillClass}`}
             >
-              {/* Stage Top Chrome: Back Arrow, Preview | Code Switcher, Inspector Toggle */}
+              {/* Stage Top Chrome: Back Arrow & Inspector Toggle */}
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <Link
                   href="/components"
@@ -333,13 +409,6 @@ export default function ComponentWorkbench({
                     />
                   </svg>
                 </Link>
-
-                <SegmentedTabs
-                  options={STAGE_MODE_OPTIONS}
-                  value={stageMode}
-                  onChange={setStageMode}
-                  ariaLabel="Workbench view mode"
-                />
 
                 {!inspectorOpen ? (
                   <button
@@ -376,136 +445,115 @@ export default function ComponentWorkbench({
               </div>
 
               {/* Stage Content */}
-              {stageMode === "preview" ? (
-                <div
-                  key={`stage-preview-${replayKey}`}
-                  className="ai-fade-up my-auto flex max-h-[420px] w-full min-w-0 items-center justify-center overflow-x-hidden overflow-y-auto px-2 py-6"
-                >
-                  <ComponentPreview
-                    key={`${item.slug}-${replayKey}`}
-                    slug={item.slug}
-                    stroke={stroke}
-                    scale={scale}
-                    replayKey={replayKey}
-                  />
-                </div>
-              ) : (
-                <div
-                  key="stage-code"
-                  className="ai-fade-up bevel-surface my-4 flex max-h-[360px] min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] p-3.5"
-                >
-                  <div className="mb-3 flex min-w-0 items-center justify-between gap-3">
-                    <span className="truncate font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                      components/compose/{item.cliSlug}.tsx
-                    </span>
-                    <CopyButton
-                      text={item.sourceCode}
-                      label="Copy"
-                      compact
-                      className="shrink-0"
-                    />
-                  </div>
-                  <div className="bevel-well max-h-[310px] min-w-0 flex-1 overflow-auto rounded-[8px] p-3.5">
-                    <SyntaxHighlightedCode code={item.sourceCode} />
-                  </div>
-                </div>
-              )}
+              <div
+                key={`stage-preview-${replayKey}`}
+                className="ai-fade-up relative z-20 flex w-full min-w-0 flex-1 items-center justify-center px-3 py-6"
+              >
+                <ComponentPreview
+                  key={`${item.slug}-${replayKey}`}
+                  slug={item.slug}
+                  stroke={stroke}
+                  color={componentColor}
+                  replayKey={replayKey}
+                  signatureConfig={
+                    item.slug === "signature" ? signatureConfig : undefined
+                  }
+                />
+              </div>
 
               {/* Bottom-Right Floating Stage Actions */}
-              {stageMode === "preview" && (
-                <div className="flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setReplayKey((k) => k + 1)}
-                    aria-label="Replay animation"
-                    title="Replay animation"
-                    className="bevel-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-700 dark:text-zinc-200"
+              <div className="relative z-10 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setReplayKey((k) => k + 1)}
+                  aria-label="Replay animation"
+                  title="Replay animation"
+                  className="bevel-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-700 dark:text-zinc-200"
+                >
+                  <svg
+                    key={`play-${replayKey}`}
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    className="micro-pop h-3 w-3 translate-x-[0.5px]"
                   >
-                    <svg
-                      key={`play-${replayKey}`}
-                      aria-hidden="true"
-                      viewBox="0 0 16 16"
-                      fill="currentColor"
-                      className="micro-pop h-3 w-3 translate-x-[0.5px]"
-                    >
-                      <path d="M5 3.6a.6.6 0 0 1 .92-.5l6.4 4.4a.6.6 0 0 1 0 1l-6.4 4.4A.6.6 0 0 1 5 12.4V3.6Z" />
-                    </svg>
-                  </button>
+                    <path d="M5 3.6a.6.6 0 0 1 .92-.5l6.4 4.4a.6.6 0 0 1 0 1l-6.4 4.4A.6.6 0 0 1 5 12.4V3.6Z" />
+                  </svg>
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => toggleBenchSlug(item.slug)}
-                    aria-label={isInBench ? "Remove from bench" : "Bookmark to bench"}
-                    title={isInBench ? "Saved in bench" : "Save to bench"}
-                    className={`bevel-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full ${
-                      isInBench
-                        ? "text-zinc-950 dark:text-zinc-50"
-                        : "text-zinc-600 dark:text-zinc-300"
-                    }`}
+                <button
+                  type="button"
+                  onClick={() => toggleBenchSlug(item.slug)}
+                  aria-label={isInBench ? "Remove from bench" : "Bookmark to bench"}
+                  title={isInBench ? "Saved in bench" : "Save to bench"}
+                  className={`bevel-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full ${
+                    isInBench
+                      ? "text-zinc-950 dark:text-zinc-50"
+                      : "text-zinc-600 dark:text-zinc-300"
+                  }`}
+                >
+                  <svg
+                    key={`bookmark-${isInBench}`}
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    fill={isInBench ? "currentColor" : "none"}
+                    className="micro-pop h-3.5 w-3.5"
                   >
+                    <path
+                      d="M4.25 2.75h7.5v10.5L8 10.75l-3.75 2.5V2.75Z"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  aria-label={linkCopied ? "Link copied" : "Copy link to component"}
+                  title="Copy link"
+                  className="bevel-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-700 dark:text-zinc-200"
+                >
+                  {linkCopied ? (
                     <svg
-                      key={`bookmark-${isInBench}`}
                       aria-hidden="true"
                       viewBox="0 0 16 16"
-                      fill={isInBench ? "currentColor" : "none"}
-                      className="micro-pop h-3.5 w-3.5"
+                      fill="none"
+                      className="micro-pop h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
                     >
                       <path
-                        d="M4.25 2.75h7.5v10.5L8 10.75l-3.75 2.5V2.75Z"
+                        d="M3.25 8.5 6.5 11.75 12.75 4.5"
                         stroke="currentColor"
-                        strokeWidth="1.35"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
                         strokeLinejoin="round"
                       />
                     </svg>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyLink}
-                    aria-label={linkCopied ? "Link copied" : "Copy link to component"}
-                    title="Copy link"
-                    className="bevel-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-zinc-700 dark:text-zinc-200"
-                  >
-                    {linkCopied ? (
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        className="micro-pop h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
-                      >
-                        <path
-                          d="M3.25 8.5 6.5 11.75 12.75 4.5"
-                          stroke="currentColor"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    ) : (
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        className="h-3.5 w-3.5"
-                      >
-                        <path
-                          d="M6.5 9.5a3 3 0 0 0 4.24 0l2-2a3 3 0 0 0-4.24-4.24l-1.1 1.1M9.5 6.5a3 3 0 0 0-4.24 0l-2 2a3 3 0 0 0 4.24 4.24l1.1-1.1"
-                          stroke="currentColor"
-                          strokeWidth="1.35"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    )}
-                  </button>
-                </div>
-              )}
+                  ) : (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      className="h-3.5 w-3.5"
+                    >
+                      <path
+                        d="M6.5 9.5a3 3 0 0 0 4.24 0l2-2a3 3 0 0 0-4.24-4.24l-1.1 1.1M9.5 6.5a3 3 0 0 0-4.24 0l-2 2a3 3 0 0 0 4.24 4.24l1.1-1.1"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  )}
+                </button>
+              </div>
             </div>
 
             {/* Right Collapsible Inspector Panel */}
             {inspectorOpen && (
               <aside
                 aria-label="Component inspector"
-                className="flex w-full shrink-0 flex-col justify-between border-t border-black/[0.06] bg-zinc-50/75 p-3.5 md:w-[224px] md:border-t-0 md:border-l dark:border-white/[0.08] dark:bg-zinc-900/65"
+                className="flex w-full shrink-0 flex-col justify-between rounded-b-[11px] border-t border-black/[0.06] bg-zinc-50/75 p-3.5 md:w-[224px] md:rounded-r-[11px] md:rounded-bl-none md:border-t-0 md:border-l dark:border-white/[0.08] dark:bg-zinc-900/65"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 pb-4">
@@ -543,92 +591,398 @@ export default function ComponentWorkbench({
                   </div>
 
                   {/* Inspector Control Rows */}
-                  <div className="space-y-2.5">
+                  <div ref={inspectorControlsRef} className="space-y-2.5">
                     {/* Fill Selector */}
-                    <div className="bevel-well flex items-center justify-between rounded-[10px] px-3 py-2">
+                    <div className="bevel-well relative flex items-center justify-between rounded-[10px] px-3 py-2">
                       <span className="text-xs text-zinc-500 dark:text-zinc-400">
                         Fill
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const idx = FILL_OPTIONS.findIndex((f) => f.id === fill);
-                          setFill(FILL_OPTIONS[(idx + 1) % FILL_OPTIONS.length].id);
-                        }}
-                        className="bevel-btn inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`h-2 w-2 rounded-full ${activeFillMeta.dot}`}
-                        />
-                        <span key={fill} className="micro-pop">
-                          {activeFillMeta.label}
-                        </span>
-                        <ChevronDownIcon className="h-3 w-3 opacity-60" />
-                      </button>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          aria-expanded={openMenu === "fill"}
+                          aria-haspopup="listbox"
+                          onClick={() =>
+                            setOpenMenu((m) => (m === "fill" ? null : "fill"))
+                          }
+                          className="bevel-btn inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`h-2 w-2 rounded-full ${activeFillMeta.dot}`}
+                          />
+                          <span key={fill} className="micro-pop">
+                            {activeFillMeta.label}
+                          </span>
+                          <ChevronDownIcon
+                            className={`h-3 w-3 opacity-60 transition-transform duration-200 ${
+                              openMenu === "fill" ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        {openMenu === "fill" && (
+                          <div
+                            role="listbox"
+                            aria-label="Fill background"
+                            className="bevel-frame-outer motion-pop-in absolute top-full right-0 z-30 mt-1.5 w-32 rounded-[10px] p-1"
+                          >
+                            <div className="bevel-menu-panel space-y-0.5 rounded-[7px] p-1">
+                              {FILL_OPTIONS.map((opt) => (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={fill === opt.id}
+                                  onClick={() => {
+                                    setFill(opt.id);
+                                    setOpenMenu(null);
+                                  }}
+                                  className={`flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left text-[11px] transition-colors ${
+                                    fill === opt.id
+                                      ? "bg-black/[0.06] font-medium text-zinc-950 dark:bg-white/[0.1] dark:text-zinc-50"
+                                      : "text-zinc-600 hover:bg-black/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.06]"
+                                  }`}
+                                >
+                                  <span className="flex items-center gap-1.5">
+                                    <span className={`h-2 w-2 rounded-full ${opt.dot}`} />
+                                    <span>{opt.label}</span>
+                                  </span>
+                                  {fill === opt.id && (
+                                    <CheckIcon className="h-3 w-3 text-zinc-700 dark:text-zinc-200" />
+                                  )}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     {/* Stroke Selector */}
-                    <div className="bevel-well flex items-center justify-between rounded-[10px] px-3 py-2">
+                    <div className="bevel-well relative flex items-center justify-between rounded-[10px] px-3 py-2">
                       <span className="text-xs text-zinc-500 dark:text-zinc-400">
                         Stroke
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const idx = STROKE_OPTIONS.findIndex((s) => s.id === stroke);
-                          setStroke(
-                            STROKE_OPTIONS[(idx + 1) % STROKE_OPTIONS.length].id
-                          );
-                        }}
-                        className="bevel-btn inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
-                      >
-                        <span key={stroke} className="micro-pop">
-                          {STROKE_OPTIONS.find((s) => s.id === stroke)?.label}
-                        </span>
-                        <ChevronDownIcon className="h-3 w-3 opacity-60" />
-                      </button>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          aria-expanded={openMenu === "stroke"}
+                          aria-haspopup="listbox"
+                          onClick={() =>
+                            setOpenMenu((m) => (m === "stroke" ? null : "stroke"))
+                          }
+                          className="bevel-btn inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
+                        >
+                          <span key={stroke} className="micro-pop">
+                            {STROKE_OPTIONS.find((s) => s.id === stroke)?.label}
+                          </span>
+                          <ChevronDownIcon
+                            className={`h-3 w-3 opacity-60 transition-transform duration-200 ${
+                              openMenu === "stroke" ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        {openMenu === "stroke" && (
+                          <div
+                            role="listbox"
+                            aria-label="Component stroke style"
+                            className="bevel-frame-outer motion-pop-in absolute top-full right-0 z-30 mt-1.5 w-32 rounded-[10px] p-1"
+                          >
+                            <div className="bevel-menu-panel space-y-0.5 rounded-[7px] p-1">
+                              {STROKE_OPTIONS.map((opt) => (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={stroke === opt.id}
+                                  onClick={() => {
+                                    setStroke(opt.id);
+                                    setOpenMenu(null);
+                                  }}
+                                  className={`flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left text-[11px] transition-colors ${
+                                    stroke === opt.id
+                                      ? "bg-black/[0.06] font-medium text-zinc-950 dark:bg-white/[0.1] dark:text-zinc-50"
+                                      : "text-zinc-600 hover:bg-black/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.06]"
+                                  }`}
+                                >
+                                  <span>{opt.label}</span>
+                                  {stroke === opt.id && (
+                                    <CheckIcon className="h-3 w-3 text-zinc-700 dark:text-zinc-200" />
+                                  )}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    {/* Scale Slider with Tactile Squircle Thumb */}
-                    <div className="bevel-well space-y-2 rounded-[10px] px-3 py-2.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-zinc-500 dark:text-zinc-400">
-                          Scale
-                        </span>
-                        <span className="font-mono text-[11px] font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
-                          {scale}%
-                        </span>
-                      </div>
-                      <div className="relative flex h-5 items-center">
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.1]">
-                          <div
-                            className="h-full rounded-full bg-zinc-800 dark:bg-zinc-200"
-                            style={{
-                              width: `calc(${scalePct}% - ${(scalePct / 100) * 22}px + 11px)`,
-                            }}
-                          />
-                        </div>
-                        <input
-                          type="range"
-                          min={85}
-                          max={115}
-                          value={scale}
-                          onChange={(e) => setScale(Number(e.target.value))}
-                          aria-label="Preview scale percentage"
-                          className="peer absolute inset-0 z-20 h-full w-full cursor-pointer opacity-0"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="bevel-tab-thumb pointer-events-none absolute z-10 flex h-[16px] w-[22px] items-center justify-center rounded-[5px] transition-transform duration-150 peer-hover:scale-[1.06] peer-active:scale-[0.97]"
-                          style={{
-                            left: `calc(${scalePct}% - ${(scalePct / 100) * 22}px)`,
-                          }}
+                    {/* Component Color Selector */}
+                    <div className="bevel-well relative flex items-center justify-between rounded-[10px] px-3 py-2">
+                      <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                        Color
+                      </span>
+                      <div className="relative">
+                        <button
+                          type="button"
+                          aria-expanded={openMenu === "color"}
+                          aria-haspopup="listbox"
+                          onClick={() =>
+                            setOpenMenu((m) => (m === "color" ? null : "color"))
+                          }
+                          className="bevel-btn inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
                         >
-                          <span className="h-2 w-[1.5px] rounded-full bg-zinc-400/70 dark:bg-zinc-500/70" />
-                        </span>
+                          <span
+                            aria-hidden="true"
+                            className={`h-2 w-2 rounded-full ${activeColorMeta.swatch}`}
+                          />
+                          <span key={componentColor} className="micro-pop">
+                            {activeColorMeta.label}
+                          </span>
+                          <ChevronDownIcon
+                            className={`h-3 w-3 opacity-60 transition-transform duration-200 ${
+                              openMenu === "color" ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        {openMenu === "color" && (
+                          <div
+                            role="listbox"
+                            aria-label="Component accent color"
+                            className="bevel-frame-outer motion-pop-in absolute top-full right-0 z-30 mt-1.5 w-32 rounded-[10px] p-1"
+                          >
+                            <div className="bevel-menu-panel space-y-0.5 rounded-[7px] p-1">
+                              {COLOR_OPTIONS.map((opt) => (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={componentColor === opt.id}
+                                  onClick={() => {
+                                    setComponentColor(opt.id);
+                                    setOpenMenu(null);
+                                  }}
+                                  className={`flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1 text-left text-[11px] transition-colors ${
+                                    componentColor === opt.id
+                                      ? "bg-black/[0.06] font-medium text-zinc-950 dark:bg-white/[0.1] dark:text-zinc-50"
+                                      : "text-zinc-600 hover:bg-black/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.06]"
+                                  }`}
+                                >
+                                  <span className="flex items-center gap-1.5">
+                                    <span className={`h-2 w-2 rounded-full ${opt.swatch}`} />
+                                    <span>{opt.label}</span>
+                                  </span>
+                                  {componentColor === opt.id && (
+                                    <CheckIcon className="h-3 w-3 text-zinc-700 dark:text-zinc-200" />
+                                  )}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
                     </div>
+
+                    {/* Signature Inspector Controls */}
+                    {item.slug === "signature" && (
+                      <div className="space-y-2.5 border-t border-black/[0.06] pt-2.5 dark:border-white/[0.08]">
+                        {/* Custom Signature Text */}
+                        <div className="bevel-well space-y-2 rounded-[10px] px-3 py-2.5">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-zinc-500 dark:text-zinc-400">
+                              Text
+                            </span>
+                            <span className="font-mono text-[10px] text-zinc-400 tabular-nums dark:text-zinc-500">
+                              {signatureConfig.text.length}/24
+                            </span>
+                          </div>
+                          <input
+                            type="text"
+                            value={signatureConfig.text}
+                            maxLength={24}
+                            onChange={(e) =>
+                              setSignatureConfig((prev) => ({
+                                ...prev,
+                                text: e.target.value,
+                              }))
+                            }
+                            placeholder="Type name..."
+                            aria-label="Signature text"
+                            className="bevel-surface w-full rounded-md px-2.5 py-1 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
+                          />
+                          <div className="flex flex-wrap gap-1">
+                            {(["Subham", "ComposeUI", "Studio"] as const).map(
+                              (preset) => (
+                                <button
+                                  key={preset}
+                                  type="button"
+                                  onClick={() => {
+                                    setSignatureConfig((prev) => ({
+                                      ...prev,
+                                      text: preset,
+                                    }));
+                                    setReplayKey((k) => k + 1);
+                                  }}
+                                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-medium transition-colors ${
+                                    signatureConfig.text === preset
+                                      ? "bevel-tab-thumb text-zinc-950 dark:text-zinc-50"
+                                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                                  }`}
+                                >
+                                  {preset}
+                                </button>
+                              )
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Ink Mode Switcher */}
+                        <div className="bevel-well flex items-center justify-between gap-2 rounded-[10px] px-3 py-2">
+                          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                            Ink
+                          </span>
+                          <div className="inline-flex items-center gap-0.5 rounded-full bg-black/[0.04] p-0.5 dark:bg-white/[0.06]">
+                            {(
+                              [
+                                { id: "calligraphy", label: "Fill" },
+                                { id: "outline", label: "Line" },
+                              ] as const
+                            ).map((opt) => (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => {
+                                  setSignatureConfig((prev) => ({
+                                    ...prev,
+                                    inkMode: opt.id,
+                                  }));
+                                  setReplayKey((k) => k + 1);
+                                }}
+                                className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-medium transition-colors ${
+                                  signatureConfig.inkMode === opt.id
+                                    ? "bevel-tab-thumb text-zinc-950 dark:text-zinc-50"
+                                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                                }`}
+                              >
+                                {opt.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Duration Slider */}
+                        <div className="bevel-well space-y-2 rounded-[10px] px-3 py-2.5">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-zinc-500 dark:text-zinc-400">
+                              Speed
+                            </span>
+                            <span className="font-mono text-[11px] font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
+                              {signatureConfig.duration.toFixed(1)}s
+                            </span>
+                          </div>
+                          <div className="relative flex h-5 items-center">
+                            <div className="h-2 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.1]">
+                              <div
+                                className="h-full rounded-full bg-zinc-800 dark:bg-zinc-200"
+                                style={{
+                                  width: `calc(${durationPct}% - ${(durationPct / 100) * 22}px + 11px)`,
+                                }}
+                              />
+                            </div>
+                            <input
+                              type="range"
+                              min={0.6}
+                              max={2.4}
+                              step={0.1}
+                              value={signatureConfig.duration}
+                              onChange={(e) => {
+                                setSignatureConfig((prev) => ({
+                                  ...prev,
+                                  duration: Number(e.target.value),
+                                }));
+                                setReplayKey((k) => k + 1);
+                              }}
+                              aria-label="Signature animation duration"
+                              className="peer absolute inset-0 z-20 h-full w-full cursor-pointer opacity-0"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="bevel-tab-thumb pointer-events-none absolute z-10 flex h-[16px] w-[22px] items-center justify-center rounded-[5px] transition-transform duration-150 peer-hover:scale-[1.06] peer-active:scale-[0.97]"
+                              style={{
+                                left: `calc(${durationPct}% - ${(durationPct / 100) * 22}px)`,
+                              }}
+                            >
+                              <span className="h-2 w-[1.5px] rounded-full bg-zinc-400/70 dark:bg-zinc-500/70" />
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Nib Stroke Width Slider */}
+                        <div className="bevel-well space-y-2 rounded-[10px] px-3 py-2.5">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-zinc-500 dark:text-zinc-400">
+                              Nib
+                            </span>
+                            <span className="font-mono text-[11px] font-medium text-zinc-900 tabular-nums dark:text-zinc-100">
+                              {signatureConfig.strokeWidth.toFixed(1)}px
+                            </span>
+                          </div>
+                          <div className="relative flex h-5 items-center">
+                            <div className="h-2 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.1]">
+                              <div
+                                className="h-full rounded-full bg-zinc-800 dark:bg-zinc-200"
+                                style={{
+                                  width: `calc(${nibPct}% - ${(nibPct / 100) * 22}px + 11px)`,
+                                }}
+                              />
+                            </div>
+                            <input
+                              type="range"
+                              min={0.6}
+                              max={2.4}
+                              step={0.2}
+                              value={signatureConfig.strokeWidth}
+                              onChange={(e) =>
+                                setSignatureConfig((prev) => ({
+                                  ...prev,
+                                  strokeWidth: Number(e.target.value),
+                                }))
+                              }
+                              aria-label="Signature nib stroke width"
+                              className="peer absolute inset-0 z-20 h-full w-full cursor-pointer opacity-0"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="bevel-tab-thumb pointer-events-none absolute z-10 flex h-[16px] w-[22px] items-center justify-center rounded-[5px] transition-transform duration-150 peer-hover:scale-[1.06] peer-active:scale-[0.97]"
+                              style={{
+                                left: `calc(${nibPct}% - ${(nibPct / 100) * 22}px)`,
+                              }}
+                            >
+                              <span className="h-2 w-[1.5px] rounded-full bg-zinc-400/70 dark:bg-zinc-500/70" />
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Caption Toggle */}
+                        <div className="bevel-well flex items-center justify-between rounded-[10px] px-3 py-2">
+                          <span className="text-xs text-zinc-500 dark:text-zinc-400">
+                            Caption
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSignatureConfig((prev) => ({
+                                ...prev,
+                                showCaption: !prev.showCaption,
+                              }))
+                            }
+                            className="bevel-btn cursor-pointer rounded-md px-2.5 py-0.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
+                          >
+                            {signatureConfig.showCaption ? "Shown" : "Hidden"}
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
 

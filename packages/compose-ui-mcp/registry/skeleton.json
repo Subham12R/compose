@@ -1,0 +1,29 @@
+{
+  "slug": "skeleton",
+  "cliSlug": "skeleton",
+  "name": "Skeleton",
+  "category": "primitives",
+  "subCategory": "Feedback",
+  "description": "Pulsing placeholder frame displayed while async content hydrates.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Skeleton } from \"@/components/ui/skeleton\";\n\nexport function SkeletonExample() {\n  return <Skeleton />;\n}",
+  "files": [
+    {
+      "path": "components/ui/skeleton.tsx",
+      "content": "\"use client\";\n\nexport interface SkeletonProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Skeleton({ className = \"\", variant = \"bevel\" }: SkeletonProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Skeleton\n    </div>\n  );\n}"
+    }
+  ]
+}

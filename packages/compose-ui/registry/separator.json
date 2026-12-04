@@ -1,0 +1,29 @@
+{
+  "slug": "separator",
+  "cliSlug": "separator",
+  "name": "Separator",
+  "category": "primitives",
+  "subCategory": "Layout",
+  "description": "Subtle 1px horizontal and vertical hairline dividers.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Separator } from \"@/components/ui/separator\";\n\nexport function SeparatorExample() {\n  return <Separator />;\n}",
+  "files": [
+    {
+      "path": "components/ui/separator.tsx",
+      "content": "\"use client\";\n\nexport interface SeparatorProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Separator({ className = \"\", variant = \"bevel\" }: SeparatorProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Separator\n    </div>\n  );\n}"
+    }
+  ]
+}

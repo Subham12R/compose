@@ -429,9 +429,10 @@ export function LoadingStateDemo() {
             return (
               <span
                 key={i}
+                style={lit ? { background: "var(--comp-solid)" } : undefined}
                 className={`rounded-[1px] transition-all duration-150 ${
                   lit
-                    ? "scale-100 bg-zinc-900 dark:bg-zinc-100"
+                    ? "scale-100"
                     : "scale-75 bg-zinc-300/60 dark:bg-zinc-700/60"
                 }`}
               />

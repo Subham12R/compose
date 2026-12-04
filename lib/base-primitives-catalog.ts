@@ -164,7 +164,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     slug: "scroll-area",
     name: "Scroll Area",
     subCategory: "Layout",
-    description: "Bounded scrollable groove container with clean vertical overflow.",
+    description: "Tactile wheel-blur scrollable container with progressive edge depth.",
     relatedSlugs: ["message-scroller", "resizable", "card"],
   },
   {
@@ -216,7 +216,34 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     name: "Date Picker",
     subCategory: "Inputs",
     description: "Popover calendar trigger updating formatted date strings live.",
-    relatedSlugs: ["calendar", "popover", "select"],
+    relatedSlugs: ["range-picker", "calendar", "popover"],
+  },
+  {
+    slug: "range-picker",
+    name: "Range Picker",
+    subCategory: "Date",
+    isNew: true,
+    description: "Dual-endpoint calendar range selector with live hover span preview and quick presets.",
+    relatedSlugs: ["date-picker", "calendar", "slider"],
+    props: [
+      {
+        name: "defaultRange",
+        type: "[number, number]",
+        defaultValue: "[4, 11]",
+        description: "Initial start and end day indices highlighted on mount.",
+      },
+      {
+        name: "presets",
+        type: "readonly { label: string; days: number }[]",
+        defaultValue: "[3d, 7d, 14d]",
+        description: "Quick duration preset pills displayed inside the popover.",
+      },
+      {
+        name: "onRangeChange",
+        type: "(range: [number, number] | null) => void",
+        description: "Callback fired when a new start/end range is applied or cleared.",
+      },
+    ],
   },
   {
     slug: "field",
@@ -280,6 +307,34 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     subCategory: "Controls",
     description: "Multi-select formatting bar with active beveled thumb pills.",
     relatedSlugs: ["toggle", "segmented-control", "button-group"],
+  },
+  {
+    slug: "theme-toggle",
+    name: "Theme Toggle",
+    subCategory: "Controls",
+    isNew: true,
+    description: "View Transitions powered theme switcher with selectable geometric reveal effects.",
+    relatedSlugs: ["switch", "toggle", "dropdown-menu"],
+    props: [
+      {
+        name: "effect",
+        type: '"triangle" | "triangle-blur" | "circle" | "circle-blur" | "circle-blur-top-left" | "polygon" | "polygon-gradient"',
+        defaultValue: '"circle-blur"',
+        description: "Geometric View Transition reveal preset persisted in localStorage.",
+      },
+      {
+        name: "showEffectPicker",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Displays the compact Effect selector dropdown next to the toggle button.",
+      },
+      {
+        name: "compact",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Condenses the effect trigger label for navigation bars.",
+      },
+    ],
   },
   {
     slug: "pagination",

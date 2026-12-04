@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
-import { useTheme } from "@/lib/theme-store";
+import { useEffect, useRef, useState } from "react";
+import { toggleThemeWithTransition, useTheme } from "@/lib/theme-store";
 import FigmaFrame from "./figma-frame";
 import Image from "next/image";
+import { ThemeToggleIcon } from "./theme-toggle";
 
 const links = [
   {
@@ -45,71 +46,10 @@ function smoothstep(edge0: number, edge1: number, x: number) {
   return t * t * (3 - 2 * t);
 }
 
-const rayAngles = [0, 45, 90, 135, 180, 225, 270, 315] as const;
-
-function ThemeToggleIcon({ isDark }: { isDark: boolean }) {
-  const maskId = useId();
-
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className={`h-[18px] w-[18px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-12 ${
-        isDark
-          ? "text-zinc-200 group-hover:text-sky-300"
-          : "text-zinc-700 group-hover:text-amber-500"
-      }`}
-    >
-      <defs>
-        <mask id={maskId}>
-          <rect x="0" y="0" width="24" height="24" fill="white" />
-          <circle
-            cx={isDark ? 17 : 24}
-            cy={isDark ? 7 : 4}
-            r={isDark ? 7 : 0}
-            fill="black"
-            className="transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          />
-        </mask>
-      </defs>
-
-      <circle
-        cx="12"
-        cy="12"
-        r={isDark ? 8.5 : 5}
-        fill="currentColor"
-        mask={`url(#${maskId})`}
-        className="transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      />
-
-      <g
-        className={`origin-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          isDark ? "scale-0 rotate-45 opacity-0" : "scale-100 rotate-0 opacity-100"
-        }`}
-      >
-        {rayAngles.map((angle) => (
-          <line
-            key={angle}
-            x1="12"
-            y1="2.25"
-            x2="12"
-            y2="4.25"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            transform={`rotate(${angle} 12 12)`}
-          />
-        ))}
-      </g>
-    </svg>
-  );
-}
-
 export default function Navbar() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<SectionId>("");
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
 
   const outerRef = useRef<HTMLDivElement | null>(null);
   const innerRef = useRef<HTMLDivElement | null>(null);
@@ -295,7 +235,7 @@ export default function Navbar() {
     >
       <div
         ref={outerRef}
-        className="relative mx-auto max-w-2xl rounded-[12px]"
+        className="relative mx-auto max-w-4xl rounded-[12px]"
         style={{
           transform: "translate3d(0, calc(var(--pad-p, 0) * 12px), 0)",
           padding: "calc(var(--pad-p, 0) * 4px)",
@@ -371,7 +311,7 @@ export default function Navbar() {
 
           {/* Concentric 4px rim spacing callout */}
           <div
-            className="absolute top-1/2 -right-6 flex -translate-y-1/2 items-center gap-1"
+            className="absolute top-1/2 -right-6 hidden -translate-y-1/2 items-center gap-1 sm:flex"
             style={{ opacity: "var(--gap-op, 0)" }}
           >
             <span className="h-px w-2 bg-zinc-600 dark:bg-zinc-400" />
@@ -396,7 +336,7 @@ export default function Navbar() {
               ref={dimLabelRef}
               className="absolute rounded-[3px] bg-zinc-800 px-1.5 py-[1.5px] font-mono text-[9px] leading-none font-medium whitespace-nowrap text-zinc-50 shadow-xs dark:bg-zinc-200 dark:text-zinc-950"
             >
-              672 × 54
+              896 × 54
             </span>
           </div>
         </div>
@@ -438,16 +378,16 @@ export default function Navbar() {
             />
           </svg>
 
-          <div className="relative z-10 flex items-center justify-between gap-4">
+          <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-4">
             <Link
               href="/"
-              className="group flex cursor-pointer items-center gap-2 text-sm font-semibold tracking-tight text-zinc-950 transition-opacity duration-200 hover:opacity-80 dark:text-zinc-50"
+              className="group flex shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold tracking-tight text-zinc-950 transition-opacity duration-200 hover:opacity-80 dark:text-zinc-50"
             >
-             <Image src="/icon.png" alt="" width={800} height={800} className="w-8 h-8 object-cover" />
-              <span className="font-medium italic">ComposeUI</span>
+             <Image src="/icon.png" alt="" width={32} height={32} priority className="h-8 w-8 shrink-0 object-cover" />
+              <span className="hidden font-medium italic min-[440px]:inline">ComposeUI</span>
             </Link>
 
-            <div className="flex items-center gap-1 sm:gap-1.5">
+            <div className="flex items-center gap-0.5 sm:gap-1.5">
               {links.map((link) => {
                 const isActive =
                   pathname.startsWith(link.matchPrefix) ||
@@ -458,8 +398,8 @@ export default function Navbar() {
                     href={link.href}
                     className={
                       isActive
-                        ? "bevel-btn group relative cursor-pointer rounded-lg px-2 py-1.5 text-xs font-medium text-zinc-950 sm:px-2.5 dark:text-zinc-50"
-                        : "group relative cursor-pointer rounded-lg px-2 py-1.5 text-xs font-medium text-zinc-600 transition-all duration-200 ease-out hover:-translate-y-[0.5px] hover:bg-black/[0.05] hover:text-zinc-950 active:translate-y-0 sm:px-2.5 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-50"
+                        ? "bevel-btn group relative cursor-pointer rounded-lg px-1.5 py-1.5 text-[11px] font-medium text-zinc-950 sm:px-2.5 sm:text-xs dark:text-zinc-50"
+                        : "group relative cursor-pointer rounded-lg px-1.5 py-1.5 text-[11px] font-medium text-zinc-600 transition-all duration-200 ease-out hover:-translate-y-[0.5px] hover:bg-black/[0.05] hover:text-zinc-950 active:translate-y-0 sm:px-2.5 sm:text-xs dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-50"
                     }
                   >
                     <FigmaFrame compact />
@@ -470,7 +410,16 @@ export default function Navbar() {
 
               <button
                 type="button"
-                onClick={toggleTheme}
+                onClick={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  toggleThemeWithTransition(
+                    {
+                      x: Math.round(rect.left + rect.width / 2),
+                      y: Math.round(rect.top + rect.height / 2),
+                    },
+                    "noisy-blur"
+                  );
+                }}
                 aria-label={
                   isDark ? "Switch to light mode" : "Switch to dark mode"
                 }

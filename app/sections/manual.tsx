@@ -12,7 +12,7 @@ export default function Manual() {
       id="documentation"
       className="w-full scroll-mt-24 px-4 py-10 sm:px-0"
     >
-      <div className="mx-auto max-w-2xl px-0 sm:px-4">
+      <div className="mx-auto max-w-4xl px-0 sm:px-4">
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
             Manual

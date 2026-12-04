@@ -1,0 +1,35 @@
+{
+  "slug": "input",
+  "cliSlug": "input",
+  "name": "Input",
+  "category": "primitives",
+  "subCategory": "Inputs",
+  "description": "Recessed bevel search and command input with inline tactile keycap shortcut hint.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Current controlled input value."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "defaultValue": "\"⌘K\"",
+      "description": "Keycap badge displayed on the trailing edge when empty."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "\"Search primitives...\"",
+      "description": "Muted helper prompt when no query is entered."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CommandInput } from \"@/components/ui/input\";\n\nexport function SearchField() {\n  const [query, setQuery] = useState(\"\");\n  return <CommandInput value={query} onChange={setQuery} shortcut=\"⌘K\" />;\n}",
+  "files": [
+    {
+      "path": "components/ui/input.tsx",
+      "content": "export function CommandInput({\n  value,\n  onChange,\n  placeholder = \"Search primitives...\",\n  shortcut = \"⌘K\",\n}: {\n  value: string;\n  onChange: (value: string) => void;\n  placeholder?: string;\n  shortcut?: string;\n}) {\n  return (\n    <div className=\"bevel-surface flex w-full items-center gap-2 rounded-[10px] px-2.5 py-1.5\">\n      <input\n        type=\"text\"\n        value={value}\n        onChange={(e) => onChange(e.target.value)}\n        placeholder={placeholder}\n        className=\"w-full bg-transparent text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100\"\n      />\n      {value ? (\n        <button\n          type=\"button\"\n          onClick={() => onChange(\"\")}\n          className=\"cursor-pointer font-mono text-[10px] text-zinc-500\"\n        >\n          clear\n        </button>\n      ) : (\n        <kbd className=\"bevel-btn shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px]\">\n          {shortcut}\n        </kbd>\n      )}\n    </div>\n  );\n}"
+    }
+  ]
+}

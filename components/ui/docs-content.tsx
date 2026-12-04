@@ -71,7 +71,7 @@ export default function DocsContent() {
   const addCmd = `${cliPrefix[pm]} compose-ui add button slider prompt-bar`;
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-12 pb-20 sm:pt-16">
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:pt-16">
       <header>
         <div className="mb-3 flex items-center gap-2">
           <span className="bevel-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">

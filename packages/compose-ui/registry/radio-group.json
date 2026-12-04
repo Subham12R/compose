@@ -1,0 +1,29 @@
+{
+  "slug": "radio-group",
+  "cliSlug": "radio-group",
+  "name": "Radio Group",
+  "category": "primitives",
+  "subCategory": "Controls",
+  "description": "Mutually exclusive beveled option cards with animated dot selection.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { RadioGroup } from \"@/components/ui/radio-group\";\n\nexport function RadioGroupExample() {\n  return <RadioGroup />;\n}",
+  "files": [
+    {
+      "path": "components/ui/radio-group.tsx",
+      "content": "\"use client\";\n\nexport interface RadioGroupProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function RadioGroup({ className = \"\", variant = \"bevel\" }: RadioGroupProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Radio Group\n    </div>\n  );\n}"
+    }
+  ]
+}

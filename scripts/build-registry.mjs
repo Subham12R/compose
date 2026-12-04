@@ -1,0 +1,468 @@
+#!/usr/bin/env node
+
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const require = createRequire(import.meta.url);
+const ts = require("typescript");
+
+function loadTsCatalogModules() {
+  const cache = new Map();
+
+  function loadTsFile(absPath) {
+    const resolved = absPath.endsWith(".ts") ? absPath : `${absPath}.ts`;
+    if (cache.has(resolved)) {
+      return cache.get(resolved).exports;
+    }
+
+    const source = fs.readFileSync(resolved, "utf8");
+    const transpiled = ts.transpileModule(source, {
+      fileName: resolved,
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2020,
+        esModuleInterop: true,
+        jsx: ts.JsxEmit.ReactJSX,
+      },
+    });
+
+    const mod = { exports: {} };
+    cache.set(resolved, mod);
+
+    const localRequire = (specifier) => {
+      if (specifier.startsWith("./") || specifier.startsWith("../")) {
+        return loadTsFile(path.resolve(path.dirname(resolved), specifier));
+      }
+      if (specifier.startsWith("@/")) {
+        return loadTsFile(path.resolve(ROOT, specifier.slice(2)));
+      }
+      return require(specifier);
+    };
+
+    const fn = vm.runInThisContext(
+      `(function (exports, require, module, __filename, __dirname) {\n${transpiled.outputText}\n})`,
+      { filename: resolved }
+    );
+    fn(mod.exports, localRequire, mod, resolved, path.dirname(resolved));
+    return mod.exports;
+  }
+
+  return loadTsFile(path.join(ROOT, "lib/components-catalog.ts"));
+}
+
+const FILE_OVERRIDES = {
+  "liquid-glass": {
+    repoPath: "components/ui/liquid-glass.tsx",
+    targetPath: "components/ui/liquid-glass.tsx",
+  },
+  "gooey-hover": {
+    repoPath: "components/ui/gooey-hover.tsx",
+    targetPath: "components/ui/gooey-hover.tsx",
+  },
+  "github-heatmap": {
+    repoPath: "components/ui/github-heatmap.tsx",
+    targetPath: "components/ui/github-heatmap.tsx",
+  },
+  "insights-block": {
+    repoPath: "components/ui/insights-block.tsx",
+    targetPath: "components/ui/insights-block.tsx",
+  },
+  signature: {
+    repoPath: "components/ui/signature.tsx",
+    targetPath: "components/ui/signature.tsx",
+  },
+  "rolling-counter": {
+    repoPath: "components/ui/rolling-counter.tsx",
+    targetPath: "components/ui/rolling-counter.tsx",
+  },
+  "logo-cloud": {
+    repoPath: "components/ui/logo-cloud.tsx",
+    targetPath: "components/ui/logo-cloud.tsx",
+  },
+  "segmented-control": {
+    repoPath: "components/ui/segmented-tabs.tsx",
+    targetPath: "components/ui/segmented-tabs.tsx",
+  },
+  "theme-toggle": {
+    repoPath: "components/ui/theme-toggle.tsx",
+    targetPath: "components/ui/theme-toggle.tsx",
+  },
+  chart: {
+    repoPath: "components/ui/chart.tsx",
+    targetPath: "components/ui/chart.tsx",
+  },
+  "visitor-traffic": {
+    repoPath: "app/sections/visitor-area.tsx",
+    targetPath: "components/ui/visitor-area.tsx",
+  },
+  "daily-sessions": {
+    repoPath: "components/ui/charts.tsx",
+    targetPath: "components/ui/charts.tsx",
+  },
+  "visitors-donut": {
+    repoPath: "components/ui/dashboardcn-donut-chart.tsx",
+    targetPath: "components/ui/dashboardcn-donut-chart.tsx",
+  },
+  "sales-goal-gauge": {
+    repoPath: "components/ui/extra-charts.tsx",
+    targetPath: "components/ui/extra-charts.tsx",
+  },
+  "hatched-revenue": {
+    repoPath: "components/ui/extra-charts.tsx",
+    targetPath: "components/ui/extra-charts.tsx",
+  },
+  "segmented-metrics": {
+    repoPath: "components/ui/extra-charts.tsx",
+    targetPath: "components/ui/extra-charts.tsx",
+  },
+};
+
+const BLOCK_ITEMS = [
+  {
+    slug: "sidebar-01",
+    cliSlug: "sidebar-01",
+    name: "Workspace Sidebar",
+    category: "blocks",
+    subCategory: "Sidebar",
+    description:
+      "Collapsible application navigation rail with workspace switcher, grouped routes, and user footer.",
+    repoPath: "components/blocks/sidebar-block.tsx",
+    targetPath: "components/blocks/sidebar-block.tsx",
+  },
+  {
+    slug: "chat-01",
+    cliSlug: "chat-01",
+    name: "AI Chat Interface",
+    category: "blocks",
+    subCategory: "AI Chat",
+    description:
+      "Full conversational workspace with model selector, citation chips, quick prompts, and streaming state.",
+    repoPath: "components/blocks/ai-chat-block.tsx",
+    targetPath: "components/blocks/ai-chat-block.tsx",
+  },
+  {
+    slug: "otp-01",
+    cliSlug: "otp-01",
+    name: "OTP Verification",
+    category: "blocks",
+    subCategory: "Auth",
+    description:
+      "Focused 6-digit verification card supporting auto-advance focus, full paste, and resend timer.",
+    repoPath: "components/blocks/otp-block.tsx",
+    targetPath: "components/blocks/otp-block.tsx",
+  },
+  {
+    slug: "login-01",
+    cliSlug: "login-01",
+    name: "Sign In",
+    category: "blocks",
+    subCategory: "Auth",
+    description:
+      "Authentication card with OAuth providers, password visibility toggle, and email sign-in state.",
+    repoPath: "components/blocks/login-block.tsx",
+    targetPath: "components/blocks/login-block.tsx",
+  },
+  {
+    slug: "table-01",
+    cliSlug: "table-01",
+    name: "Deployments Data Table",
+    category: "blocks",
+    subCategory: "Data Table",
+    description:
+      "Searchable, sortable, and paginated table with status filters and multi-row selection.",
+    repoPath: "components/blocks/table-block.tsx",
+    targetPath: "components/blocks/table-block.tsx",
+  },
+  {
+    slug: "insights-01",
+    cliSlug: "insights-01",
+    name: "Analytics Insights",
+    category: "blocks",
+    subCategory: "Analytics",
+    description:
+      "Cookie-free traffic overview paired with a monotonic cubic dual-series scrubbing chart.",
+    repoPath: "components/ui/insights-block.tsx",
+    targetPath: "components/ui/insights-block.tsx",
+  },
+  {
+    slug: "github-01",
+    cliSlug: "github-01",
+    name: "Contribution Heatmap",
+    category: "blocks",
+    subCategory: "Analytics",
+    description:
+      "52-week activity calendar with interactive gooey hover tooltip, glow lights, and twinkle mode.",
+    repoPath: "components/ui/github-heatmap.tsx",
+    targetPath: "components/ui/github-heatmap.tsx",
+  },
+  {
+    slug: "logos-01",
+    cliSlug: "logos-01",
+    name: "Blur Sweeping Logo Cloud",
+    category: "blocks",
+    subCategory: "Marketing",
+    description:
+      "Social-proof partner strip over a faded dot matrix with staggered left-to-right blur sweep.",
+    repoPath: "components/ui/logo-cloud.tsx",
+    targetPath: "components/ui/logo-cloud.tsx",
+  },
+  {
+    slug: "faq-01",
+    cliSlug: "faq-01",
+    name: "FAQ Section",
+    category: "blocks",
+    subCategory: "Marketing",
+    description:
+      "Accessible single-open accordion section with smooth height expansion and rotating plus triggers.",
+    repoPath: "components/ui/faq-section.tsx",
+    targetPath: "components/ui/faq-section.tsx",
+  },
+];
+
+const BUILTIN_SPECIFIERS = new Set(["react", "react-dom", "next"]);
+
+function extractImports(code) {
+  const specs = [];
+  const importRegex = /(?:import|export)\s+(?:[^"']*?\s+from\s+)?["']([^"']+)["']/g;
+  let match;
+  while ((match = importRegex.exec(code)) !== null) {
+    specs.push(match[1]);
+  }
+  return specs;
+}
+
+function resolveExistingModule(baseNoExt) {
+  for (const ext of ["", ".tsx", ".ts"]) {
+    const candidate = `${baseNoExt}${ext}`;
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function collectFilesAndDeps(entryFiles) {
+  const seenFiles = new Map();
+  const deps = new Set();
+
+  function visit(repoRelPath, targetRelPath) {
+    if (seenFiles.has(targetRelPath)) return;
+    const absPath = path.join(ROOT, repoRelPath);
+    if (!fs.existsSync(absPath)) {
+      throw new Error(`Missing source file for registry: ${repoRelPath}`);
+    }
+    const content = fs.readFileSync(absPath, "utf8");
+    seenFiles.set(targetRelPath, content);
+
+    for (const spec of extractImports(content)) {
+      if (spec === "@/lib/utils") {
+        deps.add("clsx");
+        deps.add("tailwind-merge");
+        continue;
+      }
+
+      if (spec.startsWith("@/components/") || spec.startsWith("@/lib/")) {
+        const relNoExt = spec.slice(2);
+        const resolved = resolveExistingModule(path.join(ROOT, relNoExt));
+        if (resolved) {
+          const nextRepoRel = path.relative(ROOT, resolved).replace(/\\/g, "/");
+          visit(nextRepoRel, nextRepoRel);
+        }
+        continue;
+      }
+
+      if (spec.startsWith("./") || spec.startsWith("../")) {
+        const resolved = resolveExistingModule(path.resolve(path.dirname(absPath), spec));
+        if (resolved) {
+          const nextRepoRel = path.relative(ROOT, resolved).replace(/\\/g, "/");
+          // If visitor-area was remapped to components/ui/visitor-area.tsx, helper files under components/ui/ keep their path
+          visit(nextRepoRel, nextRepoRel);
+        }
+        continue;
+      }
+
+      const pkgName = spec.startsWith("@")
+        ? spec.split("/").slice(0, 2).join("/")
+        : spec.split("/")[0];
+      if (!BUILTIN_SPECIFIERS.has(pkgName) && !pkgName.startsWith("node:")) {
+        deps.add(pkgName);
+      }
+    }
+  }
+
+  for (const entry of entryFiles) {
+    if (entry.content !== undefined) {
+      seenFiles.set(entry.targetPath, entry.content);
+      for (const spec of extractImports(entry.content)) {
+        if (spec === "@/lib/utils") {
+          deps.add("clsx");
+          deps.add("tailwind-merge");
+        } else if (spec.startsWith("@/components/ui/") || spec.startsWith("@/lib/")) {
+          const relNoExt = spec.slice(2);
+          const resolved = resolveExistingModule(path.join(ROOT, relNoExt));
+          if (resolved) {
+            const nextRepoRel = path.relative(ROOT, resolved).replace(/\\/g, "/");
+            visit(nextRepoRel, nextRepoRel);
+          }
+        } else if (!spec.startsWith(".")) {
+          const pkgName = spec.startsWith("@")
+            ? spec.split("/").slice(0, 2).join("/")
+            : spec.split("/")[0];
+          if (!BUILTIN_SPECIFIERS.has(pkgName) && !pkgName.startsWith("node:")) {
+            deps.add(pkgName);
+          }
+        }
+      }
+    } else {
+      visit(entry.repoPath, entry.targetPath);
+    }
+  }
+
+  return {
+    files: Array.from(seenFiles.entries()).map(([p, content]) => ({ path: p, content })),
+    dependencies: Array.from(deps).sort(),
+  };
+}
+
+function buildTokensCss() {
+  const globalsPath = path.join(ROOT, "app/globals.css");
+  const globals = fs.readFileSync(globalsPath, "utf8");
+  const marker = '@import "tailwindcss";';
+  const idx = globals.indexOf(marker);
+  if (idx === -1) {
+    throw new Error('Could not find `@import "tailwindcss";` in app/globals.css');
+  }
+  return globals.slice(idx + marker.length).trim() + "\n";
+}
+
+function syncDir(srcDir, destDir) {
+  fs.rmSync(destDir, { recursive: true, force: true });
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const src = path.join(srcDir, entry.name);
+    const dest = path.join(destDir, entry.name);
+    if (entry.isDirectory()) {
+      syncDir(src, dest);
+    } else {
+      fs.copyFileSync(src, dest);
+    }
+  }
+}
+
+function main() {
+  const { COMPONENTS_CATALOG } = loadTsCatalogModules();
+  const outDir = path.join(ROOT, "public/r");
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const tokensCss = buildTokensCss();
+  fs.writeFileSync(path.join(outDir, "tokens.css"), tokensCss, "utf8");
+
+  const index = [];
+
+  for (const item of COMPONENTS_CATALOG) {
+    const override = FILE_OVERRIDES[item.slug];
+    const resolved = override
+      ? collectFilesAndDeps([override])
+      : collectFilesAndDeps([
+          {
+            targetPath: `components/ui/${item.cliSlug}.tsx`,
+            content: item.sourceCode,
+          },
+        ]);
+
+    const record = {
+      slug: item.slug,
+      cliSlug: item.cliSlug,
+      name: item.name,
+      category: item.category,
+      subCategory: item.subCategory,
+      description: item.description,
+      dependencies: resolved.dependencies,
+      props: item.props ?? [],
+      usageCode: (item.usageCode ?? "").replaceAll("@/components/compose/", "@/components/ui/"),
+      files: resolved.files,
+    };
+
+    fs.writeFileSync(
+      path.join(outDir, `${item.slug}.json`),
+      JSON.stringify(record, null, 2) + "\n",
+      "utf8"
+    );
+    if (item.cliSlug && item.cliSlug !== item.slug) {
+      fs.writeFileSync(
+        path.join(outDir, `${item.cliSlug}.json`),
+        JSON.stringify(record, null, 2) + "\n",
+        "utf8"
+      );
+    }
+
+    index.push({
+      slug: item.slug,
+      cliSlug: item.cliSlug,
+      name: item.name,
+      category: item.category,
+      subCategory: item.subCategory,
+      description: item.description,
+      dependencies: resolved.dependencies,
+      files: resolved.files.map((f) => f.path),
+    });
+  }
+
+  for (const block of BLOCK_ITEMS) {
+    const resolved = collectFilesAndDeps([
+      { repoPath: block.repoPath, targetPath: block.targetPath },
+    ]);
+
+    const record = {
+      slug: block.slug,
+      cliSlug: block.cliSlug,
+      name: block.name,
+      category: block.category,
+      subCategory: block.subCategory,
+      description: block.description,
+      dependencies: resolved.dependencies,
+      props: [],
+      usageCode: "",
+      files: resolved.files,
+    };
+
+    fs.writeFileSync(
+      path.join(outDir, `${block.slug}.json`),
+      JSON.stringify(record, null, 2) + "\n",
+      "utf8"
+    );
+
+    index.push({
+      slug: block.slug,
+      cliSlug: block.cliSlug,
+      name: block.name,
+      category: block.category,
+      subCategory: block.subCategory,
+      description: block.description,
+      dependencies: resolved.dependencies,
+      files: resolved.files.map((f) => f.path),
+    });
+  }
+
+  fs.writeFileSync(
+    path.join(outDir, "index.json"),
+    JSON.stringify(index, null, 2) + "\n",
+    "utf8"
+  );
+
+  // Copy static registry into both publishable packages so `npx` works cleanly offline & standalone
+  syncDir(outDir, path.join(ROOT, "packages/compose-ui/registry"));
+  syncDir(outDir, path.join(ROOT, "packages/compose-ui-mcp/registry"));
+
+  console.log(
+    `Built ComposeUI registry: ${index.length} entries (${COMPONENTS_CATALOG.length} components + ${BLOCK_ITEMS.length} blocks) -> public/r/, packages/compose-ui/registry, packages/compose-ui-mcp/registry`
+  );
+}
+
+main();

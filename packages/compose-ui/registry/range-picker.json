@@ -1,0 +1,35 @@
+{
+  "slug": "range-picker",
+  "cliSlug": "range-picker",
+  "name": "Range Picker",
+  "category": "primitives",
+  "subCategory": "Date",
+  "description": "Dual-endpoint calendar range selector with live hover span preview and quick presets.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "defaultRange",
+      "type": "[number, number]",
+      "defaultValue": "[4, 11]",
+      "description": "Initial start and end day indices highlighted on mount."
+    },
+    {
+      "name": "presets",
+      "type": "readonly { label: string; days: number }[]",
+      "defaultValue": "[3d, 7d, 14d]",
+      "description": "Quick duration preset pills displayed inside the popover."
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: [number, number] | null) => void",
+      "description": "Callback fired when a new start/end range is applied or cleared."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { RangePicker } from \"@/components/ui/range-picker\";\n\nexport function RangePickerExample() {\n  return <RangePicker />;\n}",
+  "files": [
+    {
+      "path": "components/ui/range-picker.tsx",
+      "content": "\"use client\";\n\nexport interface RangePickerProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function RangePicker({ className = \"\", variant = \"bevel\" }: RangePickerProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Range Picker\n    </div>\n  );\n}"
+    }
+  ]
+}

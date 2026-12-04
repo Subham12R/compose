@@ -2,14 +2,12 @@
 
 import { subscribeToReducedMotion, getReducedMotionSnapshot, getReducedMotionServerSnapshot } from "@/lib/reduced-motion"
 import * as React from "react"
-import { Cell, Label, Pie, PieChart } from "recharts"
+import { Cell, Label, Pie, PieChart, Sector } from "recharts"
 
 import { cn } from "@/lib/utils"
 
 import {
   ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
@@ -40,15 +38,6 @@ function getFormatter(locale: string, options: Intl.NumberFormatOptions) {
   return formatter
 }
 
-/**
- * Format a metric value for display.
- *
- * formatNumber(1234567)                          -> "1,234,567"
- * formatNumber(1234567, { format: "compact" })   -> "1.2M"
- * formatNumber(48.2, { format: "currency" })     -> "$48.20"
- * formatNumber(158143, { format: "currency", compact: true }) -> "$158K"
- * formatNumber(0.124, { format: "percent" })     -> "12.4%"
- */
 export function formatNumber(
   value: number,
   {
@@ -61,7 +50,6 @@ export function formatNumber(
 ): string {
   if (!Number.isFinite(value)) return "—"
 
-  // Compact values keep three significant digits: $158K, $1.23M, 41.2K.
   const compactOptions: Intl.NumberFormatOptions = compact
     ? maximumFractionDigits === undefined
       ? { notation: "compact", maximumSignificantDigits: 3 }
@@ -93,13 +81,6 @@ export function formatNumber(
   }
 }
 
-/**
- * Format a fractional change as a signed percentage.
- *
- * formatDelta(0.124)  -> "+12.4%"
- * formatDelta(-0.03)  -> "-3.0%"
- * formatDelta(0)      -> "0.0%"
- */
 export function formatDelta(delta: number, locale = "en-US"): string {
   if (!Number.isFinite(delta)) return "—"
   return getFormatter(locale, {
@@ -110,15 +91,12 @@ export function formatDelta(delta: number, locale = "en-US"): string {
   }).format(delta)
 }
 
-/**
- * Fractional change between two values. Returns 0 when there is no baseline.
- */
 export function computeDelta(current: number, previous: number): number {
   if (!previous) return 0
   return (current - previous) / Math.abs(previous)
 }
 
-// --- donut-chart (dashboardcn, registry/dashboardcn/ui/donut-chart.tsx) ---
+// --- donut-chart (flat rounded interactive segments) ---
 export interface DonutSlice {
   name: string
   value: number
@@ -148,9 +126,21 @@ export interface DonutChartProps
   animationDuration?: number
 }
 
+interface SectorRenderProps {
+  cx?: number
+  cy?: number
+  innerRadius?: number
+  outerRadius?: number
+  startAngle?: number
+  endAngle?: number
+  cornerRadius?: number
+  fill?: string
+  index?: number
+}
+
 function DonutChart({
   data,
-  innerRadius = 0.7,
+  innerRadius = 0.72,
   centerLabel,
   centerValue,
   valueFormatter = (value) => formatNumber(value, { format: "compact" }),
@@ -158,18 +148,19 @@ function DonutChart({
   showTooltip = true,
   startAngle = 90,
   sweep = 360,
-  paddingAngle = 2,
+  paddingAngle = 4,
   animate = true,
   animationDuration = 680,
   className,
   ...props
 }: DonutChartProps) {
-  const bevelId = React.useId()
+  const [activeIndex, setActiveIndex] = React.useState<number | null>(null)
   const reducedMotion = React.useSyncExternalStore(
     subscribeToReducedMotion,
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot
   )
+
   const total = data.reduce((sum, slice) => sum + slice.value, 0)
   const slices = data.map((slice, index) => ({
     ...slice,
@@ -179,108 +170,206 @@ function DonutChart({
   const config = Object.fromEntries(
     slices.map((slice) => [slice.key, { label: slice.name, color: slice.fill }])
   ) satisfies ChartConfig
-  const center = centerValue ?? valueFormatter(total)
+
+  const activeSlice = activeIndex !== null ? slices[activeIndex] : null
+  const displayCenterValue = activeSlice
+    ? valueFormatter(activeSlice.value)
+    : centerValue ?? valueFormatter(total)
+  const displayCenterLabel = activeSlice ? activeSlice.name : centerLabel
+
+  const renderActiveSector = (rawProps: unknown) => {
+    const sectorProps = rawProps as SectorRenderProps
+    const cx = sectorProps.cx ?? 0
+    const cy = sectorProps.cy ?? 0
+
+    return (
+      <g
+        style={{
+          transform: "scale(1.055)",
+          transformOrigin: `${cx}px ${cy}px`,
+          transition: reducedMotion
+            ? "none"
+            : "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+          cursor: "pointer",
+        }}
+      >
+        <Sector
+          cx={sectorProps.cx}
+          cy={sectorProps.cy}
+          innerRadius={sectorProps.innerRadius}
+          outerRadius={(sectorProps.outerRadius ?? 0) + 4}
+          startAngle={sectorProps.startAngle}
+          endAngle={sectorProps.endAngle}
+          cornerRadius={8}
+          fill={sectorProps.fill}
+        />
+      </g>
+    )
+  }
+
+  const renderInactiveSector = (rawProps: unknown) => {
+    const sectorProps = rawProps as SectorRenderProps
+    const cx = sectorProps.cx ?? 0
+    const cy = sectorProps.cy ?? 0
+    const hasFocus = activeIndex !== null
+
+    return (
+      <g
+        style={{
+          transform: hasFocus ? "scale(0.98)" : "scale(1)",
+          transformOrigin: `${cx}px ${cy}px`,
+          opacity: hasFocus ? 0.3 : 1,
+          transition: reducedMotion
+            ? "none"
+            : "transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease",
+          cursor: "pointer",
+        }}
+      >
+        <Sector
+          cx={sectorProps.cx}
+          cy={sectorProps.cy}
+          innerRadius={sectorProps.innerRadius}
+          outerRadius={sectorProps.outerRadius}
+          startAngle={sectorProps.startAngle}
+          endAngle={sectorProps.endAngle}
+          cornerRadius={8}
+          fill={sectorProps.fill}
+        />
+      </g>
+    )
+  }
 
   return (
-    <ChartContainer
-      data-slot="donut-chart"
-      config={config}
-      className={cn("mx-auto aspect-square w-full max-h-64", className)}
-      {...props}
+    <div
+      onMouseLeave={() => setActiveIndex(null)}
+      className="flex w-full flex-col items-center"
     >
-      <PieChart>
-        <defs>
-          <filter id={bevelId} colorInterpolationFilters="sRGB">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="soft"/>
-            <feOffset in="soft" dx="1.6" dy="2" result="inset"/>
-            <feComposite in="SourceAlpha" in2="inset" operator="out" result="litEdge"/>
-            <feFlood floodColor="white" floodOpacity=".85"/>
-            <feComposite in2="litEdge" operator="in" result="highlight"/>
-            <feOffset in="soft" dx="-2" dy="-2.8" result="raised"/>
-            <feComposite in="SourceAlpha" in2="raised" operator="out" result="darkEdge"/>
-            <feFlood floodColor="#101826" floodOpacity=".52"/>
-            <feComposite in2="darkEdge" operator="in" result="shade"/>
-            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="highlight"/></feMerge>
-          </filter>
-        </defs>
-        {showTooltip ? (
-          <ChartTooltip
-            cursor={false}
-            content={
-              <ChartTooltipContent
-                hideLabel
-                nameKey="key"
-                formatter={(value, _name, item) => (
-                  <div className="flex w-full items-center justify-between gap-4">
-                    <span className="text-muted-foreground">{item.payload.name}</span>
-                    <span className="font-mono font-medium tabular-nums">
-                      {valueFormatter(Number(value))}
-                    </span>
-                  </div>
-                )}
-              />
-            }
-          />
-        ) : null}
-        <Pie
-          data={slices}
-          dataKey="value"
-          nameKey="key"
-          innerRadius={`${innerRadius * 100}%`}
-          outerRadius="100%"
-          startAngle={startAngle}
-          endAngle={startAngle - sweep}
-          paddingAngle={paddingAngle}
-          strokeWidth={0}
-          cornerRadius={2}
-          isAnimationActive={animate && !reducedMotion}
-          animationDuration={animationDuration}
-          animationEasing="ease-in-out"
-        >
-          {slices.map((slice, index) => <Cell key={index} fill={slice.fill} filter={`url(#${bevelId})`}/>)}
-          {innerRadius > 0 && (center || centerLabel) ? (
-            <Label
-              content={({ viewBox }) => {
-                if (!viewBox || !("cx" in viewBox) || !("cy" in viewBox)) return null
-                const cx = Number(viewBox.cx)
-                const cy = Number(viewBox.cy) + (sweep < 360 ? 12 : 0)
-                return (
-                  <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle">
-                    <tspan
-                      x={cx}
-                      y={cy}
-                      className="fill-foreground text-2xl font-semibold tabular-nums"
-                    >
-                      {center}
-                    </tspan>
-                    {centerLabel ? (
-                      <tspan
-                        x={cx}
-                        y={cy + 22}
-                        className="fill-muted-foreground text-xs"
-                      >
-                        {centerLabel}
-                      </tspan>
-                    ) : null}
-                  </text>
-                )
-              }}
+      <ChartContainer
+        data-slot="donut-chart"
+        config={config}
+        className={cn("mx-auto aspect-square w-full max-h-56 overflow-hidden", className)}
+        {...props}
+      >
+        <PieChart>
+          {showTooltip ? (
+            <ChartTooltip
+              cursor={false}
+              content={
+                <ChartTooltipContent
+                  hideLabel
+                  nameKey="key"
+                  formatter={(value, _name, item) => (
+                    <div className="flex w-full items-center justify-between gap-4">
+                      <span className="text-muted-foreground">{item.payload.name}</span>
+                      <span className="font-mono font-medium tabular-nums">
+                        {valueFormatter(Number(value))}
+                      </span>
+                    </div>
+                  )}
+                />
+              }
             />
           ) : null}
-        </Pie>
-        {showLegend ? (
-          <ChartLegend
-            content={
-              <ChartLegendContent nameKey="key" className="flex-wrap gap-x-4 gap-y-1" />
+          <Pie
+            data={slices}
+            dataKey="value"
+            nameKey="key"
+            innerRadius={`${innerRadius * 100}%`}
+            outerRadius="90%"
+            startAngle={startAngle}
+            endAngle={startAngle - sweep}
+            paddingAngle={paddingAngle}
+            strokeWidth={0}
+            cornerRadius={8}
+            activeIndex={activeIndex ?? undefined}
+            activeShape={renderActiveSector}
+            inactiveShape={renderInactiveSector}
+            onMouseEnter={(_, idx) => setActiveIndex(idx)}
+            onClick={(_, idx) =>
+              setActiveIndex((prev) => (prev === idx ? null : idx))
             }
-          />
-        ) : null}
-      </PieChart>
-    </ChartContainer>
+            isAnimationActive={animate && !reducedMotion}
+            animationDuration={animationDuration}
+            animationEasing="ease-in-out"
+          >
+            {slices.map((slice, index) => (
+              <Cell
+                key={index}
+                fill={slice.fill}
+                fillOpacity={activeIndex !== null && activeIndex !== index ? 0.3 : 1}
+              />
+            ))}
+            {innerRadius > 0 && (displayCenterValue || displayCenterLabel) ? (
+              <Label
+                content={({ viewBox }) => {
+                  if (!viewBox || !("cx" in viewBox) || !("cy" in viewBox)) return null
+                  const cx = Number(viewBox.cx)
+                  const cy = Number(viewBox.cy) + (sweep < 360 ? 12 : 0)
+                  return (
+                    <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle">
+                      <tspan
+                        x={cx}
+                        y={cy - 4}
+                        className="fill-foreground text-2xl font-semibold tabular-nums transition-opacity duration-150"
+                      >
+                        {displayCenterValue}
+                      </tspan>
+                      {displayCenterLabel ? (
+                        <tspan
+                          x={cx}
+                          y={cy + 18}
+                          className="fill-muted-foreground text-xs"
+                        >
+                          {displayCenterLabel}
+                        </tspan>
+                      ) : null}
+                    </text>
+                  )
+                }}
+              />
+            ) : null}
+          </Pie>
+        </PieChart>
+      </ChartContainer>
+
+      {showLegend && (
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5">
+          {slices.map((slice, idx) => {
+            const hasFocus = activeIndex !== null
+            const isFocused = activeIndex === idx
+            return (
+              <button
+                key={slice.key}
+                type="button"
+                onMouseEnter={() => setActiveIndex(idx)}
+                onFocus={() => setActiveIndex(idx)}
+                onBlur={() => setActiveIndex(null)}
+                onClick={() =>
+                  setActiveIndex((prev) => (prev === idx ? null : idx))
+                }
+                className={`inline-flex cursor-pointer items-center gap-1.5 text-[11px] transition-all duration-200 ${
+                  hasFocus && !isFocused
+                    ? "opacity-35"
+                    : "opacity-100"
+                } ${isFocused ? "scale-[1.04] font-medium" : ""}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-[3px]"
+                  style={{ background: slice.fill }}
+                />
+                <span className="text-zinc-600 dark:text-zinc-300">
+                  {slice.name}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+    </div>
   )
 }
 
 export { DonutChart }
 
 export default DonutChart
-

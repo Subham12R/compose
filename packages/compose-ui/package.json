@@ -1,0 +1,36 @@
+{
+  "name": "compose-ui",
+  "version": "0.1.0",
+  "description": "CLI for ComposeUI — initialize concentric bevel tokens, configure AI coding agents, and install components or blocks into Next.js + Tailwind v4 projects.",
+  "type": "module",
+  "bin": {
+    "compose-ui": "./bin/compose-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "registry",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "compose-ui",
+    "composeui",
+    "react",
+    "nextjs",
+    "tailwind",
+    "ui",
+    "components",
+    "design-system",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/subham12r/composeui.git",
+    "directory": "packages/compose-ui"
+  },
+  "homepage": "https://composeui.dev"
+}

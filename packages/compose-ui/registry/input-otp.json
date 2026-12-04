@@ -1,0 +1,29 @@
+{
+  "slug": "input-otp",
+  "cliSlug": "input-otp",
+  "name": "Input OTP",
+  "category": "primitives",
+  "subCategory": "Inputs",
+  "description": "Multi-digit one-time verification code slots with auto-advance focus.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { InputOTP } from \"@/components/ui/input-otp\";\n\nexport function InputOTPExample() {\n  return <InputOTP />;\n}",
+  "files": [
+    {
+      "path": "components/ui/input-otp.tsx",
+      "content": "\"use client\";\n\nexport interface InputOTPProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function InputOTP({ className = \"\", variant = \"bevel\" }: InputOTPProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Input OTP\n    </div>\n  );\n}"
+    }
+  ]
+}

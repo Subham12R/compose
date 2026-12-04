@@ -54,7 +54,7 @@ export default function Sponsors() {
   return (
     <section
       id="sponsors"
-      className="mx-auto max-w-2xl scroll-mt-24 px-4 py-12"
+      className="mx-auto max-w-4xl scroll-mt-24 px-4 py-12"
     >
       <div>
         <h2 className="text-[28px] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[32px] dark:text-zinc-50">

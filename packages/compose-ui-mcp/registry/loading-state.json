@@ -1,0 +1,36 @@
+{
+  "slug": "loading-state",
+  "cliSlug": "loading-state",
+  "name": "Loading State",
+  "category": "ai-native",
+  "subCategory": "Traces",
+  "description": "3×3 animated pixel-grid matrix with linear shimmer status text and live elapsed timer.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "pattern",
+      "type": "\"drive\" | \"dots\" | \"orbit\" | \"surfer\"",
+      "defaultValue": "\"drive\"",
+      "description": "Frame choreography used across the 3×3 micro-LED matrix."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "\"Churning\"",
+      "description": "Shimmering status label rendered beside the grid."
+    },
+    {
+      "name": "showElapsed",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Displays a live tenths-of-a-second tabular counter."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { LoadingState } from \"@/components/ui/loading-state\";\n\nexport function LoaderDemo() {\n  return (\n    <LoadingState\n      label=\"Churning\"\n      pattern=\"drive\"\n      showElapsed\n    />\n  );\n}",
+  "files": [
+    {
+      "path": "components/ui/loading-state.tsx",
+      "content": "import { useEffect, useState } from \"react\";\n\nexport type LoaderPattern = \"drive\" | \"dots\" | \"orbit\" | \"surfer\";\n\nexport function LoadingState({\n  label = \"Churning\",\n  pattern = \"drive\",\n  showElapsed = true,\n}: {\n  label?: string;\n  pattern?: LoaderPattern;\n  showElapsed?: boolean;\n}) {\n  const [tick, setTick] = useState(0);\n\n  useEffect(() => {\n    const id = window.setInterval(() => setTick((t) => (t + 1) % 600), 120);\n    return () => window.clearInterval(id);\n  }, []);\n\n  return (\n    <div className=\"inline-flex items-center gap-3\" role=\"status\">\n      <div className=\"grid h-4 w-4 grid-cols-3 gap-[2px]\" data-pattern={pattern}>\n        {Array.from({ length: 9 }, (_, i) => (\n          <span key={i} className=\"rounded-[1px] bg-current opacity-80\" />\n        ))}\n      </div>\n      <span className=\"ai-shimmer-text text-xs font-medium\">{label}</span>\n      {showElapsed && (\n        <span className=\"font-mono text-[11px] text-zinc-500 tabular-nums\">\n          {((tick % 100) * 0.12).toFixed(1)}s\n        </span>\n      )}\n    </div>\n  );\n}"
+    }
+  ]
+}

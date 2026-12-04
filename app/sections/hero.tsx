@@ -36,12 +36,12 @@ export default function Hero() {
       id="hero"
       className="w-full px-4 pt-16 pb-14 sm:px-0 sm:pt-20 sm:pb-16"
     >
-      <div className="mx-auto max-w-2xl px-0 sm:px-4">
+      <div className="mx-auto max-w-4xl px-0 sm:px-4">
         <div>
-          <h1 className="text-[26px] leading-[1.16] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[32px] dark:text-zinc-50">
+          <h1 className="text-[28px] leading-[1.14] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[36px] lg:text-[40px] dark:text-zinc-50">
             <span className="hero-accent">The modern era of sophisticated components.</span>
           </h1>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-400">
+          <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-[15.5px] dark:text-zinc-400">
             The design taste that feels professional and premium.
           </p>
 

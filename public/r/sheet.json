@@ -1,0 +1,29 @@
+{
+  "slug": "sheet",
+  "cliSlug": "sheet",
+  "name": "Sheet",
+  "category": "primitives",
+  "subCategory": "Overlay",
+  "description": "Slide-out side panel extending the main dialog pattern cleanly.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Sheet } from \"@/components/ui/sheet\";\n\nexport function SheetExample() {\n  return <Sheet />;\n}",
+  "files": [
+    {
+      "path": "components/ui/sheet.tsx",
+      "content": "\"use client\";\n\nexport interface SheetProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Sheet({ className = \"\", variant = \"bevel\" }: SheetProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Sheet\n    </div>\n  );\n}"
+    }
+  ]
+}

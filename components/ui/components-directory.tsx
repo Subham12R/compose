@@ -16,6 +16,7 @@ type ViewMode = "grid" | "index";
 
 const FILTER_OPTIONS: readonly { id: FilterCategory; label: string }[] = [
   { id: "all", label: "All" },
+  { id: "composed", label: "Composed" },
   { id: "primitives", label: "Primitives" },
   { id: "ai-native", label: "AI-Native" },
   { id: "charts", label: "Charts" },
@@ -27,6 +28,33 @@ const VIEW_OPTIONS: readonly { id: ViewMode; label: string }[] = [
 ];
 
 const INITIAL_GRID_COUNT = 18;
+
+const LARGE_PREVIEW_SLUGS = new Set([
+  "liquid-glass",
+  "logo-cloud",
+  "gooey-hover",
+  "github-heatmap",
+  "insights-block",
+  "signature",
+  "prompt-bar",
+  "thinking",
+  "streaming-text",
+  "approval-card",
+  "tool-chips",
+  "task-rows",
+  "visitor-traffic",
+  "daily-sessions",
+  "visitors-donut",
+  "sales-goal-gauge",
+  "hatched-revenue",
+  "segmented-metrics",
+  "code-block",
+  "data-table",
+  "message-scroller",
+  "command",
+  "sidebar",
+  "trace",
+]);
 
 export default function ComponentsDirectory() {
   const [category, setCategory] = useState<FilterCategory>("all");
@@ -67,7 +95,7 @@ export default function ComponentsDirectory() {
       : gridItems.slice(0, INITIAL_GRID_COUNT);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-12 pb-20 sm:pt-16">
+    <div className="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:pt-16">
       <header className="max-w-xl">
         <div className="mb-3 inline-flex items-center gap-2">
           <span className="bevel-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
@@ -124,7 +152,7 @@ export default function ComponentsDirectory() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 80 components (Accordion, Data Table, Trace, Prompt Bar...)"
+            placeholder={`Search ${COMPONENTS_CATALOG.length} components (Accordion, Range Picker, Trace, Prompt Bar...)`}
             aria-label="Search components"
             className="w-full bg-transparent text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
           />
@@ -156,8 +184,8 @@ export default function ComponentsDirectory() {
           >
             <FigmaFrame radiusLabel="R 14" showDimensions />
             <div className="bevel-frame-inner rounded-[10px] p-4 sm:p-5">
-              <div className="bevel-well flex h-[290px] items-center justify-center overflow-hidden rounded-[10px] px-4 py-4">
-                <div className="pointer-events-none flex w-full items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
+              <div className="bevel-well flex h-[340px] items-center justify-center overflow-hidden rounded-[10px] px-4 py-4 sm:h-[380px]">
+                <div className="flex w-full items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]">
                   <ComponentPreview slug={featuredItem.slug} spotlight />
                 </div>
               </div>
@@ -258,20 +286,28 @@ export default function ComponentsDirectory() {
         ) : (
           <>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {visibleGridItems.map((item, idx) => (
-                <Link
-                  key={`${category}-${item.slug}`}
-                  href={`/components/${item.slug}`}
-                  style={{ animationDelay: `${Math.min(idx * 25, 180)}ms` }}
-                  className="ai-fade-up bevel-frame-outer bevel-frame-interactive group relative block cursor-pointer rounded-[12px] p-1"
-                >
-                  <FigmaFrame radiusLabel="R 12" showDimensions />
-                  <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3.5">
-                    <div className="bevel-well flex h-44 items-center justify-center overflow-hidden rounded-[8px] p-4">
-                      <div className="pointer-events-none flex w-full items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
-                        <ComponentPreview slug={item.slug} compact />
+              {visibleGridItems.map((item, idx) => {
+                const isLarge = LARGE_PREVIEW_SLUGS.has(item.slug);
+                return (
+                  <Link
+                    key={`${category}-${item.slug}`}
+                    href={`/components/${item.slug}`}
+                    style={{ animationDelay: `${Math.min(idx * 25, 180)}ms` }}
+                    className={`ai-fade-up bevel-frame-outer bevel-frame-interactive group relative block cursor-pointer rounded-[12px] p-1 ${
+                      isLarge ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <FigmaFrame radiusLabel="R 12" showDimensions />
+                    <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3.5 sm:p-4">
+                      <div
+                        className={`bevel-well flex items-center justify-center overflow-hidden rounded-[8px] p-4 ${
+                          isLarge ? "h-[270px] sm:h-[310px]" : "h-44"
+                        }`}
+                      >
+                        <div className="pointer-events-none flex w-full items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
+                          <ComponentPreview slug={item.slug} compact />
+                        </div>
                       </div>
-                    </div>
 
                     <div className="mt-3.5 flex items-end justify-between gap-3">
                       <div className="min-w-0">
@@ -300,7 +336,8 @@ export default function ComponentsDirectory() {
                     </div>
                   </div>
                 </Link>
-              ))}
+                );
+              })}
             </div>
 
             {!isFiltered && !showAllGrid && gridItems.length > INITIAL_GRID_COUNT && (

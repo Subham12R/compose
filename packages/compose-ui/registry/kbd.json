@@ -1,0 +1,29 @@
+{
+  "slug": "kbd",
+  "cliSlug": "kbd",
+  "name": "Kbd",
+  "category": "primitives",
+  "subCategory": "Display",
+  "description": "Keycap badge rendering sculpted shortcut combinations.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Kbd } from \"@/components/ui/kbd\";\n\nexport function KbdExample() {\n  return <Kbd />;\n}",
+  "files": [
+    {
+      "path": "components/ui/kbd.tsx",
+      "content": "\"use client\";\n\nexport interface KbdProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Kbd({ className = \"\", variant = \"bevel\" }: KbdProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Kbd\n    </div>\n  );\n}"
+    }
+  ]
+}

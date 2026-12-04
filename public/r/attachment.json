@@ -1,0 +1,29 @@
+{
+  "slug": "attachment",
+  "cliSlug": "attachment",
+  "name": "Attachment",
+  "category": "ai-native",
+  "subCategory": "Composer",
+  "description": "Removable file chips displaying filename, size, and quick restore.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"bevel\" | \"flat\"",
+      "defaultValue": "\"bevel\"",
+      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Optional utility classes merged onto the root container."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { Attachment } from \"@/components/ui/attachment\";\n\nexport function AttachmentExample() {\n  return <Attachment />;\n}",
+  "files": [
+    {
+      "path": "components/ui/attachment.tsx",
+      "content": "\"use client\";\n\nexport interface AttachmentProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Attachment({ className = \"\", variant = \"bevel\" }: AttachmentProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Attachment\n    </div>\n  );\n}"
+    }
+  ]
+}

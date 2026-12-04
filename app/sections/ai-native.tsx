@@ -95,7 +95,7 @@ export default function AiNative() {
       id="ai-native"
       className="w-full scroll-mt-24 px-4 py-10 sm:px-0"
     >
-      <div className="mx-auto max-w-2xl px-0 sm:px-4">
+      <div className="mx-auto max-w-4xl px-0 sm:px-4">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-2">
@@ -150,7 +150,7 @@ export default function AiNative() {
                 </Link>
               </div>
 
-              <div className="ai-stage mt-3.5 rounded-[10px] p-4 sm:p-6">
+              <div className="ai-stage mt-3.5 flex min-h-[190px] items-center justify-center rounded-[10px] p-5 sm:p-8">
                 {item.stage}
               </div>
             </article>
