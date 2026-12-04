@@ -137,7 +137,7 @@ async function handleToolCall(name, args = {}) {
           text: JSON.stringify(
             {
               count: filtered.length,
-              installHint: "Run `npx compose-ui add <slug>` or copy files directly.",
+              installHint: "Run `npx compose-ui-cli add <slug>` or copy files directly.",
               items: filtered,
             },
             null,
@@ -193,7 +193,7 @@ async function handleToolCall(name, args = {}) {
           text: JSON.stringify(
             {
               ...item,
-              installCommand: `npx compose-ui add ${item.cliSlug || item.slug}`,
+              installCommand: `npx compose-ui-cli add ${item.cliSlug || item.slug}`,
             },
             null,
             2
@@ -209,7 +209,7 @@ async function handleToolCall(name, args = {}) {
       content: [
         {
           type: "text",
-          text: `Init command: npx compose-ui init\n\nCSS tokens:\n\n${css}`,
+          text: `Init command: npx compose-ui-cli init\n\nCSS tokens:\n\n${css}`,
         },
       ],
     };

@@ -72,11 +72,11 @@ function parseArgs(argv) {
 
 function printHelp() {
   console.log(`
-${c.bold("compose-ui")} ${c.dim(`v${pkg.version}`)}
+${c.bold("compose-ui-cli")} ${c.dim(`v${pkg.version}`)}
 Sculpted React + Tailwind v4 UI primitives, charts, blocks, and agent skills.
 
 ${c.bold("Usage:")}
-  npx compose-ui <command> [options]
+  npx compose-ui-cli <command> [options]
 
 ${c.bold("Commands:")}
   init                        Initialize tokens, utils, and compose.json
@@ -99,10 +99,10 @@ ${c.bold("Options:")}
   -h, --help                  Show help
 
 ${c.bold("Examples:")}
-  npx compose-ui init
-  npx compose-ui init --agent claude
-  npx compose-ui add liquid-glass signature sidebar-01
-  npx compose-ui add button slider prompt-bar
+  npx compose-ui-cli init
+  npx compose-ui-cli init --agent claude
+  npx compose-ui-cli add liquid-glass signature sidebar-01
+  npx compose-ui-cli add button slider prompt-bar
 `);
 }
 
@@ -139,7 +139,7 @@ async function main() {
     return;
   }
 
-  console.error(c.red(`Unknown command "${command}". Run "npx compose-ui --help" for usage.`));
+  console.error(c.red(`Unknown command "${command}". Run "npx compose-ui-cli --help" for usage.`));
   process.exitCode = 1;
 }
 

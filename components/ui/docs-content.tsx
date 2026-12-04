@@ -67,8 +67,8 @@ export default function DocsContent() {
     yarn: "yarn dlx",
   };
 
-  const initCmd = `${cliPrefix[pm]} compose-ui init`;
-  const addCmd = `${cliPrefix[pm]} compose-ui add button slider prompt-bar`;
+  const initCmd = `${cliPrefix[pm]} compose-ui-cli init`;
+  const addCmd = `${cliPrefix[pm]} compose-ui-cli add button slider prompt-bar`;
 
   return (
     <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:pt-16">
@@ -136,7 +136,7 @@ export default function DocsContent() {
               </div>
               <CopyButton
                 text={addCmd}
-                label={`${cliPrefix[pm]} compose-ui add ...`}
+                label={`${cliPrefix[pm]} compose-ui-cli add ...`}
                 compact
                 className="self-start sm:self-auto"
               />

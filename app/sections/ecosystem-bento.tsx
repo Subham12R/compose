@@ -21,7 +21,7 @@ const AGENTS: AgentSpec[] = [
   {
     id: "claude",
     name: "Claude",
-    command: "npx compose-ui init --agent claude",
+    command: "npx compose-ui-cli init --agent claude",
     accent: "#f97316",
     x: 35,
     delay: "0s",
@@ -38,7 +38,7 @@ const AGENTS: AgentSpec[] = [
   {
     id: "grok",
     name: "Grok Build",
-    command: "npx compose-ui init --agent grok",
+    command: "npx compose-ui-cli init --agent grok",
     accent: "#38bdf8",
     x: 105,
     delay: "-0.8s",
@@ -55,7 +55,7 @@ const AGENTS: AgentSpec[] = [
   {
     id: "codex",
     name: "Codex",
-    command: "npx compose-ui init --agent codex",
+    command: "npx compose-ui-cli init --agent codex",
     accent: "#a78bfa",
     x: 175,
     delay: "-1.6s",
@@ -72,7 +72,7 @@ const AGENTS: AgentSpec[] = [
   {
     id: "antigravity",
     name: "Antigravity",
-    command: "npx compose-ui init --agent agy",
+    command: "npx compose-ui-cli init --agent agy",
     accent: "#34d399",
     x: 245,
     delay: "-2.4s",

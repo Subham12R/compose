@@ -26,7 +26,7 @@ export async function runAdd(slugs, flags) {
 
   if (!targetSlugs || targetSlugs.length === 0) {
     throw new Error(
-      'Please specify one or more slugs (e.g. "npx compose-ui add liquid-glass") or pass --all.'
+      'Please specify one or more slugs (e.g. "npx compose-ui-cli add liquid-glass") or pass --all.'
     );
   }
 

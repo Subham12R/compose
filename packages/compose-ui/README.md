@@ -1,4 +1,4 @@
-# `compose-ui`
+# `compose-ui-cli`
 
 Official CLI for installing **ComposeUI** primitives, charts, full-screen blocks, and concentric bevel design tokens into Next.js + Tailwind CSS v4 applications.
 
@@ -6,19 +6,19 @@ Official CLI for installing **ComposeUI** primitives, charts, full-screen blocks
 
 ```bash
 # Initialize tokens, lib/utils.ts, and compose.json
-npx compose-ui init
+npx compose-ui-cli init
 
 # Configure your AI coding agent (MCP + SKILL.md)
-npx compose-ui init --agent claude   # or grok, codex, agy
+npx compose-ui-cli init --agent claude   # or grok, codex, agy
 
 # Install flagship components, primitives, charts, or blocks
-npx compose-ui add liquid-glass signature button sidebar-01
+npx compose-ui-cli add liquid-glass signature button sidebar-01
 
 # Browse all registry entries
-npx compose-ui list
+npx compose-ui-cli list
 
 # Check local changes against the registry
-npx compose-ui diff
+npx compose-ui-cli diff
 ```
 
 ## Supported `--agent` Targets

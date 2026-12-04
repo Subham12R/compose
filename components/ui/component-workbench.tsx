@@ -316,7 +316,7 @@ export function ColophonSignature() {
       : item.usageCode;
 
   async function handleCopyPrompt() {
-    const aiPrompt = `Build the ComposeUI "${item.name}" component (${item.description}).\n\nInstall:\nnpx compose-ui add ${item.cliSlug}\n\nUsage:\n${effectiveUsageCode}\n\nSource:\n${item.sourceCode}`;
+    const aiPrompt = `Build the ComposeUI "${item.name}" component (${item.description}).\n\nInstall:\nnpx compose-ui-cli add ${item.cliSlug}\n\nUsage:\n${effectiveUsageCode}\n\nSource:\n${item.sourceCode}`;
     try {
       await navigator.clipboard.writeText(aiPrompt);
       setPromptCopied(true);
@@ -347,10 +347,10 @@ export function ColophonSignature() {
   }
 
   const cliCommandMap: Record<PackageManager, { prefix: string; args: string }> = {
-    bun: { prefix: "bunx --bun", args: `compose-ui add ${item.cliSlug}` },
-    npm: { prefix: "npx", args: `compose-ui add ${item.cliSlug}` },
-    pnpm: { prefix: "pnpm dlx", args: `compose-ui add ${item.cliSlug}` },
-    yarn: { prefix: "yarn dlx", args: `compose-ui add ${item.cliSlug}` },
+    bun: { prefix: "bunx --bun", args: `compose-ui-cli add ${item.cliSlug}` },
+    npm: { prefix: "npx", args: `compose-ui-cli add ${item.cliSlug}` },
+    pnpm: { prefix: "pnpm dlx", args: `compose-ui-cli add ${item.cliSlug}` },
+    yarn: { prefix: "yarn dlx", args: `compose-ui-cli add ${item.cliSlug}` },
   };
   const activeCli = cliCommandMap[pm];
   const fullCliCommand = `${activeCli.prefix} ${activeCli.args}`;

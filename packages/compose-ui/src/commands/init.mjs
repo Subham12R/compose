@@ -35,7 +35,7 @@ Use these design rules when building or editing UI with ComposeUI components and
 2. **Surface Hierarchy**: Use \`.bevel-surface\` for elevated cards, \`.bevel-well\` for recessed stages/inputs, \`.bevel-pill\` for tags/status pills, and \`.bevel-btn\` / \`.bevel-btn-primary\` for tactile controls.
 3. **Motion & Restraint**: Prefer \`cubic-bezier(0.22, 1, 0.36, 1)\` for UI transitions and honor \`prefers-reduced-motion: reduce\`.
 4. **Theme Fidelity**: Always include both Light and Dark mode color pairs so every surface remains legible in both themes.
-5. **Installing Components**: Use the \`compose-ui\` MCP server tools (\`search_components\`, \`get_component\`, \`get_design_tokens\`) or run \`npx compose-ui add <slug>\`.
+5. **Installing Components**: Use the \`compose-ui\` MCP server tools (\`search_components\`, \`get_component\`, \`get_design_tokens\`) or run \`npx compose-ui-cli add <slug>\`.
 `;
 
 function normalizeAgentName(raw) {
@@ -160,7 +160,7 @@ export async function runInit(flags) {
 
   console.log(`
 ${c.green("Done!")} Next steps:
-  ${c.cyan("npx compose-ui add liquid-glass signature button")}
-  ${c.cyan("npx compose-ui list")}
+  ${c.cyan("npx compose-ui-cli add liquid-glass signature button")}
+  ${c.cyan("npx compose-ui-cli list")}
 `);
 }

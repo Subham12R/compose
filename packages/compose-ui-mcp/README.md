@@ -7,7 +7,7 @@ Zero-dependency Model Context Protocol (MCP) server for **ComposeUI**. Connects 
 Automatically configured via:
 
 ```bash
-npx compose-ui init --agent claude   # or grok, codex, agy
+npx compose-ui-cli init --agent claude   # or grok, codex, agy
 ```
 
 Or add manually to your agent's MCP config:

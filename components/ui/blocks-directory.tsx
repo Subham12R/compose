@@ -181,7 +181,7 @@ function BlockShowcaseCard({
     };
   }, []);
 
-  const cliCommand = `npx compose-ui add ${block.id}`;
+  const cliCommand = `npx compose-ui-cli add ${block.id}`;
 
   async function handleCopyCli() {
     try {

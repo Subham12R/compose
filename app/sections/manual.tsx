@@ -40,7 +40,7 @@ export default function Manual() {
               </div>
               <CopyButton
                 compact
-                text="npx compose-ui init"
+                text="npx compose-ui-cli init"
                 className="self-start sm:self-auto"
               />
             </div>
@@ -61,8 +61,8 @@ export default function Manual() {
               </div>
               <CopyButton
                 compact
-                text="npx compose-ui add button switch"
-                label="npx compose-ui add button"
+                text="npx compose-ui-cli add button switch"
+                label="npx compose-ui-cli add button"
                 className="self-start sm:self-auto"
               />
             </div>

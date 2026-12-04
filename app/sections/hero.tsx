@@ -76,7 +76,7 @@ export default function Hero() {
               <span>Documentation</span>
             </Link>
 
-            <CopyButton text="npx compose-ui init" showFigmaFrame />
+            <CopyButton text="npx compose-ui-cli init" showFigmaFrame />
           </div>
         </div>
 
