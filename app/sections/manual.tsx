@@ -15,7 +15,7 @@ export default function Manual() {
     >
       <div className="mx-auto max-w-4xl px-0 sm:px-4">
         <SectionHeader
-          index="05"
+          index="06"
           eyebrow="Get started"
           title="Three steps to compose"
           description="Start composing in Next.js and Tailwind v4, or hand the whole thing to your agent over MCP."

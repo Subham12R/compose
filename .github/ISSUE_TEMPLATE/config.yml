@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Documentation & Component Studio
+    url: https://compose.subham12r.dev/docs
+    about: Browse installation instructions, bevel token docs, and live component previews.
+  - name: Security Vulnerability Report
+    url: https://github.com/Subham12R/compose/security
+    about: Please report security vulnerabilities privately rather than in public issues.

@@ -285,7 +285,7 @@ export default function Footer() {
                 ·
               </span>
               <Link
-                href="https://github.com"
+                href="https://github.com/Subham12R/compose"
                 target="_blank"
                 rel="noreferrer"
                 className="underline decoration-zinc-400/70 underline-offset-[4px] transition-colors hover:decoration-zinc-950 dark:hover:decoration-zinc-100"

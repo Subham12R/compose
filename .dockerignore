@@ -10,3 +10,9 @@ data
 
 sponsors.json
 sponsor-import.json
+launch-video
+playwright-report
+test-results
+blob-report
+*.tmp
+*.tgz

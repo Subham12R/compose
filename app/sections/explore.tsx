@@ -46,6 +46,20 @@ import { GenieMenuDemo } from "@/components/showcase/genie-menu";
 import { GenieViewerDemo } from "@/components/showcase/genie-viewer";
 import { ReviewerSelectDemo } from "@/components/showcase/reviewer-select";
 import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
+import {
+  HairlineCubeDemo,
+  HairlineMacbookDemo,
+  HairlineMusicPodDemo,
+  HairlinePhoneDemo,
+} from "@/components/showcase/device-mockups";
+import {
+  AirpodsMockupDemo,
+  DuoMockupDemo,
+  IphoneMockupDemo,
+  MacbookMockupDemo,
+  SamsungMockupDemo,
+  TabletMockupDemo,
+} from "@/components/showcase/mockups-3d";
 import { GooeyHoverDemo } from "@/components/ui/gooey-hover";
 import { LiquidGlassDemo } from "@/components/ui/liquid-glass";
 import { RollingCounterDemo } from "@/components/ui/rolling-counter";
@@ -56,13 +70,14 @@ import FigmaFrame from "@/components/ui/figma-frame";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
 import SectionHeader from "./section-header";
 
-type Category = "all" | "motion" | "text" | "media" | "3d" | "cards" | "controls" | "inputs" | "feedback";
+type Category = "all" | "motion" | "text" | "media" | "3d" | "mockups" | "cards" | "controls" | "inputs" | "feedback";
 
 const filterTabs: readonly { id: Category; label: string }[] = [
   { id: "motion", label: "Motion" },
   { id: "text", label: "Text" },
   { id: "media", label: "Media" },
   { id: "3d", label: "3D" },
+  { id: "mockups", label: "Mockups" },
   { id: "cards", label: "Cards" },
   { id: "all", label: "All" },
   { id: "controls", label: "Controls" },
@@ -228,6 +243,87 @@ export default function Explore() {
       description: "Noisy gradient sphere rendered in a fragment shader.",
       preview: <AiOrbDemo />,
       tall: true,
+    },
+    {
+      slug: "macbook-mockup",
+      title: "MacBook Mockup",
+      category: "mockups",
+      description: "Aluminium laptop whose lid springs open on a blank display.",
+      preview: <MacbookMockupDemo />,
+      tall: true,
+    },
+    {
+      slug: "iphone-mockup",
+      title: "iPhone Mockup",
+      category: "mockups",
+      description: "Titanium frame, dynamic island and camera plateau. Click to flip.",
+      preview: <IphoneMockupDemo />,
+      tall: true,
+    },
+    {
+      slug: "samsung-mockup",
+      title: "Samsung Phone Mockup",
+      category: "mockups",
+      description: "Flat frame, punch-hole display and floating camera rings.",
+      preview: <SamsungMockupDemo />,
+      tall: true,
+    },
+    {
+      slug: "tablet-mockup",
+      title: "Tablet Mockup",
+      category: "mockups",
+      description: "Thin-bezel tablet that spins to portrait on click.",
+      preview: <TabletMockupDemo />,
+      tall: true,
+    },
+    {
+      slug: "airpods-mockup",
+      title: "AirPods Mockup",
+      category: "mockups",
+      description: "Glossy case: lid hinges back, buds pop out, battery pills rise.",
+      preview: <AirpodsMockupDemo />,
+      tall: true,
+    },
+    {
+      slug: "hairline-macbook",
+      title: "Hairline MacBook",
+      category: "mockups",
+      description: "Line-art laptop with hairline and filled styles.",
+      preview: <HairlineMacbookDemo />,
+      tall: true,
+    },
+    {
+      slug: "hairline-phone",
+      title: "Hairline Phone",
+      category: "mockups",
+      description: "Line-art phone that wakes on hover and flips on click.",
+      preview: <HairlinePhoneDemo />,
+      tall: true,
+    },
+    {
+      slug: "hairline-music-pod",
+      title: "Hairline Music Pod",
+      category: "mockups",
+      description: "Spin the click wheel to scroll, press the center to play.",
+      preview: <HairlineMusicPodDemo />,
+      tall: true,
+    },
+    {
+      slug: "hairline-cube",
+      title: "Hairline Cube",
+      category: "mockups",
+      description: "Wireframe cuboid you can reshape, subdivide and spin.",
+      preview: <HairlineCubeDemo />,
+      tall: true,
+    },
+    {
+      slug: "duo-mockup",
+      title: "Dual-Screen Phone",
+      category: "mockups",
+      description: "Seamless book-style fold: closed, back, peek, book, flat, tent and laptop.",
+      preview: <DuoMockupDemo />,
+      tall: true,
+      wide: true,
     },
     {
       slug: "image-carousel",

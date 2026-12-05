@@ -1,21 +1,23 @@
 {
   "name": "compose-ui-mcp",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Zero-dependency MCP (Model Context Protocol) server for ComposeUI — lets AI coding agents search, read, and install sculpted ComposeUI components, blocks, and design tokens.",
   "type": "module",
   "bin": {
-    "compose-ui-mcp": "./bin/compose-ui-mcp.mjs"
+    "compose-ui-mcp": "bin/compose-ui-mcp.mjs"
   },
   "files": [
     "bin",
     "src",
     "registry",
+    "LICENSE",
     "README.md"
   ],
   "engines": {
     "node": ">=18.18.0"
   },
   "license": "MIT",
+  "author": "Subham Karmakar <hello@subham12r.dev> (https://subham12r.dev)",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -28,8 +30,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/subham12r/composeui.git",
+    "url": "git+https://github.com/Subham12R/compose.git",
     "directory": "packages/compose-ui-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/Subham12R/compose/issues"
   },
   "homepage": "https://compose.subham12r.dev"
 }

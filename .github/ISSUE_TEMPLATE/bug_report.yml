@@ -1,0 +1,43 @@
+name: Bug Report
+description: Report a bug in a ComposeUI component, block, CLI, or MCP server.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Component / Block UI
+        - CLI (compose-ui-cli)
+        - MCP Server (compose-ui-mcp)
+        - Docs / Website (compose.subham12r.dev)
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Component / Block Slug (if applicable)
+      placeholder: e.g. genie-viewer, inline-citations, sidebar-01
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug vs expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `npx compose-ui-cli add ...` or open `/components/...`
+        2. Click on ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "macOS / Chrome 135 / Next.js 16 / Node 22"

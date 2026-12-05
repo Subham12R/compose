@@ -5,16 +5,18 @@ import Explore from "./sections/explore";
 import Faq from "./sections/faq";
 import Hero from "./sections/hero";
 import Manual from "./sections/manual";
+import Mockups from "./sections/mockups";
 import Sponsors from "./sections/sponsors";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      {/* 01 Components · 02 AI-Native · 03 Charts · 04 Blocks · 05 Get started */}
+      {/* 01 Components · 02 AI-Native · 03 Charts · 04 Mockups · 05 Blocks · 06 Get started */}
       <Explore />
       <AiNative />
       <Charts />
+      <Mockups />
       <BlocksShowcase />
       <Manual />
       <Sponsors />

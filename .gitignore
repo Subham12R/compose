@@ -10,8 +10,14 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# testing & playwright
 /coverage
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+audit-report.json
 
 # next.js
 /.next/
@@ -30,8 +36,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (keep .env.example tracked)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -42,3 +49,11 @@ next-env.d.ts
 
 # runtime sponsor data & uploaded logos
 /data/
+sponsors.json
+sponsor-import.json
+
+# local launch video workspace, temp & scratch artifacts
+/launch-video/
+/.claude-tmp/
+*.tmp
+*.tgz
