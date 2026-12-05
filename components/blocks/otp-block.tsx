@@ -73,7 +73,7 @@ export function OtpBlock() {
   }
 
   return (
-    <div className="flex min-h-[420px] w-full items-center justify-center rounded-[12px] border border-black/[0.08] bg-zinc-50/70 p-3 dark:border-white/[0.08] dark:bg-[#0e0e11]">
+    <div className="flex min-h-[420px] w-full items-center justify-center rounded-[12px] border border-black/[0.08] bg-zinc-50/70 p-3 dark:border-white/[0.08] dark:bg-[#0e0e0e]">
       <div className="bevel-frame-outer w-full max-w-sm rounded-[16px] p-1">
         <div className="bevel-frame-inner rounded-[12px] px-4 py-6">
           {verified ? (

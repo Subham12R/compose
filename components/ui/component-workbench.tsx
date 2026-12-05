@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ComponentItem } from "@/lib/components-catalog";
 import ComponentPreview, {
+  isFullBleed,
   type StudioColor,
   type StudioStroke,
 } from "./component-preview";
 import CopyButton from "./copy-button";
-import FigmaFrame from "./figma-frame";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -372,7 +372,7 @@ export function ColophonSignature() {
       ? "bg-[#0e0e11] text-zinc-100"
       : fill === "light"
         ? "bg-[#f8f8fa] text-zinc-950"
-        : "bevel-well";
+        : "flat-well";
 
   return (
     <div className="mx-auto max-w-4xl px-4 pt-6 pb-20 sm:pt-10">
@@ -380,12 +380,12 @@ export function ColophonSignature() {
       {/* 1. Studio Workbench (Crisp width + Zero Horizontal Overflow)         */}
       {/* ==================================================================== */}
       <section aria-label={`${item.name} interactive workbench`}>
-        <div className="bevel-frame-outer rounded-[16px] p-1">
-          <div className="bevel-frame-inner flex flex-col rounded-[12px] md:flex-row">
+        <div className="flat-card rounded-[16px]">
+          <div className="flex flex-col rounded-[16px] md:flex-row">
             {/* Left Main Stage (Full section adopts Fill theme scope & allows unclipped popovers) */}
             <div
               data-theme-scope={themeScope}
-              className={`relative flex min-h-[460px] min-w-0 flex-1 flex-col justify-between rounded-t-[11px] p-4 transition-colors duration-300 sm:min-h-[540px] sm:p-5 md:rounded-l-[11px] md:rounded-tr-none ${stageFillClass}`}
+              className={`relative flex min-h-[460px] min-w-0 flex-1 flex-col justify-between rounded-t-[16px] p-4 transition-colors duration-300 sm:min-h-[540px] sm:p-5 md:rounded-l-[16px] md:rounded-tr-none ${stageFillClass}`}
             >
               {/* Stage Top Chrome: Back Arrow & Inspector Toggle */}
               <div className="relative z-10 flex items-center justify-between gap-2">
@@ -1071,8 +1071,8 @@ export function ColophonSignature() {
           {item.description}
         </p>
 
-        <div className="bevel-frame-outer mt-6 rounded-[14px] p-1">
-          <div className="bevel-frame-inner min-w-0 rounded-[10px] p-4">
+        <div className="flat-card mt-6 rounded-[16px]">
+          <div className="min-w-0 rounded-[16px] p-4">
             <div className="flex items-center justify-between gap-3">
               <SegmentedTabs
                 options={CODE_TAB_OPTIONS}
@@ -1098,7 +1098,7 @@ export function ColophonSignature() {
               {/* Bottom Fade Mask inside Viewport Only */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-[10px] bg-gradient-to-t from-[#efeff3] via-[#efeff3]/88 to-transparent transition-opacity duration-300 dark:from-[#0d0d10] dark:via-[#0d0d10]/88 ${
+                className={`pointer-events-none absolute inset-x-0 bottom-0 h-20 rounded-b-[10px] bg-gradient-to-t from-[#efeff3] via-[#efeff3]/88 to-transparent transition-opacity duration-300 dark:from-[#0d0d0d] dark:via-[#0d0d0d]/88 ${
                   codeExpanded ? "opacity-0" : "opacity-100"
                 }`}
               />
@@ -1167,8 +1167,8 @@ export function ColophonSignature() {
         </div>
 
         {installMode === "cli" ? (
-          <div key="install-cli" className="ai-fade-up bevel-frame-outer mt-4 rounded-[12px] p-1">
-            <div className="bevel-frame-inner min-w-0 rounded-[8px] p-3">
+          <div key="install-cli" className="ai-fade-up flat-card mt-4 rounded-[16px]">
+            <div className="min-w-0 rounded-[16px] p-3">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5">
                 <SegmentedTabs
                   options={PM_OPTIONS}
@@ -1193,8 +1193,8 @@ export function ColophonSignature() {
             </div>
           </div>
         ) : (
-          <div key="install-manual" className="ai-fade-up bevel-frame-outer mt-4 rounded-[12px] p-1">
-            <div className="bevel-frame-inner space-y-2.5 rounded-[8px] p-4 text-xs text-zinc-600 dark:text-zinc-300">
+          <div key="install-manual" className="ai-fade-up flat-card mt-4 rounded-[16px]">
+            <div className="space-y-2.5 rounded-[16px] p-4 text-xs text-zinc-600 dark:text-zinc-300">
               <p>
                 1. Copy the component source above into{" "}
                 <code className="bevel-pill rounded px-1.5 py-0.5 font-mono text-[11px] text-zinc-900 dark:text-zinc-100">
@@ -1227,9 +1227,9 @@ export function ColophonSignature() {
           API Reference
         </h2>
 
-        <div className="bevel-frame-outer mt-4 rounded-[14px] p-1">
-          <div className="bevel-frame-inner min-w-0 overflow-hidden rounded-[10px]">
-            <div className="bevel-well grid grid-cols-12 gap-2 px-4 py-2.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+        <div className="flat-card mt-4 rounded-[16px]">
+          <div className="min-w-0 overflow-hidden rounded-[16px]">
+            <div className="flat-well grid grid-cols-12 gap-2 px-4 py-2.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
               <div className="col-span-4 sm:col-span-3">Prop</div>
               <div className="col-span-5 sm:col-span-7">Type</div>
               <div className="col-span-3 sm:col-span-2 text-right">Default</div>
@@ -1290,13 +1290,12 @@ export function ColophonSignature() {
             <Link
               key={rel.slug}
               href={`/components/${rel.slug}`}
-              className="bevel-frame-outer bevel-frame-interactive group relative block cursor-pointer rounded-[12px] p-1"
+              className="flat-card group relative block cursor-pointer rounded-[16px]"
             >
-              <FigmaFrame radiusLabel="R 12" compact />
-              <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3">
-                <div className="bevel-well flex h-32 items-center justify-center overflow-hidden rounded-[8px] p-3">
-                  <div className="pointer-events-none flex w-full items-center justify-center transition-transform duration-250 group-hover:scale-[1.03]">
-                    <ComponentPreview slug={rel.slug} compact />
+              <div className="flex h-full flex-col justify-between rounded-[16px] p-3">
+                <div className={`flat-well flex h-32 items-center justify-center overflow-hidden rounded-[10px] ${isFullBleed(rel.slug) ? "" : "p-3"}`}>
+                  <div className={`pointer-events-none flex w-full items-center justify-center transition-transform duration-250 group-hover:scale-[1.03] ${isFullBleed(rel.slug) ? "h-full" : ""}`}>
+                    <ComponentPreview slug={rel.slug} compact bleed={isFullBleed(rel.slug)} />
                   </div>
                 </div>
                 <div className="mt-2.5 flex items-center justify-between gap-2">
@@ -1319,10 +1318,9 @@ export function ColophonSignature() {
         <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           <Link
             href={`/components/${previous.slug}`}
-            className="bevel-frame-outer bevel-frame-interactive group relative block cursor-pointer rounded-[12px] p-1"
+            className="flat-card group relative block cursor-pointer rounded-[16px]"
           >
-            <FigmaFrame radiusLabel="R 12" compact />
-            <div className="bevel-frame-inner rounded-[8px] p-4">
+            <div className="rounded-[16px] p-4">
               <div className="flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
                 <span className="transition-transform duration-200 group-hover:-translate-x-0.5">
                   <ArrowLeftIcon className="h-3 w-3" />
@@ -1337,10 +1335,9 @@ export function ColophonSignature() {
 
           <Link
             href={`/components/${next.slug}`}
-            className="bevel-frame-outer bevel-frame-interactive group relative block cursor-pointer rounded-[12px] p-1 text-right"
+            className="flat-card group relative block cursor-pointer rounded-[16px] text-right"
           >
-            <FigmaFrame radiusLabel="R 12" compact />
-            <div className="bevel-frame-inner rounded-[8px] p-4">
+            <div className="rounded-[16px] p-4">
               <div className="flex items-center justify-end gap-1.5 font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
                 <span>Next</span>
                 <span className="transition-transform duration-200 group-hover:translate-x-0.5">

@@ -1,7 +1,7 @@
 # ComposeUI — Complete LLM & Agent Reference
 
 > Canonical URL: https://compose.subham12r.dev
-> Total Entries: 161 (152 components + 9 blocks)
+> Total Entries: 162 (153 components + 9 blocks)
 
 ## Design System Rules
 
@@ -510,6 +510,19 @@
   - `tone` (`"contrast" | "soft"`, default `"contrast"`): Inverted or soft surface.
   - `dot` (`"match" | "red"`, default `"match"`): Bubble colour.
   - `onClick` (`() => void`): Called when the pill is pressed.
+
+### Music Player (`music-player`)
+- URL: https://compose.subham12r.dev/components/music-player
+- Registry JSON: https://compose.subham12r.dev/r/music-player.json
+- CLI: `npx compose-ui-cli add music-player`
+- Category: primitives / Motion
+- Description: A "last played" chip that pours into a player card through an SVG goo filter: cover art with the track over a fade, a play/pause button that morphs, elapsed time, a scrubbable progress bar and duration. Playback is simulated, so it runs on dummy data.
+- Props:
+  - `tracks` (`MusicTrack[]`, default `DEMO_TRACKS`): { title, artists, durationMs, cover?, palette? }. Without a cover, a gradient is drawn from palette.
+  - `trigger` (`"hover" | "pinned"`, default `"hover"`): Open the card from the chip on hover, or keep it open.
+  - `accent` (`string`, default `"#1DB954"`): Play button, progress fill and chip mark colour.
+  - `autoAdvance` (`boolean`, default `true`): Move to the next track when one ends.
+  - `icon` (`ReactNode`, default `waves disc`): Mark shown in the chip.
 
 ### Progress Bars (`progress-bars`)
 - URL: https://compose.subham12r.dev/components/progress-bars

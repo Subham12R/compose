@@ -4,14 +4,17 @@ import BlocksShowcase from "./sections/composed";
 import Explore from "./sections/explore";
 import Faq from "./sections/faq";
 import Hero from "./sections/hero";
+import LiveStrip from "./sections/live-strip";
 import Manual from "./sections/manual";
 import Mockups from "./sections/mockups";
 import Sponsors from "./sections/sponsors";
+import Testimonials from "./sections/testimonials";
 
 export default function Home() {
   return (
     <>
       <Hero />
+      <LiveStrip />
       {/* 01 Components · 02 AI-Native · 03 Charts · 04 Mockups · 05 Blocks · 06 Get started */}
       <Explore />
       <AiNative />
@@ -20,6 +23,7 @@ export default function Home() {
       <BlocksShowcase />
       <Manual />
       <Sponsors />
+      <Testimonials />
       <Faq />
     </>
   );

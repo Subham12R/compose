@@ -343,6 +343,21 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     ],
   },
   {
+    slug: "music-player",
+    name: "Music Player",
+    subCategory: "Motion",
+    isNew: true,
+    description: "A \"last played\" chip that pours into a player card through an SVG goo filter: cover art with the track over a fade, a play/pause button that morphs, elapsed time, a scrubbable progress bar and duration. Playback is simulated, so it runs on dummy data.",
+    relatedSlugs: ["gooey-hover", "notification-pill", "progress-bars"],
+    props: [
+      { name: "tracks", type: "MusicTrack[]", defaultValue: "DEMO_TRACKS", description: "{ title, artists, durationMs, cover?, palette? }. Without a cover, a gradient is drawn from palette." },
+      { name: "trigger", type: '"hover" | "pinned"', defaultValue: '"hover"', description: "Open the card from the chip on hover, or keep it open." },
+      { name: "accent", type: "string", defaultValue: '"#1DB954"', description: "Play button, progress fill and chip mark colour." },
+      { name: "autoAdvance", type: "boolean", defaultValue: "true", description: "Move to the next track when one ends." },
+      { name: "icon", type: "ReactNode", defaultValue: "waves disc", description: "Mark shown in the chip." },
+    ],
+  },
+  {
     slug: "progress-bars",
     name: "Progress Bars",
     subCategory: "Feedback",

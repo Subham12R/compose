@@ -15,7 +15,6 @@ import { AiOrbDemo, CodeDiffDemo } from "@/components/showcase/ai-extras";
 import { LiveOrbDemo } from "@/components/showcase/live-orb";
 import { InlineCitationsDemo } from "@/components/showcase/inline-citations";
 import { CoverageScanner } from "@/components/showcase/motion-text-dev";
-import FigmaFrame from "@/components/ui/figma-frame";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
 import SectionHeader from "./section-header";
 
@@ -164,9 +163,8 @@ export default function AiNative() {
           {visibleItems.map((item) => (
             <article
               key={item.slug}
-              className="group relative rounded-[14px] border border-black/[0.06] bg-white/75 p-4 backdrop-blur-md transition-[border-color,box-shadow] duration-250 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-zinc-900/65 dark:hover:border-white/[0.14]"
+              className="flat-card group relative rounded-[16px] p-4"
             >
-              <FigmaFrame radiusLabel="R 14" showDimensions />
 
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="flex flex-wrap items-baseline gap-2.5">
@@ -189,7 +187,7 @@ export default function AiNative() {
                 </Link>
               </div>
 
-              <div className="ai-stage mt-3.5 flex min-h-[190px] items-center justify-center rounded-[10px] p-5 sm:p-8">
+              <div className="flat-well mt-3.5 flex min-h-[190px] items-center justify-center rounded-[10px] p-5 sm:p-8">
                 {item.stage}
               </div>
             </article>

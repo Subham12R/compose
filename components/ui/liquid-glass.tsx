@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import FigmaFrame from "./figma-frame";
 
 /* -------------------------------------------------------------------------- */
 /* Snell's Law Corner-Weighted Rounded-Rect Displacement Map Generator        */
@@ -574,9 +573,12 @@ const FINISH_PARAMS: Record<
 export function LiquidGlassDemo({
   compact = false,
   tint,
+  fill = false,
 }: {
   compact?: boolean;
   tint?: string;
+  /** Fill the parent edge to edge: no own border or radius, height from the parent. */
+  fill?: boolean;
 }) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const dragOrigin = useRef<{
@@ -629,8 +631,13 @@ export function LiquidGlassDemo({
     <div
       ref={stageRef}
       className={cn(
-        "relative flex w-full flex-col justify-between overflow-hidden rounded-[16px] border border-black/[0.08] p-4 shadow-sm select-none dark:border-white/[0.1]",
-        compact ? "h-[248px] sm:h-[268px]" : "min-h-[348px] sm:min-h-[380px] sm:p-5"
+        "relative flex w-full flex-col justify-between overflow-hidden p-4 select-none",
+        fill
+          ? cn("h-full", !compact && "min-h-[340px] sm:min-h-[380px] sm:p-5")
+          : cn(
+              "rounded-[16px] border border-black/[0.08] shadow-sm dark:border-white/[0.1]",
+              compact ? "h-[248px] sm:h-[268px]" : "min-h-[348px] sm:min-h-[380px] sm:p-5"
+            )
       )}
     >
       {/* Scenic Print or Mesh Backdrop */}
@@ -887,8 +894,7 @@ export function LiquidGlassDemo({
 
 export function LiquidGlassCardDemo() {
   return (
-    <article className="group relative rounded-[16px] border border-black/[0.06] bg-white/95 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-zinc-900/80">
-      <FigmaFrame radiusLabel="R 16" showDimensions />
+    <article className="group relative flat-card rounded-[16px] p-5">
       <LiquidGlassDemo />
     </article>
   );

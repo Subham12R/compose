@@ -563,7 +563,7 @@ export default function Navbar() {
               durationMs={410}
               ariaLabel="Mobile navigation"
               className="bevel-frame-outer absolute top-full right-0 z-50 mt-3 w-60 rounded-[14px] p-1 shadow-xl sm:hidden"
-              innerClassName="bevel-surface rounded-[10px] bg-white/97 p-1.5 backdrop-blur-xl dark:bg-[#16161b]/97"
+              innerClassName="bevel-surface rounded-[10px] bg-white/97 p-1.5 backdrop-blur-xl dark:bg-[#161616]/97"
             >
               <div className="space-y-0.5">
                 {links.map((link) => {

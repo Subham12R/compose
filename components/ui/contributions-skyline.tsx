@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import FigmaFrame from "./figma-frame";
 import { ArrowUpRightIcon } from "./icons";
 
 /* -------------------------------------------------------------------------- */
@@ -244,7 +243,7 @@ function StatPill({ icon, label, value }: { icon: ReactNode; label: string; valu
 /* ------------------------------- Component -------------------------------- */
 
 const FLAT_CARD_CLASS =
-  "group relative flex h-full flex-col justify-between rounded-[16px] border border-black/[0.06] bg-white/95 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.1)] dark:border-white/[0.08] dark:bg-zinc-900/80 dark:hover:border-white/[0.14]";
+  "group relative flex h-full flex-col justify-between flat-card rounded-[16px] p-5";
 
 // SSR / pre-hydration legend colors; the canvas resolves the same recipe in JS.
 const LEGEND_FALLBACK = [
@@ -256,8 +255,8 @@ const LEGEND_FALLBACK = [
 ];
 
 const PROBE = {
-  base: "text-[#ffffff] dark:text-[#18181b]",
-  empty: "text-[#e9e9ec] dark:text-[#2a2a2f]",
+  base: "text-[#ffffff] dark:text-[#181818]",
+  empty: "text-[#e9e9ec] dark:text-[#2a2a2a]",
   label: "text-[#a1a1aa] dark:text-[#71717a]",
   ring: "text-[#09090b] dark:text-[#ffffff]",
   mono: "text-[#3f3f46] dark:text-[#e4e4e7]",
@@ -899,7 +898,6 @@ export function ContributionsSkyline({
 
   return (
     <article className={`${FLAT_CARD_CLASS} sm:col-span-2 ${className}`}>
-      <FigmaFrame radiusLabel="R 16" showDimensions />
       {inner}
     </article>
   );

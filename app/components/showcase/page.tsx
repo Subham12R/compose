@@ -22,7 +22,6 @@ import {
   MacbookFrameDemo,
   TerminalFrameDemo,
 } from "@/components/showcase/flat-mockups";
-import FigmaFrame from "@/components/ui/figma-frame";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -68,10 +67,9 @@ const HAIRLINE: readonly MockupCard[] = [
 
 function Card({ card }: { card: MockupCard }) {
   return (
-    <article className={`bevel-frame-outer bevel-frame-interactive group relative min-w-0 rounded-[12px] p-1 ${card.wide ? "sm:col-span-2" : ""}`}>
-      <FigmaFrame radiusLabel="R 12" showDimensions />
-      <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3.5">
-        <div className="bevel-well flex min-h-28 items-center justify-center overflow-hidden rounded-[8px] px-4 py-6">
+    <article className={`flat-card group relative min-w-0 rounded-[16px] ${card.wide ? "sm:col-span-2" : ""}`}>
+      <div className="flex h-full flex-col justify-between rounded-[16px] p-3.5">
+        <div className="flat-well flex min-h-28 items-center justify-center overflow-hidden rounded-[10px] px-4 py-6">
           {card.preview}
         </div>
         <div className="mt-3.5 flex items-end justify-between gap-3">

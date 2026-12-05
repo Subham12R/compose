@@ -11,8 +11,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "components/ui/liquid-glass.tsx",
-      "components/ui/figma-frame.tsx"
+      "components/ui/liquid-glass.tsx"
     ]
   },
   {
@@ -27,8 +26,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "components/ui/gooey-hover.tsx",
-      "components/ui/figma-frame.tsx"
+      "components/ui/gooey-hover.tsx"
     ]
   },
   {
@@ -44,7 +42,6 @@
     ],
     "files": [
       "components/ui/github-heatmap.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },
@@ -61,7 +58,6 @@
     ],
     "files": [
       "components/ui/insights-block.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },
@@ -78,8 +74,7 @@
     ],
     "files": [
       "components/ui/signature.tsx",
-      "lib/signature-paths.ts",
-      "components/ui/figma-frame.tsx"
+      "lib/signature-paths.ts"
     ]
   },
   {
@@ -94,8 +89,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "components/ui/rolling-counter.tsx",
-      "components/ui/figma-frame.tsx"
+      "components/ui/rolling-counter.tsx"
     ]
   },
   {
@@ -353,7 +347,6 @@
     "files": [
       "components/ui/visitor-area.tsx",
       "components/ui/chart.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx",
       "components/ui/segmented-tabs.tsx",
       "lib/reduced-motion.ts"
@@ -370,7 +363,6 @@
     "files": [
       "components/ui/charts.tsx",
       "lib/use-in-view.ts",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },
@@ -402,7 +394,6 @@
     "dependencies": [],
     "files": [
       "components/ui/extra-charts.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },
@@ -416,7 +407,6 @@
     "dependencies": [],
     "files": [
       "components/ui/extra-charts.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },
@@ -430,7 +420,6 @@
     "dependencies": [],
     "files": [
       "components/ui/extra-charts.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },
@@ -444,7 +433,6 @@
     "dependencies": [],
     "files": [
       "components/ui/contributions-skyline.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },
@@ -644,6 +632,21 @@
     "files": [
       "components/showcase/notification-pill.tsx",
       "lib/use-in-view.ts"
+    ]
+  },
+  {
+    "slug": "music-player",
+    "cliSlug": "music-player",
+    "name": "Music Player",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "A \"last played\" chip that pours into a player card through an SVG goo filter: cover art with the track over a fade, a play/pause button that morphs, elapsed time, a scrubbable progress bar and duration. Playback is simulated, so it runs on dummy data.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/showcase/music-player.tsx"
     ]
   },
   {
@@ -2119,7 +2122,6 @@
     ],
     "files": [
       "components/ui/insights-block.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },
@@ -2136,7 +2138,6 @@
     ],
     "files": [
       "components/ui/github-heatmap.tsx",
-      "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
   },

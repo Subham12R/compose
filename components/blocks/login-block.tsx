@@ -10,7 +10,7 @@ export function LoginBlock() {
   const [signedInUser, setSignedInUser] = useState<string | null>(null);
 
   return (
-    <div className="flex min-h-[460px] w-full items-center justify-center rounded-[12px] border border-black/[0.08] bg-zinc-50/70 p-6 dark:border-white/[0.08] dark:bg-[#0e0e11]">
+    <div className="flex min-h-[460px] w-full items-center justify-center rounded-[12px] border border-black/[0.08] bg-zinc-50/70 p-6 dark:border-white/[0.08] dark:bg-[#0e0e0e]">
       <div className="bevel-frame-outer w-full max-w-sm rounded-[16px] p-1">
         <div className="bevel-frame-inner rounded-[12px] p-6 sm:p-7">
           {signedInUser ? (

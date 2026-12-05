@@ -176,7 +176,7 @@ export function AiChatBlock() {
   return (
     <section
       aria-label="Design system chat"
-      className="relative mx-auto flex h-[min(680px,86dvh)] min-h-[475px] w-full max-w-[680px] flex-col overflow-hidden rounded-[24px] border border-black/[0.09] bg-[#f9f9fa] text-zinc-900 shadow-[0_12px_36px_rgba(0,0,0,0.09)] sm:rounded-[30px] dark:border-white/[0.10] dark:bg-[#19191d] dark:text-zinc-100 dark:shadow-[0_12px_36px_rgba(0,0,0,0.3)]"
+      className="relative mx-auto flex h-[min(680px,86dvh)] min-h-[475px] w-full max-w-[680px] flex-col overflow-hidden rounded-[24px] border border-black/[0.09] bg-[#f9f9fa] text-zinc-900 shadow-[0_12px_36px_rgba(0,0,0,0.09)] sm:rounded-[30px] dark:border-white/[0.10] dark:bg-[#191919] dark:text-zinc-100 dark:shadow-[0_12px_36px_rgba(0,0,0,0.3)]"
     >
       <header className="flex shrink-0 items-center justify-between gap-3 px-4 pt-3 pb-2 sm:px-6 sm:pt-4">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -304,7 +304,7 @@ export function AiChatBlock() {
             event.preventDefault();
             handleSend();
           }}
-          className="relative isolate rounded-[19px] border border-black/[0.09] bg-white px-3 pt-2.5 pb-2 shadow-[0_2px_8px_rgba(0,0,0,0.04)] focus-within:border-indigo-500/35 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[image:var(--bevel-noise),radial-gradient(ellipse_at_bottom,rgba(99,102,241,.22),transparent_75%)] before:opacity-45 before:[mask-image:linear-gradient(transparent,black)] focus-within:before:opacity-85 motion-safe:before:transition-opacity dark:border-white/[0.12] dark:bg-[#222227] dark:before:opacity-70"
+          className="relative isolate rounded-[19px] border border-black/[0.09] bg-white px-3 pt-2.5 pb-2 shadow-[0_2px_8px_rgba(0,0,0,0.04)] focus-within:border-indigo-500/35 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[image:var(--bevel-noise),radial-gradient(ellipse_at_bottom,rgba(99,102,241,.22),transparent_75%)] before:opacity-45 before:[mask-image:linear-gradient(transparent,black)] focus-within:before:opacity-85 motion-safe:before:transition-opacity dark:border-white/[0.12] dark:bg-[#222222] dark:before:opacity-70"
         >
           <input
             ref={inputRef}

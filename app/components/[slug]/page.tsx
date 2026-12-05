@@ -49,9 +49,9 @@ function ComponentDetailFallback() {
       aria-label="Loading component workbench"
       className="mx-auto max-w-4xl px-4 pt-6 pb-20 sm:pt-10"
     >
-      <div className="bevel-frame-outer rounded-[16px] p-1">
-        <div className="bevel-frame-inner flex flex-col overflow-hidden rounded-[12px] md:flex-row">
-          <div className="bevel-well flex min-h-[380px] flex-1 items-center justify-center p-4 sm:min-h-[430px]">
+      <div className="flat-card rounded-[16px]">
+        <div className="flex flex-col overflow-hidden rounded-[16px] md:flex-row">
+          <div className="flat-well flex min-h-[380px] flex-1 items-center justify-center p-4 sm:min-h-[430px]">
             <div className="motion-shimmer-bar h-16 w-44 rounded-[10px]" />
           </div>
           <div className="flex w-full shrink-0 flex-col justify-between border-t border-black/[0.06] bg-zinc-50/75 p-3.5 md:w-[224px] md:border-t-0 md:border-l dark:border-white/[0.08] dark:bg-zinc-900/65">

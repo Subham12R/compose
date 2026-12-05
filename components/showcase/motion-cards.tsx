@@ -29,12 +29,12 @@ export function ProfileCard({ tone = "light" }: { tone?: ProfileTone }) {
   return (
     <article
       data-theme-scope={tone}
-      className="profile-card group w-full max-w-[280px] rounded-[26px] border border-black/[0.06] bg-white p-2 text-zinc-900 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-translate-y-1 dark:border-white/[0.08] dark:bg-[#111113] dark:text-zinc-50"
+      className="profile-card group w-full max-w-[280px] rounded-[26px] border border-black/[0.06] bg-white p-2 text-zinc-900 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-translate-y-1 dark:border-white/[0.08] dark:bg-[#111111] dark:text-zinc-50"
       style={{ transitionTimingFunction: SPRING }}
     >
       {/* Banner has its own tones (not bevel-well): in dark the well colour matched the
           card, so the banner vanished and the avatar cut-out looked like a floating disc. */}
-      <div className="relative h-[104px] overflow-hidden rounded-[20px] bg-zinc-100 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06),inset_0_0_0_1px_rgba(0,0,0,0.04)] dark:bg-[#1d1d21] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_0_0_1px_rgba(255,255,255,0.06)]">
+      <div className="relative h-[104px] overflow-hidden rounded-[20px] bg-zinc-100 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06),inset_0_0_0_1px_rgba(0,0,0,0.04)] dark:bg-[#1d1d1d] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_0_0_1px_rgba(255,255,255,0.06)]">
         <span
           aria-hidden="true"
           className="profile-grid absolute inset-0 opacity-70 [background-image:radial-gradient(rgba(113,113,122,0.35)_1px,transparent_1px)] [background-size:10px_10px] [mask-image:radial-gradient(120%_100%_at_70%_0%,black,transparent_75%)]"
@@ -46,7 +46,7 @@ export function ProfileCard({ tone = "light" }: { tone?: ProfileTone }) {
             The ring is the card colour with no shadow, so it only reads as a cut-out in the
             banner and leaves no halo on the card below. */}
         <div className="relative z-10 -mt-[42px] flex items-end justify-between">
-          <span className="profile-avatar relative z-10 rounded-full bg-white p-1 dark:bg-[#111113]">
+          <span className="profile-avatar relative z-10 rounded-full bg-white p-1 dark:bg-[#111111]">
             <Avatar src={p.src} name={p.name} className="h-[76px] w-[76px] text-lg" />
           </span>
           <span className="mb-2 inline-flex items-center gap-1.5 text-[12px] text-zinc-500 dark:text-zinc-400">
@@ -442,7 +442,7 @@ export function SwapWidget() {
           type="button"
           aria-label="Flip tokens"
           onClick={flip}
-          className="absolute top-1/2 left-1/2 z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-4 border-white bg-zinc-100 text-zinc-600 hover:text-zinc-950 dark:border-[#0c0c0f] dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+          className="absolute top-1/2 left-1/2 z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-4 border-white bg-zinc-100 text-zinc-600 hover:text-zinc-950 dark:border-[#0a0a0a] dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white"
           style={{ rotate: `${flips * 360}deg`, transition: `rotate 520ms ${SPRING}` }}
         >
           <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true">

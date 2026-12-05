@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import CopyButton from "./copy-button";
-import FigmaFrame from "./figma-frame";
 import { ArrowRightIcon } from "./icons";
 import SegmentedTabs from "./segmented-tabs";
 
@@ -119,8 +118,8 @@ export default function DocsContent() {
           />
         </div>
 
-        <div className="bevel-frame-outer mt-4 rounded-[14px] p-1">
-          <div className="bevel-frame-inner divide-y divide-black/[0.06] rounded-[10px] dark:divide-white/[0.08]">
+        <div className="flat-card mt-4 rounded-[16px]">
+          <div className="divide-y divide-black/[0.06] rounded-[16px] dark:divide-white/[0.08]">
             <div className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
               <div>
                 <p className="text-xs font-medium text-zinc-950 dark:text-zinc-50">
@@ -159,8 +158,8 @@ export default function DocsContent() {
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">
           The ComposeUI MCP server lets your coding assistant search the registry and read component source, props, dependencies, and design tokens. It runs locally over stdio and needs Node.js 18.18 or later and npm on your PATH.
         </p>
-        <div className="bevel-frame-outer mt-4 rounded-[14px] p-1">
-          <div className="bevel-frame-inner space-y-4 rounded-[10px] p-4">
+        <div className="flat-card mt-4 rounded-[16px]">
+          <div className="space-y-4 rounded-[16px] p-4">
             {MCP_COMMANDS.map(({ client, command, check }) => (
               <div key={client}>
                 <h3 className="mb-2 text-xs font-medium">{client}</h3>
@@ -206,9 +205,9 @@ export default function DocsContent() {
           <code className="font-mono">16px / 12px</code>) for even corners.
         </p>
 
-        <div className="bevel-frame-outer mt-4 rounded-[14px] p-1">
-          <div className="bevel-frame-inner overflow-hidden rounded-[10px]">
-            <div className="bevel-well grid grid-cols-12 gap-2 px-4 py-2.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+        <div className="flat-card mt-4 rounded-[16px]">
+          <div className="overflow-hidden rounded-[16px]">
+            <div className="flat-well grid grid-cols-12 gap-2 px-4 py-2.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
               <div className="col-span-5">Utility</div>
               <div className="col-span-3">Radius</div>
               <div className="col-span-4">Role</div>
@@ -251,9 +250,9 @@ export default function DocsContent() {
           {CHART_PALETTE.map((swatch) => (
             <div
               key={swatch.token}
-              className="bevel-frame-outer rounded-[12px] p-1"
+              className="flat-card rounded-[16px]"
             >
-              <div className="bevel-frame-inner rounded-[8px] p-2.5">
+              <div className="rounded-[16px] p-2.5">
                 <div
                   className="h-8 w-full rounded-[6px] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(0,0,0,0.2)]"
                   style={{ background: `var(${swatch.token})` }}
@@ -293,10 +292,9 @@ export default function DocsContent() {
             <Link
               key={nav.href}
               href={nav.href}
-              className="bevel-frame-outer bevel-frame-interactive group relative block cursor-pointer rounded-[12px] p-1"
+              className="flat-card group relative block cursor-pointer rounded-[16px]"
             >
-              <FigmaFrame radiusLabel="R 12" compact />
-              <div className="bevel-frame-inner rounded-[8px] p-3.5">
+              <div className="rounded-[16px] p-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-zinc-950 dark:text-zinc-50">
                     {nav.title}

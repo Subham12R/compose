@@ -366,7 +366,7 @@ export function ReviewerSelect({
           inputRef.current?.focus({ preventScroll: true });
         }}
         className={cn(
-          "relative flex min-h-[44px] cursor-text items-start justify-between gap-2 rounded-[11px] border bg-white px-2.5 py-2 transition-[border-color,box-shadow] duration-200 dark:bg-[#141417]",
+          "relative flex min-h-[44px] cursor-text items-start justify-between gap-2 rounded-[11px] border bg-white px-2.5 py-2 transition-[border-color,box-shadow] duration-200 dark:bg-[#141414]",
           open
             ? "border-zinc-900/35 shadow-[0_0_0_3px_rgba(24,24,27,0.06)] dark:border-white/25 dark:shadow-[0_0_0_3px_rgba(255,255,255,0.05)]"
             : "border-black/[0.1] hover:border-black/[0.18] dark:border-white/[0.12] dark:hover:border-white/[0.2]"
@@ -376,7 +376,7 @@ export function ReviewerSelect({
           {selectedPeople.map((person) => (
             <span
               key={person.id}
-              className="micro-pop inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-zinc-100 py-[3px] pr-2 pl-1 text-[11.5px] font-medium text-zinc-900 dark:border-white/[0.08] dark:bg-[#222227] dark:text-zinc-100"
+              className="micro-pop inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-zinc-100 py-[3px] pr-2 pl-1 text-[11.5px] font-medium text-zinc-900 dark:border-white/[0.08] dark:bg-[#222222] dark:text-zinc-100"
             >
               <PersonAvatar person={person} size="sm" />
               <span className="truncate">{person.name}</span>
@@ -458,7 +458,7 @@ export function ReviewerSelect({
           disabledGenie={mode === "input"}
           role="listbox"
           ariaLabel="Available reviewers"
-          className="w-full overflow-hidden rounded-[13px] border border-black/[0.08] bg-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.16)] dark:border-white/[0.1] dark:bg-[#141417] dark:shadow-[0_22px_48px_-12px_rgba(0,0,0,0.75)]"
+          className="w-full overflow-hidden rounded-[13px] border border-black/[0.08] bg-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.16)] dark:border-white/[0.1] dark:bg-[#141414] dark:shadow-[0_22px_48px_-12px_rgba(0,0,0,0.75)]"
         >
           <div
             ref={scrollListRef}

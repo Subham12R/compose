@@ -6,7 +6,6 @@ import {
   IphoneMockupDemo,
   MacbookMockupDemo,
 } from "@/components/showcase/mockups-3d";
-import FigmaFrame from "@/components/ui/figma-frame";
 import SectionHeader from "./section-header";
 
 interface PreviewCard {
@@ -41,11 +40,10 @@ export default function Mockups() {
         {CARDS.map((card) => (
           <article
             key={card.slug}
-            className={`bevel-frame-outer bevel-frame-interactive group relative min-w-0 rounded-[12px] p-1 ${card.wide ? "sm:col-span-2" : ""}`}
+            className={`flat-card group relative min-w-0 rounded-[16px] ${card.wide ? "sm:col-span-2" : ""}`}
           >
-            <FigmaFrame radiusLabel="R 12" showDimensions />
-            <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3">
-              <div className="bevel-well flex min-h-[260px] flex-1 items-center justify-center overflow-hidden rounded-[8px] px-3 py-5">
+            <div className="flex h-full flex-col justify-between p-3">
+              <div className="flat-well flex min-h-[260px] flex-1 items-center justify-center overflow-hidden rounded-[10px] px-3 py-5">
                 {card.stage}
               </div>
               <div className="mt-3 flex items-end justify-between gap-3">

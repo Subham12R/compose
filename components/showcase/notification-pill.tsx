@@ -13,8 +13,9 @@ import { useInView } from "@/lib/use-in-view";
 const CSS = `
 @keyframes np-bump {
   0% { transform: none; }
-  32% { transform: translate(-38%, 34%) scale(0.78); }
-  66% { transform: translate(6%, -8%) scale(1.14); }
+  30% { transform: translate(-22%, 22%) scale(0.86, 0.8); }
+  62% { transform: translate(5%, -6%) scale(1.12, 1.16); }
+  82% { transform: translate(-1%, 1%) scale(0.97); }
   100% { transform: none; }
 }
 @keyframes np-ring {
@@ -32,6 +33,11 @@ const CSS = `
   40% { transform: translateX(1.2px); }
   60% { transform: translateX(-0.8px); }
 }
+@keyframes np-drip {
+  0% { transform: translate(0, 0) scale(0.4); }
+  35% { transform: translate(calc(var(--np-dx) * 0.45), calc(var(--np-dy) * 0.45)) scale(1); }
+  100% { transform: translate(var(--np-dx), var(--np-dy)) scale(0.2); }
+}
 @keyframes np-roll { from { opacity: 0; transform: translateY(70%) scale(0.7); filter: blur(2px); } }
 @keyframes np-ripple { from { opacity: 0.45; transform: scale(1); } to { opacity: 0; transform: scale(1.55, 1.8); } }
 @media (prefers-reduced-motion: reduce) {
@@ -40,8 +46,8 @@ const CSS = `
 `;
 
 const SIZES = {
-  sm: { h: 28, w: 40, dot: 16, icon: 14, font: 10, blur: 2.4 },
-  md: { h: 34, w: 48, dot: 19, icon: 16, font: 11.5, blur: 3 },
+  sm: { h: 28, w: 40, dot: 16, icon: 14, font: 10, blur: 3 },
+  md: { h: 34, w: 48, dot: 19, icon: 16, font: 11.5, blur: 3.6 },
 } as const;
 
 const TONES = {
@@ -110,7 +116,11 @@ export function NotificationPill({
   const visible = count > 0;
   const text = count > max ? `${max}+` : String(count);
   const dotW = visible ? s.dot + Math.max(0, text.length - 1) * 6 : s.dot;
-  const off = Math.round(s.dot * 0.32);
+  // The bubble sits on the pill's top-right shoulder, mostly outside it, so
+  // the goo filter pulls a short liquid neck between the two instead of the
+  // number landing on the pill.
+  const top = -Math.round(s.dot * 0.58);
+  const right = -Math.round(s.dot * 0.5);
 
   // Count a "bump" on every increase so the dip/ring animations replay.
   // `ring` replays the bell on every increase; `bump` replays the dip only
@@ -127,17 +137,17 @@ export function NotificationPill({
   }, [count]);
 
   // Hidden position: bubble centre on the pill centre, shrunk inside it.
-  const dx = Math.round(-(s.w / 2 + off - dotW / 2));
-  const dy = Math.round(s.h / 2 + off - s.dot / 2);
+  const dx = Math.round(-(s.w / 2 - right - dotW / 2));
+  const dy = Math.round(s.h / 2 - top - s.dot / 2);
   const bubbleStyle = {
-    top: -off,
-    right: -off,
+    top,
+    right,
     height: s.dot,
     width: dotW,
-    transform: visible ? "translate(0px, 0px) scale(1)" : `translate(${dx}px, ${dy}px) scale(0.35)`,
+    transform: visible ? "translate(0px, 0px) scale(1)" : `translate(${dx}px, ${dy}px) scale(0.2)`,
     transition: visible
-      ? "transform 720ms cubic-bezier(.3,1.6,.55,1), width 320ms cubic-bezier(.3,1.4,.5,1)"
-      : "transform 420ms cubic-bezier(.55,0,.75,.2), width 320ms ease",
+      ? "transform 820ms cubic-bezier(.3,1.5,.5,1), width 360ms cubic-bezier(.3,1.5,.5,1)"
+      : "transform 460ms cubic-bezier(.6,0,.8,.3), width 320ms ease",
   } as const;
   const bumpStyle = bump && visible ? { animation: `np-bump 720ms cubic-bezier(.3,.9,.4,1) both` } : undefined;
 
@@ -154,9 +164,9 @@ export function NotificationPill({
       </style>
       <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
         <defs>
-          <filter id={gooId} x="-60%" y="-90%" width="220%" height="280%" colorInterpolationFilters="sRGB">
+          <filter id={gooId} x="-60%" y="-120%" width="220%" height="320%" colorInterpolationFilters="sRGB">
             <feGaussianBlur in="SourceGraphic" stdDeviation={s.blur} result="blur" />
-            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo" />
             <feComposite in="SourceGraphic" in2="goo" operator="atop" />
           </filter>
         </defs>
@@ -164,11 +174,30 @@ export function NotificationPill({
 
       {/* Liquid layer: pill + bubble share one goo filter. */}
       <span aria-hidden="true" className="absolute inset-0" style={{ filter: `url(#${gooId}) ${t.shadow}` }}>
-        {/* Bubble first, so the pill paints over it while it is tucked inside. */}
-        <span className="absolute" style={bubbleStyle}>
-          <span key={bump} className={`absolute -inset-[1.5px] rounded-full ${t.goo} ${d.goo}`} style={bumpStyle} />
+        <span className={`absolute inset-0 z-[1] rounded-full transition-transform duration-300 group-active:scale-[0.96] ${t.goo}`} />
+        {/* A droplet runs from the pill into the bubble on every new notification. */}
+        {ring > 0 && visible && (
+          <span
+            key={`drip-${ring}`}
+            className={`absolute z-[2] rounded-full ${t.goo}`}
+            style={
+              {
+                width: Math.round(s.dot * 0.6),
+                height: Math.round(s.dot * 0.6),
+                left: Math.round(s.w / 2 - s.dot * 0.3),
+                top: Math.round(s.h / 2 - s.dot * 0.3),
+                "--np-dx": `${-dx}px`,
+                "--np-dy": `${-dy}px`,
+                animation: "np-drip 620ms cubic-bezier(.4,0,.3,1) both",
+              } as React.CSSProperties
+            }
+          />
+        )}
+        {/* Out: above the pill, so its colour and number are never covered.
+            Hidden: below it, so the pill swallows it. */}
+        <span className="absolute" style={{ ...bubbleStyle, zIndex: visible ? 2 : 0 }}>
+          <span key={bump} className={`absolute inset-0 rounded-full ${t.goo} ${d.goo}`} style={bumpStyle} />
         </span>
-        <span className={`absolute inset-0 rounded-full transition-transform duration-300 group-active:scale-[0.96] ${t.goo}`} />
       </span>
 
       {/* Crisp layer: rim light, bell and number sit above the filter. */}

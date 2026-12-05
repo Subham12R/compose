@@ -145,7 +145,7 @@ export function TableBlock() {
   }
 
   return (
-    <div className="flex min-h-[440px] w-full flex-col justify-between overflow-hidden rounded-[12px] border border-black/[0.08] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#111114]">
+    <div className="flex min-h-[440px] w-full flex-col justify-between overflow-hidden rounded-[12px] border border-black/[0.08] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#111111]">
       <div>
         {/* Table Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] px-4 py-3 dark:border-white/[0.08]">

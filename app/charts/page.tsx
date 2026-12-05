@@ -11,7 +11,6 @@ import {
 import { ContributionsSkyline } from "@/components/ui/contributions-skyline";
 import { HairlineBarChart3D } from "@/components/showcase/hairline-bar-chart-3d";
 import { AutoFit } from "@/components/showcase/mockup-kit";
-import FigmaFrame from "@/components/ui/figma-frame";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/icons";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -65,8 +64,7 @@ export default function ChartsPage() {
           data={week([42, 58, 46, 81, 62, 71, 54])}
           href="/components/daily-sessions"
         />
-        <article className="group relative flex h-full flex-col justify-between rounded-[16px] border border-black/[0.06] bg-white/95 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.1)] dark:border-white/[0.08] dark:bg-zinc-900/80 dark:hover:border-white/[0.14]">
-          <FigmaFrame radiusLabel="R 16" showDimensions />
+        <article className="group relative flex h-full flex-col justify-between flat-card rounded-[16px] p-5">
           <header className="mb-3 flex items-baseline justify-between gap-2">
             <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
               Visitors by browser

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import FigmaFrame from "./figma-frame";
 import { ArrowUpIcon, ArrowUpRightIcon } from "./icons";
 
 function useRevealOnce<T extends HTMLElement>(initiallyRevealed = false) {
@@ -30,7 +29,7 @@ function useRevealOnce<T extends HTMLElement>(initiallyRevealed = false) {
 }
 
 const FLAT_CARD_CLASS =
-  "group relative flex h-full flex-col justify-between rounded-[16px] border border-black/[0.06] bg-white/95 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.1)] dark:border-white/[0.08] dark:bg-zinc-900/80 dark:hover:border-white/[0.14]";
+  "group relative flex h-full flex-col justify-between flat-card rounded-[16px] p-5";
 
 /* -------------------------------------------------------------------------- */
 /* 1. SalesGoalGauge (Flat Modern 14-Wedge Segmented Semi-Circular Gauge)     */
@@ -276,7 +275,6 @@ export function SalesGoalGauge({
 
   return (
     <article ref={ref} className={FLAT_CARD_CLASS}>
-      <FigmaFrame radiusLabel="R 16" showDimensions />
       {innerContent}
     </article>
   );
@@ -518,7 +516,6 @@ export function HatchedRevenueChart({
 
   return (
     <article ref={ref} className={FLAT_CARD_CLASS}>
-      <FigmaFrame radiusLabel="R 16" showDimensions />
       {innerContent}
     </article>
   );
@@ -741,7 +738,6 @@ export function SegmentedMetricsChart({
 
   return (
     <article ref={ref} className={`${FLAT_CARD_CLASS} sm:col-span-2`}>
-      <FigmaFrame radiusLabel="R 16" showDimensions />
       {innerContent}
     </article>
   );

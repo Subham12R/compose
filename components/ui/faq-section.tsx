@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import FigmaFrame from "./figma-frame";
 
 export interface FaqItem {
   id: string;
@@ -120,9 +119,8 @@ export function FaqAccordion({
   }
 
   return (
-    <div className="bevel-frame-outer group relative rounded-[14px] p-1">
-      <FigmaFrame radiusLabel="R 14" showDimensions />
-      <div className="bevel-frame-inner rounded-[10px] p-4 sm:p-5">{list}</div>
+    <div className="flat-card group relative rounded-[16px]">
+      <div className="rounded-[16px] p-4 sm:p-5">{list}</div>
     </div>
   );
 }

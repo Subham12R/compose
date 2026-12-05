@@ -394,7 +394,7 @@ export function LiveOrb({
         }}
         className={`relative size-full cursor-pointer overflow-hidden rounded-full ${
           variant === "auto"
-            ? "bg-zinc-900 text-white dark:bg-[#f2f2f2] dark:text-[#0a0a0b]"
+            ? "bg-zinc-900 text-white dark:bg-[#f2f2f2] dark:text-[#0a0a0a]"
             : ""
         }`}
         style={{

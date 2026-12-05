@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useInView } from "@/lib/use-in-view";
-import FigmaFrame from "./figma-frame";
 
 interface LogoMark {
   id: string;
@@ -389,8 +388,7 @@ export function BlurSweepLogosDemo({
   }
 
   return (
-    <article className="group relative rounded-[16px] border border-black/[0.06] bg-white/95 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.1)] dark:border-white/[0.08] dark:bg-zinc-900/80 dark:hover:border-white/[0.14]">
-      <FigmaFrame radiusLabel="R 16" showDimensions />
+    <article className="flat-card group relative rounded-[16px] p-3">
       <BlurSweepLogos compact={compact} />
     </article>
   );

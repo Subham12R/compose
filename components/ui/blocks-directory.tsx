@@ -12,7 +12,6 @@ import { TestimonialSpotlight } from "@/components/showcase/motion-text-dev";
 import { COMPONENTS_CATALOG } from "@/lib/components-catalog";
 import { cn } from "@/lib/utils";
 import FaqAccordion from "./faq-section";
-import FigmaFrame from "./figma-frame";
 import GithubHeatmap from "./github-heatmap";
 import { ArrowRightIcon, CheckIcon } from "./icons";
 import InsightsBlock from "./insights-block";
@@ -56,7 +55,7 @@ const BLOCKS: readonly BlockSpec[] = [
     description:
       "Autoplaying quote with word-by-word blur swaps, springing quote marks and an expanding avatar pill.",
     render: () => (
-      <div className="rounded-[12px] border border-black/[0.06] bg-white p-6 sm:p-10 dark:border-white/[0.08] dark:bg-[#111114]">
+      <div className="rounded-[12px] border border-black/[0.06] bg-white p-6 sm:p-10 dark:border-white/[0.08] dark:bg-[#111111]">
         <TestimonialSpotlight />
       </div>
     ),
@@ -68,7 +67,7 @@ const BLOCKS: readonly BlockSpec[] = [
     description:
       "Changelog row where the open panel squeezes its neighbours into slats, with hover-grow, autoplay and an icon CTA.",
     render: () => (
-      <div className="rounded-[12px] border border-black/[0.06] bg-white p-4 sm:p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+      <div className="rounded-[12px] border border-black/[0.06] bg-white p-4 sm:p-6 dark:border-white/[0.08] dark:bg-[#111111]">
         <SqueezeCarouselBlock />
       </div>
     ),
@@ -120,7 +119,7 @@ const BLOCKS: readonly BlockSpec[] = [
     description:
       "Cookie-free traffic overview paired with a monotonic cubic dual-series scrubbing chart.",
     render: () => (
-      <div className="rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+      <div className="rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111111]">
         <InsightsBlock bare />
       </div>
     ),
@@ -132,7 +131,7 @@ const BLOCKS: readonly BlockSpec[] = [
     description:
       "52-week activity calendar with interactive gooey hover tooltip, glow lights, and twinkle mode.",
     render: () => (
-      <div className="overflow-visible rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+      <div className="overflow-visible rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111111]">
         <GithubHeatmap bare />
       </div>
     ),
@@ -144,7 +143,7 @@ const BLOCKS: readonly BlockSpec[] = [
     description:
       "Social-proof partner strip over a faded dot matrix with staggered left-to-right blur sweep.",
     render: () => (
-      <div className="rounded-[12px] border border-black/[0.06] bg-white p-4 dark:border-white/[0.08] dark:bg-[#111114]">
+      <div className="rounded-[12px] border border-black/[0.06] bg-white p-4 dark:border-white/[0.08] dark:bg-[#111111]">
         <BlurSweepLogosDemo bare />
       </div>
     ),
@@ -156,7 +155,7 @@ const BLOCKS: readonly BlockSpec[] = [
     description:
       "Accessible single-open accordion section with smooth height expansion and rotating plus triggers.",
     render: () => (
-      <div className="rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+      <div className="rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111111]">
         <FaqAccordion bare />
       </div>
     ),
@@ -233,10 +232,9 @@ function BlockShowcaseCard({
     <article
       id={block.id}
       style={{ animationDelay: `${index * 45}ms` }}
-      className="ai-fade-up bevel-frame-outer group relative rounded-[16px] p-1"
+      className="ai-fade-up flat-card group relative rounded-[18px]"
     >
-      <FigmaFrame radiusLabel="R 16" showDimensions />
-      <div className="bevel-frame-inner rounded-[12px] p-4 sm:p-5">
+      <div className="p-4 sm:p-5">
         {/* Block Header Toolbar */}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
@@ -299,7 +297,7 @@ function BlockShowcaseCard({
         </div>
 
         {/* Full-Scale Responsive Block Viewport */}
-        <div className="bevel-well flex justify-center overflow-visible rounded-[12px] p-3 sm:p-5">
+        <div className="flat-well flex justify-center overflow-visible rounded-[12px] p-3 sm:p-5">
           <div
             className={cn(
               "w-full transition-[max-width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",

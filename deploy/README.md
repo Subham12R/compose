@@ -88,6 +88,7 @@ Public routes:
 | `POST /api/sponsors/checkout` | creates Dodo checkout session |
 | `GET /api/sponsors/logo/<uuid>.<ext>` | uploaded logos |
 | `POST /api/webhooks/dodo` | Dodo webhook (signature-verified) |
+| `GET/POST /api/visit` | anonymous visitor counter (MongoDB `site_*` collections) |
 
 ## 4. GitHub secrets (repo `Subham12R/compose`)
 

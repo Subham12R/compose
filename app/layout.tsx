@@ -4,6 +4,7 @@ import "./globals.css";
 import Footer from "@/components/ui/footer";
 import Navbar from "@/components/ui/navbar";
 import ScrollReveal from "@/components/ui/scroll-reveal";
+import VisitTracker from "@/components/ui/visit-tracker";
 import {
   CORE_KEYWORDS,
   DEFAULT_DESCRIPTION,
@@ -36,7 +37,7 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("composeui
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c0f" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -128,11 +129,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
         />
       </head>
-      <body className="relative min-h-full flex flex-col bg-background text-[#111113] font-sans dark:bg-[#0c0c0f] dark:text-[#f5f5f7]">
+      <body className="relative min-h-full flex flex-col bg-background text-[#111113] font-sans dark:bg-[#0a0a0a] dark:text-[#f5f5f5]">
         <Navbar />
         <main className="relative z-10 flex-1 overflow-x-clip">{children}</main>
         <Footer />
         <ScrollReveal />
+        <VisitTracker />
       </body>
     </html>
   );

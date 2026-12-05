@@ -136,6 +136,7 @@ import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
 import { StatusBadgesDemo } from "@/components/showcase/status-badges";
 import { LogoGridDemo } from "@/components/showcase/logo-grid";
 import { NotificationPillDemo } from "@/components/showcase/notification-pill";
+import { MusicPlayerDemo } from "@/components/showcase/music-player";
 import { ProgressBarsDemo } from "@/components/showcase/progress-bars";
 import { HairlineBarChart3DDemo } from "@/components/showcase/hairline-bar-chart-3d";
 import { HairlineGlobeDemo } from "@/components/showcase/hairline-globe";
@@ -187,10 +188,18 @@ const COLOR_HEX_MAP: Record<Exclude<StudioColor, "neutral">, string> = {
   rose: "#e11d48",
 };
 
+/** Demos that paint their own backdrop: callers drop the well padding and let them fill it. */
+const FULL_BLEED_SLUGS = new Set(["liquid-glass"]);
+export function isFullBleed(slug: string) {
+  return FULL_BLEED_SLUGS.has(slug);
+}
+
 interface ComponentPreviewProps {
   slug: string;
   compact?: boolean;
   spotlight?: boolean;
+  /** Fill the parent edge to edge (only for isFullBleed slugs). */
+  bleed?: boolean;
   stroke?: StudioStroke;
   color?: StudioColor;
   scale?: number;
@@ -324,6 +333,8 @@ function workbenchWidthClass(slug: string): string {
       return "w-full max-w-[820px]";
     case "notification-pill":
       return "w-full max-w-[360px]";
+    case "music-player":
+      return "w-full max-w-[420px]";
     case "progress-bars":
       return "w-full max-w-[460px]";
     case "text-reveal":
@@ -406,6 +417,7 @@ export default function ComponentPreview({
   slug,
   compact = false,
   spotlight = false,
+  bleed = false,
   stroke = "bevel",
   color = "neutral",
   scale = 100,
@@ -423,6 +435,13 @@ export default function ComponentPreview({
     switch (slug) {
       /* --------------------- Composed Flagships (5) ---------------------- */
       case "liquid-glass":
+        if (bleed) {
+          return (
+            <div className="h-full w-full">
+              <LiquidGlassDemo fill compact={compact && !spotlight} tint={accentHex} />
+            </div>
+          );
+        }
         return (
           <div className={spotlight ? "w-full max-w-[560px]" : "w-full max-w-[580px]"}>
             <LiquidGlassDemo
@@ -517,6 +536,8 @@ export default function ComponentPreview({
         return compact ? compactWrap(<LogoGridDemo compact variant="cells" />, "w-[640px] scale-[0.42]") : <LogoGridDemo />;
       case "notification-pill":
         return compact ? compactWrap(<NotificationPillDemo compact />, "w-[260px] scale-[0.9]") : <NotificationPillDemo />;
+      case "music-player":
+        return compact ? compactWrap(<MusicPlayerDemo compact />, "w-[380px] scale-[0.62]") : <MusicPlayerDemo />;
       case "progress-bars":
         return compact ? compactWrap(<ProgressBarsDemo compact />, "w-[380px] scale-[0.56]") : <ProgressBarsDemo />;
       case "editor-toolbar":
@@ -801,7 +822,7 @@ export default function ComponentPreview({
       }
       className={`group relative flex items-center justify-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isWorkbench ? workbenchWidthClass(slug) : "w-full"
-      }`}
+      } ${bleed ? "h-full" : ""}`}
     >
       {isWorkbench && stroke === "figma" && (
         <FigmaFrame

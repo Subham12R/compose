@@ -118,7 +118,7 @@ export function RollingNumber({
 }) {
   const chars = value.split("");
   return (
-    <span className={`inline-flex items-start align-bottom leading-[1.15em] tabular-nums ${className}`} aria-label={value}>
+    <span className={`inline-flex items-baseline leading-[1.15em] tabular-nums ${className}`} aria-label={value}>
       {chars.map((ch, i) => {
         const fromRight = chars.length - 1 - i;
         if (!/[0-9]/.test(ch)) {
@@ -130,8 +130,10 @@ export function RollingNumber({
         }
         const d = Number(ch);
         return (
-          <span key={`d${fromRight}`} aria-hidden="true" className="relative inline-block h-[1.15em] overflow-hidden leading-[1.15em]">
+          <span key={`d${fromRight}`} aria-hidden="true" className="relative inline-block leading-[1.15em]">
+            {/* In-flow ghost digit gives the column a real text baseline, so it lines up with surrounding text. */}
             <span className="invisible">0</span>
+            <span className="absolute inset-0 overflow-hidden">
             <span
               className="absolute inset-x-0 top-0 flex flex-col"
               style={{
@@ -144,6 +146,7 @@ export function RollingNumber({
                   {n}
                 </span>
               ))}
+            </span>
             </span>
           </span>
         );

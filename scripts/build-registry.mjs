@@ -87,6 +87,7 @@ const FILE_OVERRIDES = {
   "logo-grid": { repoPath: "components/showcase/logo-grid.tsx", targetPath: "components/showcase/logo-grid.tsx" },
   "notification-pill": { repoPath: "components/showcase/notification-pill.tsx", targetPath: "components/showcase/notification-pill.tsx" },
   "progress-bars": { repoPath: "components/showcase/progress-bars.tsx", targetPath: "components/showcase/progress-bars.tsx" },
+  "music-player": { repoPath: "components/showcase/music-player.tsx", targetPath: "components/showcase/music-player.tsx" },
   "inline-citations": { repoPath: "components/showcase/inline-citations.tsx", targetPath: "components/showcase/inline-citations.tsx" },
   "genie-viewer": { repoPath: "components/showcase/genie-viewer.tsx", targetPath: "components/showcase/genie-viewer.tsx" },
   "genie-menu": { repoPath: "components/showcase/genie-menu.tsx", targetPath: "components/showcase/genie-menu.tsx" },

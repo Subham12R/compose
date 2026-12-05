@@ -49,6 +49,7 @@ import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
 import { StatusBadgesDemo } from "@/components/showcase/status-badges";
 import { LogoGridDemo } from "@/components/showcase/logo-grid";
 import { NotificationPillDemo } from "@/components/showcase/notification-pill";
+import { MusicPlayerDemo } from "@/components/showcase/music-player";
 import { ProgressBarsDemo } from "@/components/showcase/progress-bars";
 import {
   HairlineCubeDemo,
@@ -77,7 +78,6 @@ import { RollingCounterDemo } from "@/components/ui/rolling-counter";
 import { SignatureDemo } from "@/components/ui/signature";
 import ThemeToggleControl from "@/components/ui/theme-toggle";
 import ButtonWithIconDemo from "@/components/ui/button-witn-icon";
-import FigmaFrame from "@/components/ui/figma-frame";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
 import SectionHeader from "./section-header";
 
@@ -107,6 +107,7 @@ export default function Explore() {
     preview: React.ReactNode;
     tall?: boolean;
     wide?: boolean;
+    bleed?: boolean;
   }[] = [
     {
       slug: "motion-button",
@@ -200,6 +201,14 @@ export default function Explore() {
       tall: true,
     },
     {
+      slug: "music-player",
+      title: "Music Player",
+      category: "motion",
+      description: "Last-played chip that pours into a player card with cover art, play/pause and a scrubbable bar.",
+      preview: <MusicPlayerDemo />,
+      tall: true,
+    },
+    {
       slug: "status-badges",
       title: "Status Badges",
       category: "feedback",
@@ -230,9 +239,10 @@ export default function Explore() {
       title: "Liquid Glass",
       category: "media",
       description: "Optical glass surface with refraction, dispersion and specular bevels.",
-      preview: <LiquidGlassDemo />,
+      preview: <LiquidGlassDemo fill />,
       tall: true,
       wide: true,
+      bleed: true,
     },
     {
       slug: "gooey-hover",
@@ -633,11 +643,14 @@ export default function Explore() {
   const renderCard = (card: (typeof cards)[number]) => (
     <article
       key={card.slug}
-      className="bevel-frame-outer bevel-frame-interactive group relative min-w-0 rounded-[12px] p-1"
+      className="flat-card group relative min-w-0 rounded-[16px]"
     >
-      <FigmaFrame radiusLabel="R 12" showDimensions />
-      <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3.5">
-        <div className={`bevel-well flex items-center justify-center rounded-[8px] px-4 ${card.tall ? "min-h-28 py-5" : "h-28"}`}>
+      <div className="flex h-full flex-col justify-between p-3.5">
+        <div
+          className={`flat-well flex items-center justify-center rounded-[10px] ${
+            card.bleed ? "overflow-hidden" : `px-4 ${card.tall ? "min-h-28 py-5" : "h-28"}`
+          }`}
+        >
           {card.preview}
         </div>
 

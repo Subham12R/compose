@@ -91,7 +91,7 @@ export function SidebarBlock() {
         <aside
           aria-label="Workspace navigation"
           className={cn(
-            "relative z-10 flex min-h-[510px] max-w-full shrink-0 flex-col rounded-[20px] border border-black/[0.07] bg-[#fafafa] px-2.5 py-3 text-zinc-800 shadow-[0_10px_30px_rgba(0,0,0,0.075)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:border-white/[0.09] dark:bg-[#17171a] dark:text-zinc-100 dark:shadow-[0_10px_30px_rgba(0,0,0,0.25)]",
+            "relative z-10 flex min-h-[510px] max-w-full shrink-0 flex-col rounded-[20px] border border-black/[0.07] bg-[#fafafa] px-2.5 py-3 text-zinc-800 shadow-[0_10px_30px_rgba(0,0,0,0.075)] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none dark:border-white/[0.09] dark:bg-[#171717] dark:text-zinc-100 dark:shadow-[0_10px_30px_rgba(0,0,0,0.25)]",
             compact ? "w-[66px]" : "w-[248px]"
           )}
         >
@@ -136,7 +136,7 @@ export function SidebarBlock() {
               )}
             </button>
             {workspaceOpen && (
-              <div className={cn("motion-pop-in absolute z-20 w-[194px] rounded-[14px] border border-black/[0.09] bg-white p-1.5 shadow-xl dark:border-white/[0.1] dark:bg-[#222226]", compact ? "top-0 left-full ml-2 max-w-[calc(100cqw_-_5.5rem)]" : "top-full left-0 mt-1 w-full")}>
+              <div className={cn("motion-pop-in absolute z-20 w-[194px] rounded-[14px] border border-black/[0.09] bg-white p-1.5 shadow-xl dark:border-white/[0.1] dark:bg-[#222222]", compact ? "top-0 left-full ml-2 max-w-[calc(100cqw_-_5.5rem)]" : "top-full left-0 mt-1 w-full")}>
                 {WORKSPACES.map((option, index) => (
                   <button key={option.name} type="button" aria-pressed={index === workspaceIndex} onClick={() => {
                     setWorkspaceIndex(index);
@@ -166,7 +166,7 @@ export function SidebarBlock() {
               </button>
             )}
             {searchOpen && (
-              <div className="motion-pop-in absolute inset-x-0 top-full z-20 mt-1 max-h-52 overflow-y-auto rounded-[13px] border border-black/[0.09] bg-white p-1.5 shadow-lg dark:border-white/[0.1] dark:bg-[#222226]">
+              <div className="motion-pop-in absolute inset-x-0 top-full z-20 mt-1 max-h-52 overflow-y-auto rounded-[13px] border border-black/[0.09] bg-white p-1.5 shadow-lg dark:border-white/[0.1] dark:bg-[#222222]">
                 {matches.map(({ route, label }) => (
                   <button key={label} type="button" onClick={() => selectRoute(route, label)} className="block w-full cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-black/[0.05] dark:hover:bg-white/[0.07]">{label}</button>
                 ))}
@@ -219,7 +219,7 @@ export function SidebarBlock() {
                             inert={!open}
                             className={cn(
                               compact
-                                ? "motion-pop-in absolute top-0 left-full z-10 ml-2.5 w-40 max-w-[calc(100cqw_-_5.5rem)] rounded-[13px] before:pointer-events-none before:absolute before:top-4 before:-left-3 before:w-3 before:border-t before:border-zinc-300 dark:before:border-zinc-700 border border-black/[0.09] bg-white p-1.5 shadow-xl dark:border-white/[0.1] dark:bg-[#222226]"
+                                ? "motion-pop-in absolute top-0 left-full z-10 ml-2.5 w-40 max-w-[calc(100cqw_-_5.5rem)] rounded-[13px] before:pointer-events-none before:absolute before:top-4 before:-left-3 before:w-3 before:border-t before:border-zinc-300 dark:before:border-zinc-700 border border-black/[0.09] bg-white p-1.5 shadow-xl dark:border-white/[0.1] dark:bg-[#222222]"
                                 : "grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
                               !compact && (open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")
                             )}
@@ -262,7 +262,7 @@ export function SidebarBlock() {
             </div>
           </div>
         </aside>
-        <div aria-hidden="true" className={cn("min-w-0 flex-1 rounded-[20px] border border-black/[0.06] bg-white @lg:p-8 dark:border-white/[0.07] dark:bg-[#1b1b1f]", compact ? "p-3" : "p-5")}>
+        <div aria-hidden="true" className={cn("min-w-0 flex-1 rounded-[20px] border border-black/[0.06] bg-white @lg:p-8 dark:border-white/[0.07] dark:bg-[#1b1b1b]", compact ? "p-3" : "p-5")}>
           <div key={`${workspaceIndex}:${active}`} className="motion-pop-in grid gap-5">
             <div className="space-y-2">
               <div className="h-4 w-2/5 max-w-40 rounded-full bg-black/[0.06] dark:bg-white/[0.075]" />

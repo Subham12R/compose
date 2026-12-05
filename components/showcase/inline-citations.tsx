@@ -396,7 +396,7 @@ export function InlineCitations({
             aria-label={`${activeSource.publisher} citation preview`}
             onMouseEnter={clearCloseTimer}
             onMouseLeave={scheduleClose}
-            className="motion-pop-in relative rounded-[14px] border border-black/[0.08] bg-white/98 p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-xl dark:border-white/[0.11] dark:bg-[#17171c]/98 dark:shadow-[0_22px_46px_-10px_rgba(0,0,0,0.75),0_2px_8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)]"
+            className="motion-pop-in relative rounded-[14px] border border-black/[0.08] bg-white/98 p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-xl dark:border-white/[0.11] dark:bg-[#171717]/98 dark:shadow-[0_22px_46px_-10px_rgba(0,0,0,0.75),0_2px_8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)]"
           >
             {/* Invisible bottom bridge so pointer travel from chip -> card never drops hover */}
             <div aria-hidden="true" className="absolute inset-x-0 -bottom-3 h-3" />
@@ -609,7 +609,7 @@ export function InlineCitations({
                 key={src.id}
                 brand={src.brand}
                 size="sm"
-                className="ring-2 ring-[#f4f4f7] dark:ring-[#111115]"
+                className="ring-2 ring-[#f4f4f7] dark:ring-[#111111]"
               />
             ))}
           </span>

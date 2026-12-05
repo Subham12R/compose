@@ -23,8 +23,8 @@ export default function Manual() {
           cta="Read the docs"
         />
 
-        <div className="bevel-frame-outer rounded-[12px] p-1">
-          <div className="bevel-frame-inner divide-y divide-black/[0.06] rounded-[8px] dark:divide-white/[0.07]">
+        <div className="flat-card rounded-[16px]">
+          <div className="divide-y divide-black/[0.06] rounded-[16px] dark:divide-white/[0.07]">
             <div className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">
                 <span className="bevel-well inline-flex h-6 w-7 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-medium text-zinc-600 dark:text-zinc-400">

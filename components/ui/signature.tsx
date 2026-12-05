@@ -3,7 +3,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { layoutSignatureText } from "@/lib/signature-paths";
 import { cn } from "@/lib/utils";
-import FigmaFrame from "./figma-frame";
 
 export type SignatureInkMode = "calligraphy" | "outline";
 
@@ -340,8 +339,7 @@ export function SignatureDemo({
   }
 
   return (
-    <article className="group relative flex flex-col justify-between rounded-[16px] border border-black/[0.06] bg-white/95 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow] duration-200 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.1)] dark:border-white/[0.08] dark:bg-zinc-900/80 dark:hover:border-white/[0.14]">
-      <FigmaFrame radiusLabel="R 16" showDimensions />
+    <article className="group relative flex flex-col justify-between flat-card rounded-[16px] p-5">
       {body}
     </article>
   );

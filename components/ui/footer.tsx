@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import BottomScrollGlow from "./bottom-scroll-glow";
-import FigmaFrame from "./figma-frame";
 import { ArrowUpRightIcon, CalendarIcon } from "./icons";
 import { Signature } from "./signature";
+import VisitorCounter from "./visitor-counter";
 
 export default function Footer() {
   const engraveLightId = useId();
@@ -82,10 +82,9 @@ export default function Footer() {
         {/* Concentric Chat Card with Portfolio Invite (Matching Screenshot Layout) */}
         <div
           ref={cardRef}
-          className="bevel-frame-outer group relative mt-4 rounded-[16px] p-1"
+          className="flat-card group relative mt-4 rounded-[16px]"
         >
-          <FigmaFrame radiusLabel="R 16" showDimensions />
-          <div className="bevel-frame-inner min-h-[176px] space-y-3 rounded-[12px] p-5 sm:p-6">
+          <div className="min-h-[176px] space-y-3 rounded-[16px] p-5 sm:p-6">
             {/* Message Bubble 1 */}
             <div
               style={{ animationDelay: "40ms" }}
@@ -363,6 +362,9 @@ export default function Footer() {
             Subham
           </Link>
         </p>
+
+        {/* Live visitor counter (real, anonymous, /api/visit) */}
+        <VisitorCounter className="mt-1.5" />
 
         {/* Non-Italic Engraved / Debossed ComposeUI Wordmark */}
         <div className="mt-10 border-t border-black/[0.05] pt-8 dark:border-white/[0.06]">

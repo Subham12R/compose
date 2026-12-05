@@ -353,7 +353,7 @@ function CellsGrid({
       {slots.map((logoIndex, i) => (
         <div
           key={i}
-          className={`group relative grid place-items-center rounded-[11px] border border-black/[0.04] bg-zinc-50 shadow-[inset_0_1px_0_white,0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:bg-white dark:border-white/[0.06] dark:bg-[#111113] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] dark:hover:bg-[#161618] ${compact ? "h-[72px]" : "h-[84px]"}`}
+          className={`group relative grid place-items-center rounded-[11px] border border-black/[0.04] bg-zinc-50 shadow-[inset_0_1px_0_white,0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-300 hover:bg-white dark:border-white/[0.06] dark:bg-[#111111] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] dark:hover:bg-[#161618] ${compact ? "h-[72px]" : "h-[84px]"}`}
           style={seen ? { animation: `lg-cell-in 600ms ${i * 55}ms cubic-bezier(.2,.8,.2,1) both` } : { opacity: 0 }}
         >
           <LogoSlot

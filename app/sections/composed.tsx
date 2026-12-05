@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import FigmaFrame from "@/components/ui/figma-frame";
 import GithubHeatmap from "@/components/ui/github-heatmap";
 import { GooeyHoverDemo } from "@/components/ui/gooey-hover";
 import InsightsBlock from "@/components/ui/insights-block";
@@ -25,6 +24,8 @@ interface ComposedShowcaseItem {
   description: string;
   href: string;
   overflowVisible?: boolean;
+  /** Stage paints its own backdrop: no well padding, fills edge to edge. */
+  bleed?: boolean;
   stage: React.ReactNode;
 }
 
@@ -39,7 +40,8 @@ function getShowcaseItems(): readonly ComposedShowcaseItem[] {
       description:
         "Reusable optical glass surface with corner-weighted refraction, chromatic dispersion, and specular bevels.",
       href: "/components/liquid-glass",
-      stage: <LiquidGlassDemo />,
+      bleed: true,
+      stage: <LiquidGlassDemo fill />,
     },
     {
       id: "rolling-counter",
@@ -163,9 +165,8 @@ export function ShowcaseList({ kind }: { kind: ShowcaseKind }) {
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="group relative rounded-[14px] border border-black/[0.06] bg-white/75 p-4 backdrop-blur-md transition-[border-color,box-shadow] duration-250 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-zinc-900/65 dark:hover:border-white/[0.14]"
+              className="flat-card group relative rounded-[16px] p-4"
             >
-              <FigmaFrame radiusLabel="R 14" showDimensions />
 
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -192,9 +193,9 @@ export function ShowcaseList({ kind }: { kind: ShowcaseKind }) {
               </div>
 
               <div
-                className={`ai-stage mt-3.5 rounded-[10px] p-4 sm:p-6 ${
-                  item.overflowVisible ? "overflow-visible" : ""
-                }`}
+                className={`flat-well mt-3.5 rounded-[10px] ${
+                  item.bleed ? "overflow-hidden" : "p-4 sm:p-6"
+                } ${item.overflowVisible ? "overflow-visible" : ""}`}
               >
                 {item.stage}
               </div>

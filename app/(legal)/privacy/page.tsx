@@ -7,6 +7,8 @@ export default function Page() {
       <p className="mt-2 text-sm">Effective December 5, 2026</p>
       <h2>When you browse</h2>
       <p>Your browser sends connection details, including your IP address, to the services that deliver this site. We use IP addresses temporarily to limit repeated sponsor uploads and checkout attempts. Theme choices and component workbench settings are saved in local storage on your device. You can clear them through your browser’s site-data settings.</p>
+      <h2>Visitor counts</h2>
+      <p>To show the live visitor counter, we set a first-party cookie holding a random ID. We store only a one-way hash of that ID with the time it was last active, plus aggregate totals of visitors and page views. We do not store your IP address, browser details or the pages you view against that ID. Daily deduplication records are deleted after 90 days. Clearing your cookies resets the ID.</p>
       <h2>What becomes public</h2>
       <p>When you sponsor ComposeUI, we use your brand name, website, tagline, logo and optional X handle to publish the listing and prepare the shoutout. Uploaded logos have shareable URLs, including before a purchase completes. Only upload material you intend others to see. We use your contact email to handle the order and support requests. The public listing omits that email.</p>
       <h2>Checkout and payment records</h2>

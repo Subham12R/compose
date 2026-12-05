@@ -14,7 +14,7 @@
 ## Core Documentation & Directories
 
 - [Home](https://compose.subham12r.dev/): Interactive overview of primitives, AI-native traces, sculpted charts, and blocks.
-- [Components Directory](https://compose.subham12r.dev/components): Browse all 152 primitives, motion widgets, AI-native components, and charts.
+- [Components Directory](https://compose.subham12r.dev/components): Browse all 153 primitives, motion widgets, AI-native components, and charts.
 - [Application & Marketing Blocks](https://compose.subham12r.dev/blocks): Ready-to-ship full-width shells, chat interfaces, auth flows, and tables.
 - [Interactive Charts](https://compose.subham12r.dev/charts): Animated SVG & Recharts data visualizations with scrubbing tooltips.
 - [Documentation](https://compose.subham12r.dev/docs): Installation guide, concentric bevel geometry rules, and CSS token reference.
@@ -100,6 +100,7 @@
 - [Status Badges](https://compose.subham12r.dev/components/status-badges): Soft-tinted beveled status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states. (Install: `npx compose-ui-cli add status-badges`)
 - [Logo Grid](https://compose.subham12r.dev/components/logo-grid): Partner logo cloud in two styles: rounded tiles whose gaps glow under the cursor, or full-bleed hairlines with + markers and checker shading. Extra logos rotate through the cells with a blur swap. (Install: `npx compose-ui-cli add logo-grid`)
 - [Notification Pill](https://compose.subham12r.dev/components/notification-pill): Bell pill with a liquid count bubble: an SVG goo filter lets the bubble squeeze out of the pill, dip back in on each new notification and get swallowed when cleared, while the bell rings. (Install: `npx compose-ui-cli add notification-pill`)
+- [Music Player](https://compose.subham12r.dev/components/music-player): A "last played" chip that pours into a player card through an SVG goo filter: cover art with the track over a fade, a play/pause button that morphs, elapsed time, a scrubbable progress bar and duration. Playback is simulated, so it runs on dummy data. (Install: `npx compose-ui-cli add music-player`)
 - [Progress Bars](https://compose.subham12r.dev/components/progress-bars): Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%. (Install: `npx compose-ui-cli add progress-bars`)
 - [Stars Button](https://compose.subham12r.dev/components/stars-button): Repository star button: hover pops a spring tooltip whose count rolls up digit by digit; clicking bursts sparks and bumps the total. (Install: `npx compose-ui-cli add stars-button`)
 - [Editor Toolbar](https://compose.subham12r.dev/components/editor-toolbar): Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text. (Install: `npx compose-ui-cli add editor-toolbar`)

@@ -457,7 +457,7 @@ function WindowShell({
 }) {
   const skin = glass
     ? "border-white/60 bg-white/40 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset,0_30px_60px_-20px_rgba(15,15,20,0.45),0_2px_8px_-2px_rgba(15,15,20,0.15)] dark:border-white/[0.14] dark:bg-zinc-900/45 dark:shadow-[0_1px_0_rgba(255,255,255,0.12)_inset,0_30px_60px_-20px_rgba(0,0,0,0.85),0_2px_8px_-2px_rgba(0,0,0,0.5)]"
-    : "border-zinc-300/80 bg-[#ececef] shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_30px_60px_-22px_rgba(24,24,27,0.38),0_2px_6px_-2px_rgba(24,24,27,0.12)] dark:border-white/[0.09] dark:bg-[#1d1d20] dark:shadow-[0_1px_0_rgba(255,255,255,0.07)_inset,0_30px_60px_-22px_rgba(0,0,0,0.85),0_2px_6px_-2px_rgba(0,0,0,0.5)]";
+    : "border-zinc-300/80 bg-[#ececef] shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_30px_60px_-22px_rgba(24,24,27,0.38),0_2px_6px_-2px_rgba(24,24,27,0.12)] dark:border-white/[0.09] dark:bg-[#1d1d1d] dark:shadow-[0_1px_0_rgba(255,255,255,0.07)_inset,0_30px_60px_-22px_rgba(0,0,0,0.85),0_2px_6px_-2px_rgba(0,0,0,0.5)]";
   return (
     <div data-theme-scope={scopeOf(appearance)} className={`relative select-none rounded-[18px] border p-[5px] ${skin} ${className}`} style={{ width }}>
       {children}
@@ -467,7 +467,7 @@ function WindowShell({
 
 /** The rounded inner panel that sits inset inside the window frame. */
 function windowPanel(glass: boolean, see: "page" | "terminal") {
-  if (!glass) return "border-zinc-300/70 bg-white dark:border-white/[0.07] dark:bg-[#0c0c0e]";
+  if (!glass) return "border-zinc-300/70 bg-white dark:border-white/[0.07] dark:bg-[#0c0c0c]";
   return see === "page"
     ? "border-white/50 bg-white/90 dark:border-white/[0.08] dark:bg-zinc-950/90"
     : "border-white/50 bg-white/35 dark:border-white/[0.08] dark:bg-black/35";

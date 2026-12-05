@@ -4,9 +4,12 @@
 :root,
 [data-theme-scope="light"] {
   color-scheme: light;
-  --background: #fff;
-  --foreground: #111113;
-  --comp-solid: #18181b;
+  --background: #faf5f5;
+  --foreground: #17160f;
+  /* Flat card surfaces: tone alone separates page / card / well (no borders). */
+  --surface-card: #ffffff;
+  --surface-well: #f4eeee;
+  --comp-solid: #181818;
   --comp-solid-fg: #ffffff;
   --primary: var(--comp-solid);
   --primary-foreground: var(--comp-solid-fg);
@@ -28,10 +31,25 @@
 .dark,
 [data-theme-scope="dark"] {
   color-scheme: dark;
-  --background: #0c0c0f;
-  --foreground: #f5f5f7;
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --surface-card: #171717;
+  --surface-well: #101010;
+  /* Dark mode uses a neutral (untinted) grey ramp: page #0a0a0a, surfaces #171717.
+     Tailwind's zinc utilities resolve through these, so dark:*-zinc-* follow along. */
+  --color-zinc-50: #fafafa;
+  --color-zinc-100: #f5f5f5;
+  --color-zinc-200: #e5e5e5;
+  --color-zinc-300: #d4d4d4;
+  --color-zinc-400: #a3a3a3;
+  --color-zinc-500: #737373;
+  --color-zinc-600: #525252;
+  --color-zinc-700: #404040;
+  --color-zinc-800: #262626;
+  --color-zinc-900: #171717;
+  --color-zinc-950: #0a0a0a;
   --comp-solid: #f4f4f5;
-  --comp-solid-fg: #111113;
+  --comp-solid-fg: #111111;
   --primary: var(--comp-solid);
   --primary-foreground: var(--comp-solid-fg);
   --bevel-glow: rgba(255, 255, 255, 0.18);
@@ -40,25 +58,30 @@
   --bevel-glow-primary-soft: rgba(113, 113, 122, 0.07);
 }
 
+/* No rubber-band bounce / pull-to-refresh on the page's vertical axis. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  overscroll-behavior: contain;
+  overscroll-behavior-x: contain;
   overflow-x: clip;
   transition:
     background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
     color 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html:not(.dark) body {
-  background-image: radial-gradient(
-    ellipse at 50% 40%,
-    white 12%,
-    rgb(0 0 0 / 2%) 56%,
-    rgb(0 0 0 / 8%) 100%
-  );
-  background-attachment: fixed;
+/* Flat, borderless, static cards. */
+.flat-card {
+  background: var(--surface-card);
+}
+
+.flat-well {
+  background: var(--surface-well);
 }
 
 @layer base {
@@ -73,7 +96,7 @@ html:not(.dark) body {
   .bevel-btn,
   [data-theme-scope="light"] .bevel-btn {
     cursor: pointer;
-    color: #18181b;
+    color: #181818;
     background: linear-gradient(180deg, #ffffff 0%, #f1f1f5 100%);
     box-shadow:
       0 0 0 1px rgba(0, 0, 0, 0.08),
@@ -90,7 +113,7 @@ html:not(.dark) body {
 
   .bevel-btn:hover,
   [data-theme-scope="light"] .bevel-btn:hover {
-    color: #09090b;
+    color: #090909;
     transform: translateY(-1px);
     background: linear-gradient(180deg, #ffffff 0%, #f7f7fa 100%);
     box-shadow:
@@ -113,7 +136,7 @@ html:not(.dark) body {
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-btn {
     color: #f4f4f5;
-    background: linear-gradient(180deg, #28282e 0%, #1c1c21 100%);
+    background: linear-gradient(180deg, #282828 0%, #1c1c1c 100%);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.1),
       0 1px 2px rgba(0, 0, 0, 0.42),
@@ -125,7 +148,7 @@ html:not(.dark) body {
   :where(.dark, [data-theme-scope="dark"]) .bevel-btn:hover {
     color: #ffffff;
     transform: translateY(-1px);
-    background: linear-gradient(180deg, #32323a 0%, #222228 100%);
+    background: linear-gradient(180deg, #323232 0%, #222222 100%);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.15),
       0 4px 12px -2px rgba(0, 0, 0, 0.55),
@@ -136,7 +159,7 @@ html:not(.dark) body {
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-btn:active {
     transform: translateY(0.5px) scale(0.98);
-    background: linear-gradient(180deg, #1b1b20 0%, #16161b 100%);
+    background: linear-gradient(180deg, #1b1b1b 0%, #161616 100%);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.09),
       inset 0 1px 2px rgba(0, 0, 0, 0.55);
@@ -145,7 +168,7 @@ html:not(.dark) body {
   .bevel-btn-primary,
   [data-theme-scope="light"] .bevel-btn-primary {
     cursor: pointer;
-    background: linear-gradient(180deg, #2e2e34 0%, #151519 100%);
+    background: linear-gradient(180deg, #2e2e2e 0%, #151515 100%);
     color: #ffffff;
     box-shadow:
       0 0 0 1px rgba(0, 0, 0, 0.85),
@@ -164,7 +187,7 @@ html:not(.dark) body {
   [data-theme-scope="light"] .bevel-btn-primary:hover {
     color: #ffffff;
     transform: translateY(-1px);
-    background: linear-gradient(180deg, #3c3c44 0%, #1d1d22 100%);
+    background: linear-gradient(180deg, #3c3c3c 0%, #1d1d1d 100%);
     box-shadow:
       0 0 0 1px rgba(0, 0, 0, 0.92),
       0 6px 14px -2px rgba(0, 0, 0, 0.24),
@@ -176,7 +199,7 @@ html:not(.dark) body {
   .bevel-btn-primary:active,
   [data-theme-scope="light"] .bevel-btn-primary:active {
     transform: translateY(0.5px) scale(0.985);
-    background: linear-gradient(180deg, #1a1a1e 0%, #111114 100%);
+    background: linear-gradient(180deg, #1a1a1a 0%, #111111 100%);
     box-shadow:
       0 0 0 1px rgba(0, 0, 0, 0.9),
       inset 0 1px 2px rgba(0, 0, 0, 0.5);
@@ -184,7 +207,7 @@ html:not(.dark) body {
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-btn-primary {
     background: linear-gradient(180deg, #ffffff 0%, #e4e4e8 100%);
-    color: #111113;
+    color: #111111;
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.22),
       0 2px 6px rgba(0, 0, 0, 0.42),
@@ -194,7 +217,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-btn-primary:hover {
-    color: #09090b;
+    color: #090909;
     transform: translateY(-1px);
     background: linear-gradient(180deg, #ffffff 0%, #f1f1f5 100%);
     box-shadow:
@@ -229,8 +252,8 @@ html:not(.dark) body {
   :where(.dark, [data-theme-scope="dark"]) .bevel-surface {
     background: linear-gradient(
       180deg,
-      rgba(24, 24, 28, 0.84) 0%,
-      rgba(18, 18, 22, 0.8) 100%
+      rgba(24, 24, 24, 0.84) 0%,
+      rgba(18, 18, 18, 0.8) 100%
     );
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.085),
@@ -268,8 +291,8 @@ html:not(.dark) body {
   :where(.dark, [data-theme-scope="dark"]) .bevel-card-hover:hover {
     background: linear-gradient(
       180deg,
-      rgba(32, 32, 38, 0.9) 0%,
-      rgba(22, 22, 27, 0.88) 100%
+      rgba(32, 32, 32, 0.9) 0%,
+      rgba(22, 22, 22, 0.88) 100%
     );
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.135),
@@ -295,7 +318,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-frame-outer {
-    background: rgba(18, 18, 22, 0.62);
+    background: rgba(18, 18, 18, 0.62);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.085),
       0 12px 28px -8px rgba(0, 0, 0, 0.6),
@@ -319,7 +342,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-frame-interactive:hover {
-    background: rgba(26, 26, 32, 0.72);
+    background: rgba(26, 26, 26, 0.72);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.14),
       0 16px 34px -10px rgba(0, 0, 0, 0.7),
@@ -347,8 +370,8 @@ html:not(.dark) body {
   :where(.dark, [data-theme-scope="dark"]) .bevel-frame-inner {
     background: linear-gradient(
       180deg,
-      rgba(36, 36, 42, 0.9) 0%,
-      rgba(23, 23, 28, 0.86) 100%
+      rgba(36, 36, 36, 0.9) 0%,
+      rgba(23, 23, 23, 0.86) 100%
     );
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.095),
@@ -367,7 +390,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-well {
-    background: #0d0d10;
+    background: #0d0d0d;
     box-shadow:
       inset 0 1px 2px rgba(0, 0, 0, 0.65),
       inset 0 0 0 1px rgba(255, 255, 255, 0.045),
@@ -386,7 +409,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-tab-thumb {
-    background: linear-gradient(180deg, #2b2b32 0%, #1d1d23 100%);
+    background: linear-gradient(180deg, #2b2b2b 0%, #1d1d1d 100%);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.11),
       0 1px 3px rgba(0, 0, 0, 0.5),
@@ -421,7 +444,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-pill {
-    background: linear-gradient(180deg, #222227 0%, #19191d 100%);
+    background: linear-gradient(180deg, #222222 0%, #191919 100%);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.08),
       0 1px 2px rgba(0, 0, 0, 0.35),
@@ -441,7 +464,7 @@ html:not(.dark) body {
   }
 
   .dark .bevel-nav-outer-surface {
-    background: rgba(18, 18, 22, 0.62);
+    background: rgba(18, 18, 18, 0.62);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.09),
       0 14px 34px -6px rgba(0, 0, 0, 0.65),
@@ -466,8 +489,8 @@ html:not(.dark) body {
   .dark .bevel-nav-inner-surface {
     background: linear-gradient(
       180deg,
-      rgba(38, 38, 44, 0.88) 0%,
-      rgba(24, 24, 29, 0.84) 100%
+      rgba(38, 38, 38, 0.88) 0%,
+      rgba(24, 24, 24, 0.84) 100%
     );
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.1),
@@ -482,7 +505,7 @@ html:not(.dark) body {
       110deg,
       #71717a 0%,
       #71717a 38%,
-      #18181b 50%,
+      #181818 50%,
       #71717a 62%,
       #71717a 100%
     );
@@ -511,7 +534,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .ai-stage {
-    background: rgba(17, 17, 21, 0.84);
+    background: rgba(17, 17, 17, 0.84);
     border: 1px solid rgba(255, 255, 255, 0.065);
   }
 
@@ -526,7 +549,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .ai-card {
-    background: rgba(24, 24, 29, 0.92);
+    background: rgba(24, 24, 24, 0.92);
     border: 1px solid rgba(255, 255, 255, 0.085);
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.35),
@@ -590,9 +613,9 @@ html:not(.dark) body {
   :where(.dark, [data-theme-scope="dark"]) .motion-shimmer-bar {
     background-image: linear-gradient(
       110deg,
-      rgba(63, 63, 70, 0.35) 20%,
+      rgba(63, 63, 63, 0.35) 20%,
       rgba(113, 113, 122, 0.55) 50%,
-      rgba(63, 63, 70, 0.35) 80%
+      rgba(63, 63, 63, 0.35) 80%
     );
   }
 
@@ -739,7 +762,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) [data-component-stroke="flat"] :where(.bevel-frame-inner, .bevel-surface, .ai-card) {
-    background: #18181c;
+    background: #181818;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
@@ -752,7 +775,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) [data-component-stroke="flat"] .bevel-well {
-    background: #121216;
+    background: #121212;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
 
@@ -770,32 +793,32 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) [data-component-stroke="flat"] :where(.bevel-btn, .bevel-pill, .bevel-tab-thumb) {
-    background: #222227;
+    background: #222222;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
   }
 
   :where(.dark, [data-theme-scope="dark"]) [data-component-stroke="flat"] :where(.bevel-btn, .bevel-pill):hover {
-    background: #2b2b32;
+    background: #2b2b2b;
     transform: none;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
   }
 
   [data-component-stroke="flat"] .bevel-btn-primary,
   [data-theme-scope="light"] [data-component-stroke="flat"] .bevel-btn-primary {
-    background: #18181b;
+    background: #181818;
     color: #ffffff;
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9);
   }
 
   [data-component-stroke="flat"] .bevel-btn-primary:hover,
   [data-theme-scope="light"] [data-component-stroke="flat"] .bevel-btn-primary:hover {
-    background: #27272a;
+    background: #272727;
     transform: none;
   }
 
   :where(.dark, [data-theme-scope="dark"]) [data-component-stroke="flat"] .bevel-btn-primary {
     background: #fafafa;
-    color: #111113;
+    color: #111111;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
   }
 
@@ -949,8 +972,8 @@ html:not(.dark) body {
     color: color-mix(in srgb, var(--comp-accent) 14%, #f4f4f5);
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--comp-accent) 16%, #1f2027) 0%,
-      color-mix(in srgb, var(--comp-accent) 11%, #15161b) 100%
+      color-mix(in srgb, var(--comp-accent) 16%, #202020) 0%,
+      color-mix(in srgb, var(--comp-accent) 11%, #161616) 100%
     );
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--comp-accent) 34%, transparent),
@@ -969,7 +992,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) [data-component-color]:not([data-component-color="neutral"]) .bevel-well {
-    background: color-mix(in srgb, var(--comp-accent) 12%, #0c0d12);
+    background: color-mix(in srgb, var(--comp-accent) 12%, #0c0c0c);
     box-shadow:
       inset 0 1px 2px rgba(0, 0, 0, 0.65),
       inset 0 0 0 1px color-mix(in srgb, var(--comp-accent) 24%, transparent),
@@ -991,7 +1014,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) [data-component-stroke="flat"][data-component-color]:not([data-component-color="neutral"]) :where(.bevel-btn, .bevel-surface, .bevel-frame-inner, .bevel-pill, .bevel-tab-thumb, .ai-card) {
-    background: color-mix(in srgb, var(--comp-accent) 13%, #17181d);
+    background: color-mix(in srgb, var(--comp-accent) 13%, #181818);
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--comp-accent) 36%, transparent);
   }
 
@@ -1007,7 +1030,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) .bevel-menu-panel {
-    background: rgba(22, 22, 27, 0.98);
+    background: rgba(22, 22, 22, 0.98);
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.11),
       0 14px 32px -8px rgba(0, 0, 0, 0.72),
@@ -1025,7 +1048,7 @@ html:not(.dark) body {
   }
 
   :where(.dark, [data-theme-scope="dark"]) [data-component-stroke="flat"] .bevel-menu-panel {
-    background: #18181c;
+    background: #181818;
     box-shadow:
       0 0 0 1px rgba(255, 255, 255, 0.14),
       0 10px 24px -8px rgba(0, 0, 0, 0.65);
@@ -1803,7 +1826,7 @@ a:is(:hover, :focus-visible) > .mcp-pill-rim::before {
 .profile-stripes {
   background:
     radial-gradient(ellipse at 50% 120%, #000 30%, transparent 70%),
-    repeating-linear-gradient(90deg, #4f46e5 0 3px, #1e1b4b 3px 9px, #be123c 9px 12px, #0b0b0f 12px 18px);
+    repeating-linear-gradient(90deg, #4f46e5 0 3px, #1e1b4b 3px 9px, #be123c 9px 12px, #0b0b0b 12px 18px);
   background-size: 100% 100%, 200% 100%;
 }
 .scan-noise {

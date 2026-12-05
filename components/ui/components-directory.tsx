@@ -6,8 +6,7 @@ import {
   COMPONENTS_CATALOG,
   type ComponentCategory,
 } from "@/lib/components-catalog";
-import ComponentPreview from "./component-preview";
-import FigmaFrame from "./figma-frame";
+import ComponentPreview, { isFullBleed } from "./component-preview";
 import { ArrowRightIcon } from "./icons";
 import SegmentedTabs from "./segmented-tabs";
 
@@ -203,13 +202,16 @@ export default function ComponentsDirectory() {
 
           <Link
             href={`/components/${featuredItem.slug}`}
-            className="bevel-frame-outer bevel-frame-interactive group relative block cursor-pointer rounded-[14px] p-1"
+            className="flat-card group relative block cursor-pointer rounded-[16px]"
           >
-            <FigmaFrame radiusLabel="R 14" showDimensions />
-            <div className="bevel-frame-inner rounded-[10px] p-4 sm:p-5">
-              <div className="bevel-well flex h-[340px] items-center justify-center overflow-hidden rounded-[10px] px-4 py-4 sm:h-[380px]">
-                <div className="flex w-full items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]">
-                  <ComponentPreview slug={featuredItem.slug} spotlight />
+            <div className="p-4 sm:p-5">
+              <div
+                className={`flat-well flex h-[340px] items-center justify-center overflow-hidden rounded-[10px] sm:h-[380px] ${
+                  isFullBleed(featuredItem.slug) ? "" : "px-4 py-4"
+                }`}
+              >
+                <div className={`flex w-full items-center justify-center ${isFullBleed(featuredItem.slug) ? "h-full" : ""}`}>
+                  <ComponentPreview slug={featuredItem.slug} spotlight bleed={isFullBleed(featuredItem.slug)} />
                 </div>
               </div>
 
@@ -259,8 +261,8 @@ export default function ComponentsDirectory() {
         </div>
 
         {filteredItems.length === 0 ? (
-          <div className="bevel-frame-outer rounded-[12px] p-1">
-            <div className="bevel-frame-inner flex flex-col items-center justify-center rounded-[8px] px-6 py-14 text-center">
+          <div className="flat-card rounded-[16px]">
+            <div className="flex flex-col items-center justify-center rounded-[8px] px-6 py-14 text-center">
               <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                 No matching components
               </p>
@@ -281,8 +283,8 @@ export default function ComponentsDirectory() {
           </div>
         ) : viewMode === "index" ? (
           /* Clean 3-column Alphabetical Directory matching Screenshot Reference */
-          <div className="bevel-frame-outer rounded-[14px] p-1">
-            <div className="bevel-frame-inner rounded-[10px] p-5 sm:p-6">
+          <div className="flat-card rounded-[16px]">
+            <div className="p-5 sm:p-6">
               <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
                 {alphabeticalItems.map((item, idx) => (
                   <Link
@@ -316,19 +318,18 @@ export default function ComponentsDirectory() {
                     key={`${category}-${item.slug}`}
                     href={`/components/${item.slug}`}
                     style={{ animationDelay: `${Math.min(idx * 25, 180)}ms` }}
-                    className={`ai-fade-up bevel-frame-outer bevel-frame-interactive group relative block cursor-pointer rounded-[12px] p-1 ${
+                    className={`ai-fade-up flat-card group relative block cursor-pointer rounded-[16px] ${
                       isLarge ? "sm:col-span-2" : ""
                     }`}
                   >
-                    <FigmaFrame radiusLabel="R 12" showDimensions />
-                    <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3.5 sm:p-4">
+                    <div className="flex h-full flex-col justify-between p-3.5 sm:p-4">
                       <div
-                        className={`bevel-well flex items-center justify-center overflow-hidden rounded-[8px] p-4 ${
-                          isLarge ? "h-[270px] sm:h-[310px]" : "h-44"
-                        }`}
+                        className={`flat-well flex items-center justify-center overflow-hidden rounded-[8px] ${
+                          isFullBleed(item.slug) ? "" : "p-4"
+                        } ${isLarge ? "h-[270px] sm:h-[310px]" : "h-44"}`}
                       >
-                        <div className="pointer-events-none flex w-full items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]">
-                          <ComponentPreview slug={item.slug} compact />
+                        <div className={`pointer-events-none flex w-full items-center justify-center ${isFullBleed(item.slug) ? "h-full" : ""}`}>
+                          <ComponentPreview slug={item.slug} compact bleed={isFullBleed(item.slug)} />
                         </div>
                       </div>
 

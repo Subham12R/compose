@@ -305,9 +305,8 @@ export default function Sponsors() {
                   }
                   className="group relative flex cursor-pointer flex-col items-center gap-2 text-center"
                 >
-                  <span className="bevel-frame-outer relative flex aspect-square w-full items-center justify-center rounded-[18px] p-1 transition-all duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:scale-[1.03] group-active:scale-[0.97]">
-                    <FigmaFrame compact />
-                    <span className="bevel-frame-inner relative flex h-full w-full items-center justify-center overflow-hidden rounded-[14px] p-3">
+                  <span className="flat-card relative flex aspect-square w-full items-center justify-center rounded-[16px]">
+                    <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[16px] p-3">
                       {slot.sponsor.logoUrl ? (
                         <Image
                           src={slot.sponsor.logoUrl}
@@ -338,13 +337,12 @@ export default function Sponsors() {
                 className="group relative flex cursor-pointer flex-col items-center gap-2 text-center"
               >
                 <span
-                  className={`relative flex aspect-square w-full items-center justify-center rounded-[18px] border-[1.5px] border-dashed transition-all duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:border-zinc-500 group-hover:text-zinc-900 group-active:scale-[0.97] dark:group-hover:border-zinc-400 dark:group-hover:text-zinc-100 ${
+                  className={`relative flex aspect-square w-full items-center justify-center rounded-[16px] border-[1.5px] border-dashed transition-colors duration-200 group-hover:border-zinc-500 group-hover:text-zinc-900 dark:group-hover:border-zinc-400 dark:group-hover:text-zinc-100 ${
                     isSelected
                       ? "border-zinc-500 bg-white/85 text-zinc-900 dark:border-zinc-400 dark:bg-zinc-900/75 dark:text-zinc-100"
                       : "border-zinc-300/90 bg-white/60 text-zinc-400 dark:border-zinc-700/90 dark:bg-zinc-900/45 dark:text-zinc-500"
                   }`}
                 >
-                  <FigmaFrame compact />
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 16 16"
