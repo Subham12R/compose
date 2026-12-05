@@ -5,6 +5,7 @@ import {
   SalesGoalGauge,
   SegmentedMetricsChart,
 } from "@/components/ui/extra-charts";
+import { ContributionsSkyline } from "@/components/ui/contributions-skyline";
 import FigmaFrame from "@/components/ui/figma-frame";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import DonutChartDemo from "./donut-demo";
@@ -21,7 +22,7 @@ export default function Charts() {
       <SectionHeader
         index="03"
         eyebrow="Charts"
-        count="6 interactive"
+        count="7 interactive"
         title="Charts with a pulse"
         description="Animated data visualizations sculpted in concentric bevels: areas, bars, donuts, gauges and more."
         href="/charts"
@@ -54,6 +55,7 @@ export default function Charts() {
         <SalesGoalGauge href="/components/sales-goal-gauge" />
         <HatchedRevenueChart href="/components/hatched-revenue" />
         <SegmentedMetricsChart href="/components/segmented-metrics" />
+        <ContributionsSkyline href="/components/contributions-skyline" />
       </div>
     </section>
   );

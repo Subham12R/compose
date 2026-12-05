@@ -73,9 +73,9 @@ export function OtpBlock() {
   }
 
   return (
-    <div className="flex min-h-[420px] w-full items-center justify-center rounded-[12px] border border-black/[0.08] bg-zinc-50/70 p-6 dark:border-white/[0.08] dark:bg-[#0e0e11]">
+    <div className="flex min-h-[420px] w-full items-center justify-center rounded-[12px] border border-black/[0.08] bg-zinc-50/70 p-3 dark:border-white/[0.08] dark:bg-[#0e0e11]">
       <div className="bevel-frame-outer w-full max-w-sm rounded-[16px] p-1">
-        <div className="bevel-frame-inner rounded-[12px] p-6 sm:p-7">
+        <div className="bevel-frame-inner rounded-[12px] px-4 py-6">
           {verified ? (
             <div className="ai-fade-up flex flex-col items-center py-4 text-center">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
@@ -141,56 +141,33 @@ export function OtpBlock() {
                 </span>
               </p>
 
-              {/* 6-Digit Grouped OTP Field with Dash Separator */}
-              <div className="mt-6 flex items-center justify-center gap-1.5">
-                {[0, 1, 2].map((i) => (
+              <div
+                role="group"
+                aria-label="Verification code"
+                className="mt-6 grid w-full max-w-[17rem] grid-cols-[repeat(3,minmax(0,1fr))_0.5rem_repeat(3,minmax(0,1fr))] items-center gap-1"
+              >
+                {digits.map((digit, index) => (
                   <input
-                    key={i}
-                    ref={(el) => {
-                      inputRefs.current[i] = el;
+                    key={index}
+                    ref={(element) => {
+                      inputRefs.current[index] = element;
                     }}
                     type="text"
                     inputMode="numeric"
                     maxLength={1}
-                    value={digits[i]}
-                    aria-label={`Digit ${i + 1}`}
-                    onChange={(e) => handleChange(i, e.target.value)}
-                    onKeyDown={(e) => handleKeyDown(i, e)}
+                    value={digit}
+                    aria-label={`Digit ${index + 1}`}
+                    onChange={(event) => handleChange(index, event.target.value)}
+                    onKeyDown={(event) => handleKeyDown(index, event)}
                     onPaste={handlePaste}
                     className={cn(
-                      "bevel-well h-11 w-10 rounded-[10px] text-center font-mono text-base font-semibold text-zinc-950 transition-shadow focus:ring-2 focus:ring-zinc-400 focus:outline-none dark:text-zinc-50",
-                      digits[i] && "ring-1 ring-black/[0.12] dark:ring-white/[0.16]"
+                      "bevel-well h-11 w-full min-w-0 rounded-[8px] text-center font-mono text-sm font-semibold text-zinc-950 transition-shadow focus:ring-2 focus:ring-zinc-400 focus:outline-none dark:text-zinc-50",
+                      index === 3 && "col-start-5",
+                      digit && "ring-1 ring-black/[0.12] dark:ring-white/[0.16]"
                     )}
                   />
                 ))}
-
-                <span
-                  aria-hidden="true"
-                  className="px-0.5 font-mono text-xs text-zinc-400 dark:text-zinc-500"
-                >
-                  -
-                </span>
-
-                {[3, 4, 5].map((i) => (
-                  <input
-                    key={i}
-                    ref={(el) => {
-                      inputRefs.current[i] = el;
-                    }}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={1}
-                    value={digits[i]}
-                    aria-label={`Digit ${i + 1}`}
-                    onChange={(e) => handleChange(i, e.target.value)}
-                    onKeyDown={(e) => handleKeyDown(i, e)}
-                    onPaste={handlePaste}
-                    className={cn(
-                      "bevel-well h-11 w-10 rounded-[10px] text-center font-mono text-base font-semibold text-zinc-950 transition-shadow focus:ring-2 focus:ring-zinc-400 focus:outline-none dark:text-zinc-50",
-                      digits[i] && "ring-1 ring-black/[0.12] dark:ring-white/[0.16]"
-                    )}
-                  />
-                ))}
+                <span aria-hidden="true" className="col-start-4 row-start-1 text-center font-mono text-xs text-zinc-400 dark:text-zinc-500">–</span>
               </div>
 
               <button

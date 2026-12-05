@@ -1,30 +1,40 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowDown, BookOpen, Copy, FileText, Layers3, ListChecks, Plus, SquarePen } from "lucide-react";
 import { ArrowUpIcon, CheckIcon } from "@/components/ui/icons";
-import { cn } from "@/lib/utils";
 
 interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   content: string;
-  citation?: string;
+  sources?: readonly (typeof SOURCES)[number][];
 }
 
 const MODELS = ["Compose Pro", "Compose Fast", "Claude Sonnet"] as const;
+
+const SOURCES = [
+  { label: "ComposeUI design tokens", href: "https://compose.subham12r.dev/docs" },
+  { label: "Component registry", href: "https://compose.subham12r.dev/components" },
+  { label: "Liquid Glass", href: "https://compose.subham12r.dev/components/liquid-glass" },
+] as const;
+
+const GEOMETRY_NOTES = [
+  "Subtract the inset from the outer radius. A 14px frame with a 4px inset takes a 10px inner radius.",
+  "Use the same inset on all four sides so the highlight follows each corner evenly.",
+] as const;
 
 const INITIAL_MESSAGES: readonly ChatMessage[] = [
   {
     id: "m1",
     role: "user",
-    content: "How should we structure concentric radius geometry for nested cards?",
+    content: "How should we size the corners on nested cards?",
   },
   {
     id: "m2",
     role: "assistant",
-    content:
-      "Keep outerRadius minus padding equal to innerRadius. For a 14px outer bevel with p-1 (4px), pair an inner radius of 10px so highlight catchlights stay visually equidistant around every corner.",
-    citation: "compose.subham12r.dev/docs/geometry",
+    content: `Concentric card geometry\n\n${GEOMETRY_NOTES.join("\n")}`,
+    sources: SOURCES,
   },
 ];
 
@@ -34,26 +44,39 @@ const QUICK_PROMPTS = [
   "Explain glass refraction",
 ] as const;
 
-function buildReply(prompt: string, model: string): string {
+function buildReply(prompt: string, model: string) {
   const lower = prompt.toLowerCase();
   if (lower.includes("contrast") || lower.includes("dark")) {
-    return `${model}: Pair white/[0.08] hairlines with bg-zinc-900/80 surfaces and maintain >= 4.5:1 foreground contrast across muted captions.`;
+    return {
+      content: `${model}: Pair white/[0.08] hairlines with bg-zinc-900/80 surfaces and maintain at least 4.5:1 foreground contrast for muted captions.`,
+      sources: [SOURCES[0]],
+    };
   }
   if (lower.includes("glass") || lower.includes("refract")) {
-    return `${model}: Clamp the bevel width under 46% of the element's minor axis so the C2 heightfield curves smoothly without diagonal miter creases.`;
+    return {
+      content: `${model}: Clamp the bevel width under 46% of the element's minor axis so the C2 heightfield curves smoothly without diagonal miter creases.`,
+      sources: [SOURCES[2]],
+    };
   }
-  return `${model}: Applied 16px outer shell, 4px inset gap, and cubic-bezier(0.22, 1, 0.36, 1) transitions so interactive states settle cleanly.`;
+  return {
+    content: `${model}: Use a 16px outer shell, a 4px inset, and cubic-bezier(0.22, 1, 0.36, 1) transitions so interactive states settle cleanly.`,
+    sources: [SOURCES[0]],
+  };
 }
 
 export function AiChatBlock() {
   const [messages, setMessages] = useState<ChatMessage[]>([...INITIAL_MESSAGES]);
   const [input, setInput] = useState("");
   const [modelIdx, setModelIdx] = useState(0);
+  const [promptsOpen, setPromptsOpen] = useState(false);
   const [thinking, setThinking] = useState(false);
+  const [streamedText, setStreamedText] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const feedRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const replyTimerRef = useRef<number | null>(null);
+  const streamTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const nextIdRef = useRef(3);
 
@@ -61,6 +84,9 @@ export function AiChatBlock() {
     return () => {
       if (replyTimerRef.current !== null) {
         window.clearTimeout(replyTimerRef.current);
+      }
+      if (streamTimerRef.current !== null) {
+        window.clearInterval(streamTimerRef.current);
       }
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -88,6 +114,7 @@ export function AiChatBlock() {
 
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
+    setPromptsOpen(false);
     setThinking(true);
     scrollFeedToBottom();
 
@@ -97,13 +124,24 @@ export function AiChatBlock() {
       const assistantMsg: ChatMessage = {
         id: assistantId,
         role: "assistant",
-        content: buildReply(trimmed, activeModel),
-        citation: "compose.subham12r.dev/tokens",
+        ...buildReply(trimmed, activeModel),
       };
-      setMessages((prev) => [...prev, assistantMsg]);
-      setThinking(false);
-      scrollFeedToBottom();
-    }, 650);
+      const words = assistantMsg.content.split(" ");
+      let visibleWords = 0;
+      streamTimerRef.current = window.setInterval(() => {
+        visibleWords += 1;
+        if (visibleWords >= words.length) {
+          window.clearInterval(streamTimerRef.current ?? undefined);
+          streamTimerRef.current = null;
+          setMessages((prev) => [...prev, assistantMsg]);
+          setStreamedText("");
+          setThinking(false);
+        } else {
+          setStreamedText(words.slice(0, visibleWords).join(" "));
+        }
+        scrollFeedToBottom();
+      }, 58);
+    }, 350);
   }
 
   async function handleCopyMessage(msg: ChatMessage) {
@@ -123,151 +161,202 @@ export function AiChatBlock() {
     if (replyTimerRef.current !== null) {
       window.clearTimeout(replyTimerRef.current);
     }
+    if (streamTimerRef.current !== null) {
+      window.clearInterval(streamTimerRef.current);
+      streamTimerRef.current = null;
+    }
     setThinking(false);
-    setMessages([...INITIAL_MESSAGES]);
+    setStreamedText("");
+    setMessages([]);
     setInput("");
+    setPromptsOpen(false);
+    inputRef.current?.focus();
   }
 
   return (
-    <div className="flex min-h-[480px] w-full flex-col overflow-hidden rounded-[12px] border border-black/[0.08] bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#111114]">
-      {/* Chat Header */}
-      <header className="flex items-center justify-between gap-3 border-b border-black/[0.06] px-4 py-3 dark:border-white/[0.08]">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-zinc-950 font-mono text-[10px] font-bold text-white dark:bg-zinc-100 dark:text-zinc-950">
-            AI
-          </span>
-          <div>
-            <h3 className="text-xs font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-              Design System Assistant
-            </h3>
-            <p className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-              {thinking ? "Synthesizing response..." : "Ready in workspace"}
-            </p>
-          </div>
+    <section
+      aria-label="Design system chat"
+      className="relative mx-auto flex h-[min(680px,86dvh)] min-h-[475px] w-full max-w-[680px] flex-col overflow-hidden rounded-[24px] border border-black/[0.09] bg-[#f9f9fa] text-zinc-900 shadow-[0_12px_36px_rgba(0,0,0,0.09)] sm:rounded-[30px] dark:border-white/[0.10] dark:bg-[#19191d] dark:text-zinc-100 dark:shadow-[0_12px_36px_rgba(0,0,0,0.3)]"
+    >
+      <header className="flex shrink-0 items-center justify-between gap-3 px-4 pt-3 pb-2 sm:px-6 sm:pt-4">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <h3 className="truncate text-xs font-semibold sm:text-sm">Design System Chat</h3>
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setModelIdx((i) => (i + 1) % MODELS.length)}
-            className="bevel-pill cursor-pointer rounded-full px-2.5 py-1 font-mono text-[10px] text-zinc-700 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-          >
-            {MODELS[modelIdx]}
-          </button>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="bevel-btn cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-medium text-zinc-700 dark:text-zinc-200"
-          >
-            New chat
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleReset}
+          className="bevel-btn inline-flex size-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full text-zinc-700 motion-safe:transition-transform motion-safe:active:scale-95 sm:w-auto sm:px-2.5 dark:text-zinc-200"
+          aria-label="New chat"
+        >
+          <SquarePen aria-hidden="true" className="size-3.5" />
+          <span className="hidden text-[11px] sm:inline">New chat</span>
+        </button>
       </header>
 
-      {/* Scrollable Conversation Thread */}
       <div
         ref={feedRef}
-        className="code-scroll flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6"
+        role="log"
+        aria-label="Conversation"
+        className="code-scroll min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pt-5 pb-8 sm:px-6"
       >
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={cn(
-              "ai-fade-up flex flex-col gap-1.5",
-              msg.role === "user" ? "items-end" : "items-start"
-            )}
-          >
-            <div
-              className={cn(
-                "max-w-[85%] rounded-[14px] px-3.5 py-2.5 text-xs leading-relaxed sm:max-w-[78%] sm:text-[13px]",
-                msg.role === "user"
-                  ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                  : "bevel-well text-zinc-800 dark:text-zinc-200"
-              )}
-            >
-              {msg.content}
-            </div>
+        {messages.length === 0 && (
+          <p className="pt-8 text-center text-sm text-zinc-600 dark:text-zinc-400">
+            Ask about a token, layout, or motion pattern.
+          </p>
+        )}
 
-            {msg.role === "assistant" && (
-              <div className="flex items-center gap-2 px-1">
-                {msg.citation && (
-                  <span className="bevel-pill rounded-full px-2 py-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                    {msg.citation}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={() => handleCopyMessage(msg)}
-                  className="inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] text-zinc-400 transition-colors hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200"
-                >
-                  {copiedId === msg.id ? (
-                    <>
-                      <CheckIcon className="h-2.5 w-2.5 text-emerald-500" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <span>Copy</span>
-                  )}
-                </button>
+        {messages.map((msg) => msg.role === "user" ? (
+          <div key={msg.id} className="ai-fade-up flex flex-col items-end gap-2">
+            {msg.id === "m1" && (
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-indigo-500/10 px-2 py-1 text-[10px] font-medium text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-200">
+                <BookOpen aria-hidden="true" className="size-3" />
+                Design system
+              </span>
+            )}
+            <div className="flex max-w-[92%] items-end gap-2">
+              <p className="rounded-[15px] bg-zinc-200/85 px-3 py-1.5 text-xs leading-relaxed break-words dark:bg-white/[0.12] sm:text-[13px]">
+                {msg.content}
+              </p>
+              <span aria-label="You" className="grid size-6 shrink-0 place-items-center rounded-full bg-zinc-300 text-[9px] font-semibold text-zinc-800 dark:bg-zinc-700 dark:text-zinc-100">
+                Y
+              </span>
+            </div>
+          </div>
+        ) : (
+          <article key={msg.id} className="ai-fade-up space-y-3 text-xs leading-relaxed sm:text-[13px]">
+            {msg.sources && (
+              <details className="group">
+                <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 text-[11px] text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 [&::-webkit-details-marker]:hidden">
+                  <ListChecks aria-hidden="true" className="size-3.5" />
+                  Response activity
+                  <span aria-hidden="true" className="transition-transform group-open:rotate-90 motion-reduce:transition-none">›</span>
+                </summary>
+                <p className="motion-pop-in mt-1 border-l border-black/10 pl-3 text-[11px] text-zinc-600 dark:border-white/10 dark:text-zinc-400">
+                  References included from the ComposeUI registry.
+                </p>
+              </details>
+            )}
+            {msg.id === "m2" ? (
+              <>
+                <h4 className="font-semibold">Concentric card geometry</h4>
+                <ol className="list-decimal space-y-1.5 pl-5 marker:text-zinc-500">
+                  {GEOMETRY_NOTES.map((note) => <li key={note}>{note}</li>)}
+                </ol>
+              </>
+            ) : (
+              <p className="break-words">{msg.content}</p>
+            )}
+            {msg.sources && (
+              <div>
+                <p className="mb-1 text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
+                  {msg.sources.length === 1 ? "1 source" : `${msg.sources.length} sources`}
+                </p>
+                <ul className="space-y-0.5">
+                  {msg.sources.map((source) => (
+                    <li key={source.href}>
+                      <a href={source.href} target="_blank" rel="noreferrer" className="group flex w-fit items-center gap-2 rounded-md py-0.5 text-[11px] hover:text-indigo-700 dark:hover:text-indigo-200">
+                        <FileText aria-hidden="true" className="size-3.5 shrink-0 text-zinc-500 group-hover:text-current" />
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
-          </div>
+            <button
+              type="button"
+              onClick={() => handleCopyMessage(msg)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md text-[10px] text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              {copiedId === msg.id ? <CheckIcon className="size-3 text-emerald-500" /> : <Copy aria-hidden="true" className="size-3" />}
+              {copiedId === msg.id ? "Copied" : "Copy response"}
+            </button>
+          </article>
         ))}
 
         {thinking && (
-          <div className="ai-fade-up flex items-center gap-2 px-1">
-            <span className="flex items-center gap-1 rounded-full bg-black/[0.05] px-3 py-1.5 dark:bg-white/[0.06]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-500" />
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-500 [animation-delay:150ms]" />
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-500 [animation-delay:300ms]" />
-            </span>
+          <div>
+            <p role="status" className={streamedText ? "sr-only" : "flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400"}>
+              <span className="size-3 rounded-full border border-current border-r-transparent motion-safe:animate-spin" aria-hidden="true" />
+              Writing a response…
+            </p>
+            {streamedText && (
+              <p aria-hidden="true" data-streaming className="text-xs leading-relaxed break-words sm:text-[13px]">
+                {streamedText}
+                <span className="ml-1 inline-block h-[1em] w-[2px] translate-y-0.5 rounded-full bg-indigo-500 motion-safe:animate-pulse" />
+              </p>
+            )}
           </div>
         )}
       </div>
 
-      {/* Prompt Composer Footer */}
-      <div className="border-t border-black/[0.06] bg-zinc-50/70 p-3 sm:p-4 dark:border-white/[0.08] dark:bg-[#151519]">
-        {input.length === 0 && (
-          <div className="mb-2.5 flex flex-wrap gap-1.5">
-            {QUICK_PROMPTS.map((suggestion) => (
-              <button
-                key={suggestion}
-                type="button"
-                onClick={() => handleSend(suggestion)}
-                className="bevel-pill cursor-pointer rounded-full px-2.5 py-1 text-[10px] font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-              >
-                {suggestion}
-              </button>
-            ))}
-          </div>
-        )}
-
+      <footer className="relative shrink-0 px-3 pt-1 pb-3 sm:px-5">
+        <button
+          type="button"
+          onClick={scrollFeedToBottom}
+          aria-label="Jump to latest message"
+          className="bevel-btn absolute -top-6 left-1/2 grid size-6 -translate-x-1/2 cursor-pointer place-items-center rounded-full text-zinc-600 dark:text-zinc-300"
+        >
+          <ArrowDown aria-hidden="true" className="size-3.5" />
+        </button>
         <form
-          onSubmit={(e) => {
-            e.preventDefault();
+          onSubmit={(event) => {
+            event.preventDefault();
             handleSend();
           }}
-          className="bevel-surface flex items-center gap-2 rounded-[12px] px-3 py-2"
+          className="relative isolate rounded-[19px] border border-black/[0.09] bg-white px-3 pt-2.5 pb-2 shadow-[0_2px_8px_rgba(0,0,0,0.04)] focus-within:border-indigo-500/35 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[image:var(--bevel-noise),radial-gradient(ellipse_at_bottom,rgba(99,102,241,.22),transparent_75%)] before:opacity-45 before:[mask-image:linear-gradient(transparent,black)] focus-within:before:opacity-85 motion-safe:before:transition-opacity dark:border-white/[0.12] dark:bg-[#222227] dark:before:opacity-70"
         >
           <input
+            ref={inputRef}
             type="text"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask anything about tokens, layout, or motion..."
+            onChange={(event) => setInput(event.target.value)}
+            placeholder="Ask AI about your design system"
             aria-label="Message assistant"
-            className="min-w-0 flex-1 bg-transparent text-xs text-zinc-950 placeholder:text-zinc-400 focus:outline-none sm:text-[13px] dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            className="w-full bg-transparent py-1.5 text-xs outline-none placeholder:text-zinc-500 sm:text-[13px] dark:placeholder:text-zinc-400"
           />
-          <button
-            type="submit"
-            disabled={!input.trim() || thinking}
-            aria-label="Send message"
-            className="bevel-btn-primary flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <ArrowUpIcon className="h-3.5 w-3.5" />
-          </button>
+          <div className="mt-2 flex items-center gap-1.5">
+            <button
+              type="button"
+              aria-label="Prompt suggestions"
+              aria-expanded={promptsOpen}
+              onClick={() => setPromptsOpen((open) => !open)}
+              className="bevel-btn grid size-7 cursor-pointer place-items-center rounded-full text-zinc-600 dark:text-zinc-300"
+            >
+              <Plus aria-hidden="true" className="size-3.5" />
+            </button>
+            {promptsOpen && (
+              <div className="motion-pop-in bevel-surface absolute bottom-10 left-2 z-10 grid gap-0.5 rounded-[12px] p-1.5 shadow-lg">
+                {QUICK_PROMPTS.map((prompt) => (
+                  <button key={prompt} type="button" disabled={thinking} onClick={() => handleSend(prompt)} className="cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-black/5 disabled:opacity-40 dark:hover:bg-white/[0.07]">
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            )}
+            <label className="bevel-pill inline-flex min-w-0 items-center gap-1.5 rounded-full px-2 py-1 text-zinc-700 dark:text-zinc-200">
+              <Layers3 aria-hidden="true" className="size-3 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <select
+                aria-label="Chat model"
+                value={modelIdx}
+                onChange={(event) => setModelIdx(Number(event.target.value))}
+                className="min-w-0 cursor-pointer bg-transparent text-[11px] font-medium dark:[color-scheme:dark]"
+              >
+                {MODELS.map((model, index) => <option key={model} value={index}>{model}</option>)}
+              </select>
+            </label>
+            <button
+              type="submit"
+              disabled={!input.trim() || thinking}
+              aria-label="Send message"
+              className="ml-auto grid size-8 shrink-0 cursor-pointer place-items-center rounded-full bg-indigo-600 text-white shadow-sm hover:bg-indigo-500 motion-safe:transition-[background-color,opacity,transform] motion-safe:active:scale-90 disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <ArrowUpIcon className="size-4" />
+            </button>
+          </div>
         </form>
-      </div>
-    </div>
+      </footer>
+    </section>
   );
 }
 

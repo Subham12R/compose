@@ -78,7 +78,7 @@ const BLOCKS: readonly BlockSpec[] = [
     title: "Workspace Sidebar",
     category: "sidebar",
     description:
-      "Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer.",
+      "Standalone sidebar with connected routes, a workspace switcher, route search, and compact flyouts.",
     render: () => <SidebarBlock />,
   },
   {
@@ -86,7 +86,7 @@ const BLOCKS: readonly BlockSpec[] = [
     title: "AI Chat Interface",
     category: "ai",
     description:
-      "Full conversational workspace with model selector, citation chips, quick prompts, and streaming state.",
+      "Chat demo with streamed replies, source links, model selection, and a docked composer.",
     render: () => <AiChatBlock />,
   },
   {

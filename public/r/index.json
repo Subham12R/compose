@@ -111,6 +111,7 @@
     ],
     "files": [
       "components/ui/logo-cloud.tsx",
+      "lib/use-in-view.ts",
       "components/ui/figma-frame.tsx"
     ]
   },
@@ -176,7 +177,8 @@
     ],
     "files": [
       "components/showcase/inline-citations.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -367,6 +369,7 @@
     "dependencies": [],
     "files": [
       "components/ui/charts.tsx",
+      "lib/use-in-view.ts",
       "components/ui/figma-frame.tsx",
       "components/ui/icons.tsx"
     ]
@@ -432,6 +435,20 @@
     ]
   },
   {
+    "slug": "contributions-skyline",
+    "cliSlug": "contributions-skyline",
+    "name": "Contributions skyline",
+    "category": "charts",
+    "subCategory": "3D Skyline",
+    "description": "A year of daily activity as a rotatable 3D skyline: drag or use arrow keys to orbit, bars grow out of the floor grid, with per-day tooltips and streak stats.",
+    "dependencies": [],
+    "files": [
+      "components/ui/contributions-skyline.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
     "slug": "text-reveal",
     "cliSlug": "text-reveal",
     "name": "Text Reveal",
@@ -442,6 +459,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -456,6 +474,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -470,6 +489,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -484,6 +504,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -498,6 +519,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -512,6 +534,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -538,6 +561,7 @@
     "dependencies": [],
     "files": [
       "components/showcase/motion-text-dev.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/motion-kit.tsx"
     ]
   },
@@ -551,6 +575,7 @@
     "dependencies": [],
     "files": [
       "components/showcase/motion-text-dev.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/motion-kit.tsx"
     ]
   },
@@ -564,6 +589,7 @@
     "dependencies": [],
     "files": [
       "components/showcase/motion-text-dev.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/motion-kit.tsx"
     ]
   },
@@ -582,6 +608,58 @@
     ]
   },
   {
+    "slug": "status-badges",
+    "cliSlug": "status-badges",
+    "name": "Status Badges",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Soft-tinted beveled status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/status-badges.tsx"
+    ]
+  },
+  {
+    "slug": "logo-grid",
+    "cliSlug": "logo-grid",
+    "name": "Logo Grid",
+    "category": "primitives",
+    "subCategory": "Marketing",
+    "description": "Partner logo cloud in two styles: rounded tiles whose gaps glow under the cursor, or full-bleed hairlines with + markers and checker shading. Extra logos rotate through the cells with a blur swap.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/logo-grid.tsx",
+      "lib/use-in-view.ts",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "notification-pill",
+    "cliSlug": "notification-pill",
+    "name": "Notification Pill",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Bell pill with a liquid count bubble: an SVG goo filter lets the bubble squeeze out of the pill, dip back in on each new notification and get swallowed when cleared, while the bell rings.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/notification-pill.tsx",
+      "lib/use-in-view.ts"
+    ]
+  },
+  {
+    "slug": "progress-bars",
+    "cliSlug": "progress-bars",
+    "name": "Progress Bars",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/progress-bars.tsx",
+      "lib/use-in-view.ts"
+    ]
+  },
+  {
     "slug": "stars-button",
     "cliSlug": "stars-button",
     "name": "Stars Button",
@@ -591,6 +669,7 @@
     "dependencies": [],
     "files": [
       "components/showcase/motion-text-dev.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/motion-kit.tsx"
     ]
   },
@@ -604,6 +683,7 @@
     "dependencies": [],
     "files": [
       "components/showcase/motion-text-dev.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/motion-kit.tsx"
     ]
   },
@@ -617,6 +697,7 @@
     "dependencies": [],
     "files": [
       "components/showcase/motion-text-dev.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/motion-kit.tsx"
     ]
   },
@@ -695,6 +776,7 @@
     "dependencies": [],
     "files": [
       "components/showcase/motion-text-dev.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/motion-kit.tsx"
     ]
   },
@@ -708,6 +790,7 @@
     "dependencies": [],
     "files": [
       "components/showcase/motion-text-dev.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/motion-kit.tsx"
     ]
   },
@@ -722,6 +805,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -748,6 +832,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -762,6 +847,7 @@
     "files": [
       "components/showcase/media-primitives.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/books.tsx"
     ]
   },
@@ -784,7 +870,7 @@
     "name": "Button with Icon",
     "category": "primitives",
     "subCategory": "Controls",
-    "description": "shadcn/ui Button whose arrow chip slides across and rotates 45° on hover while the label shifts the other way.",
+    "description": "shadcn/ui Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.",
     "dependencies": [
       "@radix-ui/react-slot",
       "class-variance-authority",
@@ -808,6 +894,7 @@
     "files": [
       "components/showcase/device-mockups.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/mockup-kit.tsx"
     ]
   },
@@ -822,6 +909,7 @@
     "files": [
       "components/showcase/device-mockups.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/mockup-kit.tsx"
     ]
   },
@@ -836,6 +924,7 @@
     "files": [
       "components/showcase/device-mockups.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
       "components/showcase/mockup-kit.tsx"
     ]
   },
@@ -850,6 +939,26 @@
     "files": [
       "components/showcase/device-mockups.tsx",
       "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "hairline-globe",
+    "cliSlug": "hairline-globe",
+    "name": "Hairline Globe",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Spinning dotted earth on one canvas: 1px graticule, radial needle pins, great-circle arcs with travelling packets and value pills, pulse or flag/image markers. Drag with inertia, click a marker to swing it forward.",
+    "dependencies": [
+      "@types/d3-geo",
+      "d3-geo"
+    ],
+    "files": [
+      "components/showcase/hairline-globe.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/globe-flags.ts",
+      "components/showcase/globe-land-mask.ts",
       "components/showcase/mockup-kit.tsx"
     ]
   },
@@ -938,6 +1047,76 @@
     ]
   },
   {
+    "slug": "macbook-frame",
+    "cliSlug": "macbook-frame",
+    "name": "MacBook Frame",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Flat, front-on MacBook Pro in pure CSS: notched display, thin black bezel and an aluminium base with thumb groove. Drop in a screenshot or any React children.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/flat-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "iphone-frame",
+    "cliSlug": "iphone-frame",
+    "name": "iPhone Frame",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Flat iPhone with titanium rim, side keys, dynamic island, status bar and home indicator. Takes an image or children as the screen.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/flat-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "ipad-frame",
+    "cliSlug": "ipad-frame",
+    "name": "iPad Frame",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Flat iPad Pro with a uniform bezel and landscape-edge camera, in portrait or landscape. Takes an image or children as the screen.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/flat-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "browser-frame",
+    "cliSlug": "browser-frame",
+    "name": "Browser Frame",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Desktop browser window with a rounded frame all round, a single toolbar with a wide address bar, and an inset page. Light, dark or follows the site theme, with an optional frosted glass mode.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/flat-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "terminal-frame",
+    "cliSlug": "terminal-frame",
+    "name": "Terminal Frame",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "macOS-style terminal with the same rounded frame as the browser, an inset output panel and an optional glass mode. Compose prompt lines with <TerminalLine>; the demo types a CLI session on a loop.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/flat-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
     "slug": "ai-orb",
     "cliSlug": "ai-orb",
     "name": "AI Orb",
@@ -947,7 +1126,8 @@
     "dependencies": [],
     "files": [
       "components/showcase/ai-extras.tsx",
-      "components/ui/segmented-tabs.tsx"
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -960,7 +1140,8 @@
     "dependencies": [],
     "files": [
       "components/showcase/ai-extras.tsx",
-      "components/ui/segmented-tabs.tsx"
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -1294,6 +1475,48 @@
     ]
   },
   {
+    "slug": "animated-buttons",
+    "cliSlug": "animated-buttons",
+    "name": "Animated Buttons",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Primary, secondary, outline, ghost, destructive, icon-only and link buttons with a spring press, shine sweep, ink ripple, per-icon hover motion and loading/done states.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/animated-buttons.tsx"
+    ]
+  },
+  {
+    "slug": "event-calendar",
+    "cliSlug": "event-calendar",
+    "name": "Event Calendar",
+    "category": "primitives",
+    "subCategory": "Date",
+    "description": "Month and week calendar with colored event chips, multi-day spans laid out in lanes, cancelled strikethrough, today highlight, a live now-line and animated month navigation.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/event-calendar.tsx",
+      "components/showcase/animated-buttons.tsx"
+    ]
+  },
+  {
+    "slug": "live-orb",
+    "cliSlug": "live-orb",
+    "name": "Live Orb",
+    "category": "ai-native",
+    "subCategory": "Voice",
+    "description": "Voice-assistant face: a sphere with two pill eyes that wander, follow the pointer, foreshorten near the rim, blink and squint while speaking. Auto, custom colour or WebGL fluid fill.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/live-orb.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
     "slug": "range-picker",
     "cliSlug": "range-picker",
     "name": "Range Picker",
@@ -1454,6 +1677,20 @@
     ],
     "files": [
       "components/ui/chart.tsx"
+    ]
+  },
+  {
+    "slug": "hairline-bar-chart-3d",
+    "cliSlug": "hairline-bar-chart-3d",
+    "name": "Hairline Bar Chart 3D",
+    "category": "charts",
+    "subCategory": "Bar Chart",
+    "description": "Grouped 3D bar chart drawn as true cuboids in SVG, so every edge stays a 1px line. Series differ by surface (plain, hatched, dotted, solid), back walls carry value guides, bars grow in and you can drag to orbit.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/hairline-bar-chart-3d.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
     ]
   },
   {
@@ -1798,14 +2035,15 @@
     "name": "Workspace Sidebar",
     "category": "blocks",
     "subCategory": "Sidebar",
-    "description": "Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer.",
+    "description": "Standalone sidebar with connected routes, a workspace switcher, route search, and compact flyouts.",
     "dependencies": [
       "clsx",
+      "lucide-react",
       "tailwind-merge"
     ],
     "files": [
       "components/blocks/sidebar-block.tsx",
-      "components/ui/icons.tsx"
+      "components/blocks/sidebar-avatar.ts"
     ]
   },
   {
@@ -1814,10 +2052,9 @@
     "name": "AI Chat Interface",
     "category": "blocks",
     "subCategory": "AI Chat",
-    "description": "Full conversational workspace with model selector, citation chips, quick prompts, and streaming state.",
+    "description": "Chat demo with streamed replies, source links, model selection, and a docked composer.",
     "dependencies": [
-      "clsx",
-      "tailwind-merge"
+      "lucide-react"
     ],
     "files": [
       "components/blocks/ai-chat-block.tsx",
@@ -1916,6 +2153,7 @@
     ],
     "files": [
       "components/ui/logo-cloud.tsx",
+      "lib/use-in-view.ts",
       "components/ui/figma-frame.tsx"
     ]
   },

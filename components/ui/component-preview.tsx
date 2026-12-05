@@ -107,6 +107,9 @@ import {
   TextAnimationsDemo,
 } from "@/components/showcase/media-primitives";
 import { AiOrbDemo, CodeDiffDemo } from "@/components/showcase/ai-extras";
+import { AnimatedButtonsDemo } from "@/components/showcase/animated-buttons";
+import { EventCalendarDemo } from "@/components/showcase/event-calendar";
+import { LiveOrbDemo } from "@/components/showcase/live-orb";
 import { GenieMenuDemo } from "@/components/showcase/genie-menu";
 import { GenieViewerDemo } from "@/components/showcase/genie-viewer";
 import { InlineCitationsDemo } from "@/components/showcase/inline-citations";
@@ -130,6 +133,12 @@ import {
   WordSwap,
 } from "@/components/showcase/motion-text-dev";
 import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
+import { StatusBadgesDemo } from "@/components/showcase/status-badges";
+import { LogoGridDemo } from "@/components/showcase/logo-grid";
+import { NotificationPillDemo } from "@/components/showcase/notification-pill";
+import { ProgressBarsDemo } from "@/components/showcase/progress-bars";
+import { HairlineBarChart3DDemo } from "@/components/showcase/hairline-bar-chart-3d";
+import { HairlineGlobeDemo } from "@/components/showcase/hairline-globe";
 import {
   HairlineCubeDemo,
   HairlineMacbookDemo,
@@ -144,12 +153,20 @@ import {
   SamsungMockupDemo,
   TabletMockupDemo,
 } from "@/components/showcase/mockups-3d";
+import {
+  BrowserFrameDemo,
+  IpadFrameDemo,
+  IphoneFrameDemo,
+  MacbookFrameDemo,
+  TerminalFrameDemo,
+} from "@/components/showcase/flat-mockups";
 import { BarChart } from "./charts";
 import {
   HatchedRevenueChart,
   SalesGoalGauge,
   SegmentedMetricsChart,
 } from "./extra-charts";
+import { ContributionsSkyline } from "./contributions-skyline";
 import FigmaFrame from "./figma-frame";
 import GithubHeatmap from "./github-heatmap";
 import { GooeyHoverDemo } from "./gooey-hover";
@@ -283,6 +300,8 @@ function workbenchWidthClass(slug: string): string {
     case "hatched-revenue":
     case "segmented-metrics":
       return "w-full max-w-[460px]";
+    case "contributions-skyline":
+      return "w-full max-w-[760px]";
     case "signature":
       return "w-full max-w-[460px]";
     case "motion-button":
@@ -299,6 +318,14 @@ function workbenchWidthClass(slug: string): string {
       return "w-fit";
     case "selection-frame":
       return "w-full max-w-[520px]";
+    case "status-badges":
+      return "w-full max-w-[520px]";
+    case "logo-grid":
+      return "w-full max-w-[820px]";
+    case "notification-pill":
+      return "w-full max-w-[360px]";
+    case "progress-bars":
+      return "w-full max-w-[460px]";
     case "text-reveal":
     case "text-stagger":
     case "text-blur":
@@ -328,6 +355,12 @@ function workbenchWidthClass(slug: string): string {
     case "book-3d":
       return "w-full max-w-[420px]";
     case "image-carousel":
+    case "animated-buttons":
+      return "w-full max-w-[560px]";
+    case "event-calendar":
+      return "w-full max-w-[820px]";
+    case "live-orb":
+      return "w-full max-w-[600px]";
     case "ai-orb":
       return "w-full max-w-[480px]";
     case "animated-table":
@@ -346,6 +379,17 @@ function workbenchWidthClass(slug: string): string {
     case "macbook-mockup":
     case "duo-mockup":
       return "w-full max-w-[460px]";
+    case "hairline-bar-chart-3d":
+    case "hairline-globe":
+      return "w-full max-w-[720px]";
+    case "iphone-frame":
+      return "w-full max-w-[340px]";
+    case "ipad-frame":
+      return "w-full max-w-[600px]";
+    case "macbook-frame":
+    case "browser-frame":
+    case "terminal-frame":
+      return "w-full max-w-[720px]";
     case "gooey-hover":
       return "w-full max-w-[540px]";
     case "liquid-glass":
@@ -467,6 +511,14 @@ export default function ComponentPreview({
         return compactWrap(<StarsButton />, "w-[200px] scale-[0.85]");
       case "selection-frame":
         return compactWrap(<SelectionFrameDemo compact />, "w-[440px] scale-[0.62]");
+      case "status-badges":
+        return compact ? compactWrap(<StatusBadgesDemo compact />, "w-[440px] scale-[0.6]") : <StatusBadgesDemo />;
+      case "logo-grid":
+        return compact ? compactWrap(<LogoGridDemo compact variant="cells" />, "w-[640px] scale-[0.42]") : <LogoGridDemo />;
+      case "notification-pill":
+        return compact ? compactWrap(<NotificationPillDemo compact />, "w-[260px] scale-[0.9]") : <NotificationPillDemo />;
+      case "progress-bars":
+        return compact ? compactWrap(<ProgressBarsDemo compact />, "w-[380px] scale-[0.56]") : <ProgressBarsDemo />;
       case "editor-toolbar":
         return compactWrap(<EditorToolbar />, "w-[420px] scale-[0.62]");
       case "toast-stack":
@@ -485,12 +537,28 @@ export default function ComponentPreview({
         return compactWrap(<SignaturePad />, "w-[440px] scale-[0.56]");
       case "testimonial":
         return compactWrap(<TestimonialSpotlight />, "w-[560px] scale-[0.46]");
+      case "animated-buttons":
+        return compactWrap(<AnimatedButtonsDemo compact={compact} />, "w-[520px] scale-[0.56]");
+      case "event-calendar":
+        return compactWrap(<EventCalendarDemo compact={compact} />, "w-[720px] scale-[0.4]");
+      case "live-orb":
+        return compactWrap(<LiveOrbDemo compact={compact} />, "w-[440px] scale-[0.6]");
       case "ai-orb":
         return compactWrap(<AiOrbDemo compact={compact} />, "w-[260px] scale-[0.72]");
       case "code-diff":
         return compactWrap(<CodeDiffDemo />, "w-[460px] scale-[0.56]");
 
-      /* ----------------------------- Mockups (10) ----------------------------- */
+      /* ----------------------------- Mockups (15) ----------------------------- */
+      case "macbook-frame":
+        return compactWrap(<MacbookFrameDemo compact={compact} />, "w-[420px] scale-[0.62]");
+      case "iphone-frame":
+        return compactWrap(<IphoneFrameDemo compact={compact} />, "w-[220px] scale-[0.5]");
+      case "ipad-frame":
+        return compactWrap(<IpadFrameDemo compact={compact} />, "w-[360px] scale-[0.66]");
+      case "browser-frame":
+        return compactWrap(<BrowserFrameDemo compact={compact} />, "w-[520px] scale-[0.5]");
+      case "terminal-frame":
+        return compactWrap(<TerminalFrameDemo compact={compact} />, "w-[460px] scale-[0.56]");
       case "hairline-macbook":
         return compactWrap(<HairlineMacbookDemo compact={compact} />, "w-[260px] scale-[0.62]");
       case "hairline-phone":
@@ -499,6 +567,10 @@ export default function ComponentPreview({
         return compactWrap(<HairlineMusicPodDemo compact={compact} />, "w-[220px] scale-[0.56]");
       case "hairline-cube":
         return compactWrap(<HairlineCubeDemo compact={compact} />, "w-[220px] scale-[0.6]");
+      case "hairline-globe":
+        return compactWrap(<HairlineGlobeDemo compact={compact} />, "w-[260px] scale-[0.62]");
+      case "hairline-bar-chart-3d":
+        return compactWrap(<HairlineBarChart3DDemo compact={compact} />, "w-[360px] scale-[0.56]");
       case "tablet-mockup":
         return compactWrap(<TabletMockupDemo compact={compact} />, "w-[280px] scale-[0.56]");
       case "macbook-mockup":
@@ -560,7 +632,7 @@ export default function ComponentPreview({
           "w-[520px] scale-[0.84]"
         );
 
-      /* ---------------------------- Charts (6) ---------------------------- */
+      /* ---------------------------- Charts (7) ---------------------------- */
       case "visitor-traffic":
         return compactWrap(<VisitorArea bare />, "w-[480px] scale-[0.9]");
       case "daily-sessions":
@@ -576,6 +648,8 @@ export default function ComponentPreview({
         return compactWrap(<HatchedRevenueChart bare />, "w-[420px] scale-[0.88]");
       case "segmented-metrics":
         return compactWrap(<SegmentedMetricsChart bare />, "w-[500px] scale-[0.92]");
+      case "contributions-skyline":
+        return compactWrap(<ContributionsSkyline bare />, "w-[640px] scale-[0.62]");
 
       /* ------------------------ Base Primitives (61) ---------------------- */
       case "accordion":

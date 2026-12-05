@@ -13,6 +13,7 @@ import {
     useState,
 } from "react";
 
+import { useInView } from "@/lib/use-in-view";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------- */
@@ -287,12 +288,14 @@ export function SqueezeCarousel({
     /* --- autoplay --------------------------------------------------------- */
 
     const [paused, setPaused] = useState(false);
+    // No point squeezing panels nobody can see: autoplay waits while offscreen.
+    const inView = useInView(strip);
 
     useEffect(() => {
-        if (!autoplay || paused || reduced || count < 2) return;
+        if (!autoplay || paused || reduced || !inView || count < 2) return;
         const timer = window.setTimeout(() => step(1), interval);
         return () => clearTimeout(timer);
-    }, [autoplay, paused, reduced, count, open, interval, step]);
+    }, [autoplay, paused, reduced, inView, count, open, interval, step]);
 
     /* --- keyboard --------------------------------------------------------- */
 

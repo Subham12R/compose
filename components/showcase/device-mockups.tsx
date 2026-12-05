@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
+import { useInView, visibleLoop } from "@/lib/use-in-view";
 import {
   AutoFit,
   EASE_OUT,
@@ -519,6 +520,8 @@ export function HairlineMusicPod({ variant = "hairline", width = 124 }: Hairline
   const [dragging, setDragging] = useState(false);
   const drag = useRef<{ cx: number; cy: number; last: number; acc: number } | null>(null);
   const { tilt, bind } = usePointerTilt(8, 14);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(rootRef);
 
   const W = width;
   const H = Math.round(W * 1.66);
@@ -531,13 +534,13 @@ export function HairlineMusicPod({ variant = "hairline", width = 124 }: Hairline
   const track = TRACKS[sel];
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !inView) return;
     const id = window.setInterval(() => {
       setElapsed((e) => (e + 1) % track.len);
       setEq((prev) => prev.map(() => 20 + Math.random() * 80));
     }, 260);
     return () => window.clearInterval(id);
-  }, [playing, track.len]);
+  }, [playing, inView, track.len]);
 
   const step = (dir: 1 | -1) => {
     setSel((s) => (s + dir + TRACKS.length) % TRACKS.length);
@@ -551,6 +554,7 @@ export function HairlineMusicPod({ variant = "hairline", width = 124 }: Hairline
 
   return (
     <div
+      ref={rootRef}
       {...(dragging ? {} : bind)}
       className={`relative flex items-center justify-center ${MOCKUP_SKIN}`}
       style={{ width: W * 1.9, height: H + 44, perspective: 900 }}
@@ -601,8 +605,9 @@ export function HairlineMusicPod({ variant = "hairline", width = 124 }: Hairline
                     aria-hidden="true"
                     className="absolute inset-x-[3%] h-[20%] rounded-[2px]"
                     style={{
-                      top: `${sel * 20}%`,
-                      transition: `top 260ms ${SPRING}`,
+                      top: 0,
+                      transform: `translateY(${sel * 100}%)`,
+                      transition: `transform 260ms ${SPRING}`,
                       ...(filled ? { background: "linear-gradient(180deg, #52525b, #27272a)" } : { border: "1px solid var(--mk-line)" }),
                     }}
                   />
@@ -633,7 +638,7 @@ export function HairlineMusicPod({ variant = "hairline", width = 124 }: Hairline
                         <span
                           key={i}
                           className="w-[12%] rounded-t-[1px]"
-                          style={{ height: `${playing ? h : 18}%`, background: filled ? "#fafafa" : ink, transition: "height 240ms ease-out" }}
+                          style={{ height: "100%", transform: `scaleY(${(playing ? h : 18) / 100})`, transformOrigin: "bottom", background: filled ? "#fafafa" : ink, transition: "transform 240ms ease-out" }}
                         />
                       ))}
                     </span>
@@ -803,19 +808,19 @@ export function HairlineCube({
   const [grabbing, setGrabbing] = useState(false);
 
   useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
     let last = performance.now();
-    const tick = (now: number) => {
+    let applied = "";
+    // Only spin while the cube is on screen.
+    return visibleLoop(el, (now) => {
       const dt = Math.min(now - last, 50);
       last = now;
       if (autoRotate && !reduced && !dragRef.current) rot.current.y += dt * 0.018;
-      const el = stageRef.current;
-      if (el) el.style.transform = `rotateX(${rot.current.x}deg) rotateY(${rot.current.y}deg)`;
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+      const next = `rotateX(${rot.current.x}deg) rotateY(${rot.current.y}deg)`;
+      if (next !== applied) el.style.transform = applied = next;
+    });
   }, [autoRotate]);
 
   const w = width;

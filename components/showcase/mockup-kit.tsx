@@ -26,18 +26,30 @@ export const MOCKUP_SKIN =
 /** Pointer-driven tilt in degrees (x = pitch, y = yaw). Touch is ignored so scroll still works. */
 export function usePointerTilt(maxX = 10, maxY = 18) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  // Coalesce pointermove into at most one state update per frame.
+  const frame = useRef(0);
+  const pending = useRef({ x: 0, y: 0 });
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  const schedule = (next: { x: number; y: number }) => {
+    pending.current = next;
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      setTilt(pending.current);
+    });
+  };
   return {
     tilt,
     bind: {
       onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
         if (e.pointerType === "touch") return;
         const r = e.currentTarget.getBoundingClientRect();
-        setTilt({
+        schedule({
           x: ((e.clientY - r.top) / r.height - 0.5) * -maxX * 2,
           y: ((e.clientX - r.left) / r.width - 0.5) * maxY * 2,
         });
       },
-      onPointerLeave: () => setTilt({ x: 0, y: 0 }),
+      onPointerLeave: () => schedule({ x: 0, y: 0 }),
     },
   };
 }

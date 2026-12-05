@@ -22,7 +22,7 @@ const links = [
     href: "/charts",
     matchPrefix: "/charts",
     sectionId: "charts",
-    hint: "6 interactive",
+    hint: "8 interactive",
   },
   {
     label: "Mockups",

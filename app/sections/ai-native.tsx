@@ -12,6 +12,7 @@ import {
   ToolChipsDemo,
 } from "@/components/showcase/ai-native-demos";
 import { AiOrbDemo, CodeDiffDemo } from "@/components/showcase/ai-extras";
+import { LiveOrbDemo } from "@/components/showcase/live-orb";
 import { InlineCitationsDemo } from "@/components/showcase/inline-citations";
 import { CoverageScanner } from "@/components/showcase/motion-text-dev";
 import FigmaFrame from "@/components/ui/figma-frame";
@@ -39,6 +40,14 @@ export default function AiNative() {
       category: "voice" as const,
       description: "Noisy WebGL gradient orb that listens, thinks and speaks.",
       stage: <AiOrbDemo />,
+    },
+    {
+      index: "",
+      slug: "live-orb",
+      title: "Live Orb",
+      category: "voice" as const,
+      description: "Assistant face with pill eyes that blink, wander and follow your cursor.",
+      stage: <LiveOrbDemo compact />,
     },
     {
       index: "",

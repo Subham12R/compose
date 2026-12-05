@@ -83,6 +83,10 @@ const FILE_OVERRIDES = {
   "image-carousel": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "animated-table": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "selection-frame": { repoPath: "components/showcase/selection-frame.tsx", targetPath: "components/showcase/selection-frame.tsx" },
+  "status-badges": { repoPath: "components/showcase/status-badges.tsx", targetPath: "components/showcase/status-badges.tsx" },
+  "logo-grid": { repoPath: "components/showcase/logo-grid.tsx", targetPath: "components/showcase/logo-grid.tsx" },
+  "notification-pill": { repoPath: "components/showcase/notification-pill.tsx", targetPath: "components/showcase/notification-pill.tsx" },
+  "progress-bars": { repoPath: "components/showcase/progress-bars.tsx", targetPath: "components/showcase/progress-bars.tsx" },
   "inline-citations": { repoPath: "components/showcase/inline-citations.tsx", targetPath: "components/showcase/inline-citations.tsx" },
   "genie-viewer": { repoPath: "components/showcase/genie-viewer.tsx", targetPath: "components/showcase/genie-viewer.tsx" },
   "genie-menu": { repoPath: "components/showcase/genie-menu.tsx", targetPath: "components/showcase/genie-menu.tsx" },
@@ -90,15 +94,25 @@ const FILE_OVERRIDES = {
   "hairline-phone": { repoPath: "components/showcase/device-mockups.tsx", targetPath: "components/showcase/device-mockups.tsx" },
   "hairline-music-pod": { repoPath: "components/showcase/device-mockups.tsx", targetPath: "components/showcase/device-mockups.tsx" },
   "hairline-cube": { repoPath: "components/showcase/device-mockups.tsx", targetPath: "components/showcase/device-mockups.tsx" },
+  "hairline-globe": { repoPath: "components/showcase/hairline-globe.tsx", targetPath: "components/showcase/hairline-globe.tsx" },
+  "hairline-bar-chart-3d": { repoPath: "components/showcase/hairline-bar-chart-3d.tsx", targetPath: "components/showcase/hairline-bar-chart-3d.tsx" },
   "tablet-mockup": { repoPath: "components/showcase/mockups-3d.tsx", targetPath: "components/showcase/mockups-3d.tsx" },
   "macbook-mockup": { repoPath: "components/showcase/mockups-3d.tsx", targetPath: "components/showcase/mockups-3d.tsx" },
   "iphone-mockup": { repoPath: "components/showcase/mockups-3d.tsx", targetPath: "components/showcase/mockups-3d.tsx" },
   "samsung-mockup": { repoPath: "components/showcase/mockups-3d.tsx", targetPath: "components/showcase/mockups-3d.tsx" },
   "duo-mockup": { repoPath: "components/showcase/mockups-3d.tsx", targetPath: "components/showcase/mockups-3d.tsx" },
   "airpods-mockup": { repoPath: "components/showcase/mockups-3d.tsx", targetPath: "components/showcase/mockups-3d.tsx" },
+  "macbook-frame": { repoPath: "components/showcase/flat-mockups.tsx", targetPath: "components/showcase/flat-mockups.tsx" },
+  "iphone-frame": { repoPath: "components/showcase/flat-mockups.tsx", targetPath: "components/showcase/flat-mockups.tsx" },
+  "ipad-frame": { repoPath: "components/showcase/flat-mockups.tsx", targetPath: "components/showcase/flat-mockups.tsx" },
+  "browser-frame": { repoPath: "components/showcase/flat-mockups.tsx", targetPath: "components/showcase/flat-mockups.tsx" },
+  "terminal-frame": { repoPath: "components/showcase/flat-mockups.tsx", targetPath: "components/showcase/flat-mockups.tsx" },
   "reviewer-select": { repoPath: "components/showcase/reviewer-select.tsx", targetPath: "components/showcase/reviewer-select.tsx" },
   "code-diff": { repoPath: "components/showcase/ai-extras.tsx", targetPath: "components/showcase/ai-extras.tsx" },
   "ai-orb": { repoPath: "components/showcase/ai-extras.tsx", targetPath: "components/showcase/ai-extras.tsx" },
+  "animated-buttons": { repoPath: "components/showcase/animated-buttons.tsx", targetPath: "components/showcase/animated-buttons.tsx" },
+  "event-calendar": { repoPath: "components/showcase/event-calendar.tsx", targetPath: "components/showcase/event-calendar.tsx" },
+  "live-orb": { repoPath: "components/showcase/live-orb.tsx", targetPath: "components/showcase/live-orb.tsx" },
   "motion-button": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
   "floating-input": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
   "motion-dropdown": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
@@ -170,6 +184,10 @@ const FILE_OVERRIDES = {
     repoPath: "components/ui/extra-charts.tsx",
     targetPath: "components/ui/extra-charts.tsx",
   },
+  "contributions-skyline": {
+    repoPath: "components/ui/contributions-skyline.tsx",
+    targetPath: "components/ui/contributions-skyline.tsx",
+  },
 };
 
 const BLOCK_ITEMS = [
@@ -180,7 +198,7 @@ const BLOCK_ITEMS = [
     category: "blocks",
     subCategory: "Sidebar",
     description:
-      "Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer.",
+      "Standalone sidebar with connected routes, a workspace switcher, route search, and compact flyouts.",
     repoPath: "components/blocks/sidebar-block.tsx",
     targetPath: "components/blocks/sidebar-block.tsx",
   },
@@ -191,7 +209,7 @@ const BLOCK_ITEMS = [
     category: "blocks",
     subCategory: "AI Chat",
     description:
-      "Full conversational workspace with model selector, citation chips, quick prompts, and streaming state.",
+      "Chat demo with streamed replies, source links, model selection, and a docked composer.",
     repoPath: "components/blocks/ai-chat-block.tsx",
     targetPath: "components/blocks/ai-chat-block.tsx",
   },
@@ -534,6 +552,10 @@ function main() {
             content: item.sourceCode,
           },
         ]);
+
+    if (resolved.dependencies.includes("d3-geo")) {
+      resolved.dependencies.unshift("@types/d3-geo");
+    }
 
     const record = {
       slug: item.slug,

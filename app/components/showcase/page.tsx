@@ -15,6 +15,13 @@ import {
   SamsungMockupDemo,
   TabletMockupDemo,
 } from "@/components/showcase/mockups-3d";
+import {
+  BrowserFrameDemo,
+  IpadFrameDemo,
+  IphoneFrameDemo,
+  MacbookFrameDemo,
+  TerminalFrameDemo,
+} from "@/components/showcase/flat-mockups";
 import FigmaFrame from "@/components/ui/figma-frame";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { buildPageMetadata } from "@/lib/seo";
@@ -22,7 +29,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Device Mockups",
   description:
-    "Interactive CSS 3D device mockups for React: hairline and filled MacBook, phone, music pod and cube, plus realistic tablet, MacBook, iPhone, Samsung, dual-screen and AirPods.",
+    "CSS device mockups for React: flat MacBook, iPhone, iPad, browser and terminal frames, hairline and filled MacBook, phone, music pod and cube, plus realistic tablet, MacBook, iPhone, Samsung, dual-screen and AirPods.",
   path: "/components/showcase",
   keywords: ["device mockup", "CSS 3D mockup", "iPhone mockup React", "MacBook mockup", "hairline illustration"],
 });
@@ -34,6 +41,14 @@ interface MockupCard {
   preview: ReactNode;
   wide?: boolean;
 }
+
+const FLAT: readonly MockupCard[] = [
+  { slug: "macbook-frame", title: "MacBook", description: "Front-on MacBook Pro: notch, thin bezel, aluminium base. Pass a screenshot or children.", preview: <MacbookFrameDemo />, wide: true },
+  { slug: "iphone-frame", title: "iPhone", description: "Titanium rim, dynamic island, status bar and home indicator.", preview: <IphoneFrameDemo /> },
+  { slug: "ipad-frame", title: "iPad", description: "Uniform bezel in portrait or landscape.", preview: <IpadFrameDemo /> },
+  { slug: "browser-frame", title: "Browser", description: "Single toolbar, wide address bar, inset page. Solid or glass, light or dark.", preview: <BrowserFrameDemo />, wide: true },
+  { slug: "terminal-frame", title: "Terminal", description: "Monospace window with prompt lines; the demo types a CLI session.", preview: <TerminalFrameDemo />, wide: true },
+];
 
 const REALISTIC: readonly MockupCard[] = [
   { slug: "macbook-mockup", title: "MacBook", description: "Aluminium deck, backlit keys and a lid that springs open on a blank display.", preview: <MacbookMockupDemo />, wide: true },
@@ -101,15 +116,15 @@ export default function MockupsShowcasePage() {
         <div>
           <div className="mb-3 flex items-center gap-2">
             <span className="bevel-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
-              10 interactive
+              15 mockups
             </span>
-            <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">pure css 3d · no deps</span>
+            <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">pure css · no deps</span>
           </div>
           <h1 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[34px] dark:text-zinc-50">
             Device Mockups
           </h1>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Realistic 3D devices and hairline line-art mockups that tilt, open, flip and fold.
+            Flat device frames for your screenshots, plus realistic 3D devices and hairline line-art mockups that tilt, open, flip and fold.
           </p>
         </div>
         <Link
@@ -121,8 +136,9 @@ export default function MockupsShowcasePage() {
         </Link>
       </header>
 
-      <Group index="01" label="Realistic 3D" count="6" cards={REALISTIC} />
-      <Group index="02" label="Hairline & filled" count="4" cards={HAIRLINE} />
+      <Group index="01" label="Flat frames" count="5" cards={FLAT} />
+      <Group index="02" label="Realistic 3D" count="6" cards={REALISTIC} />
+      <Group index="03" label="Hairline & filled" count="4" cards={HAIRLINE} />
     </div>
   );
 }

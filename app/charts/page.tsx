@@ -8,6 +8,9 @@ import {
   SalesGoalGauge,
   SegmentedMetricsChart,
 } from "@/components/ui/extra-charts";
+import { ContributionsSkyline } from "@/components/ui/contributions-skyline";
+import { HairlineBarChart3D } from "@/components/showcase/hairline-bar-chart-3d";
+import { AutoFit } from "@/components/showcase/mockup-kit";
 import FigmaFrame from "@/components/ui/figma-frame";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/icons";
 import { buildPageMetadata } from "@/lib/seo";
@@ -31,7 +34,7 @@ export default function ChartsPage() {
         <div>
           <div className="mb-3 flex items-center gap-2">
             <span className="bevel-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
-              6 interactive
+              8 interactive
             </span>
             <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
               recharts + sculpted svg
@@ -81,6 +84,19 @@ export default function ChartsPage() {
         <SalesGoalGauge href="/components/sales-goal-gauge" />
         <HatchedRevenueChart href="/components/hatched-revenue" />
         <SegmentedMetricsChart href="/components/segmented-metrics" />
+        <ContributionsSkyline href="/components/contributions-skyline" />
+        <div className="flex flex-col items-center gap-2 sm:col-span-2">
+          <AutoFit>
+            <HairlineBarChart3D width={600} height={320} />
+          </AutoFit>
+          <Link
+            href="/components/hairline-bar-chart-3d"
+            className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 underline decoration-zinc-400/70 decoration-dotted underline-offset-[4px] transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            <span>Hairline Bar Chart 3D</span>
+            <ArrowUpRightIcon className="h-3 w-3" />
+          </Link>
+        </div>
       </div>
     </div>
   );

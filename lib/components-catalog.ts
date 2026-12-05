@@ -1968,6 +1968,60 @@ export { SegmentedMetricsChart };`,
     ],
     relatedSlugs: ["daily-sessions", "hatched-revenue", "visitor-traffic"],
   },
+  {
+    slug: "contributions-skyline",
+    name: "Contributions skyline",
+    category: "charts",
+    subCategory: "3D Skyline",
+    description:
+      "A year of daily activity as a rotatable 3D skyline: drag or use arrow keys to orbit, bars grow out of the floor grid, with per-day tooltips and streak stats.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "contributions-skyline",
+    defaultFill: "surface",
+    usageCode: `import { ContributionsSkyline } from "@/components/ui/contributions-skyline";
+
+export function ActivityCard({ days }: { days: { date: string; count: number }[] }) {
+  return <ContributionsSkyline data={days} />;
+}`,
+    sourceCode: `// Rotatable 3D contribution skyline drawn on a single canvas with an
+// orthographic orbit camera; frames render only while something moves.
+import { ContributionsSkyline } from "@/components/ui/contributions-skyline";
+
+export { ContributionsSkyline };`,
+    props: [
+      {
+        name: "data",
+        type: "{ date: string; count: number }[]",
+        defaultValue: "sample year",
+        description: "Daily counts, oldest first (ISO dates). Streaks, busiest day and levels are derived from it.",
+      },
+      {
+        name: "tone",
+        type: '"accent" | "mono"',
+        defaultValue: '"accent"',
+        description: "Accent follows the --chart-1 token (and color presets); mono renders in zinc for monochrome themes.",
+      },
+      {
+        name: "title",
+        type: "string",
+        defaultValue: '"Contributions"',
+        description: "Card heading.",
+      },
+      {
+        name: "bare",
+        type: "boolean",
+        defaultValue: "false",
+        description: "Omit the outer card wrapper when embedding inside a stage.",
+      },
+      {
+        name: "href",
+        type: "string",
+        description: "Optional link rendered beside the title.",
+      },
+    ],
+    relatedSlugs: ["github-heatmap", "segmented-metrics", "daily-sessions"],
+  },
 ];
 
 export const COMPONENTS_CATALOG: readonly ComponentItem[] = [

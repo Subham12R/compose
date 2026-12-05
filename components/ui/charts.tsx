@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
+import { useInView } from "@/lib/use-in-view";
 import FigmaFrame from "./figma-frame";
 import { ArrowUpRightIcon } from "./icons";
 
@@ -32,6 +33,10 @@ function Chart({
 }: Props & { kind: Kind }) {
   const id = useId();
   const cardRef = useRef<HTMLElement | null>(null);
+  const bareRef = useRef<HTMLDivElement | null>(null);
+  // The pulsing marker is an SVG transform animation, which re-lays-out the SVG every
+  // frame; only run it while the chart is on screen.
+  const inView = useInView(bare ? bareRef : cardRef);
   const [selection, select] = useState(kind === "Bar" ? 3 : 0);
   const [revealed, setRevealed] = useState(bare);
 
@@ -231,7 +236,7 @@ function Chart({
                     r="6"
                     fill="var(--chart-1)"
                     fillOpacity="0.22"
-                    className="micro-pulse-ring"
+                    className={inView ? "micro-pulse-ring" : undefined}
                   />
                   <circle
                     cx="0"
@@ -368,7 +373,7 @@ function Chart({
   );
 
   if (bare) {
-    return <div className="w-full max-w-[340px]">{content}</div>;
+    return <div ref={bareRef} className="w-full max-w-[340px]">{content}</div>;
   }
 
   return (

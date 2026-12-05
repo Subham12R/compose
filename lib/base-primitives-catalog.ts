@@ -298,6 +298,66 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     ],
   },
   {
+    slug: "status-badges",
+    name: "Status Badges",
+    subCategory: "Feedback",
+    isNew: true,
+    description: "Soft-tinted beveled status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.",
+    relatedSlugs: ["badge", "progress-bars", "toast"],
+    props: [
+      { name: "status", type: '"pending" | "failed" | "success" | "in-progress" | "in-review" | "expired" | "submitted"', description: "Which state to show." },
+      { name: "label", type: "string", defaultValue: "undefined", description: "Override the default label." },
+      { name: "size", type: '"sm" | "md"', defaultValue: '"md"', description: "Pill height and type size." },
+      { name: "index", type: "number", defaultValue: "0", description: "Stagger index for the entrance." },
+    ],
+  },
+  {
+    slug: "logo-grid",
+    name: "Logo Grid",
+    subCategory: "Marketing",
+    isNew: true,
+    description: "Partner logo cloud in two styles: rounded tiles whose gaps glow under the cursor, or full-bleed hairlines with + markers and checker shading. Extra logos rotate through the cells with a blur swap.",
+    relatedSlugs: ["logo-cloud", "card", "marquee"],
+    props: [
+      { name: "logos", type: "{ id: string; label: string; logo: ReactNode }[]", defaultValue: "DEFAULT_LOGOS", description: "Monochrome marks drawn with currentColor." },
+      { name: "variant", type: '"cells" | "hairline"', defaultValue: '"cells"', description: "Tile grid or hairline grid." },
+      { name: "title", type: "ReactNode", defaultValue: "undefined", description: "Headline above the grid." },
+      { name: "columns", type: "2 | 3 | 4", defaultValue: "4", description: "Columns per row." },
+      { name: "cycle", type: "boolean", defaultValue: "true", description: "Rotate extra logos through the cells." },
+    ],
+  },
+  {
+    slug: "notification-pill",
+    name: "Notification Pill",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Bell pill with a liquid count bubble: an SVG goo filter lets the bubble squeeze out of the pill, dip back in on each new notification and get swallowed when cleared, while the bell rings.",
+    relatedSlugs: ["gooey-hover", "badge", "toast"],
+    props: [
+      { name: "count", type: "number", description: "Unread count; 0 hides the bubble." },
+      { name: "max", type: "number", defaultValue: "99", description: "Counts above this show as max+." },
+      { name: "size", type: '"sm" | "md"', defaultValue: '"md"', description: "Pill size." },
+      { name: "tone", type: '"contrast" | "soft"', defaultValue: '"contrast"', description: "Inverted or soft surface." },
+      { name: "dot", type: '"match" | "red"', defaultValue: '"match"', description: "Bubble colour." },
+      { name: "onClick", type: "() => void", description: "Called when the pill is pressed." },
+    ],
+  },
+  {
+    slug: "progress-bars",
+    name: "Progress Bars",
+    subCategory: "Feedback",
+    isNew: true,
+    description: "Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.",
+    relatedSlugs: ["progress", "status-badges", "spinner"],
+    props: [
+      { name: "value", type: "number", description: "0 to 100." },
+      { name: "variant", type: '"linear" | "striped" | "indeterminate"', defaultValue: '"linear"', description: "ProgressBar style." },
+      { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Track height." },
+      { name: "label", type: "string", defaultValue: "undefined", description: "Label above the bar." },
+      { name: "showValue", type: "boolean", defaultValue: "true", description: "Rolling percentage, swapping to Done at 100%." },
+    ],
+  },
+  {
     slug: "stars-button",
     name: "Stars Button",
     subCategory: "Controls",
@@ -574,20 +634,33 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     name: "Button with Icon",
     subCategory: "Controls",
     isNew: true,
-    description: "shadcn/ui Button whose arrow chip slides across and rotates 45° on hover while the label shifts the other way.",
+    description: "shadcn/ui Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.",
     relatedSlugs: ["button", "motion-button", "button-group"],
     sourceCode: `import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 
 const ButtonWithIconDemo = () => {
   return (
-    <Button className="relative text-sm font-medium rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit overflow-hidden cursor-pointer">
-      <span className="relative z-10 transition-all duration-500">
+    <Button type="button" className="group relative isolate h-12 w-fit cursor-pointer overflow-hidden rounded-full border border-transparent px-12 py-0 text-sm hover:border-zinc-400/40 hover:bg-primary motion-safe:active:scale-[0.97]">
+      <span
+        aria-hidden="true"
+        className="absolute top-1/2 right-6 -z-10 aspect-square w-[260%] -translate-y-1/2 translate-x-1/2 scale-0 rounded-full bg-background motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-focus-visible:scale-100"
+      />
+      <span className="-translate-x-1.5 group-hover:translate-x-1.5 group-hover:text-foreground group-focus-visible:translate-x-1.5 group-focus-visible:text-foreground motion-safe:transition-[translate,color] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]">
         Let&apos;s Collaborate
       </span>
-      <div className="absolute right-1 w-10 h-10 bg-background text-foreground rounded-full flex items-center justify-center transition-all duration-500 group-hover:right-[calc(100%-44px)] group-hover:rotate-45">
+      <span
+        aria-hidden="true"
+        className="absolute right-1 grid size-10 place-items-center rounded-full bg-background text-foreground group-hover:scale-75 group-hover:opacity-0 group-focus-visible:scale-75 group-focus-visible:opacity-0 motion-safe:transition-[opacity,scale] motion-safe:duration-300"
+      >
         <ArrowUpRight size={16} />
-      </div>
+      </span>
+      <span
+        aria-hidden="true"
+        className="absolute left-1 grid size-10 scale-75 rotate-45 place-items-center rounded-full bg-primary text-primary-foreground opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-safe:transition-[opacity,scale] motion-safe:duration-300"
+      >
+        <ArrowUpRight size={16} />
+      </span>
     </Button>
   );
 };
@@ -606,7 +679,7 @@ export default function Example() {
       },
     ],
   },
-  /* ----------------------------- Mockups (10) ----------------------------- */
+  /* ----------------------------- Mockups (15) ----------------------------- */
   {
     slug: "hairline-macbook",
     name: "Hairline MacBook",
@@ -679,6 +752,45 @@ export default function Example() {
       { name: "edges", type: '"dashed" | "xray" | "none"', defaultValue: '"dashed"', description: "How the faces turned away from you are drawn." },
       { name: "variant", type: '"hairline" | "filled"', defaultValue: '"hairline"', description: "Wireframe, or shaded solid faces." },
       { name: "autoRotate", type: "boolean", defaultValue: "true", description: "Slow idle spin (off under reduced motion)." },
+    ],
+  },
+  {
+    slug: "hairline-globe",
+    name: "Hairline Globe",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Spinning dotted earth on one canvas: 1px graticule, radial needle pins, great-circle arcs with travelling packets and value pills, pulse or flag/image markers. Drag with inertia, click a marker to swing it forward.",
+    relatedSlugs: ["hairline-cube", "hairline-bar-chart-3d", "ai-orb"],
+    usageCode: `import { HairlineGlobe, EDGE_REGIONS, EDGE_ROUTES } from "@/components/showcase/hairline-globe";
+
+export default function Example() {
+  return (
+    <HairlineGlobe
+      size={360}
+      markers={EDGE_REGIONS}
+      arcs={EDGE_ROUTES}
+      rotationSpeed={9}
+      arcAltitude={0.32}
+    />
+  );
+}`,
+    props: [
+      { name: "markers", type: "GlobeMarker[]", defaultValue: "[]", description: "{ id, lat, lng, label?, kind?: \"needle\" | \"pulse\" | \"flag\" | \"avatar\" | \"dot\", image?, height? }. flagUrl(code) from globe-flags gives bundled SVG flags." },
+      { name: "arcs", type: "GlobeArc[]", defaultValue: "[]", description: "{ from, to, label? } between marker ids; label renders as a value pill at the arc top." },
+      { name: "size", type: "number", defaultValue: "360", description: "Box size in px; the sphere takes ~74% so needles and pills fit." },
+      { name: "markerKind", type: '"needle" | "pulse" | "flag" | "dot"', defaultValue: '"needle"', description: "Default marker style when a marker sets none." },
+      { name: "density", type: "number", defaultValue: "14000", description: "Sphere samples tested against the land mask (~30% become dots)." },
+      { name: "dotSize", type: "number", defaultValue: "1.6", description: "Dot size in px at the center of the disc." },
+      { name: "autoRotate", type: "boolean", defaultValue: "true", description: "Idle spin; off under reduced motion." },
+      { name: "rotationSpeed", type: "number", defaultValue: "9", description: "Degrees per second, negative spins west." },
+      { name: "tilt", type: "number", defaultValue: "16", description: "Axial tilt toward the viewer in degrees." },
+      { name: "arcAltitude", type: "number", defaultValue: "0.32", description: "Arc peak height as a fraction of the radius." },
+      { name: "variant", type: '"hairline" | "filled"', defaultValue: '"hairline"', description: "Dotted line-art, or a shaded sphere with solid landmasses." },
+      { name: "sweep", type: "boolean", defaultValue: "false", description: "Soft band of light down the middle. Markers light up and show their label as they pass through it." },
+      { name: "arcDrawIn", type: "boolean", defaultValue: "true", description: "Arcs draw in one after another when they first connect; pills appear once each lands." },
+      { name: "showLabels / showPills / showGraticule / showStars / xray", type: "boolean", description: "Toggle chips, value pills, the 30° grid, a star field and faint far-side land." },
+      { name: "focus", type: "string | null", defaultValue: "null", description: "Marker id to rotate to the front." },
+      { name: "onMarkerClick", type: "(marker) => void", description: "Makes markers clickable." },
     ],
   },
   {
@@ -783,6 +895,121 @@ export default function Example() {
     props: [
       { name: "width", type: "number", defaultValue: "170", description: "Case width in px." },
       { name: "defaultOpen", type: "boolean", defaultValue: "false", description: "Start with the lid open. Click toggles it." },
+    ],
+  },
+  {
+    slug: "macbook-frame",
+    name: "MacBook Frame",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Flat, front-on MacBook Pro in pure CSS: notched display, thin black bezel and an aluminium base with thumb groove. Drop in a screenshot or any React children.",
+    relatedSlugs: ["browser-frame", "ipad-frame", "macbook-mockup"],
+    usageCode: `import { MacbookFrame } from "@/components/showcase/flat-mockups";
+
+export default function Example() {
+  return <MacbookFrame width={640} finish="silver" src="/screenshot.png" />;
+}`,
+    props: [
+      { name: "width", type: "number", defaultValue: "640", description: "Base width in px. Lid, bezel and notch scale with it." },
+      { name: "finish", type: '"silver" | "space-black"', defaultValue: '"silver"', description: "Aluminium colourway." },
+      { name: "src", type: "string", description: "Image shown on the screen (object-cover). Ignored when children are passed." },
+      { name: "wallpaper", type: '"neon" | "aurora" | "dusk" | "mono"', defaultValue: '"neon"', description: "Gradient wallpaper used when there is no src or children." },
+      { name: "notch", type: "boolean", defaultValue: "true", description: "Camera notch at the top of the display." },
+      { name: "children", type: "ReactNode", description: "Anything to render on the screen (about 16:10)." },
+    ],
+  },
+  {
+    slug: "iphone-frame",
+    name: "iPhone Frame",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Flat iPhone with titanium rim, side keys, dynamic island, status bar and home indicator. Takes an image or children as the screen.",
+    relatedSlugs: ["ipad-frame", "macbook-frame", "iphone-mockup"],
+    usageCode: `import { IphoneFrame } from "@/components/showcase/flat-mockups";
+
+export default function Example() {
+  return <IphoneFrame width={300} finish="natural" src="/app.png" statusBarStyle="dark" />;
+}`,
+    props: [
+      { name: "width", type: "number", defaultValue: "300", description: "Phone width in px; height follows 1:2.05." },
+      { name: "finish", type: '"black" | "natural" | "white" | "blue"', defaultValue: '"black"', description: "Titanium rim and key colour." },
+      { name: "src", type: "string", description: "Screenshot for the screen. Ignored when children are passed." },
+      { name: "statusBar", type: "boolean", defaultValue: "true", description: "Show time, signal and battery over the screen." },
+      { name: "statusBarStyle", type: '"light" | "dark"', defaultValue: '"light"', description: "Status bar and home indicator colour." },
+      { name: "homeIndicator", type: "boolean", defaultValue: "true", description: "Show the home indicator bar." },
+      { name: "children", type: "ReactNode", description: "Anything to render on the screen." },
+    ],
+  },
+  {
+    slug: "ipad-frame",
+    name: "iPad Frame",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Flat iPad Pro with a uniform bezel and landscape-edge camera, in portrait or landscape. Takes an image or children as the screen.",
+    relatedSlugs: ["iphone-frame", "macbook-frame", "tablet-mockup"],
+    usageCode: `import { IpadFrame } from "@/components/showcase/flat-mockups";
+
+export default function Example() {
+  return <IpadFrame width={560} orientation="landscape" src="/dashboard.png" />;
+}`,
+    props: [
+      { name: "width", type: "number", defaultValue: "420", description: "Frame width in px in the current orientation." },
+      { name: "orientation", type: '"portrait" | "landscape"', defaultValue: '"portrait"', description: "Device orientation; the camera stays on the landscape edge." },
+      { name: "finish", type: '"silver" | "space-black"', defaultValue: '"space-black"', description: "Rim colourway." },
+      { name: "src", type: "string", description: "Screenshot for the screen. Ignored when children are passed." },
+      { name: "children", type: "ReactNode", description: "Anything to render on the screen." },
+    ],
+  },
+  {
+    slug: "browser-frame",
+    name: "Browser Frame",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Desktop browser window with a rounded frame all round, a single toolbar with a wide address bar, and an inset page. Light, dark or follows the site theme, with an optional frosted glass mode.",
+    relatedSlugs: ["terminal-frame", "macbook-frame", "liquid-glass"],
+    usageCode: `import { BrowserFrame } from "@/components/showcase/flat-mockups";
+
+export default function Example() {
+  return (
+    <BrowserFrame url="composeui.dev" appearance="dark">
+      <img src="/landing.png" alt="" className="h-full w-full object-cover" />
+    </BrowserFrame>
+  );
+}`,
+    props: [
+      { name: "width", type: "number", defaultValue: "720", description: "Window width in px." },
+      { name: "height", type: "number", defaultValue: "width × 0.6", description: "Height of the page area in px." },
+      { name: "url", type: "string", defaultValue: '"composeui.dev"', description: "Text in the address bar." },
+      { name: "appearance", type: '"auto" | "light" | "dark"', defaultValue: '"auto"', description: "Window chrome theme; auto follows the site." },
+      { name: "glass", type: "boolean", defaultValue: "false", description: "Frosted, translucent frame. Place it over a wallpaper or image to see it." },
+      { name: "src", type: "string", description: "Screenshot for the page area. Ignored when children are passed." },
+      { name: "children", type: "ReactNode", description: "The page content." },
+    ],
+  },
+  {
+    slug: "terminal-frame",
+    name: "Terminal Frame",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "macOS-style terminal with the same rounded frame as the browser, an inset output panel and an optional glass mode. Compose prompt lines with <TerminalLine>; the demo types a CLI session on a loop.",
+    relatedSlugs: ["browser-frame", "install-command", "code-diff"],
+    usageCode: `import { TerminalFrame, TerminalLine } from "@/components/showcase/flat-mockups";
+
+export default function Example() {
+  return (
+    <TerminalFrame title="zsh" appearance="dark">
+      <TerminalLine prompt="app">npm run build</TerminalLine>
+      <TerminalLine prompt={false} muted>✔ Compiled in 2.1s</TerminalLine>
+    </TerminalFrame>
+  );
+}`,
+    props: [
+      { name: "width", type: "number", defaultValue: "640", description: "Window width in px." },
+      { name: "height", type: "number", defaultValue: "width × 0.42", description: "Height of the output area in px." },
+      { name: "title", type: "string", defaultValue: '"zsh — 80×24"', description: "Title bar text." },
+      { name: "appearance", type: '"auto" | "light" | "dark"', defaultValue: '"auto"', description: "Window theme; auto follows the site." },
+      { name: "glass", type: "boolean", defaultValue: "false", description: "Frosted, see-through window and output panel." },
+      { name: "children", type: "ReactNode", description: "Output lines. TerminalLine takes prompt (string | false) and muted." },
     ],
   },
   /* ---------------------------- AI-native (2) ---------------------------- */
@@ -1120,6 +1347,87 @@ export default function Example() {
     relatedSlugs: ["range-picker", "calendar", "popover"],
   },
   {
+    slug: "animated-buttons",
+    name: "Animated Buttons",
+    subCategory: "Controls",
+    isNew: true,
+    description: "Primary, secondary, outline, ghost, destructive, icon-only and link buttons with a spring press, shine sweep, ink ripple, per-icon hover motion and loading/done states.",
+    relatedSlugs: ["button", "motion-button", "button-with-icon"],
+    usageCode: `import { AnimatedButton, AnimatedButtonStyles } from "@/components/showcase/animated-buttons";
+import { ArrowRight, Download } from "lucide-react";
+
+export default function Example() {
+  return (
+    <>
+      <AnimatedButtonStyles />
+      <AnimatedButton trailingIcon={<ArrowRight />}>Get started</AnimatedButton>
+      <AnimatedButton variant="secondary" size="lg" trailingIcon={<Download />} iconMotion="drop">
+        Download
+      </AnimatedButton>
+    </>
+  );
+}`,
+    props: [
+      { name: "variant", type: '"primary" | "secondary" | "outline" | "ghost" | "destructive" | "link"', defaultValue: '"primary"', description: "Surface style. Primary inverts with the theme." },
+      { name: "size", type: '"sm" | "md" | "lg" | "icon"', defaultValue: '"md"', description: "Height, padding and icon size." },
+      { name: "icon / trailingIcon", type: "ReactNode", description: "Icons before or after the label." },
+      { name: "iconMotion", type: '"nudge" | "drop" | "wiggle" | "tilt" | "swap" | "none"', defaultValue: '"nudge"', description: "How the icon reacts on hover." },
+      { name: "loading / done", type: "boolean", defaultValue: "false", description: "Swap the label for a spinner or a popping check without changing width." },
+      { name: "ripple", type: "boolean", defaultValue: "true", description: "Ink ripple from the press point." },
+    ],
+  },
+  {
+    slug: "event-calendar",
+    name: "Event Calendar",
+    subCategory: "Date",
+    isNew: true,
+    description: "Month and week calendar with colored event chips, multi-day spans laid out in lanes, cancelled strikethrough, today highlight, a live now-line and animated month navigation.",
+    relatedSlugs: ["calendar", "range-picker", "date-picker"],
+    usageCode: `import { EventCalendar } from "@/components/showcase/event-calendar";
+
+export default function Example() {
+  return (
+    <EventCalendar
+      events={[
+        { id: "1", title: "Sprint Planning", start: new Date(2026, 11, 8, 9), color: "violet" },
+        { id: "2", title: "Workshop", start: new Date(2026, 11, 22, 9), end: new Date(2026, 11, 24, 17), color: "rose" },
+        { id: "3", title: "Client Call", start: new Date(2026, 11, 5, 14), color: "rose", cancelled: true },
+      ]}
+    />
+  );
+}`,
+    props: [
+      { name: "events", type: "CalendarEvent[]", description: "{ id, title, start, end?, allDay?, color?, cancelled? }. Events whose end falls on a later day span across cells." },
+      { name: "defaultView", type: '"month" | "week"', defaultValue: '"month"', description: "View shown first; switch from the header menu." },
+      { name: "initialDate", type: "Date", description: "Month or week shown first. Defaults to today." },
+      { name: "onNewEvent", type: "(day: Date) => void", description: "New event button (selected day) and double-click on a day." },
+      { name: "onEventClick", type: "(event: CalendarEvent) => void", description: "Called when a chip is clicked." },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "Shorter cells for cards." },
+    ],
+  },
+  {
+    slug: "live-orb",
+    name: "Live Orb",
+    category: "ai-native",
+    subCategory: "Voice",
+    isNew: true,
+    description: "Voice-assistant face: a sphere with two pill eyes that wander, follow the pointer, foreshorten near the rim, blink and squint while speaking. Auto, custom colour or WebGL fluid fill.",
+    relatedSlugs: ["ai-orb", "loading-state", "prompt-bar"],
+    usageCode: `import { LiveOrb } from "@/components/showcase/live-orb";
+
+export default function Example() {
+  return <LiveOrb variant="webgl" state="listening" size={160} />;
+}`,
+    props: [
+      { name: "variant", type: '"auto" | "custom" | "webgl"', defaultValue: '"auto"', description: "Auto inverts with the theme, custom uses color, webgl renders a domain-warped shader." },
+      { name: "state", type: '"idle" | "listening" | "thinking" | "speaking"', defaultValue: '"idle"', description: "Drives gaze, blinking, breathing, halo and voice pulse." },
+      { name: "color", type: "string", defaultValue: '"#6d5efc"', description: "Fill for the custom variant; eye colour is picked for contrast." },
+      { name: "colors", type: "[string, string, string, string]", description: "Shader palette for the webgl variant." },
+      { name: "size", type: "number", defaultValue: "180", description: "Diameter in px." },
+      { name: "followPointer", type: "boolean", defaultValue: "true", description: "Eyes track the pointer when it moves nearby." },
+    ],
+  },
+  {
     slug: "range-picker",
     name: "Range Picker",
     subCategory: "Date",
@@ -1251,6 +1559,39 @@ export default function Example() {
     subCategory: "Primitives",
     description: "Composable flat bar chart container powered by ComposeUI palette tokens.",
     relatedSlugs: ["daily-sessions", "hatched-revenue", "segmented-metrics"],
+  },
+  {
+    slug: "hairline-bar-chart-3d",
+    name: "Hairline Bar Chart 3D",
+    category: "charts",
+    subCategory: "Bar Chart",
+    isNew: true,
+    description: "Grouped 3D bar chart drawn as true cuboids in SVG, so every edge stays a 1px line. Series differ by surface (plain, hatched, dotted, solid), back walls carry value guides, bars grow in and you can drag to orbit.",
+    relatedSlugs: ["daily-sessions", "hairline-globe", "chart"],
+    usageCode: `import { HairlineBarChart3D } from "@/components/showcase/hairline-bar-chart-3d";
+
+const data = [
+  { label: "Jan", values: [42, 28, 18] },
+  { label: "Feb", values: [58, 34, 22] },
+  { label: "Mar", values: [51, 46, 25] },
+];
+
+export default function Example() {
+  return <HairlineBarChart3D data={data} series={["Web", "API", "Edge"]} yaw={-32} pitch={26} />;
+}`,
+    props: [
+      { name: "data", type: "{ label: string; values: number[] }[]", description: "One entry per category; one value per series (first series sits in the back row)." },
+      { name: "series", type: "string[]", defaultValue: '["Web", "API", "Edge"]', description: "Legend names, one per row of bars." },
+      { name: "surfaces", type: '("plain" | "hatch" | "dots" | "solid")[]', defaultValue: '["plain", "hatch", "dots"]', description: "Surface per series; cycles when there are more series." },
+      { name: "width / height", type: "number", defaultValue: "440 / 300", description: "SVG size in px; the scene auto-fits." },
+      { name: "yaw / pitch", type: "number", defaultValue: "-32 / 26", description: "View angles in degrees. Dragging orbits from here." },
+      { name: "barSize", type: "number", defaultValue: "0.58", description: "Bar footprint as a fraction of its cell." },
+      { name: "depthScale", type: "number", defaultValue: "0.55", description: "Height of the tallest bar relative to the floor." },
+      { name: "hiddenEdges", type: '"dashed" | "none"', defaultValue: '"dashed"', description: "Draw edges behind each bar as dashed hairlines." },
+      { name: "showWalls / showValues / highlightMax", type: "boolean", description: "Back walls with guides, value tags on every bar, outline the max bar." },
+      { name: "animate", type: "boolean", defaultValue: "true", description: "Staggered grow-in on mount (skipped under reduced motion)." },
+      { name: "formatValue", type: "(n: number) => string", description: "Formats ticks, tags and the legend readout." },
+    ],
   },
 
   /* ---------------------------- Overlays (18) ----------------------------- */

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useInView } from "@/lib/use-in-view";
 import FigmaFrame from "./figma-frame";
 
 interface LogoMark {
@@ -230,6 +231,8 @@ export function BlurSweepLogos({
   const [outgoingSet, setOutgoingSet] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const clearOutRef = useRef<number | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(rootRef);
 
   const cycleTo = useCallback(
     (nextIndex: number) => {
@@ -255,7 +258,7 @@ export function BlurSweepLogos({
   }, []);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !inView) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -268,13 +271,14 @@ export function BlurSweepLogos({
     }, intervalMs);
 
     return () => window.clearInterval(id);
-  }, [activeSet, intervalMs, paused, cycleTo]);
+  }, [activeSet, intervalMs, paused, inView, cycleTo]);
 
   const currentLogos = LOGO_SETS[activeSet];
   const leavingLogos = outgoingSet !== null ? LOGO_SETS[outgoingSet] : null;
 
   return (
     <div
+      ref={rootRef}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className={cn(

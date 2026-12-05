@@ -10,6 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
+import { visibleLoop } from "@/lib/use-in-view";
 
 const SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
 const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -538,7 +539,7 @@ function CarouselChrome({
             {i === index && (
               <span
                 key={`p${index}`}
-                className="carousel-progress absolute inset-y-0 left-0 bg-zinc-900 dark:bg-zinc-100"
+                className="carousel-progress absolute inset-0 bg-zinc-900 dark:bg-zinc-100"
                 style={{ animationDuration: `${autoplayMs}ms` }}
               />
             )}
@@ -805,7 +806,6 @@ function WebglCarousel() {
     });
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
     const frame = (now: number) => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const w = Math.round(canvas.clientWidth * dpr);
@@ -831,11 +831,11 @@ function WebglCarousel() {
       gl.uniform1f(uToAspect, aspects[s.to]);
       gl.uniform1f(uTime, now / 1000);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
+    // Render only while the carousel is on screen.
+    const stopLoop = visibleLoop(canvas, frame);
     return () => {
-      cancelAnimationFrame(raf);
+      stopLoop();
       cancelled = true;
       // Keep the context alive (StrictMode re-runs effects on the same canvas).
       textures.forEach((t) => gl.deleteTexture(t));

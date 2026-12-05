@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInView, visibleLoop } from "@/lib/use-in-view";
 import { Avatar, CheckGlyph, CopyGlyph, PORTRAITS, RollingNumber, SPRING, SwapIcon } from "./motion-kit";
 
 /* -------------------------------------------------------------------------- */
@@ -17,34 +18,37 @@ const TESTIMONIALS = [
 export function TestimonialSpotlight({ autoplayMs = 5200 }: { autoplayMs?: number }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [progress, setProgress] = useState(0);
-  // One clock drives both the autoplay and the ring, and it pauses rather than resets on hover.
+  // One clock drives both the autoplay and the ring, and it pauses rather than resets on hover
+  // or when scrolled away. The ring is written straight to the DOM so the quote does not
+  // re-render every frame.
   const elapsed = useRef(0);
+  const rootRef = useRef<HTMLElement | null>(null);
+  const ringRef = useRef<SVGCircleElement | null>(null);
+  const inView = useInView(rootRef);
   const t = TESTIMONIALS[active];
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !inView) return;
     let raf = 0;
     const start = performance.now() - elapsed.current;
     const tick = (now: number) => {
       const e = now - start;
       if (e >= autoplayMs) {
         elapsed.current = 0;
-        setProgress(0);
         setActive((a) => (a + 1) % TESTIMONIALS.length);
         return;
       }
       elapsed.current = e;
-      setProgress(e / autoplayMs);
+      ringRef.current?.setAttribute("stroke-dashoffset", String(1 - e / autoplayMs));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, paused, autoplayMs]);
+  }, [active, paused, inView, autoplayMs]);
 
   const select = (i: number) => {
     elapsed.current = 0;
-    setProgress(0);
+    ringRef.current?.setAttribute("stroke-dashoffset", "1");
     setActive(i);
   };
 
@@ -52,6 +56,7 @@ export function TestimonialSpotlight({ autoplayMs = 5200 }: { autoplayMs?: numbe
 
   return (
     <figure
+      ref={rootRef}
       className="relative flex w-full flex-col items-center px-4 py-6 text-center"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -121,7 +126,8 @@ export function TestimonialSpotlight({ autoplayMs = 5200 }: { autoplayMs?: numbe
                       strokeLinecap="round"
                       pathLength={1}
                       strokeDasharray={1}
-                      strokeDashoffset={1 - progress}
+                      ref={ringRef}
+                      strokeDashoffset={1}
                       className="text-zinc-900 dark:text-zinc-100"
                     />
                   </svg>
@@ -422,10 +428,11 @@ export function TocMinimap({ initial = 4 }: { initial?: number }) {
         aria-hidden="true"
         className="pointer-events-none absolute right-0 left-12 rounded-[8px] bg-black/[0.045] dark:bg-white/[0.06]"
         style={{
-          top: (hovered ?? active) * ROW + 2,
+          top: 0,
+          transform: `translateY(${(hovered ?? active) * ROW + 2}px)`,
           height: ROW - 4,
           opacity: hovered === null ? 0 : 1,
-          transition: `top 420ms ${SPRING}, opacity 200ms ease`,
+          transition: `transform 420ms ${SPRING}, opacity 200ms ease`,
         }}
       />
       <div className="pointer-events-none absolute top-0 left-0" aria-hidden="true">
@@ -848,19 +855,20 @@ const SCAN_ROWS: { label: string; left: number; width: number; y: number }[] = [
 
 export function CoverageScanner({ durationMs = 4200 }: { durationMs?: number }) {
   const [p, setP] = useState(0);
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
     let start = 0;
-    const tick = (now: number) => {
+    // Scan only while on screen. During the 1.4s rest p holds at 1, so React skips those updates.
+    return visibleLoop(el, (now) => {
       if (!start) start = now;
       const t = ((now - start) % (durationMs + 1400)) / durationMs;
       setP(reduced ? 0.82 : Math.min(1, t));
-      if (!reduced) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+      return !reduced;
+    });
   }, [durationMs]);
 
   const eased = 1 - Math.pow(1 - p, 2);
@@ -869,10 +877,11 @@ export function CoverageScanner({ durationMs = 4200 }: { durationMs?: number }) 
   const coverage = Math.round((fracs.reduce((a, b) => a + b, 0) / fracs.length) * 100);
 
   return (
-    <div className="w-full max-w-[460px]">
+    <div ref={rootRef} className="w-full max-w-[460px]">
       <div className="relative h-[250px] overflow-hidden rounded-[22px] border border-black/[0.06] bg-white dark:border-white/[0.08] dark:bg-zinc-950">
-        {/* scan line + header badge */}
-        <div className="absolute top-0 bottom-6 z-20" style={{ left: `${lineX}%` }}>
+        {/* scan line + header badge: moved with a transform so the sweep never triggers layout */}
+        <div className="pointer-events-none absolute inset-0 z-20 will-change-transform" style={{ transform: `translateX(${lineX}%)` }}>
+        <div className="absolute top-0 bottom-6 left-0">
           <div className="absolute top-4 left-0 flex -translate-x-1/2 items-center gap-2 rounded-[10px] bg-gradient-to-b from-sky-400 to-blue-600 px-3 py-1.5 text-[12.5px] font-medium whitespace-nowrap text-white shadow-[0_10px_24px_-10px_rgba(37,99,235,0.8),inset_0_1px_0_rgba(255,255,255,0.4)]">
             <svg viewBox="0 0 20 20" className="h-4 w-4 -rotate-90" aria-hidden="true">
               <circle cx="10" cy="10" r="7" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2.4" />
@@ -890,6 +899,7 @@ export function CoverageScanner({ durationMs = 4200 }: { durationMs?: number }) 
               style={{ top: 60 + ((i * 37) % 150), left: -6 - ((i * 13) % 34), animationDelay: `${i * 170}ms` }}
             />
           ))}
+        </div>
         </div>
 
         {SCAN_ROWS.map((r, i) => {

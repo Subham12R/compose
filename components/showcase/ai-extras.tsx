@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
+import { visibleLoop } from "@/lib/use-in-view";
 
 /* -------------------------------------------------------------------------- */
 /* Code Diff                                                                   */
@@ -338,11 +339,13 @@ export function AiOrb({
     const uCols = [u("uA"), u("uB"), u("uC"), u("uD")];
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0, cx: NaN, cy: NaN, moved: false };
+    // Just record the pointer here; it is mapped onto the canvas inside the
+    // (visibility-gated) frame loop, so offscreen orbs cost nothing.
     const onMove = (e: PointerEvent) => {
-      const r = canvas.getBoundingClientRect();
-      mouse.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      mouse.ty = -(((e.clientY - r.top) / r.height) * 2 - 1);
+      mouse.cx = e.clientX;
+      mouse.cy = e.clientY;
+      mouse.moved = true;
     };
     window.addEventListener("pointermove", onMove);
 
@@ -357,7 +360,6 @@ export function AiOrb({
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
-    let raf = 0;
     let clock = 0;
     let last = performance.now();
     const frame = (now: number) => {
@@ -365,6 +367,12 @@ export function AiOrb({
       last = now;
       const tune = tuningRef.current;
       const k = 1 - Math.exp(-dt * 3);
+      if (mouse.moved) {
+        mouse.moved = false;
+        const r = canvas.getBoundingClientRect();
+        mouse.tx = ((mouse.cx - r.left) / r.width) * 2 - 1;
+        mouse.ty = -(((mouse.cy - r.top) / r.height) * 2 - 1);
+      }
       tune.speed += (tune.target.speed - tune.speed) * k;
       tune.amp += (tune.target.amp - tune.amp) * k;
       tune.swirl += (tune.target.swirl - tune.swirl) * k;
@@ -390,12 +398,14 @@ export function AiOrb({
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       ORB_PALETTES[paletteRef.current].forEach((hex, i) => gl.uniform3fv(uCols[i], hexToRgb(hex)));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!reduced) raf = requestAnimationFrame(frame);
+      // Reduced motion: draw a single still frame.
+      return !reduced;
     };
-    raf = requestAnimationFrame(frame);
+    // Shade only while the orb is on screen.
+    const stopLoop = visibleLoop(canvas, frame);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stopLoop();
       window.removeEventListener("pointermove", onMove);
       // Free GPU objects but keep the context: StrictMode re-runs this effect
       // on the same canvas, and a lost context cannot be recovered there.

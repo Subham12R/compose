@@ -4,13 +4,19 @@ Zero-dependency Model Context Protocol (MCP) server for **ComposeUI**. Connects 
 
 ## Setup
 
-Automatically configured via:
+For Codex, register the server with:
 
 ```bash
-npx compose-ui-cli init --agent claude   # or grok, codex, agy
+codex mcp add composeui -- npx -y compose-ui-mcp
 ```
 
-Or add manually to your agent's MCP config:
+For Claude Code, ComposeUI can initialize your project and write its MCP config:
+
+```bash
+npx compose-ui-cli init --agent claude   # or grok, agy
+```
+
+For clients that use JSON with `mcpServers`, merge this entry into your MCP config:
 
 ```json
 {
@@ -22,6 +28,8 @@ Or add manually to your agent's MCP config:
   }
 }
 ```
+
+Start a new client session after registering the server. For setup checks and an example workflow, see the [ComposeUI MCP guide](https://compose.subham12r.dev/docs#mcp).
 
 ## Available Tools
 

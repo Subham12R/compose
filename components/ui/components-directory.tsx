@@ -29,6 +29,7 @@ const VIEW_OPTIONS: readonly { id: ViewMode; label: string }[] = [
 const INITIAL_GRID_COUNT = 18;
 
 const LARGE_PREVIEW_SLUGS = new Set([
+  "event-calendar",
   "liquid-glass",
   "logo-cloud",
   "gooey-hover",
@@ -51,6 +52,9 @@ const LARGE_PREVIEW_SLUGS = new Set([
   "sales-goal-gauge",
   "hatched-revenue",
   "segmented-metrics",
+  "contributions-skyline",
+  "hairline-bar-chart-3d",
+  "hairline-globe",
   "code-block",
   "data-table",
   "message-scroller",
@@ -129,7 +133,7 @@ export default function ComponentsDirectory() {
           className="bevel-btn group relative mt-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
         >
           <span>Device mockups</span>
-          <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">10</span>
+          <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">15</span>
           <ArrowRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
         </Link>
       </header>

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import FigmaFrame from "@/components/ui/figma-frame";
+import McpMetal from "@/components/ui/mcp-metal";
 
 /* ------------------------------------------------------------------ */
 /* Isometric cube                                                      */
@@ -182,15 +183,17 @@ export default function Hero() {
           {/* content */}
           <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center px-5 pt-14 pb-14 text-center sm:px-8 sm:pt-20 sm:pb-20">
             <Link
-              href="/docs"
+              href="/docs#mcp"
               style={{ animationDelay: "0.05s" }}
               className="hero-fade-up group bevel-btn relative mb-7 inline-flex items-center gap-2 rounded-full py-1 pr-2.5 pl-1 text-[11.5px] font-medium text-zinc-700 dark:text-zinc-300"
             >
-              <span className="inline-flex items-center gap-1 rounded-full bg-zinc-950 px-2 py-0.5 font-mono text-[10px] text-white dark:bg-zinc-100 dark:text-zinc-950">
-                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-2.5 w-2.5">
-                  <path d="M8 1.5c.4 3.1 1.6 4.3 4.7 4.7-3.1.4-4.3 1.6-4.7 4.7-.4-3.1-1.6-4.3-4.7-4.7 3.1-.4 4.3-1.6 4.7-4.7z" fill="currentColor" />
+              <span aria-hidden="true" className="mcp-pill-rim" />
+              <span className="relative isolate inline-flex shrink-0 items-center gap-1 overflow-hidden rounded-full bg-linear-to-b from-zinc-700 to-zinc-950 px-2 py-0.5 font-mono text-[10px] text-white ring-1 ring-white/20 ring-inset">
+                <McpMetal />
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="relative size-3 fill-current">
+                  <path d="M15.688 2.343a2.588 2.588 0 0 0-3.61 0l-9.626 9.44a.863.863 0 0 1-1.203 0 .823.823 0 0 1 0-1.18l9.626-9.44a4.313 4.313 0 0 1 6.016 0 4.116 4.116 0 0 1 1.204 3.54 4.3 4.3 0 0 1 3.609 1.18l.05.05a4.115 4.115 0 0 1 0 5.9l-8.706 8.537a.274.274 0 0 0 0 .393l1.788 1.754a.823.823 0 0 1 0 1.18.863.863 0 0 1-1.203 0l-1.788-1.753a1.92 1.92 0 0 1 0-2.754l8.706-8.538a2.47 2.47 0 0 0 0-3.54l-.05-.049a2.588 2.588 0 0 0-3.607-.003l-7.172 7.034-.002.002-.098.097a.863.863 0 0 1-1.204 0 .823.823 0 0 1 0-1.18l7.273-7.133a2.47 2.47 0 0 0-.003-3.537z" />
                 </svg>
-                MCP
+                <span className="relative">MCP</span>
               </span>
               <span>Your agent can compose<span className="hidden sm:inline"> with ComposeUI</span> now</span>
               <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3 w-3 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5">

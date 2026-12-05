@@ -32,7 +32,9 @@ export function ProfileCard({ tone = "light" }: { tone?: ProfileTone }) {
       className="profile-card group w-full max-w-[280px] rounded-[26px] border border-black/[0.06] bg-white p-2 text-zinc-900 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.35)] transition-transform duration-500 hover:-translate-y-1 dark:border-white/[0.08] dark:bg-[#111113] dark:text-zinc-50"
       style={{ transitionTimingFunction: SPRING }}
     >
-      <div className="bevel-well relative h-[104px] overflow-hidden rounded-[20px]">
+      {/* Banner has its own tones (not bevel-well): in dark the well colour matched the
+          card, so the banner vanished and the avatar cut-out looked like a floating disc. */}
+      <div className="relative h-[104px] overflow-hidden rounded-[20px] bg-zinc-100 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06),inset_0_0_0_1px_rgba(0,0,0,0.04)] dark:bg-[#1d1d21] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),inset_0_0_0_1px_rgba(255,255,255,0.06)]">
         <span
           aria-hidden="true"
           className="profile-grid absolute inset-0 opacity-70 [background-image:radial-gradient(rgba(113,113,122,0.35)_1px,transparent_1px)] [background-size:10px_10px] [mask-image:radial-gradient(120%_100%_at_70%_0%,black,transparent_75%)]"
@@ -40,11 +42,14 @@ export function ProfileCard({ tone = "light" }: { tone?: ProfileTone }) {
         <span aria-hidden="true" className="absolute -top-12 right-4 h-28 w-28 rounded-full bg-white/70 blur-2xl dark:bg-white/[0.06]" />
       </div>
       <div className="px-3 pb-3">
-        <div className="relative z-10 -mt-10 flex items-end justify-between">
-          <span className="profile-avatar relative z-10 rounded-full bg-white p-1 shadow-[0_6px_14px_-8px_rgba(0,0,0,0.45)] dark:bg-[#111113]">
+        {/* Avatar (76px + 4px ring each side = 84px) sits exactly half over the banner edge.
+            The ring is the card colour with no shadow, so it only reads as a cut-out in the
+            banner and leaves no halo on the card below. */}
+        <div className="relative z-10 -mt-[42px] flex items-end justify-between">
+          <span className="profile-avatar relative z-10 rounded-full bg-white p-1 dark:bg-[#111113]">
             <Avatar src={p.src} name={p.name} className="h-[76px] w-[76px] text-lg" />
           </span>
-          <span className="mb-1 inline-flex items-center gap-1.5 text-[12px] text-zinc-500 dark:text-zinc-400">
+          <span className="mb-2 inline-flex items-center gap-1.5 text-[12px] text-zinc-500 dark:text-zinc-400">
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />
               <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
@@ -132,7 +137,7 @@ export function BalanceCard() {
       <div className="balance-card relative overflow-hidden rounded-[26px] border border-white/[0.08] bg-gradient-to-b from-[#26262a] to-[#141416] p-5 text-white shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)]">
         <Backdrop src={BACKDROPS.mountain} className="balance-drift opacity-60" />
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/10 via-black/40 to-black/70" />
-        <span className="balance-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
+        <span className="balance-sheen pointer-events-none absolute inset-y-0 left-0" aria-hidden="true" />
         <div className="relative flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Avatar src={PORTRAITS.noah} name="Noah Kim" className="h-9 w-9" />

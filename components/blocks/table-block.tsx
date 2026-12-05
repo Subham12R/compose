@@ -90,6 +90,7 @@ const STATUS_DOT: Record<DeployStatus, string> = {
 };
 
 const PAGE_SIZE = 5;
+const STATUS_FILTERS = ["All", "Ready", "Building", "Failed"] as const;
 
 export function TableBlock() {
   const [query, setQuery] = useState("");
@@ -182,19 +183,25 @@ export function TableBlock() {
               </button>
             )}
 
-            <div className="bevel-well inline-flex items-center gap-0.5 rounded-full p-0.5">
-              {(["All", "Ready", "Building", "Failed"] as const).map((st) => (
+            <div role="group" aria-label="Deployment status" className="bevel-well relative grid w-52 max-w-full grid-cols-4 items-center rounded-full p-0.5">
+              <span
+                aria-hidden="true"
+                className="bevel-tab-thumb pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc((100%_-_4px)/4)] rounded-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ transform: `translateX(${STATUS_FILTERS.indexOf(statusFilter) * 100}%)` }}
+              />
+              {STATUS_FILTERS.map((st) => (
                 <button
                   key={st}
                   type="button"
+                  aria-pressed={statusFilter === st}
                   onClick={() => {
                     setStatusFilter(st);
                     setPage(0);
                   }}
                   className={cn(
-                    "cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-medium transition-colors",
+                    "relative cursor-pointer rounded-full py-0.5 text-[10px] font-medium transition-colors",
                     statusFilter === st
-                      ? "bevel-tab-thumb text-zinc-950 dark:text-zinc-50"
+                      ? "text-zinc-950 dark:text-zinc-50"
                       : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                   )}
                 >
@@ -246,9 +253,9 @@ export function TableBlock() {
                 <th className="px-4 py-2.5 text-right">Updated</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+            <tbody key={visibleRows.map((row) => row.id).join(",")} className="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
               {visibleRows.length === 0 ? (
-                <tr>
+                <tr className="ai-fade-up">
                   <td
                     colSpan={6}
                     className="px-4 py-12 text-center text-xs text-zinc-500 dark:text-zinc-400"
@@ -257,13 +264,14 @@ export function TableBlock() {
                   </td>
                 </tr>
               ) : (
-                visibleRows.map((row) => {
+                visibleRows.map((row, index) => {
                   const checked = selectedIds.includes(row.id);
                   return (
                     <tr
                       key={row.id}
+                      style={{ animationDelay: `${index * 26}ms` }}
                       className={cn(
-                        "transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.03]",
+                        "ai-fade-up transition-colors duration-200 hover:bg-black/[0.02] focus-within:bg-black/[0.025] dark:hover:bg-white/[0.03] dark:focus-within:bg-white/[0.035]",
                         checked && "bg-black/[0.03] dark:bg-white/[0.04]"
                       )}
                     >

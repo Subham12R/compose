@@ -30,7 +30,7 @@ export default function Mockups() {
       <SectionHeader
         index="04"
         eyebrow="Mockups"
-        count="10 interactive"
+        count="15 mockups"
         title="Devices that move"
         description="Realistic CSS 3D devices and hairline line-art mockups that tilt, open, flip and fold. No images, no WebGL."
         href="/components/showcase"

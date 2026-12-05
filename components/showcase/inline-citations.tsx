@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRightIcon } from "@/components/ui/icons";
+import { useInView } from "@/lib/use-in-view";
 import { cn } from "@/lib/utils";
 
 export type SourceBrand = "auth0" | "ietf" | "owasp" | "mdn";
@@ -286,9 +287,10 @@ export function InlineCitations({
     setCardCoords({ left: clampedLeft, top: pillTopRel });
   }, []);
 
-  /* Stream tokens smoothly */
+  /* Stream tokens smoothly, only while the answer is on screen (so it is actually seen) */
+  const inView = useInView(stageRef);
   useEffect(() => {
-    if (compact || (runId === 0 && !autoPlayOnMount)) return;
+    if (compact || !inView || (runId === 0 && !autoPlayOnMount)) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -307,7 +309,7 @@ export function InlineCitations({
     }, tokenIntervalMs);
 
     return () => window.clearInterval(timer);
-  }, [runId, autoPlayOnMount, compact, tokenIntervalMs, totalWords]);
+  }, [runId, autoPlayOnMount, compact, inView, tokenIntervalMs, totalWords]);
 
   useEffect(() => {
     return () => {

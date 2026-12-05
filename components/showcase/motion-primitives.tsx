@@ -1350,8 +1350,9 @@ function SquishSwitch({ on, setOn }: { on: boolean; setOn: (v: boolean) => void 
         className="bevel-btn absolute top-[3px] h-6 rounded-full"
         style={{
           width: pressed ? 31 : 24,
-          left: on ? (pressed ? 18 : 25) : 3,
-          transition: `left 420ms ${SPRING}, width 260ms ${SPRING}`,
+          left: 3,
+          transform: `translateX(${on ? (pressed ? 15 : 22) : 0}px)`,
+          transition: `transform 420ms ${SPRING}, width 260ms ${SPRING}`,
         }}
       />
     </button>
@@ -1394,9 +1395,10 @@ function DayNightSwitch({ on, setOn }: { on: boolean; setOn: (v: boolean) => voi
       <span
         className="absolute top-[4px] h-7 w-7 rounded-full shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
         style={{
-          left: on ? 40 : 4,
+          left: 4,
+          transform: `translateX(${on ? 36 : 0}px)`,
           background: on ? "#e8e6dc" : "radial-gradient(circle at 35% 35%,#ffe680,#ffb703)",
-          transition: `left 560ms ${SPRING}, background 400ms`,
+          transition: `transform 560ms ${SPRING}, background 400ms`,
         }}
       >
         {[[8, 7, 3], [17, 15, 2.4], [10, 18, 1.6]].map(([x, y, r], i) => (
@@ -1423,7 +1425,7 @@ function CheckSwitch({ on, setOn }: { on: boolean; setOn: (v: boolean) => void }
     >
       <span
         className="bevel-btn absolute top-1 flex h-6 w-6 items-center justify-center rounded-full"
-        style={{ left: on ? 32 : 4, transform: `rotate(${on ? 360 : 0}deg)`, transition: `left 480ms ${SPRING}, transform 480ms ${SPRING}` }}
+        style={{ left: 4, transform: `translateX(${on ? 28 : 0}px) rotate(${on ? 360 : 0}deg)`, transition: `transform 480ms ${SPRING}` }}
       >
         <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className={`h-3 w-3 ${on ? "text-emerald-600" : "text-zinc-500"}`}>
           <path d="M4 8.5l2.6 2.6L12 5.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1" style={{ strokeDashoffset: on ? 0 : 1, transition: `stroke-dashoffset 360ms ${EASE_OUT} 160ms` }} />

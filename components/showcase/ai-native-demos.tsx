@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CornerDownLeftIcon } from "@/components/ui/icons";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
+import { useInView } from "@/lib/use-in-view";
 
 /* -------------------------------------------------------------------------- */
 /* Shared Constants & Icons (Single Source of Truth with Homepage)            */
@@ -405,8 +406,11 @@ function SourceIcon({ kind }: { kind: (typeof SOURCE_MENU_ITEMS)[number]["kind"]
 export function LoadingStateDemo() {
   const [loaderMode, setLoaderMode] = useState<LoaderMode>("drive");
   const [tick, setTick] = useState(0);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(rootRef);
 
   useEffect(() => {
+    if (!inView) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
 
@@ -414,14 +418,14 @@ export function LoadingStateDemo() {
       setTick((t) => (t + 1) % 600);
     }, 120);
     return () => window.clearInterval(id);
-  }, []);
+  }, [inView]);
 
   const loaderPattern = LOADER_FRAMES[loaderMode];
   const activeCells = loaderPattern[tick % loaderPattern.length];
   const elapsedSeconds = ((tick % 100) * 0.12).toFixed(1);
 
   return (
-    <div className="flex flex-col items-center justify-between gap-6 py-4">
+    <div ref={rootRef} className="flex flex-col items-center justify-between gap-6 py-4">
       <div className="flex items-center gap-3 py-4" role="status">
         <div aria-hidden="true" className="grid h-4 w-4 grid-cols-3 gap-[2px]">
           {Array.from({ length: 9 }, (_, i) => {

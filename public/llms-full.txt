@@ -1,7 +1,7 @@
 # ComposeUI — Complete LLM & Agent Reference
 
 > Canonical URL: https://compose.subham12r.dev
-> Total Entries: 146 (137 components + 9 blocks)
+> Total Entries: 161 (152 components + 9 blocks)
 
 ## Design System Rules
 
@@ -346,6 +346,19 @@
   - `bare` (`boolean`, default `false`): Omit the concentric card wrapper for custom studio canvases.
   - `href` (`string`): Optional route link rendered beside total allocation readout.
 
+### Contributions skyline (`contributions-skyline`)
+- URL: https://compose.subham12r.dev/components/contributions-skyline
+- Registry JSON: https://compose.subham12r.dev/r/contributions-skyline.json
+- CLI: `npx compose-ui-cli add contributions-skyline`
+- Category: charts / 3D Skyline
+- Description: A year of daily activity as a rotatable 3D skyline: drag or use arrow keys to orbit, bars grow out of the floor grid, with per-day tooltips and streak stats.
+- Props:
+  - `data` (`{ date: string; count: number }[]`, default `sample year`): Daily counts, oldest first (ISO dates). Streaks, busiest day and levels are derived from it.
+  - `tone` (`"accent" | "mono"`, default `"accent"`): Accent follows the --chart-1 token (and color presets); mono renders in zinc for monochrome themes.
+  - `title` (`string`, default `"Contributions"`): Card heading.
+  - `bare` (`boolean`, default `false`): Omit the outer card wrapper when embedding inside a stage.
+  - `href` (`string`): Optional link rendered beside the title.
+
 ### Text Reveal (`text-reveal`)
 - URL: https://compose.subham12r.dev/components/text-reveal
 - Registry JSON: https://compose.subham12r.dev/r/text-reveal.json
@@ -458,6 +471,58 @@
   - `accent` (`"neutral" | "figma"`, default `"neutral"`): Monochrome or Figma-blue selection colour.
   - `alwaysVisible` (`boolean`, default `false`): Pin the frame instead of revealing it on hover.
   - `compact` (`boolean`, default `false`): Smaller ticks and handles for small targets.
+
+### Status Badges (`status-badges`)
+- URL: https://compose.subham12r.dev/components/status-badges
+- Registry JSON: https://compose.subham12r.dev/r/status-badges.json
+- CLI: `npx compose-ui-cli add status-badges`
+- Category: primitives / Feedback
+- Description: Soft-tinted beveled status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.
+- Props:
+  - `status` (`"pending" | "failed" | "success" | "in-progress" | "in-review" | "expired" | "submitted"`): Which state to show.
+  - `label` (`string`, default `undefined`): Override the default label.
+  - `size` (`"sm" | "md"`, default `"md"`): Pill height and type size.
+  - `index` (`number`, default `0`): Stagger index for the entrance.
+
+### Logo Grid (`logo-grid`)
+- URL: https://compose.subham12r.dev/components/logo-grid
+- Registry JSON: https://compose.subham12r.dev/r/logo-grid.json
+- CLI: `npx compose-ui-cli add logo-grid`
+- Category: primitives / Marketing
+- Description: Partner logo cloud in two styles: rounded tiles whose gaps glow under the cursor, or full-bleed hairlines with + markers and checker shading. Extra logos rotate through the cells with a blur swap.
+- Props:
+  - `logos` (`{ id: string; label: string; logo: ReactNode }[]`, default `DEFAULT_LOGOS`): Monochrome marks drawn with currentColor.
+  - `variant` (`"cells" | "hairline"`, default `"cells"`): Tile grid or hairline grid.
+  - `title` (`ReactNode`, default `undefined`): Headline above the grid.
+  - `columns` (`2 | 3 | 4`, default `4`): Columns per row.
+  - `cycle` (`boolean`, default `true`): Rotate extra logos through the cells.
+
+### Notification Pill (`notification-pill`)
+- URL: https://compose.subham12r.dev/components/notification-pill
+- Registry JSON: https://compose.subham12r.dev/r/notification-pill.json
+- CLI: `npx compose-ui-cli add notification-pill`
+- Category: primitives / Motion
+- Description: Bell pill with a liquid count bubble: an SVG goo filter lets the bubble squeeze out of the pill, dip back in on each new notification and get swallowed when cleared, while the bell rings.
+- Props:
+  - `count` (`number`): Unread count; 0 hides the bubble.
+  - `max` (`number`, default `99`): Counts above this show as max+.
+  - `size` (`"sm" | "md"`, default `"md"`): Pill size.
+  - `tone` (`"contrast" | "soft"`, default `"contrast"`): Inverted or soft surface.
+  - `dot` (`"match" | "red"`, default `"match"`): Bubble colour.
+  - `onClick` (`() => void`): Called when the pill is pressed.
+
+### Progress Bars (`progress-bars`)
+- URL: https://compose.subham12r.dev/components/progress-bars
+- Registry JSON: https://compose.subham12r.dev/r/progress-bars.json
+- CLI: `npx compose-ui-cli add progress-bars`
+- Category: primitives / Feedback
+- Description: Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.
+- Props:
+  - `value` (`number`): 0 to 100.
+  - `variant` (`"linear" | "striped" | "indeterminate"`, default `"linear"`): ProgressBar style.
+  - `size` (`"sm" | "md" | "lg"`, default `"md"`): Track height.
+  - `label` (`string`, default `undefined`): Label above the bar.
+  - `showValue` (`boolean`, default `true`): Rolling percentage, swapping to Done at 100%.
 
 ### Stars Button (`stars-button`)
 - URL: https://compose.subham12r.dev/components/stars-button
@@ -605,7 +670,7 @@
 - Registry JSON: https://compose.subham12r.dev/r/button-with-icon.json
 - CLI: `npx compose-ui-cli add button-with-icon`
 - Category: primitives / Controls
-- Description: shadcn/ui Button whose arrow chip slides across and rotates 45° on hover while the label shifts the other way.
+- Description: shadcn/ui Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.
 - Props:
   - `className` (`string`): Merged onto the shadcn Button via cn().
 
@@ -654,6 +719,30 @@
   - `edges` (`"dashed" | "xray" | "none"`, default `"dashed"`): How the faces turned away from you are drawn.
   - `variant` (`"hairline" | "filled"`, default `"hairline"`): Wireframe, or shaded solid faces.
   - `autoRotate` (`boolean`, default `true`): Slow idle spin (off under reduced motion).
+
+### Hairline Globe (`hairline-globe`)
+- URL: https://compose.subham12r.dev/components/hairline-globe
+- Registry JSON: https://compose.subham12r.dev/r/hairline-globe.json
+- CLI: `npx compose-ui-cli add hairline-globe`
+- Category: primitives / Mockups
+- Description: Spinning dotted earth on one canvas: 1px graticule, radial needle pins, great-circle arcs with travelling packets and value pills, pulse or flag/image markers. Drag with inertia, click a marker to swing it forward.
+- Props:
+  - `markers` (`GlobeMarker[]`, default `[]`): { id, lat, lng, label?, kind?: "needle" | "pulse" | "flag" | "avatar" | "dot", image?, height? }. flagUrl(code) from globe-flags gives bundled SVG flags.
+  - `arcs` (`GlobeArc[]`, default `[]`): { from, to, label? } between marker ids; label renders as a value pill at the arc top.
+  - `size` (`number`, default `360`): Box size in px; the sphere takes ~74% so needles and pills fit.
+  - `markerKind` (`"needle" | "pulse" | "flag" | "dot"`, default `"needle"`): Default marker style when a marker sets none.
+  - `density` (`number`, default `14000`): Sphere samples tested against the land mask (~30% become dots).
+  - `dotSize` (`number`, default `1.6`): Dot size in px at the center of the disc.
+  - `autoRotate` (`boolean`, default `true`): Idle spin; off under reduced motion.
+  - `rotationSpeed` (`number`, default `9`): Degrees per second, negative spins west.
+  - `tilt` (`number`, default `16`): Axial tilt toward the viewer in degrees.
+  - `arcAltitude` (`number`, default `0.32`): Arc peak height as a fraction of the radius.
+  - `variant` (`"hairline" | "filled"`, default `"hairline"`): Dotted line-art, or a shaded sphere with solid landmasses.
+  - `sweep` (`boolean`, default `false`): Soft band of light down the middle. Markers light up and show their label as they pass through it.
+  - `arcDrawIn` (`boolean`, default `true`): Arcs draw in one after another when they first connect; pills appear once each lands.
+  - `showLabels / showPills / showGraticule / showStars / xray` (`boolean`): Toggle chips, value pills, the 30° grid, a star field and faint far-side land.
+  - `focus` (`string | null`, default `null`): Marker id to rotate to the front.
+  - `onMarkerClick` (`(marker) => void`): Makes markers clickable.
 
 ### Tablet Mockup (`tablet-mockup`)
 - URL: https://compose.subham12r.dev/components/tablet-mockup
@@ -716,6 +805,77 @@
 - Props:
   - `width` (`number`, default `170`): Case width in px.
   - `defaultOpen` (`boolean`, default `false`): Start with the lid open. Click toggles it.
+
+### MacBook Frame (`macbook-frame`)
+- URL: https://compose.subham12r.dev/components/macbook-frame
+- Registry JSON: https://compose.subham12r.dev/r/macbook-frame.json
+- CLI: `npx compose-ui-cli add macbook-frame`
+- Category: primitives / Mockups
+- Description: Flat, front-on MacBook Pro in pure CSS: notched display, thin black bezel and an aluminium base with thumb groove. Drop in a screenshot or any React children.
+- Props:
+  - `width` (`number`, default `640`): Base width in px. Lid, bezel and notch scale with it.
+  - `finish` (`"silver" | "space-black"`, default `"silver"`): Aluminium colourway.
+  - `src` (`string`): Image shown on the screen (object-cover). Ignored when children are passed.
+  - `wallpaper` (`"neon" | "aurora" | "dusk" | "mono"`, default `"neon"`): Gradient wallpaper used when there is no src or children.
+  - `notch` (`boolean`, default `true`): Camera notch at the top of the display.
+  - `children` (`ReactNode`): Anything to render on the screen (about 16:10).
+
+### iPhone Frame (`iphone-frame`)
+- URL: https://compose.subham12r.dev/components/iphone-frame
+- Registry JSON: https://compose.subham12r.dev/r/iphone-frame.json
+- CLI: `npx compose-ui-cli add iphone-frame`
+- Category: primitives / Mockups
+- Description: Flat iPhone with titanium rim, side keys, dynamic island, status bar and home indicator. Takes an image or children as the screen.
+- Props:
+  - `width` (`number`, default `300`): Phone width in px; height follows 1:2.05.
+  - `finish` (`"black" | "natural" | "white" | "blue"`, default `"black"`): Titanium rim and key colour.
+  - `src` (`string`): Screenshot for the screen. Ignored when children are passed.
+  - `statusBar` (`boolean`, default `true`): Show time, signal and battery over the screen.
+  - `statusBarStyle` (`"light" | "dark"`, default `"light"`): Status bar and home indicator colour.
+  - `homeIndicator` (`boolean`, default `true`): Show the home indicator bar.
+  - `children` (`ReactNode`): Anything to render on the screen.
+
+### iPad Frame (`ipad-frame`)
+- URL: https://compose.subham12r.dev/components/ipad-frame
+- Registry JSON: https://compose.subham12r.dev/r/ipad-frame.json
+- CLI: `npx compose-ui-cli add ipad-frame`
+- Category: primitives / Mockups
+- Description: Flat iPad Pro with a uniform bezel and landscape-edge camera, in portrait or landscape. Takes an image or children as the screen.
+- Props:
+  - `width` (`number`, default `420`): Frame width in px in the current orientation.
+  - `orientation` (`"portrait" | "landscape"`, default `"portrait"`): Device orientation; the camera stays on the landscape edge.
+  - `finish` (`"silver" | "space-black"`, default `"space-black"`): Rim colourway.
+  - `src` (`string`): Screenshot for the screen. Ignored when children are passed.
+  - `children` (`ReactNode`): Anything to render on the screen.
+
+### Browser Frame (`browser-frame`)
+- URL: https://compose.subham12r.dev/components/browser-frame
+- Registry JSON: https://compose.subham12r.dev/r/browser-frame.json
+- CLI: `npx compose-ui-cli add browser-frame`
+- Category: primitives / Mockups
+- Description: Desktop browser window with a rounded frame all round, a single toolbar with a wide address bar, and an inset page. Light, dark or follows the site theme, with an optional frosted glass mode.
+- Props:
+  - `width` (`number`, default `720`): Window width in px.
+  - `height` (`number`, default `width × 0.6`): Height of the page area in px.
+  - `url` (`string`, default `"composeui.dev"`): Text in the address bar.
+  - `appearance` (`"auto" | "light" | "dark"`, default `"auto"`): Window chrome theme; auto follows the site.
+  - `glass` (`boolean`, default `false`): Frosted, translucent frame. Place it over a wallpaper or image to see it.
+  - `src` (`string`): Screenshot for the page area. Ignored when children are passed.
+  - `children` (`ReactNode`): The page content.
+
+### Terminal Frame (`terminal-frame`)
+- URL: https://compose.subham12r.dev/components/terminal-frame
+- Registry JSON: https://compose.subham12r.dev/r/terminal-frame.json
+- CLI: `npx compose-ui-cli add terminal-frame`
+- Category: primitives / Mockups
+- Description: macOS-style terminal with the same rounded frame as the browser, an inset output panel and an optional glass mode. Compose prompt lines with <TerminalLine>; the demo types a CLI session on a loop.
+- Props:
+  - `width` (`number`, default `640`): Window width in px.
+  - `height` (`number`, default `width × 0.42`): Height of the output area in px.
+  - `title` (`string`, default `"zsh — 80×24"`): Title bar text.
+  - `appearance` (`"auto" | "light" | "dark"`, default `"auto"`): Window theme; auto follows the site.
+  - `glass` (`boolean`, default `false`): Frosted, see-through window and output panel.
+  - `children` (`ReactNode`): Output lines. TerminalLine takes prompt (string | false) and muted.
 
 ### AI Orb (`ai-orb`)
 - URL: https://compose.subham12r.dev/components/ai-orb
@@ -1009,6 +1169,48 @@
   - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
   - `className` (`string`): Optional utility classes merged onto the root container.
 
+### Animated Buttons (`animated-buttons`)
+- URL: https://compose.subham12r.dev/components/animated-buttons
+- Registry JSON: https://compose.subham12r.dev/r/animated-buttons.json
+- CLI: `npx compose-ui-cli add animated-buttons`
+- Category: primitives / Controls
+- Description: Primary, secondary, outline, ghost, destructive, icon-only and link buttons with a spring press, shine sweep, ink ripple, per-icon hover motion and loading/done states.
+- Props:
+  - `variant` (`"primary" | "secondary" | "outline" | "ghost" | "destructive" | "link"`, default `"primary"`): Surface style. Primary inverts with the theme.
+  - `size` (`"sm" | "md" | "lg" | "icon"`, default `"md"`): Height, padding and icon size.
+  - `icon / trailingIcon` (`ReactNode`): Icons before or after the label.
+  - `iconMotion` (`"nudge" | "drop" | "wiggle" | "tilt" | "swap" | "none"`, default `"nudge"`): How the icon reacts on hover.
+  - `loading / done` (`boolean`, default `false`): Swap the label for a spinner or a popping check without changing width.
+  - `ripple` (`boolean`, default `true`): Ink ripple from the press point.
+
+### Event Calendar (`event-calendar`)
+- URL: https://compose.subham12r.dev/components/event-calendar
+- Registry JSON: https://compose.subham12r.dev/r/event-calendar.json
+- CLI: `npx compose-ui-cli add event-calendar`
+- Category: primitives / Date
+- Description: Month and week calendar with colored event chips, multi-day spans laid out in lanes, cancelled strikethrough, today highlight, a live now-line and animated month navigation.
+- Props:
+  - `events` (`CalendarEvent[]`): { id, title, start, end?, allDay?, color?, cancelled? }. Events whose end falls on a later day span across cells.
+  - `defaultView` (`"month" | "week"`, default `"month"`): View shown first; switch from the header menu.
+  - `initialDate` (`Date`): Month or week shown first. Defaults to today.
+  - `onNewEvent` (`(day: Date) => void`): New event button (selected day) and double-click on a day.
+  - `onEventClick` (`(event: CalendarEvent) => void`): Called when a chip is clicked.
+  - `compact` (`boolean`, default `false`): Shorter cells for cards.
+
+### Live Orb (`live-orb`)
+- URL: https://compose.subham12r.dev/components/live-orb
+- Registry JSON: https://compose.subham12r.dev/r/live-orb.json
+- CLI: `npx compose-ui-cli add live-orb`
+- Category: ai-native / Voice
+- Description: Voice-assistant face: a sphere with two pill eyes that wander, follow the pointer, foreshorten near the rim, blink and squint while speaking. Auto, custom colour or WebGL fluid fill.
+- Props:
+  - `variant` (`"auto" | "custom" | "webgl"`, default `"auto"`): Auto inverts with the theme, custom uses color, webgl renders a domain-warped shader.
+  - `state` (`"idle" | "listening" | "thinking" | "speaking"`, default `"idle"`): Drives gaze, blinking, breathing, halo and voice pulse.
+  - `color` (`string`, default `"#6d5efc"`): Fill for the custom variant; eye colour is picked for contrast.
+  - `colors` (`[string, string, string, string]`): Shader palette for the webgl variant.
+  - `size` (`number`, default `180`): Diameter in px.
+  - `followPointer` (`boolean`, default `true`): Eyes track the pointer when it moves nearby.
+
 ### Range Picker (`range-picker`)
 - URL: https://compose.subham12r.dev/components/range-picker
 - Registry JSON: https://compose.subham12r.dev/r/range-picker.json
@@ -1140,6 +1342,25 @@
 - Props:
   - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
   - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Hairline Bar Chart 3D (`hairline-bar-chart-3d`)
+- URL: https://compose.subham12r.dev/components/hairline-bar-chart-3d
+- Registry JSON: https://compose.subham12r.dev/r/hairline-bar-chart-3d.json
+- CLI: `npx compose-ui-cli add hairline-bar-chart-3d`
+- Category: charts / Bar Chart
+- Description: Grouped 3D bar chart drawn as true cuboids in SVG, so every edge stays a 1px line. Series differ by surface (plain, hatched, dotted, solid), back walls carry value guides, bars grow in and you can drag to orbit.
+- Props:
+  - `data` (`{ label: string; values: number[] }[]`): One entry per category; one value per series (first series sits in the back row).
+  - `series` (`string[]`, default `["Web", "API", "Edge"]`): Legend names, one per row of bars.
+  - `surfaces` (`("plain" | "hatch" | "dots" | "solid")[]`, default `["plain", "hatch", "dots"]`): Surface per series; cycles when there are more series.
+  - `width / height` (`number`, default `440 / 300`): SVG size in px; the scene auto-fits.
+  - `yaw / pitch` (`number`, default `-32 / 26`): View angles in degrees. Dragging orbits from here.
+  - `barSize` (`number`, default `0.58`): Bar footprint as a fraction of its cell.
+  - `depthScale` (`number`, default `0.55`): Height of the tallest bar relative to the floor.
+  - `hiddenEdges` (`"dashed" | "none"`, default `"dashed"`): Draw edges behind each bar as dashed hairlines.
+  - `showWalls / showValues / highlightMax` (`boolean`): Back walls with guides, value tags on every bar, outline the max bar.
+  - `animate` (`boolean`, default `true`): Staggered grow-in on mount (skipped under reduced motion).
+  - `formatValue` (`(n: number) => string`): Formats ticks, tags and the legend readout.
 
 ### Alert (`alert`)
 - URL: https://compose.subham12r.dev/components/alert
@@ -1428,14 +1649,14 @@
 - Registry JSON: https://compose.subham12r.dev/r/sidebar-01.json
 - CLI: `npx compose-ui-cli add sidebar-01`
 - Category: Sidebar
-- Description: Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer.
+- Description: Standalone sidebar with connected routes, a workspace switcher, route search, and compact flyouts.
 
 ### AI Chat Interface (`chat-01`)
 - URL: https://compose.subham12r.dev/blocks#chat-01
 - Registry JSON: https://compose.subham12r.dev/r/chat-01.json
 - CLI: `npx compose-ui-cli add chat-01`
 - Category: AI Chat
-- Description: Full conversational workspace with model selector, citation chips, quick prompts, and streaming state.
+- Description: Chat demo with streamed replies, source links, model selection, and a docked composer.
 
 ### OTP Verification (`otp-01`)
 - URL: https://compose.subham12r.dev/blocks#otp-01

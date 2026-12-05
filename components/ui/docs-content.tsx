@@ -16,6 +16,15 @@ const PM_OPTIONS: readonly { id: PackageManager; label: string }[] = [
   { id: "yarn", label: "yarn" },
 ];
 
+const MCP_COMMANDS = [
+  { client: "Codex", command: "codex mcp add composeui -- npx -y compose-ui-mcp", check: "codex mcp list" },
+  { client: "Claude Code", command: "claude mcp add --transport stdio --scope project composeui -- npx -y compose-ui-mcp", check: "claude mcp list" },
+] as const;
+
+const MCP_CONFIG = JSON.stringify({
+  mcpServers: { composeui: { command: "npx", args: ["-y", "compose-ui-mcp"] } },
+}, null, 2);
+
 const BEVEL_TOKENS = [
   {
     name: ".bevel-frame-outer",
@@ -87,7 +96,7 @@ export default function DocsContent() {
         <p className="mt-2 max-w-lg text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           Set up ComposeUI tokens, copy primitives directly into your Next.js
           repository, and customize concentric bevel utilities with zero
-          runtime lock-in.
+          runtime lock-in. <a href="#mcp" className="underline underline-offset-2">Connect an MCP client</a> to browse the registry from your editor.
         </p>
       </header>
 
@@ -143,6 +152,47 @@ export default function DocsContent() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="mcp" className="mt-10 scroll-mt-24 border-t border-black/[0.06] pt-8 text-sm dark:border-white/[0.08]">
+        <h2 className="text-base font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">MCP setup</h2>
+        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+          The ComposeUI MCP server lets your coding assistant search the registry and read component source, props, dependencies, and design tokens. It runs locally over stdio and needs Node.js 18.18 or later and npm on your PATH.
+        </p>
+        <div className="bevel-frame-outer mt-4 rounded-[14px] p-1">
+          <div className="bevel-frame-inner space-y-4 rounded-[10px] p-4">
+            {MCP_COMMANDS.map(({ client, command, check }) => (
+              <div key={client}>
+                <h3 className="mb-2 text-xs font-medium">{client}</h3>
+                <CopyButton text={command} compact />
+                <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+                  Check the registration with <code>{check}</code>, then start a new session and check <code>/mcp</code>.
+                </p>
+              </div>
+            ))}
+            <div>
+              <h3 className="text-xs font-medium">Other clients</h3>
+              <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+                If your client uses a JSON config with <code>mcpServers</code>, merge this entry into its config.
+              </p>
+              <pre className="bevel-well my-2 overflow-x-auto p-3 text-xs"><code>{MCP_CONFIG}</code></pre>
+              <CopyButton text={MCP_CONFIG} label="Copy MCP config" compact />
+            </div>
+          </div>
+        </div>
+        <h3 className="mt-5 font-medium">Try it from your assistant</h3>
+        <blockquote className="mt-2 border-l-2 border-current/20 pl-3 text-zinc-600 dark:text-zinc-400">
+          Use ComposeUI to search for “globe”. Get the source and installation command for Hairline Globe.
+        </blockquote>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-zinc-600 dark:text-zinc-400">
+          <li><code>list_components</code> browses the registry with an optional category filter.</li>
+          <li><code>search_components</code> finds entries by keyword.</li>
+          <li><code>get_component</code> returns source files, props, dependencies, and an install command for a slug.</li>
+          <li><code>get_design_tokens</code> returns the Tailwind v4 CSS and its initialization command.</li>
+        </ul>
+        <p className="mt-3 text-xs text-zinc-600 dark:text-zinc-400">
+          To install a result, run the returned command in your project. Run <code>{initCmd}</code> first if you haven’t initialized ComposeUI there.
+        </p>
       </section>
 
       {/* 2. Concentric Bevel System */}

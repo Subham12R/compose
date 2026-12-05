@@ -46,6 +46,10 @@ import { GenieMenuDemo } from "@/components/showcase/genie-menu";
 import { GenieViewerDemo } from "@/components/showcase/genie-viewer";
 import { ReviewerSelectDemo } from "@/components/showcase/reviewer-select";
 import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
+import { StatusBadgesDemo } from "@/components/showcase/status-badges";
+import { LogoGridDemo } from "@/components/showcase/logo-grid";
+import { NotificationPillDemo } from "@/components/showcase/notification-pill";
+import { ProgressBarsDemo } from "@/components/showcase/progress-bars";
 import {
   HairlineCubeDemo,
   HairlineMacbookDemo,
@@ -60,6 +64,13 @@ import {
   SamsungMockupDemo,
   TabletMockupDemo,
 } from "@/components/showcase/mockups-3d";
+import {
+  BrowserFrameDemo,
+  IpadFrameDemo,
+  IphoneFrameDemo,
+  MacbookFrameDemo,
+  TerminalFrameDemo,
+} from "@/components/showcase/flat-mockups";
 import { GooeyHoverDemo } from "@/components/ui/gooey-hover";
 import { LiquidGlassDemo } from "@/components/ui/liquid-glass";
 import { RollingCounterDemo } from "@/components/ui/rolling-counter";
@@ -181,6 +192,40 @@ export default function Explore() {
       wide: true,
     },
     {
+      slug: "notification-pill",
+      title: "Notification Pill",
+      category: "motion",
+      description: "Bell pill with a gooey count bubble that squeezes out, dips in and rings.",
+      preview: <NotificationPillDemo />,
+      tall: true,
+    },
+    {
+      slug: "status-badges",
+      title: "Status Badges",
+      category: "feedback",
+      description: "Soft-tinted status pills with looping icons and a live morphing badge.",
+      preview: <StatusBadgesDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "progress-bars",
+      title: "Progress Bars",
+      category: "feedback",
+      description: "Linear, striped, segmented, tooltip and ring progress with rolling values.",
+      preview: <ProgressBarsDemo />,
+      tall: true,
+    },
+    {
+      slug: "logo-grid",
+      title: "Logo Grid",
+      category: "cards",
+      description: "Partner logo cloud: glowing rounded tiles or hairline grid with + markers.",
+      preview: <LogoGridDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
       slug: "liquid-glass",
       title: "Liquid Glass",
       category: "media",
@@ -243,6 +288,49 @@ export default function Explore() {
       description: "Noisy gradient sphere rendered in a fragment shader.",
       preview: <AiOrbDemo />,
       tall: true,
+    },
+    {
+      slug: "macbook-frame",
+      title: "MacBook Frame",
+      category: "mockups",
+      description: "Flat MacBook Pro with notch and aluminium base. Takes any screen.",
+      preview: <MacbookFrameDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "iphone-frame",
+      title: "iPhone Frame",
+      category: "mockups",
+      description: "Flat iPhone with island, status bar and side keys.",
+      preview: <IphoneFrameDemo />,
+      tall: true,
+    },
+    {
+      slug: "ipad-frame",
+      title: "iPad Frame",
+      category: "mockups",
+      description: "Flat iPad Pro in portrait or landscape.",
+      preview: <IpadFrameDemo />,
+      tall: true,
+    },
+    {
+      slug: "browser-frame",
+      title: "Browser Frame",
+      category: "mockups",
+      description: "Browser window with address bar, solid or glass.",
+      preview: <BrowserFrameDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "terminal-frame",
+      title: "Terminal Frame",
+      category: "mockups",
+      description: "Terminal window that types out a CLI session.",
+      preview: <TerminalFrameDemo />,
+      tall: true,
+      wide: true,
     },
     {
       slug: "macbook-mockup",
@@ -607,8 +695,14 @@ export default function Explore() {
           />
         </div>
 
-        <div className="columns-1 gap-4 sm:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
-          {narrowCards.map((card) => renderCard(card))}
+        {/* Bottom padding (not margin) on each masonry item: margins collapse at
+            the end of a column, which left the wide cards below only ~4px away. */}
+        <div className="columns-1 gap-4 sm:columns-2">
+          {narrowCards.map((card) => (
+            <div key={card.slug} className="break-inside-avoid pb-4">
+              {renderCard(card)}
+            </div>
+          ))}
         </div>
         {wideCards.length > 0 && (
           <div className="space-y-4">{wideCards.map((card) => renderCard(card))}</div>
