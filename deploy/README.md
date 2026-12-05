@@ -8,7 +8,7 @@ Files:
 |---|---|
 | `.github/workflows/deploy.yml` | build → GHCR → scp → ssh pull/up/health check |
 | `deploy/docker-compose.yml` | web (GHCR image) + mongo:8.0, named volumes `database` and `uploads` |
-| `deploy/nginx/composeui.dev.conf` | nginx site, 2 MB body limit, real client IP |
+| `deploy/nginx/compose.subham12r.dev.conf` | nginx site, 2 MB body limit, real client IP |
 
 The current root `Dockerfile` works as is: it uses Next standalone output and has no secrets or `NEXT_PUBLIC_` vars, so no build args are needed. The root `compose.yaml` and `scripts/deploy-vps.sh` can stay for local use.
 
@@ -21,16 +21,19 @@ The current root `Dockerfile` works as is: it uses Next standalone output and ha
 
 ## 1. DNS
 
-`A` record for `composeui.dev` (and `www`) pointing at the VPS IP.
+`A` record for `compose.subham12r.dev` pointing at `169.58.4.94`.
 
 ## 2. VPS (one-time)
 
 ```bash
-sudo mkdir -p /opt/apps/composeui && sudo chown deploy:deploy /opt/apps/composeui
+ssh subham@169.58.4.94
+# On the VPS:
+sudo install -d -m 750 -o subham -g "$(id -gn subham)" /opt/apps/composeui
 cd /opt/apps/composeui
+umask 077
 touch .env && chmod 600 .env
-echo "MONGO_ROOT_PASSWORD=$(openssl rand -hex 32)" >> .env
-echo "SPONSOR_DB_PASSWORD=$(openssl rand -hex 32)" >> .env
+grep -q '^MONGO_ROOT_PASSWORD=' .env || echo "MONGO_ROOT_PASSWORD=$(openssl rand -hex 32)" >> .env
+grep -q '^SPONSOR_DB_PASSWORD=' .env || echo "SPONSOR_DB_PASSWORD=$(openssl rand -hex 32)" >> .env
 nano .env   # add the Dodo block below
 ```
 
@@ -47,7 +50,7 @@ DODO_PAYMENTS_ENVIRONMENT=test_mode          # -> live_mode at go-live
 DODO_PAYMENTS_API_KEY=<key>
 DODO_PAYMENTS_WEBHOOK_KEY=<whsec_...>
 DODO_SPONSOR_PRODUCT_ID=<pdt_...>
-DODO_RETURN_URL=https://composeui.dev/#sponsors
+DODO_RETURN_URL=https://compose.subham12r.dev/#sponsors
 
 # Optional pricing (defaults shown, = USD 31.10)
 SPONSOR_BASE_PRICE_USD=30
@@ -57,17 +60,20 @@ SPONSOR_CURRENCY=USD
 # USD_TO_INR_RATE=85
 # APP_PORT=3100                              # keep nginx upstream in sync
 # Sponsor logos: Cloudinary when set, otherwise the uploads volume
-CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>   # Cloudinary dashboard > API Keys
+# CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>   # Cloudinary dashboard > API Keys
 # CLOUDINARY_FOLDER=composeui/sponsors
 ```
 
 ## 3. nginx + TLS
 
+Run this once after Actions has copied the Nginx template.
+
 ```bash
-sudo cp deploy/nginx/composeui.dev.conf /etc/nginx/sites-available/composeui.dev
-sudo ln -s /etc/nginx/sites-available/composeui.dev /etc/nginx/sites-enabled/
+cd /opt/apps/composeui
+sudo cp nginx/compose.subham12r.dev.conf /etc/nginx/sites-available/compose.subham12r.dev
+sudo ln -s /etc/nginx/sites-available/compose.subham12r.dev /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d composeui.dev -d www.composeui.dev
+sudo certbot --nginx -d compose.subham12r.dev
 ```
 
 This conf sets `X-Forwarded-For $remote_addr` rather than `$proxy_add_x_forwarded_for`. The sponsor rate limiter trusts the first entry in that header, so appending would let anyone dodge the limit by sending a fake value.
@@ -89,9 +95,9 @@ Settings > Secrets and variables > Actions. Same secrets as the other apps on th
 
 | Secret | Value |
 |---|---|
-| `VPS_HOST` | VPS IP |
-| `VPS_USER` | `deploy` |
-| `VPS_SSH_KEY` | private deploy key |
+| `VPS_HOST` | `169.58.4.94` |
+| `VPS_USER` | `subham` |
+| `VPS_SSH_KEY` | Private key whose public key is authorized for `subham` |
 | `VPS_PORT` | optional |
 
 GHCR needs nothing extra, because the workflow uses its own `GITHUB_TOKEN`. Then push to `main`, or run the workflow by hand.
@@ -114,7 +120,7 @@ In the Dodo dashboard with **Test Mode** on:
 1. **Product:** create a one-time, **pay what you want** product in USD. The app sends the amount itself. Copy its `pdt_...` into `DODO_SPONSOR_PRODUCT_ID`.
 2. **API key:** Developer > API Keys. Copy it into `DODO_PAYMENTS_API_KEY`.
 3. **Webhook:** Developer > Webhooks > add endpoint:
-   - URL `https://composeui.dev/api/webhooks/dodo`
+   - URL `https://compose.subham12r.dev/api/webhooks/dodo`
    - Events: `payment.succeeded`, `payment.failed`, `payment.cancelled`, `refund.succeeded`
    - Copy the signing secret into `DODO_PAYMENTS_WEBHOOK_KEY`.
 4. Run `docker compose up -d` on the VPS.

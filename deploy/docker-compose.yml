@@ -1,5 +1,5 @@
 # Lives at /opt/apps/composeui/docker-compose.yml on the VPS (copied there by the deploy workflow),
-# next to its .env and init-mongo.js. nginx proxies composeui.dev -> 127.0.0.1:3100.
+# next to its .env and init-mongo.js. nginx proxies compose.subham12r.dev -> 127.0.0.1:3100.
 name: composeui
 services:
   web:
@@ -10,6 +10,7 @@ services:
       - .env
     environment:
       NODE_ENV: production
+      DODO_RETURN_URL: "${DODO_RETURN_URL:-https://compose.subham12r.dev/#sponsors}"
       MONGODB_URI: mongodb://sponsors:${SPONSOR_DB_PASSWORD:?set in .env}@mongo:27017/compose
       MONGO_ROOT_PASSWORD: ""
     ports:
