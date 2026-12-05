@@ -301,6 +301,34 @@ function Lens({ size, style }: { size: number | string; style?: CSSProperties })
   );
 }
 
+/** iPhone Pro lens: machined ring in the frame colour, black bezel, layered glass with a coated reflection. */
+function ProLens({ ring, style }: { ring: { light: string; dark: string }; style?: CSSProperties }) {
+  return (
+    <span
+      className="absolute aspect-square w-[25%] rounded-full"
+      style={{
+        background: `conic-gradient(from 210deg, ${ring.light}, ${ring.dark} 25%, ${ring.light} 50%, ${ring.dark} 75%, ${ring.light})`,
+        boxShadow: "0 2px 4px -1px rgba(0,0,0,0.45), 0 0 0 1px rgba(0,0,0,0.18)",
+        ...style,
+      }}
+    >
+      <span className="absolute inset-[9%] rounded-full" style={{ background: "#0a0a0c", boxShadow: "inset 0 1px 2px rgba(0,0,0,0.8)" }}>
+        <span
+          className="absolute inset-[13%] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 50%, #050508 0 22%, #15151d 30%, #07070a 42%, #202029 52%, #0b0b0f 64%, #18181f 100%)",
+            boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.06)",
+          }}
+        >
+          <span className="absolute left-[28%] top-[24%] h-[18%] w-[18%] rounded-full" style={{ background: "radial-gradient(circle, rgba(150,140,255,0.75), rgba(90,110,255,0) 70%)" }} />
+          <span className="absolute right-[26%] bottom-[28%] h-[9%] w-[9%] rounded-full bg-white/25" />
+        </span>
+      </span>
+    </span>
+  );
+}
+
 function SideKey({ side, top, h, color }: { side: "l" | "r"; top: string; h: string; color: string }) {
   return (
     <span
@@ -324,6 +352,8 @@ export function IphoneMockup({ finish = "blue", width = 124 }: { finish?: Iphone
   const H = Math.round(W * 2.06);
   const d = Math.max(7, Math.round(W * 0.07));
   const r = Math.round(W * 0.2);
+  const bulge = 1.6;
+  const faceR = Math.round((r - bulge) * 100) / 100;
 
   return (
     <div {...bind} className="relative flex items-center justify-center" style={{ width: W * 2, height: H + 52, perspective: 1000 }}>
@@ -348,7 +378,7 @@ export function IphoneMockup({ finish = "blue", width = 124 }: { finish?: Iphone
           d={d}
           r={r}
           slices={20}
-          bulge={1.6}
+          bulge={bulge}
           sliceStyle={metalEdge(f.light, f.dark)}
           frontStyle={{ background: GLASS, boxShadow: `inset 0 0 0 1.5px ${f.dark}` }}
           backStyle={{ background: `linear-gradient(160deg, ${mix(f.back, "#ffffff", 0.12)}, ${f.back} 50%, ${mix(f.back, "#000000", 0.08)})`, boxShadow: `inset 0 0 0 1.5px ${f.dark}` }}
@@ -363,38 +393,32 @@ export function IphoneMockup({ finish = "blue", width = 124 }: { finish?: Iphone
           }
           back={
             <>
-              {/* full-width camera plateau */}
+              {/* edge-to-edge camera plateau: same outer radius as the back, so its corners follow the body exactly */}
               <div
-                className="absolute inset-x-[3%] top-[2.2%] h-[27%]"
+                className="absolute inset-x-0 top-0 h-[28%]"
                 style={{
-                  borderRadius: `${r * 0.88}px ${r * 0.88}px ${r * 0.42}px ${r * 0.42}px`,
-                  background: `linear-gradient(170deg, ${mix(f.back, "#ffffff", 0.14)}, ${mix(f.back, "#000000", 0.06)})`,
-                  boxShadow: `0 3px 6px rgba(0,0,0,0.22), 0 1px 0 ${mix(f.dark, "#000000", 0.2)}, inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 0 1px ${mix(f.back, "#000000", 0.12)}`,
+                  borderRadius: `${faceR}px ${faceR}px ${Math.round(W * 0.05)}px ${Math.round(W * 0.05)}px`,
+                  background: `linear-gradient(180deg, ${mix(f.back, "#ffffff", 0.1)}, ${mix(f.back, "#000000", 0.04)})`,
+                  boxShadow: `0 1px 0 ${mix(f.back, "#ffffff", 0.18)}, 0 2px 5px -1px rgba(0,0,0,0.35), inset 0 -1px 0 ${mix(f.back, "#000000", 0.2)}`,
                 }}
               >
                 {[
-                  { l: "5%", t: "6%" },
-                  { l: "5%", t: "52%" },
-                  { l: "33%", t: "29%" },
+                  { l: "6%", t: "7%" },
+                  { l: "6%", t: "53%" },
+                  { l: "34%", t: "30%" },
                 ].map((p, i) => (
-                  <span
-                    key={i}
-                    className="absolute aspect-square w-[29%] rounded-full"
-                    style={{ left: p.l, top: p.t, background: `linear-gradient(150deg, ${f.light}, ${f.dark})`, boxShadow: "0 2px 4px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25)" }}
-                  >
-                    <Lens size="80%" style={{ left: "10%", top: "10%" }} />
-                  </span>
+                  <ProLens key={i} ring={f} style={{ left: p.l, top: p.t }} />
                 ))}
-                <span className="absolute right-[9%] top-[12%] aspect-square w-[12%] rounded-full" style={{ background: "radial-gradient(circle, #ffffff 0 30%, #e8e4da 55%, #b9b4aa 100%)", boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.15)" }} />
-                <span className="absolute right-[15%] top-[52%] size-[2px] rounded-full bg-black/50" />
-                <span className="absolute bottom-[12%] right-[9%] aspect-square w-[11%] rounded-full" style={{ background: "#08080a", boxShadow: "inset 0 1px 1px rgba(255,255,255,0.12)" }} />
+                <span className="absolute right-[9%] top-[12%] aspect-square w-[11%] rounded-full" style={{ background: "radial-gradient(circle at 45% 40%, #fffdf5 0 22%, #efe9da 45%, #c9c2b0 75%, #8d887c 100%)", boxShadow: "inset 0 0 0 1px rgba(0,0,0,0.2), 0 0 0 1.5px rgba(0,0,0,0.12)" }} />
+                <span className="absolute right-[14%] top-[52%] size-[2px] rounded-full bg-black/45" />
+                <span className="absolute bottom-[12%] right-[9.5%] aspect-square w-[10%] rounded-full" style={{ background: "radial-gradient(circle at 40% 35%, #26262b, #050506 70%)", boxShadow: `0 0 0 1.5px ${mix(f.back, "#000000", 0.25)}, inset 0 1px 1px rgba(255,255,255,0.1)` }} />
               </div>
-              {/* lower glass panel */}
+              {/* soft satin sheen instead of a hard streak */}
               <span
-                className="absolute inset-x-[3%] bottom-[1.6%] top-[32%]"
-                style={{ borderRadius: `${r * 0.42}px ${r * 0.42}px ${r * 0.88}px ${r * 0.88}px`, background: `linear-gradient(170deg, ${mix(f.back, "#ffffff", 0.06)}, ${mix(f.back, "#000000", 0.04)})`, boxShadow: `inset 0 0 0 1px ${mix(f.back, "#000000", 0.08)}` }}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{ borderRadius: faceR, boxShadow: `inset 0 0 0 1.5px ${f.dark}`, background: `linear-gradient(${125 - tilt.y}deg, transparent 35%, rgba(255,255,255,0.06) 55%, transparent 75%)` }}
               />
-              <Glare tilt={{ x: tilt.x, y: -tilt.y }} strength={0.14} />
             </>
           }
         >
