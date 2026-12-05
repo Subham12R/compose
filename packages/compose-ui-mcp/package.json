@@ -1,6 +1,6 @@
 {
   "name": "compose-ui-mcp",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Zero-dependency MCP (Model Context Protocol) server for ComposeUI — lets AI coding agents search, read, and install sculpted ComposeUI components, blocks, and design tokens.",
   "type": "module",
   "bin": {
