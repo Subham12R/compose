@@ -24,7 +24,7 @@ const INITIAL_MESSAGES: readonly ChatMessage[] = [
     role: "assistant",
     content:
       "Keep outerRadius minus padding equal to innerRadius. For a 14px outer bevel with p-1 (4px), pair an inner radius of 10px so highlight catchlights stay visually equidistant around every corner.",
-    citation: "composeui.dev/docs/geometry",
+    citation: "compose.subham12r.dev/docs/geometry",
   },
 ];
 
@@ -98,7 +98,7 @@ export function AiChatBlock() {
         id: assistantId,
         role: "assistant",
         content: buildReply(trimmed, activeModel),
-        citation: "composeui.dev/tokens",
+        citation: "compose.subham12r.dev/tokens",
       };
       setMessages((prev) => [...prev, assistantMsg]);
       setThinking(false);

@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
+      DODO_RETURN_URL: "${DODO_RETURN_URL:-https://compose.subham12r.dev/#sponsors}"
       MONGODB_URI: mongodb://sponsors:${SPONSOR_DB_PASSWORD:?set a hex password in .env}@mongo:27017/compose
       MONGO_ROOT_PASSWORD: ""
     ports:

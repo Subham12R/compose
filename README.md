@@ -46,14 +46,14 @@ database users. Set these server-side variables for sponsor checkout:
 - `DODO_PAYMENTS_ENVIRONMENT=test_mode` for testing, or `live_mode` for production.
 - `DODO_PAYMENTS_API_KEY` and `DODO_PAYMENTS_WEBHOOK_KEY` from the matching Dodo environment.
 - `DODO_SPONSOR_PRODUCT_ID` for a one-time pay-what-you-want product in the billing currency. The server supplies the checkout amount. The default is USD 31.10 before applicable checkout taxes.
-- `DODO_RETURN_URL` pointing to the public homepage with `#sponsors`.
+- `DODO_RETURN_URL` defaults in Docker Compose to `https://compose.subham12r.dev/#sponsors`.
 
 If you customized the previous pricing, copy the fee percentage, GST percentage and currency into `SPONSOR_FEE_PERCENT`, `SPONSOR_GST_PERCENT` and `SPONSOR_CURRENCY` respectively. Settle pending Razorpay orders before switching. Existing active sponsor records stay visible.
 
 Run `./scripts/deploy-vps.sh` on the VPS to build the image, start the stack and
 check the public sponsor endpoint. Run the same command after updating the
 checkout. The default upstream for your HTTPS reverse proxy is
-`127.0.0.1:3100`. Set `APP_PORT` to select another port. Configure Dodo to send `payment.succeeded`, `payment.failed`, `payment.cancelled` and `refund.succeeded` to `/api/webhooks/dodo` on the public HTTPS domain. If a late payment conflicts with an occupied slot, review the failed delivery in Dodo and reconcile the charge.
+`127.0.0.1:3100`. Set `APP_PORT` to select another port. Configure Dodo to send `payment.succeeded`, `payment.failed`, `payment.cancelled` and `refund.succeeded` to `https://compose.subham12r.dev/api/webhooks/dodo`. If a late payment conflicts with an occupied slot, review the failed delivery in Dodo and reconcile the charge.
 
 MongoDB is accessible inside the Compose network. The database and uploaded
 logos use separate named volumes. Back up both and avoid `docker compose down -v`.
@@ -74,3 +74,23 @@ For existing local logos, create the web container with `docker compose create w
 and copy the assets with `docker compose cp data/uploads/. web:/app/data/uploads/`
 before starting the web service. Keep private exports outside the Docker build
 context. Existing external logo URLs continue to work.
+
+
+### Nginx for compose.subham12r.dev
+
+Point DNS at the VPS and allow inbound HTTP and HTTPS. On Debian or Ubuntu with
+host Nginx, Certbot and its Nginx plugin installed, deploy the Compose stack
+first. If you use a custom `APP_PORT`, match the port in the Nginx upstream.
+Install the site once:
+
+```sh
+sudo install -m 644 deploy/nginx/compose.subham12r.dev.conf /etc/nginx/sites-available/compose.subham12r.dev
+sudo ln -s /etc/nginx/sites-available/compose.subham12r.dev /etc/nginx/sites-enabled/compose.subham12r.dev
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx --redirect -d compose.subham12r.dev
+curl --fail https://compose.subham12r.dev/api/sponsors
+```
+
+Certbot adds TLS and the HTTP redirect. Keep its installed configuration on
+subsequent deployments. If an existing VPS environment sets `DODO_RETURN_URL`,
+update that override to the new URL.

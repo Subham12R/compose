@@ -114,10 +114,10 @@ export async function runInit(flags) {
   const composeJsonPath = path.join(cwd, "compose.json");
   const existingConfig = readJsonSafe(composeJsonPath) ?? {};
   const config = {
-    $schema: "https://composeui.dev/schema.json",
+    $schema: "https://compose.subham12r.dev/schema.json",
     style: "bevel-v1",
     css: structure.css,
-    registryUrl: existingConfig.registryUrl || "https://composeui.dev/r",
+    registryUrl: existingConfig.registryUrl || "https://compose.subham12r.dev/r",
     aliases: structure.aliases,
   };
   fs.writeFileSync(composeJsonPath, JSON.stringify(config, null, 2) + "\n", "utf8");

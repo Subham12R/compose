@@ -375,7 +375,7 @@ export default function Sponsors() {
           </h3>
           <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
             <Link
-              href="mailto:hello@composeui.dev"
+              href="mailto:hello@subham12r.dev"
               className="bevel-btn group relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200"
             >
               <FigmaFrame compact />

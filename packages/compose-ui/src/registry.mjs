@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BUNDLED_REGISTRY_DIR = path.resolve(__dirname, "../registry");
-const DEFAULT_REGISTRY_URL = "https://composeui.dev/r";
+const DEFAULT_REGISTRY_URL = "https://compose.subham12r.dev/r";
 
 function getRegistryBaseUrl(config) {
   return (

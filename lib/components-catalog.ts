@@ -768,7 +768,7 @@ export function AnswerStream() {
   return (
     <StreamingText
       text="Concentric bevels improve contrast and clarity across light and dark surfaces."
-      sourceDomain="composeui.dev"
+      sourceDomain="compose.subham12r.dev"
       followUps={["Compare bevels vs flat hairlines"]}
     />
   );

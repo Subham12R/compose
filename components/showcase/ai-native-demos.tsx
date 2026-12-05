@@ -113,21 +113,21 @@ const STREAM_RESPONSES = [
   {
     beforePill:
       "Concentric bevels are your fastest-growing pattern — interaction retention is up 23% this month and contrast beats flat borders by 8 points.",
-    sourceDomain: "composeui.dev",
+    sourceDomain: "compose.subham12r.dev",
     afterPill:
       "Minimal translucent surfaces are trending in the same range.",
   },
   {
     beforePill:
       "Dark surfaces retain crisp hierarchy when inner rings catch subtle 1px top specular light against deep zinc wells.",
-    sourceDomain: "composeui.dev",
+    sourceDomain: "compose.subham12r.dev",
     afterPill:
       "Paired with staggered spring reveals, transitions feel grounded and calm.",
   },
   {
     beforePill:
       "Concentric 12px outer frames and 8px inner cards eliminate awkward corner gaps while keeping flat layouts airy.",
-    sourceDomain: "composeui.dev",
+    sourceDomain: "compose.subham12r.dev",
     afterPill:
       "Shared CSS utilities keep every primitive consistent across themes.",
   },
@@ -145,7 +145,7 @@ const FOLLOW_UP_PROMPTS = [
 ] as const;
 
 const STREAM_SOURCES = [
-  { name: "Compose Data", domain: "composeui.dev", color: "bg-emerald-600" },
+  { name: "Compose Data", domain: "compose.subham12r.dev", color: "bg-emerald-600" },
   { name: "Motion Index", domain: "motion.dev", color: "bg-blue-600" },
   { name: "Token Basket", domain: "tokens.studio", color: "bg-orange-500" },
 ] as const;

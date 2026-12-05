@@ -7,7 +7,7 @@ const pkg = JSON.parse(
   fs.readFileSync(path.join(__dirname, "../package.json"), "utf8")
 );
 const BUNDLED_REGISTRY_DIR = path.resolve(__dirname, "../registry");
-const DEFAULT_REGISTRY_URL = "https://composeui.dev/r";
+const DEFAULT_REGISTRY_URL = "https://compose.subham12r.dev/r";
 
 function getRegistryBaseUrl() {
   return (process.env.COMPOSE_UI_REGISTRY_URL || DEFAULT_REGISTRY_URL).replace(/\/$/, "");

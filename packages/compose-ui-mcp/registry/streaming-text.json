@@ -24,7 +24,7 @@
       "description": "Cadence in milliseconds between word token appearances."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { StreamingText } from \"@/components/ui/streaming-text\";\n\nexport function AnswerStream() {\n  return (\n    <StreamingText\n      text=\"Concentric bevels improve contrast and clarity across light and dark surfaces.\"\n      sourceDomain=\"composeui.dev\"\n      followUps={[\"Compare bevels vs flat hairlines\"]}\n    />\n  );\n}",
+  "usageCode": "\"use client\";\n\nimport { StreamingText } from \"@/components/ui/streaming-text\";\n\nexport function AnswerStream() {\n  return (\n    <StreamingText\n      text=\"Concentric bevels improve contrast and clarity across light and dark surfaces.\"\n      sourceDomain=\"compose.subham12r.dev\"\n      followUps={[\"Compare bevels vs flat hairlines\"]}\n    />\n  );\n}",
   "files": [
     {
       "path": "components/ui/streaming-text.tsx",

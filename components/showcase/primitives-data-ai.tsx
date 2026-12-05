@@ -302,7 +302,7 @@ export function DataTableDemo() {
 
 /* 5. Marker */
 const CITATIONS = [
-  { id: 1, title: "ComposeUI Tokens Guide", host: "composeui.dev" },
+  { id: 1, title: "ComposeUI Tokens Guide", host: "compose.subham12r.dev" },
   { id: 2, title: "Tailwind v4 Color Mix", host: "tailwindcss.com" },
 ] as const;
 
