@@ -266,16 +266,16 @@ export default function Sponsors() {
         <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
           Get lifetime brand exposure for just{" "}
           <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
-            ${pricing.baseUsd}
-          </strong>{" "}
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            (+ processing fee)
-          </span>
+            ${pricing.baseUsd}*
+          </strong>
           <br />
           Showcase your product on ComposeUI and get a dedicated{" "}
           <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
             shoutout on X.
           </strong>
+        </p>
+        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          * Any applicable GST is shown at checkout.
         </p>
 
         <p className="mt-5 text-xs text-zinc-500 dark:text-zinc-400">
@@ -637,24 +637,15 @@ export default function Sponsors() {
                       </div>
                     </div>
 
-                    {/* Transparent Pricing + Dodo Payments Gateway Fee Breakdown */}
                     <div className="bevel-well space-y-2 rounded-[10px] px-3.5 py-3 text-xs">
                       <div className="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
-                        <span>Lifetime sponsor slot</span>
+                        <span>Sponsor placement</span>
                         <span className="font-mono text-zinc-900 dark:text-zinc-100">
                           {pricing.formattedBase}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between text-zinc-600 dark:text-zinc-400">
-                        <span>
-                          Processing fee
-                        </span>
-                        <span className="font-mono text-zinc-900 dark:text-zinc-100">
-                          {pricing.formattedFee}
-                        </span>
-                      </div>
                       <div className="flex items-center justify-between border-t border-black/[0.06] pt-2 font-medium text-zinc-950 dark:border-white/[0.07] dark:text-zinc-50">
-                        <span>Subtotal before checkout taxes</span>
+                        <span>Taxes shown at checkout</span>
                         <span className="font-mono">{pricing.formattedCharge}</span>
                       </div>
                     </div>
