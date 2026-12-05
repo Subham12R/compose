@@ -70,7 +70,7 @@ Run this once after Actions has copied the Nginx template.
 
 ```bash
 cd /opt/apps/composeui
-sudo cp nginx/compose.subham12r.dev.conf /etc/nginx/sites-available/compose.subham12r.dev
+sudo cp compose.subham12r.dev.conf /etc/nginx/sites-available/compose.subham12r.dev
 sudo ln -s /etc/nginx/sites-available/compose.subham12r.dev /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d compose.subham12r.dev
