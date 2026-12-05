@@ -124,6 +124,14 @@ export default function ComponentsDirectory() {
           Interactive primitives, AI-native traces, and sculpted charts —
           inspect live in the workbench and copy-paste into your codebase.
         </p>
+        <Link
+          href="/components/showcase"
+          className="bevel-btn group relative mt-4 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
+        >
+          <span>Device mockups</span>
+          <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">10</span>
+          <ArrowRightIcon className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+        </Link>
       </header>
 
       {/* Controls: Category Filter, View Switcher, Search */}

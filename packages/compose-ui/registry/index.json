@@ -859,7 +859,7 @@
     "name": "Tablet Mockup",
     "category": "primitives",
     "subCategory": "Mockups",
-    "description": "Realistic 3D tablet with a brushed-aluminium edge, thin bezel and camera module. Tilts with the pointer; click spins it to portrait and the screen re-lays out.",
+    "description": "Realistic 3D tablet with a brushed-aluminium edge, thin bezel, blank display and camera module. Tilts with the pointer; click spins it to portrait.",
     "dependencies": [],
     "files": [
       "components/showcase/mockups-3d.tsx",
@@ -873,7 +873,7 @@
     "name": "MacBook Mockup",
     "category": "primitives",
     "subCategory": "Mockups",
-    "description": "Realistic 3D laptop: aluminium deck with speaker grilles and backlit keys, notched display and a lid that opens on a spring while the desktop boots in.",
+    "description": "Realistic 3D laptop: aluminium deck with speaker grilles and backlit keys, a blank notched display and a lid that opens on a spring.",
     "dependencies": [],
     "files": [
       "components/showcase/mockups-3d.tsx",
@@ -887,7 +887,7 @@
     "name": "iPhone Mockup",
     "category": "primitives",
     "subCategory": "Mockups",
-    "description": "Realistic 3D phone with a titanium frame, dynamic island and triple-lens camera plate. Pointer tilt with glass glare; click flips it to the back.",
+    "description": "Realistic 3D phone with a titanium frame, dynamic island, blank display and a full-width triple-lens camera plateau. Pointer tilt with glass glare; click flips it to the back.",
     "dependencies": [],
     "files": [
       "components/showcase/mockups-3d.tsx",
@@ -915,7 +915,7 @@
     "name": "Dual-Screen Phone",
     "category": "primitives",
     "subCategory": "Mockups",
-    "description": "Two-screen folding phone on a real 3D hinge. Fold actions: closed, peek, book, flat, tent and compose (the lower screen turns into a keyboard).",
+    "description": "Book-style foldable with one seamless inner display, a cover screen and a camera bar. Fold actions: closed, back, peek, book, flat, tent and laptop.",
     "dependencies": [],
     "files": [
       "components/showcase/mockups-3d.tsx",
@@ -929,7 +929,7 @@
     "name": "AirPods Mockup",
     "category": "primitives",
     "subCategory": "Mockups",
-    "description": "Glossy 3D earbuds case: the lid hinges back, both buds spring out, the status light glows and battery pills rise in.",
+    "description": "Glossy Pro-style earbuds case: the lid swings open to the cradle, both buds rise out with ear tips and L/R stems, the status light glows and battery pills rise in.",
     "dependencies": [],
     "files": [
       "components/showcase/mockups-3d.tsx",

@@ -209,7 +209,7 @@ export default function BlocksShowcase() {
     <section id="blocks" className="w-full scroll-mt-24 px-4 py-12 sm:px-0">
       <div className="mx-auto max-w-4xl px-0 sm:px-4">
         <SectionHeader
-          index="04"
+          index="05"
           eyebrow="Blocks"
           count="multi-part"
           title="Drop-in blocks"

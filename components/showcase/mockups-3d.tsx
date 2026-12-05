@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
-import { EASE_OUT, FloorShadow, Glare, SPRING, Slab, usePointerTilt } from "./mockup-kit";
+import { AutoFit, EASE_OUT, FloorShadow, Glare, SPRING, Slab, TAB_SCROLLER, usePointerTilt } from "./mockup-kit";
 
 /* -------------------------------------------------------------------------- */
 /* Colour helpers                                                              */
@@ -101,7 +101,8 @@ export function TabletMockup({ finish = "space", width = 300 }: { finish?: Metal
           h={H}
           d={d}
           r={r}
-          slices={8}
+          slices={12}
+          bulge={1}
           sliceStyle={metalEdge(a.light, a.dark)}
           frontStyle={{ background: GLASS, boxShadow: `inset 0 0 0 1.5px ${a.dark}` }}
           backStyle={{ background: a.back }}
@@ -346,7 +347,8 @@ export function IphoneMockup({ finish = "blue", width = 124 }: { finish?: Iphone
           h={H}
           d={d}
           r={r}
-          slices={10}
+          slices={20}
+          bulge={1.6}
           sliceStyle={metalEdge(f.light, f.dark)}
           frontStyle={{ background: GLASS, boxShadow: `inset 0 0 0 1.5px ${f.dark}` }}
           backStyle={{ background: `linear-gradient(160deg, ${mix(f.back, "#ffffff", 0.12)}, ${f.back} 50%, ${mix(f.back, "#000000", 0.08)})`, boxShadow: `inset 0 0 0 1.5px ${f.dark}` }}
@@ -371,13 +373,13 @@ export function IphoneMockup({ finish = "blue", width = 124 }: { finish?: Iphone
                 }}
               >
                 {[
-                  { l: "5%", t: "7%" },
-                  { l: "5%", t: "51%" },
+                  { l: "5%", t: "6%" },
+                  { l: "5%", t: "52%" },
                   { l: "33%", t: "29%" },
                 ].map((p, i) => (
                   <span
                     key={i}
-                    className="absolute aspect-square w-[33%] rounded-full"
+                    className="absolute aspect-square w-[29%] rounded-full"
                     style={{ left: p.l, top: p.t, background: `linear-gradient(150deg, ${f.light}, ${f.dark})`, boxShadow: "0 2px 4px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25)" }}
                   >
                     <Lens size="80%" style={{ left: "10%", top: "10%" }} />
@@ -436,7 +438,8 @@ export function SamsungMockup({ finish = "titanium", width = 120 }: { finish?: G
           h={H}
           d={d}
           r={r}
-          slices={9}
+          slices={16}
+          bulge={0.7}
           sliceStyle={metalEdge(f.light, f.dark)}
           frontStyle={{ background: GLASS, boxShadow: `inset 0 0 0 1px ${f.dark}` }}
           backStyle={{ background: `linear-gradient(165deg, ${mix(f.back, "#ffffff", 0.16)}, ${f.back} 45%, ${mix(f.back, "#000000", 0.1)})`, boxShadow: `inset 0 0 0 1px ${f.dark}` }}
@@ -544,8 +547,8 @@ export function DuoMockup({
           w={W}
           h={H}
           d={d}
-          r={side === "l" ? `${R}px 0 0 ${R}px` : `0 ${R}px ${R}px 0`}
-          slices={5}
+          r={side === "l" ? `${R}px ${R * 0.22}px ${R * 0.22}px ${R}px` : `${R * 0.22}px ${R}px ${R}px ${R * 0.22}px`}
+          slices={10}
           sliceStyle={metalEdge(c.light, c.dark)}
           frontStyle={{ background: "#000" }}
           front={
@@ -608,8 +611,13 @@ export function DuoMockup({
   };
 
   return (
-    <div className="flex flex-col items-center gap-3">
-      {!controlled && <SegmentedTabs options={POSTURE_TABS} value={posture} onChange={setInternal} ariaLabel="Fold posture" />}
+    <div className="flex w-full min-w-0 flex-col items-center gap-3">
+      {!controlled && (
+        <div className={TAB_SCROLLER}>
+          <SegmentedTabs options={POSTURE_TABS} value={posture} onChange={setInternal} ariaLabel="Fold posture" />
+        </div>
+      )}
+      <AutoFit>
       <div {...bind} className="relative flex items-center justify-center" style={{ width: W * 2.7, height: H * 1.55, perspective: 1100 }}>
         <FloorShadow width={posture === "flat" ? W * 2.2 : W * 1.3} bottom={6} />
         <button
@@ -629,6 +637,7 @@ export function DuoMockup({
           {pane("r")}
         </button>
       </div>
+      </AutoFit>
     </div>
   );
 }
@@ -644,7 +653,7 @@ const CASE_FACE =
 function Earbud({ side, size }: { side: "l" | "r"; size: number }) {
   const S = size; // head diameter
   return (
-    <span aria-hidden="true" className="absolute left-0 top-0 block" style={{ width: S * 1.5, height: S * 2.05, transform: side === "r" ? "scaleX(-1)" : undefined }}>
+    <span aria-hidden="true" className="relative block" style={{ width: S * 1.5, height: S * 2.05, transform: side === "r" ? "scaleX(-1)" : undefined }}>
       {/* stem */}
       <span
         className="absolute rounded-[40%/12%]"
@@ -714,7 +723,8 @@ export function AirpodsMockup({ width = 170, defaultOpen = false }: { width?: nu
   const bodyH = W * 0.6;
   const lidH = W * 0.2;
   const deckH = W * 0.34;
-  const bud = W * 0.24;
+  const bud = Math.round(W * 0.24);
+  const rise = Math.round(bud * 1.1);
   const boxH = W * 1.42;
   const bodyTop = boxH - bodyH - W * 0.1;
   const battery = [
@@ -776,29 +786,24 @@ export function AirpodsMockup({ width = 170, defaultOpen = false }: { width?: nu
                   background: "radial-gradient(80% 70% at 50% 75%, #f7f7f8 0%, #e7e7ea 60%, #d9d9dd 100%)",
                   boxShadow: "inset 0 6px 10px rgba(0,0,0,0.1), inset 0 -2px 3px rgba(255,255,255,0.9)",
                 }}
-              />
+              >
+                {/* clip box: open above the hollow, closed at its floor, so the bud rises out of the case */}
+                <span className="absolute overflow-hidden" style={{ left: "-30%", right: "-30%", bottom: "8%", top: -rise }}>
+                  <span
+                    className="absolute left-1/2"
+                    style={{
+                      top: rise - bud * 0.38,
+                      marginLeft: -bud * 0.75,
+                      transform: open ? "translateY(0)" : `translateY(${Math.round(bud * 2.4)}px)`,
+                      transition: `transform 900ms ${SPRING} ${open ? 520 + i * 110 : 0}ms`,
+                    }}
+                  >
+                    <Earbud side={i === 0 ? "l" : "r"} size={bud} />
+                  </span>
+                </span>
+              </span>
             ))}
           </span>
-
-          {/* buds rise out of the cradle */}
-          {(["l", "r"] as const).map((side, i) => (
-            <span
-              key={side}
-              aria-hidden="true"
-              className="absolute"
-              style={{
-                left: (side === "l" ? W * 0.28 : W * 0.66) + tilt.y * 0.35,
-                top: bodyTop - deckH * 0.42 - bud * 2.02,
-                transform: open
-                  ? `translateY(0) rotate(${side === "l" ? -3 : 3}deg)`
-                  : `translateY(${bud * 2.3}px)`,
-                opacity: open ? 1 : 0,
-                transition: `transform 900ms ${SPRING} ${open ? 420 + i * 110 : 0}ms, opacity 250ms linear ${open ? 420 + i * 110 : 120}ms`,
-              }}
-            >
-              <Earbud side={side} size={bud} />
-            </span>
-          ))}
 
           {/* hinge plate */}
           <span
@@ -825,9 +830,10 @@ export function AirpodsMockup({ width = 170, defaultOpen = false }: { width?: nu
               height: bodyH,
               top: bodyTop,
               marginLeft: -W / 2,
-              borderRadius: `${W * 0.06}px ${W * 0.06}px ${W * 0.2}px ${W * 0.2}px / ${W * 0.06}px ${W * 0.06}px ${bodyH * 0.42}px ${bodyH * 0.42}px`,
+              borderRadius: `${open ? W * 0.05 : 0}px ${open ? W * 0.05 : 0}px ${W * 0.2}px ${W * 0.2}px / ${open ? W * 0.05 : 0}px ${open ? W * 0.05 : 0}px ${bodyH * 0.42}px ${bodyH * 0.42}px`,
               background: CASE_FACE,
-              boxShadow: "inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -10px 18px rgba(0,0,0,0.06), 0 18px 28px -16px rgba(0,0,0,0.35)",
+              boxShadow: "inset 0 -10px 18px rgba(0,0,0,0.06), 0 18px 28px -16px rgba(0,0,0,0.35)",
+              transition: `border-radius 200ms linear ${open ? 120 : 380}ms`,
             }}
           >
             {/* glossy highlight */}
@@ -852,17 +858,20 @@ export function AirpodsMockup({ width = 170, defaultOpen = false }: { width?: nu
             style={{
               width: W,
               height: lidH,
-              top: bodyTop - lidH,
+              top: bodyTop - lidH + 1,
               marginLeft: -W / 2,
-              borderRadius: `${W * 0.2}px ${W * 0.2}px ${W * 0.02}px ${W * 0.02}px / ${lidH * 0.95}px ${lidH * 0.95}px ${W * 0.02}px ${W * 0.02}px`,
-              background: "linear-gradient(180deg, #f2f2f3 0%, #ffffff 45%, #f7f7f8 100%)",
-              boxShadow: "inset 0 -1px 0 rgba(0,0,0,0.12), inset 0 1px 0 #fff, inset 4px 0 8px rgba(0,0,0,0.03), inset -4px 0 8px rgba(0,0,0,0.05)",
+              borderRadius: `${W * 0.2}px ${W * 0.2}px 0 0 / ${lidH * 0.95}px ${lidH * 0.95}px 0 0`,
+              background:
+                "linear-gradient(90deg, rgba(0,0,0,0.05) 0%, transparent 9%, transparent 91%, rgba(0,0,0,0.07) 100%), linear-gradient(180deg, #f1f1f2 0%, #ffffff 40%, #ffffff 100%)",
+              boxShadow: "inset 0 1px 0 #fff",
               transformOrigin: "50% 100%",
               transform: open ? "rotateX(-88deg)" : "rotateX(0deg)",
               opacity: open ? 0 : 1,
               transition: `transform 380ms ${EASE_OUT} ${open ? 0 : 380}ms, opacity 150ms linear ${open ? 230 : 380}ms`,
             }}
-          />
+          >
+            <span className="absolute inset-x-0 bottom-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(0,0,0,0.045) 8%, rgba(0,0,0,0.045) 92%, transparent)" }} />
+          </span>
         </button>
       </div>
       <div className="flex gap-1.5">
@@ -908,8 +917,12 @@ function FinishDemo<T extends string>({
   const [v, setV] = useState<T>(initial);
   return (
     <div className="flex w-full flex-col items-center gap-2">
-      {!compact && <SegmentedTabs options={options} value={v} onChange={setV} ariaLabel="Finish" />}
-      {render(v)}
+      {!compact && (
+        <div className={TAB_SCROLLER}>
+          <SegmentedTabs options={options} value={v} onChange={setV} ariaLabel="Finish" />
+        </div>
+      )}
+      <AutoFit>{render(v)}</AutoFit>
       {!compact && <Hint>{hint}</Hint>}
     </div>
   );
@@ -966,7 +979,7 @@ export function SamsungMockupDemo({ compact = false }: { compact?: boolean }) {
 export function DuoMockupDemo({ compact = false }: { compact?: boolean }) {
   if (compact) return <DuoMockup width={96} posture="book" />;
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="flex w-full min-w-0 flex-col items-center gap-1">
       <DuoMockup width={118} />
       <Hint>Pick a posture or click the device to cycle folds</Hint>
     </div>
@@ -975,8 +988,10 @@ export function DuoMockupDemo({ compact = false }: { compact?: boolean }) {
 
 export function AirpodsMockupDemo({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex flex-col items-center gap-1">
-      <AirpodsMockup width={compact ? 150 : 180} defaultOpen={compact} />
+    <div className="flex w-full flex-col items-center gap-1">
+      <AutoFit>
+        <AirpodsMockup width={compact ? 150 : 180} defaultOpen={compact} />
+      </AutoFit>
       {!compact && <Hint>Click to open the lid</Hint>}
     </div>
   );
@@ -998,7 +1013,9 @@ export function MockupsShowcase({ initial = "macbook" }: { initial?: ShowcaseDev
   const [device, setDevice] = useState<ShowcaseDevice>(initial);
   return (
     <div className="flex w-full flex-col items-center gap-3">
-      <SegmentedTabs options={SHOWCASE_TABS} value={device} onChange={setDevice} ariaLabel="Device" />
+      <div className={TAB_SCROLLER}>
+        <SegmentedTabs options={SHOWCASE_TABS} value={device} onChange={setDevice} ariaLabel="Device" />
+      </div>
       <div key={device} className="flex min-h-[340px] items-center justify-center">
         {device === "tablet" && <TabletMockupDemo />}
         {device === "macbook" && <MacbookMockupDemo />}

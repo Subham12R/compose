@@ -660,7 +660,7 @@
 - Registry JSON: https://compose.subham12r.dev/r/tablet-mockup.json
 - CLI: `npx compose-ui-cli add tablet-mockup`
 - Category: primitives / Mockups
-- Description: Realistic 3D tablet with a brushed-aluminium edge, thin bezel and camera module. Tilts with the pointer; click spins it to portrait and the screen re-lays out.
+- Description: Realistic 3D tablet with a brushed-aluminium edge, thin bezel, blank display and camera module. Tilts with the pointer; click spins it to portrait.
 - Props:
   - `finish` (`"space" | "silver"`, default `"space"`): Aluminium colourway.
   - `width` (`number`, default `300`): Landscape width in px.
@@ -670,7 +670,7 @@
 - Registry JSON: https://compose.subham12r.dev/r/macbook-mockup.json
 - CLI: `npx compose-ui-cli add macbook-mockup`
 - Category: primitives / Mockups
-- Description: Realistic 3D laptop: aluminium deck with speaker grilles and backlit keys, notched display and a lid that opens on a spring while the desktop boots in.
+- Description: Realistic 3D laptop: aluminium deck with speaker grilles and backlit keys, a blank notched display and a lid that opens on a spring.
 - Props:
   - `finish` (`"space" | "silver" | "midnight"`, default `"space"`): Aluminium colourway.
   - `width` (`number`, default `300`): Laptop width in px.
@@ -681,9 +681,9 @@
 - Registry JSON: https://compose.subham12r.dev/r/iphone-mockup.json
 - CLI: `npx compose-ui-cli add iphone-mockup`
 - Category: primitives / Mockups
-- Description: Realistic 3D phone with a titanium frame, dynamic island and triple-lens camera plate. Pointer tilt with glass glare; click flips it to the back.
+- Description: Realistic 3D phone with a titanium frame, dynamic island, blank display and a full-width triple-lens camera plateau. Pointer tilt with glass glare; click flips it to the back.
 - Props:
-  - `finish` (`"natural" | "black" | "white" | "desert"`, default `"natural"`): Titanium frame and back glass colourway.
+  - `finish` (`"blue" | "natural" | "black" | "white" | "desert"`, default `"blue"`): Titanium frame and back glass colourway.
   - `width` (`number`, default `124`): Phone width in px.
 
 ### Samsung Phone Mockup (`samsung-mockup`)
@@ -701,9 +701,9 @@
 - Registry JSON: https://compose.subham12r.dev/r/duo-mockup.json
 - CLI: `npx compose-ui-cli add duo-mockup`
 - Category: primitives / Mockups
-- Description: Two-screen folding phone on a real 3D hinge. Fold actions: closed, peek, book, flat, tent and compose (the lower screen turns into a keyboard).
+- Description: Book-style foldable with one seamless inner display, a cover screen and a camera bar. Fold actions: closed, back, peek, book, flat, tent and laptop.
 - Props:
-  - `posture` (`"closed" | "peek" | "book" | "flat" | "tent" | "compose"`): Controlled fold posture. Leave unset to show the posture switcher.
+  - `posture` (`"closed" | "back" | "peek" | "book" | "flat" | "tent" | "compose"`): Controlled fold posture. Leave unset to show the posture switcher.
   - `defaultPosture` (`DuoPosture`, default `"book"`): Starting posture when uncontrolled. Clicking the device cycles postures.
   - `width` (`number`, default `120`): Width of one screen in px.
 
@@ -712,9 +712,9 @@
 - Registry JSON: https://compose.subham12r.dev/r/airpods-mockup.json
 - CLI: `npx compose-ui-cli add airpods-mockup`
 - Category: primitives / Mockups
-- Description: Glossy 3D earbuds case: the lid hinges back, both buds spring out, the status light glows and battery pills rise in.
+- Description: Glossy Pro-style earbuds case: the lid swings open to the cradle, both buds rise out with ear tips and L/R stems, the status light glows and battery pills rise in.
 - Props:
-  - `width` (`number`, default `150`): Case width in px.
+  - `width` (`number`, default `170`): Case width in px.
   - `defaultOpen` (`boolean`, default `false`): Start with the lid open. Click toggles it.
 
 ### AI Orb (`ai-orb`)

@@ -10,6 +10,7 @@ import {
 } from "react";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
 import {
+  AutoFit,
   EASE_OUT,
   FloorShadow,
   MOCKUP_SKIN,
@@ -958,7 +959,7 @@ function VariantShell({
   return (
     <div className="flex w-full flex-col items-center gap-2">
       {!compact && <SegmentedTabs options={VARIANT_TABS} value={v} onChange={setV} ariaLabel="Mockup style" />}
-      {render(v)}
+      <AutoFit>{render(v)}</AutoFit>
       {!compact && <Caption>{hint}</Caption>}
     </div>
   );
@@ -1061,15 +1062,17 @@ export function HairlineCubeDemo({ compact = false }: { compact?: boolean }) {
         />
         <SegmentedTabs options={VARIANT_TABS} value={variant} onChange={setVariant} ariaLabel="Cube style" />
       </div>
-      <HairlineCube width={dims.w} height={dims.h} depth={dims.d} divisions={div} edges={edges} variant={variant} />
+      <AutoFit>
+        <HairlineCube width={dims.w} height={dims.h} depth={dims.d} divisions={div} edges={edges} variant={variant} />
+      </AutoFit>
       <div className="bevel-frame-outer w-full max-w-[320px] rounded-[12px] p-1">
         <div className="bevel-frame-inner flex flex-col gap-2 rounded-[8px] p-3">
           <DimSlider label="W" value={dims.w} onChange={(n) => { setPreset(null); setDims((d) => ({ ...d, w: n })); }} />
           <DimSlider label="H" value={dims.h} onChange={(n) => { setPreset(null); setDims((d) => ({ ...d, h: n })); }} />
           <DimSlider label="D" value={dims.d} onChange={(n) => { setPreset(null); setDims((d) => ({ ...d, d: n })); }} />
           <DimSlider label="#" value={div} min={1} max={6} onChange={setDiv} />
-          <div className="flex items-center justify-between pt-1">
-            <span className="font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 [&_button]:whitespace-nowrap">
+            <span className="whitespace-nowrap font-mono text-[11px] tabular-nums text-zinc-500 dark:text-zinc-400">
               {dims.w} × {dims.h} × {dims.d}
             </span>
             {variant === "hairline" && <SegmentedTabs options={EDGE_TABS} value={edges} onChange={setEdges} ariaLabel="Hidden edges" />}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 /* -------------------------------------------------------------------------- */
 /* Shared helpers for the device mockups (hairline + realistic 3D)            */
@@ -66,9 +66,27 @@ export interface SlabProps {
   sliceStyle?: (t: number) => CSSProperties;
   /** Flip the back face around the y axis (default) or the x axis (lids). */
   backAxis?: "x" | "y";
+  /**
+   * Rounds the edge profile: faces and the slices near them are pulled in by
+   * up to this many px, so the side reads as a curved band instead of a wall.
+   */
+  bulge?: number;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
+}
+
+/** Mirror a 4-corner border-radius for a face that is flipped around y (or x). */
+function mirrorRadius(r: number | string, axis: "x" | "y"): number | string {
+  if (typeof r === "number") return r;
+  return r
+    .split("/")
+    .map((part) => {
+      const v = part.trim().split(/\s+/);
+      if (v.length !== 4) return part.trim();
+      return (axis === "y" ? [v[1], v[0], v[3], v[2]] : [v[3], v[2], v[1], v[0]]).join(" ");
+    })
+    .join(" / ");
 }
 
 /**
@@ -87,22 +105,27 @@ export function Slab({
   backStyle,
   sliceStyle,
   backAxis = "y",
+  bulge = 0,
   className = "",
   style,
   children,
 }: SlabProps) {
   const n = Math.max(1, Math.min(slices ?? Math.round(d / 1.25), 32));
+  // Rounded to 2 decimals so server and client render identical styles.
+  const pull = (t: number) => Math.round(bulge * (1 - Math.sin(Math.PI * t)) * 100) / 100;
+  const radiusAt = (inset: number) => (typeof r === "number" ? Math.max(0, Math.round((r - inset) * 100) / 100) : r);
   const edges = [];
   for (let i = 1; i < n; i++) {
     const t = i / n;
+    const inset = pull(t);
     edges.push(
       <span
         key={i}
         aria-hidden="true"
         style={{
           position: "absolute",
-          inset: 0,
-          borderRadius: r,
+          inset,
+          borderRadius: radiusAt(inset),
           transform: `translateZ(${-d / 2 + d * t}px)`,
           ...(sliceStyle ? sliceStyle(t) : { background: "var(--mk-edge)" }),
         }}
@@ -117,7 +140,8 @@ export function Slab({
       <div
         style={{
           ...faceBase,
-          borderRadius: r,
+          inset: bulge,
+          borderRadius: mirrorRadius(radiusAt(bulge), backAxis),
           overflow: "hidden",
           transform: `translateZ(${-d / 2}px) ${backAxis === "x" ? "rotateX(180deg)" : "rotateY(180deg)"}`,
           ...backStyle,
@@ -129,7 +153,8 @@ export function Slab({
       <div
         style={{
           ...faceBase,
-          borderRadius: r,
+          inset: bulge,
+          borderRadius: radiusAt(bulge),
           overflow: "hidden",
           transform: `translateZ(${d / 2}px)`,
           ...frontStyle,
@@ -176,3 +201,39 @@ export function FloorShadow({ width, bottom = 8, opacity = 1, style }: { width: 
     />
   );
 }
+
+/**
+ * Scales its content down (never up) to fit the available width, so fixed-size
+ * mockups stay whole on narrow screens. Height follows the scaled size.
+ */
+export function AutoFit({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const outerRef = useRef<HTMLDivElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
+  const [fit, setFit] = useState<{ s: number; h: number } | null>(null);
+
+  useEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+    const update = () => {
+      const s = Math.min(1, outer.clientWidth / Math.max(1, inner.offsetWidth));
+      setFit(s > 0.995 ? null : { s: Math.round(s * 1000) / 1000, h: Math.ceil(inner.offsetHeight * s) });
+    };
+    const ro = new ResizeObserver(update);
+    ro.observe(outer);
+    ro.observe(inner);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={outerRef} className={`flex w-full min-w-0 items-start justify-center ${className}`} style={fit ? { height: fit.h } : undefined}>
+      <div ref={innerRef} className="shrink-0" style={fit ? { transform: `scale(${fit.s})`, transformOrigin: "50% 0" } : undefined}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Horizontally scrollable row for tab strips that can outgrow a phone screen. */
+export const TAB_SCROLLER =
+  "flex max-w-full justify-start overflow-x-auto px-0.5 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";

@@ -25,6 +25,13 @@ const links = [
     hint: "6 interactive",
   },
   {
+    label: "Mockups",
+    href: "/components/showcase",
+    matchPrefix: "/components/showcase",
+    sectionId: "mockups",
+    hint: "10 devices",
+  },
+  {
     label: "Blocks",
     href: "/blocks",
     matchPrefix: "/blocks",
@@ -55,6 +62,12 @@ const navIconPaths: Record<string, React.ReactNode> = {
       <path d="M4 11V8M8 11V3.5M12 11V6" />
     </>
   ),
+  Mockups: (
+    <>
+      <rect x="4.5" y="1.75" width="7" height="12.5" rx="1.75" />
+      <path d="M7 4h2" />
+    </>
+  ),
   Blocks: (
     <>
       <rect x="2" y="2" width="12" height="4.5" rx="1.25" />
@@ -83,7 +96,7 @@ function NavIcon({ label, alwaysShow = false }: { label: string; alwaysShow?: bo
       className={
         alwaysShow
           ? "h-3.5 w-3.5 shrink-0 opacity-80"
-          : "hidden h-3.5 w-3.5 shrink-0 opacity-70 transition-opacity duration-200 group-hover:opacity-100 sm:block"
+          : "hidden h-3.5 w-3.5 shrink-0 opacity-70 transition-opacity duration-200 group-hover:opacity-100 md:block"
       }
     >
       {navIconPaths[label]}
@@ -107,6 +120,10 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState<SectionId>("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isDark } = useTheme();
+  // Longest matching prefix wins, so /components/showcase lights up Mockups, not Components.
+  const routeHref = links
+    .filter((link) => pathname.startsWith(link.matchPrefix))
+    .sort((a, b) => b.matchPrefix.length - a.matchPrefix.length)[0]?.href;
 
   const navRootRef = useRef<HTMLElement | null>(null);
   const outerRef = useRef<HTMLDivElement | null>(null);
@@ -469,7 +486,7 @@ export default function Navbar() {
               <div className="hidden items-center gap-1.5 sm:flex">
                 {links.map((link) => {
                   const isActive =
-                    pathname.startsWith(link.matchPrefix) ||
+                    routeHref === link.href ||
                     (pathname === "/" && activeSection === link.sectionId);
                   return (
                     <Link
@@ -551,7 +568,7 @@ export default function Navbar() {
               <div className="space-y-0.5">
                 {links.map((link) => {
                   const isActive =
-                    pathname.startsWith(link.matchPrefix) ||
+                    routeHref === link.href ||
                     (pathname === "/" && activeSection === link.sectionId);
                   return (
                     <Link
