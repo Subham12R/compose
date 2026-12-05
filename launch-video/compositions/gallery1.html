@@ -24,7 +24,7 @@
     // The wall tilts in on the same isometric angle as the hero cubes, then flows.
     tl.fromTo("#g1-plane", { transformPerspective: 2600, rotationX: 62, rotationZ: -38, scale: 0.55, opacity: 0, y: 300 },
       { transformPerspective: 2600, rotationX: 48, rotationZ: -30, scale: 0.9, opacity: 1, y: 0, duration: 1.2, ease: "expo.out" }, 0.9);
-    tl.to("#g1-plane", { scale: 1.12, rotationZ: -26, duration: 3.6, ease: "sine.inOut" }, 2.1);
+    tl.to("#g1-plane", { scale: 1.12, rotationZ: -26, duration: 3.35, ease: "sine.inOut" }, 2.1);
     const speeds = [520, -640, 460, -560, 700, -480, 600];
     speeds.forEach((v, i) => {
       const start = i % 2 ? -1700 : -500;
