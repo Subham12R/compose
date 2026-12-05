@@ -671,7 +671,7 @@ function WallpaperTitle({ size }: { size: number }) {
       <span className="font-semibold tracking-[-0.04em] drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]" style={{ fontSize: size, lineHeight: 1 }}>
         Compose
       </span>
-      <span className="mt-1.5 font-mono tracking-[0.2em] text-white/70 uppercase" style={{ fontSize: Math.max(8, px(size * 0.2)) }}>
+      <span className="mt-1.5 font-sans text-white/70" style={{ fontSize: Math.max(8, px(size * 0.2)) }}>
         Neon gradients
       </span>
     </div>

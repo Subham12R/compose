@@ -856,7 +856,7 @@ function WebglCarousel() {
             <span className="block text-[11px] opacity-75">{img.place}</span>
           </span>
         </div>
-        <span className="absolute top-3 left-3 rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9px] tracking-wide text-white/90 uppercase backdrop-blur">
+        <span className="absolute top-3 left-3 rounded-full bg-black/40 px-2 py-0.5 font-sans text-xs text-white/90 backdrop-blur">
           WebGL
         </span>
       </div>

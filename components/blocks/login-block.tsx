@@ -93,7 +93,7 @@ export function LoginBlock() {
               {/* Divider */}
               <div className="my-5 flex items-center gap-3">
                 <span className="h-px flex-1 bg-black/[0.06] dark:bg-white/[0.08]" />
-                <span className="font-mono text-[10px] text-zinc-400 uppercase dark:text-zinc-500">
+                <span className="font-sans text-xs text-zinc-400 dark:text-zinc-500">
                   or continue
                 </span>
                 <span className="h-px flex-1 bg-black/[0.06] dark:bg-white/[0.08]" />

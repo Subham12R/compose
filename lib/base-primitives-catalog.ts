@@ -247,11 +247,11 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     ],
   },
   {
-    slug: "toc-minimap",
-    name: "TOC Minimap",
+    slug: "line-map",
+    name: "Line Map",
     subCategory: "Media",
     isNew: true,
-    description: "Table of contents with a tick-mark rail that magnifies around the pointer like a dock, and an active item that slides out.",
+    description: "Line map: a tick-mark rail that magnifies around the pointer like a dock, and an active item that slides out.",
     relatedSlugs: ["navigation-menu", "scroll-area", "menubar"],
     props: [
       {

@@ -499,7 +499,7 @@ export default function Sponsors() {
 
                     {/* Quick Slot Picker */}
                     <div className="space-y-1.5">
-                      <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      <span className="block font-sans text-xs text-zinc-500 dark:text-zinc-400">
                         Select slot
                       </span>
                       <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
@@ -532,7 +532,7 @@ export default function Sponsors() {
                     {/* Sponsor Details Inputs */}
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       <label className="space-y-1">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <span className="block font-sans text-xs text-zinc-500 dark:text-zinc-400">
                           Brand name *
                         </span>
                         <input
@@ -548,7 +548,7 @@ export default function Sponsors() {
                       </label>
 
                       <label className="space-y-1">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <span className="block font-sans text-xs text-zinc-500 dark:text-zinc-400">
                           Website URL *
                         </span>
                         <input
@@ -563,7 +563,7 @@ export default function Sponsors() {
                       </label>
 
                       <label className="space-y-1">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <span className="block font-sans text-xs text-zinc-500 dark:text-zinc-400">
                           Contact email *
                         </span>
                         <input
@@ -578,7 +578,7 @@ export default function Sponsors() {
                       </label>
 
                       <label className="space-y-1">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <span className="block font-sans text-xs text-zinc-500 dark:text-zinc-400">
                           X handle (for shoutout)
                         </span>
                         <input
@@ -592,7 +592,7 @@ export default function Sponsors() {
                       </label>
 
                       <label className="space-y-1 sm:col-span-2">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <span className="block font-sans text-xs text-zinc-500 dark:text-zinc-400">
                           Short tagline
                         </span>
                         <input
@@ -606,7 +606,7 @@ export default function Sponsors() {
                       </label>
 
                       <div className="space-y-1 sm:col-span-2">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        <span className="block font-sans text-xs text-zinc-500 dark:text-zinc-400">
                           Logo image (PNG, JPG, WebP, SVG · max 1 MB)
                         </span>
                         <div className="flex items-center gap-2">

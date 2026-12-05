@@ -89,7 +89,7 @@ export function TestimonialSpotlight({ autoplayMs = 5200 }: { autoplayMs?: numbe
 
       <figcaption
         key={`role${active}`}
-        className="swap-word mt-7 font-mono text-[11px] tracking-[0.28em] text-zinc-500 uppercase dark:text-zinc-400"
+        className="swap-word mt-7 font-sans text-xs text-zinc-500 dark:text-zinc-400"
         style={{ animationDelay: `${words.length * 55}ms` }}
       >
         {t.role}
@@ -389,10 +389,10 @@ export function InstallCommand() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* TOC minimap (fisheye ticks)                                                 */
+/* Line map (fisheye ticks)                                                    */
 /* -------------------------------------------------------------------------- */
 
-const TOC_ITEMS = [
+const LINE_MAP_ITEMS = [
   "Apple-style Hello",
   "Command Block",
   "Copy Button",
@@ -402,47 +402,188 @@ const TOC_ITEMS = [
   "Shimmering Text",
   "Slide to Unlock",
   "Theme Switcher",
-  "TOC Minimap",
+  "Line Map",
 ];
 
 const ROW = 27;
 const TICKS_PER_ROW = 3;
 
-export function TocMinimap({ initial = 4 }: { initial?: number }) {
-  const [active, setActive] = useState(initial);
+let tickCtx: AudioContext | null = null;
+let tickRawPromise: Promise<ArrayBuffer | null> | null = null;
+let tickBuffer: AudioBuffer | null = null;
+let tickDecoding: Promise<void> | null = null;
+let unlockBound = false;
+let lastTickAt = 0;
+
+function preloadTickBytes() {
+  if (typeof window === "undefined") return;
+  if (!tickRawPromise) {
+    tickRawPromise = fetch("/sounds/line-tick.wav")
+      .then((res) => (res.ok ? res.arrayBuffer() : null))
+      .catch(() => null);
+  }
+}
+
+function ensureTickReady() {
+  if (typeof window === "undefined") return;
+  preloadTickBytes();
+
+  if (!tickCtx) {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    tickCtx = new AudioCtx();
+  }
+
+  if (!tickBuffer && !tickDecoding && tickRawPromise) {
+    const ctx = tickCtx;
+    tickDecoding = tickRawPromise
+      .then((raw) => (raw ? ctx.decodeAudioData(raw.slice(0)) : null))
+      .then((decoded) => {
+        if (decoded) tickBuffer = decoded;
+      })
+      .catch(() => {
+        tickDecoding = null;
+      });
+  }
+
+  if (!unlockBound) {
+    unlockBound = true;
+    const unlock = () => {
+      ensureTickReady();
+      if (tickCtx && tickCtx.state === "suspended") {
+        tickCtx.resume().catch(() => {});
+      }
+      if (tickCtx && tickCtx.state === "running") {
+        window.removeEventListener("pointerdown", unlock);
+        window.removeEventListener("keydown", unlock);
+      }
+    };
+    window.addEventListener("pointerdown", unlock, { passive: true });
+    window.addEventListener("keydown", unlock, { passive: true });
+  }
+}
+
+function playLineTick() {
+  if (typeof window === "undefined") return;
+  const now = performance.now();
+  if (now - lastTickAt < 28) return;
+  lastTickAt = now;
+
+  ensureTickReady();
+  const ctx = tickCtx;
+  if (!ctx) return;
+
+  const fire = () => {
+    if (!tickBuffer || ctx.state !== "running") return;
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = tickBuffer;
+      src.playbackRate.value = 0.96 + Math.random() * 0.08;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.7;
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+    } catch {
+      // Ignore audio errors.
+    }
+  };
+
+  if (ctx.state === "running") {
+    fire();
+  } else if (ctx.state === "suspended") {
+    ctx.resume().then(fire).catch(() => {});
+  }
+}
+
+export function LineMap({
+  initial = 4,
+  items = LINE_MAP_ITEMS,
+  active: controlledActive,
+  onSelect,
+  label = "On this page",
+  compact = false,
+}: {
+  initial?: number;
+  items?: readonly string[];
+  /** Controlled active index (or null when none active). Omit to let the map manage its own state. */
+  active?: number | null;
+  onSelect?: (index: number) => void;
+  label?: string;
+  compact?: boolean;
+}) {
+  const [innerActive, setInnerActive] = useState(initial);
+  const active = controlledActive === undefined ? innerActive : controlledActive;
+  const setActive = (i: number) => {
+    setInnerActive(i);
+    onSelect?.(i);
+  };
+  const rowHeight = compact ? 24 : ROW;
+  const TOC_ITEMS = items;
   const [pointer, setPointer] = useState<number | null>(null);
-  const focus = pointer ?? active * ROW + ROW / 2;
+  const lastHoveredRef = useRef<number | null>(null);
+  const focus = pointer ?? (active !== null ? active * rowHeight + rowHeight / 2 : null);
   const total = TOC_ITEMS.length * TICKS_PER_ROW;
-  const hovered = pointer === null ? null : Math.min(TOC_ITEMS.length - 1, Math.max(0, Math.floor(pointer / ROW)));
-  const falloff = (y: number) => Math.exp(-Math.pow((y - focus) / 34, 2));
+  const hovered =
+    pointer === null
+      ? null
+      : Math.min(TOC_ITEMS.length - 1, Math.max(0, Math.floor(pointer / rowHeight)));
+  const falloff = (y: number) =>
+    focus === null ? 0 : Math.exp(-Math.pow((y - focus) / (compact ? 28 : 34), 2));
+
+  useEffect(() => {
+    ensureTickReady();
+  }, []);
+
+  useEffect(() => {
+    if (hovered !== null && hovered !== lastHoveredRef.current) {
+      playLineTick();
+    }
+    lastHoveredRef.current = hovered;
+  }, [hovered]);
+
+  const updatePointerFromClientY = (clientY: number, el: HTMLElement) => {
+    ensureTickReady();
+    setPointer(clientY - el.getBoundingClientRect().top);
+  };
 
   return (
     <nav
-      aria-label="On this page"
-      className="relative w-full max-w-[300px] select-none"
-      onPointerMove={(e) => setPointer(e.clientY - e.currentTarget.getBoundingClientRect().top)}
+      aria-label={label}
+      className="relative w-full max-w-[300px] overflow-hidden select-none"
+      onPointerEnter={(e) => updatePointerFromClientY(e.clientY, e.currentTarget)}
+      onPointerMove={(e) => updatePointerFromClientY(e.clientY, e.currentTarget)}
+      onWheel={(e) => updatePointerFromClientY(e.clientY, e.currentTarget)}
       onPointerLeave={() => setPointer(null)}
     >
       {/* Sliding highlight behind the hovered row */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 left-12 rounded-[8px] bg-black/[0.045] dark:bg-white/[0.06]"
+        className={`pointer-events-none absolute right-0 rounded-[8px] bg-black/[0.045] dark:bg-white/[0.06] ${
+          compact ? "left-9" : "left-12"
+        }`}
         style={{
           top: 0,
-          transform: `translateY(${(hovered ?? active) * ROW + 2}px)`,
-          height: ROW - 4,
+          transform: `translateY(${(hovered ?? active ?? 0) * rowHeight + 2}px)`,
+          height: rowHeight - 4,
           opacity: hovered === null ? 0 : 1,
           transition: `transform 420ms ${SPRING}, opacity 200ms ease`,
         }}
       />
       <div className="pointer-events-none absolute top-0 left-0" aria-hidden="true">
         {Array.from({ length: total }, (_, i) => {
-          const y = (i + 0.5) * (ROW / TICKS_PER_ROW);
+          const y = (i + 0.5) * (rowHeight / TICKS_PER_ROW);
           const f = falloff(y);
           const row = Math.floor(i / TICKS_PER_ROW);
           const isItem = i % TICKS_PER_ROW === 1;
-          const isActive = isItem && row === active;
+          const isActive = isItem && active !== null && row === active;
           const isHovered = isItem && row === hovered && !isActive;
+          const baseWidth = compact ? 12 : 18;
+          const magWidth = compact ? 16 : 22;
+          const activeExtra = compact ? 10 : 14;
+          const hoverExtra = compact ? 6 : 8;
           return (
             <span
               key={i}
@@ -455,7 +596,7 @@ export function TocMinimap({ initial = 4 }: { initial?: number }) {
               }`}
               style={{
                 top: y,
-                width: 18 + f * 22 + (isActive ? 14 : isHovered ? 8 : 0),
+                width: baseWidth + f * magWidth + (isActive ? activeExtra : isHovered ? hoverExtra : 0),
                 opacity: isActive || isHovered ? 1 : 0.55 + f * 0.45,
                 transition: `width 380ms ${SPRING}, opacity 250ms ease, background-color 200ms`,
               }}
@@ -464,27 +605,36 @@ export function TocMinimap({ initial = 4 }: { initial?: number }) {
         })}
       </div>
       <ul className="relative">
-        {TOC_ITEMS.map((label, i) => {
-          const f = falloff(i * ROW + ROW / 2);
-          const on = i === active;
+        {TOC_ITEMS.map((itemLabel, i) => {
+          const f = falloff(i * rowHeight + rowHeight / 2);
+          const on = active !== null && i === active;
           const hot = i === hovered && !on;
+          const basePad = compact ? 42 : 58;
+          const magPad = compact ? 8 : 12;
+          const onPad = compact ? 8 : 14;
           return (
-            <li key={label} style={{ height: ROW }}>
+            <li key={`${itemLabel}-${i}`} style={{ height: rowHeight }}>
               <button
                 type="button"
                 aria-current={on ? "location" : undefined}
                 onClick={() => setActive(i)}
-                className={`flex h-full w-full cursor-pointer items-center text-left text-[14px] ${
-                  on ? "font-medium text-zinc-950 dark:text-zinc-50" : hot ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400"
+                className={`flex h-full w-full min-w-0 cursor-pointer items-center pr-2 text-left ${
+                  compact ? "text-[12.5px]" : "text-[14px]"
+                } ${
+                  on
+                    ? "font-medium text-zinc-950 dark:text-zinc-50"
+                    : hot
+                      ? "text-zinc-900 dark:text-zinc-100"
+                      : "text-zinc-500 dark:text-zinc-400"
                 }`}
                 style={{
-                  paddingLeft: 58 + f * 12 + (on ? 14 : 0),
-                  transform: `scale(${1 + f * 0.04})`,
+                  paddingLeft: basePad + f * magPad + (on ? onPad : 0),
+                  transform: `scale(${1 + f * (compact ? 0.025 : 0.04)})`,
                   transformOrigin: "left center",
                   transition: `padding-left 380ms ${SPRING}, transform 380ms ${SPRING}, color 200ms`,
                 }}
               >
-                {label}
+                <span className="truncate">{itemLabel}</span>
               </button>
             </li>
           );

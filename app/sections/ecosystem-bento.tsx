@@ -708,7 +708,7 @@ export function EcosystemBento() {
               {/* Right pane: Live Raw -> Sculpted transformation */}
               <div className="sm:col-span-5 flex flex-col justify-between rounded-[10px] border border-black/[0.07] bg-white/90 p-3 dark:border-white/[0.06] dark:bg-[#0d0d0d]/90">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-[#71717a]">
+                  <span className="font-sans text-xs text-zinc-500 dark:text-[#71717a]">
                     Output
                   </span>
                   <span className="rounded border border-black/[0.1] bg-black/[0.04] px-1.5 py-0.5 font-mono text-[9.5px] text-zinc-800 dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-[#e4e4e7]">

@@ -233,7 +233,7 @@ export default function Hero() {
                       {w.breakBefore && <br />}
                       {i > 0 && !w.breakBefore && " "}
                       <span className="hero-word inline-block" style={{ animationDelay: `${0.18 + i * 0.08}s` }}>
-                        {w.accent ? <em className="hero-accent pr-1">{w.text}</em> : w.text}
+                        {w.text}
                       </span>
                     </Fragment>
                   ))}

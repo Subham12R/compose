@@ -10,9 +10,6 @@ export default function Faq() {
             <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
               FAQ
             </h2>
-            <span className="bevel-pill rounded-full px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
-              answers
-            </span>
           </div>
           <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
             Quick answers on tokens, optics, and shipping ComposeUI in production.

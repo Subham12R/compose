@@ -1062,7 +1062,7 @@ export function ColophonSignature() {
             {item.subCategory}
           </span>
           {item.isNew && (
-            <span className="bevel-pill rounded-full px-2 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-zinc-800 uppercase dark:text-zinc-100">
+            <span className="bevel-pill rounded-full px-2 py-0.5 font-sans text-xs font-medium text-zinc-800 dark:text-zinc-100">
               New
             </span>
           )}

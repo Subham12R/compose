@@ -129,7 +129,7 @@ import {
   StarsButton,
   TestimonialSpotlight,
   ToastStack,
-  TocMinimap,
+  LineMap,
   WordSwap,
 } from "@/components/showcase/motion-text-dev";
 import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
@@ -351,7 +351,7 @@ function workbenchWidthClass(slug: string): string {
     case "bookshelf":
       return "w-full max-w-[580px]";
     case "word-swap":
-    case "toc-minimap":
+    case "line-map":
     case "toast-stack":
     case "balance-card":
     case "swap-widget":
@@ -530,8 +530,8 @@ export default function ComponentPreview({
         return compactWrap(<Bookshelf />, "w-[560px] scale-[0.46]");
       case "word-swap":
         return compactWrap(<WordSwap />, "w-[320px] scale-[0.7]");
-      case "toc-minimap":
-        return compactWrap(<TocMinimap />, "w-[260px] scale-[0.5]");
+      case "line-map":
+        return compactWrap(<LineMap />, "w-[260px] scale-[0.5]");
       case "install-command":
         return compactWrap(<InstallCommand />, "w-[420px] scale-[0.66]");
       case "stars-button":

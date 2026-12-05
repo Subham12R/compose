@@ -77,8 +77,7 @@ export function SqueezeCarouselBlock({ compact = false }: { compact?: boolean })
     <div className="w-full">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[10px] tracking-[0.16em] text-zinc-500 uppercase">Changelog</p>
-          <h3 className="mt-1 text-[24px] leading-none font-semibold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50">What we shipped</h3>
+          <h3 className="text-[24px] leading-none font-semibold tracking-[-0.025em] text-zinc-950 dark:text-zinc-50">What we shipped</h3>
         </div>
         {!compact && <ButtonWithIconDemo />}
       </div>

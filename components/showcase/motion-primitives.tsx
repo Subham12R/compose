@@ -1114,7 +1114,7 @@ function TimeframeSelector() {
       <div className="bevel-frame-inner rounded-[14px] p-3.5">
         <div className="flex items-start justify-between">
           <div>
-            <div className="font-mono text-[10px] tracking-wide text-zinc-500 uppercase">CMPS · ComposeUI</div>
+            <div className="font-sans text-xs text-zinc-500">CMPS · ComposeUI</div>
             <div key={`${tf}-${scrub === null}`} className="mp-fade-in mt-0.5 text-[24px] leading-none font-semibold tracking-[-0.02em] text-zinc-950 tabular-nums dark:text-zinc-50">
               ${val.toFixed(2)}
             </div>

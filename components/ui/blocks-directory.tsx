@@ -2,15 +2,26 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import DonutChartDemo from "@/app/sections/donut-demo";
+import VisitorArea from "@/app/sections/visitor-area";
 import AiChatBlock from "@/components/blocks/ai-chat-block";
 import LoginBlock from "@/components/blocks/login-block";
 import OtpBlock from "@/components/blocks/otp-block";
 import SidebarBlock from "@/components/blocks/sidebar-block";
 import TableBlock from "@/components/blocks/table-block";
+import { HairlineBarChart3D } from "@/components/showcase/hairline-bar-chart-3d";
+import { AutoFit } from "@/components/showcase/mockup-kit";
 import { SqueezeCarouselBlock } from "@/components/showcase/squeeze-block";
 import { TestimonialSpotlight } from "@/components/showcase/motion-text-dev";
 import { COMPONENTS_CATALOG } from "@/lib/components-catalog";
 import { cn } from "@/lib/utils";
+import { BarChart } from "./charts";
+import { ContributionsSkyline } from "./contributions-skyline";
+import {
+  HatchedRevenueChart,
+  SalesGoalGauge,
+  SegmentedMetricsChart,
+} from "./extra-charts";
 import FaqAccordion from "./faq-section";
 import GithubHeatmap from "./github-heatmap";
 import { ArrowRightIcon, CheckIcon } from "./icons";
@@ -20,6 +31,7 @@ import SegmentedTabs from "./segmented-tabs";
 
 type BlockCategory =
   | "all"
+  | "charts"
   | "sidebar"
   | "ai"
   | "auth"
@@ -37,8 +49,13 @@ interface BlockSpec {
   render: () => React.ReactNode;
 }
 
+const CHART_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const weekData = (values: number[]) =>
+  values.map((value, i) => ({ label: CHART_DAYS[i], value }));
+
 const CATEGORY_OPTIONS: readonly { id: BlockCategory; label: string }[] = [
   { id: "all", label: "All" },
+  { id: "charts", label: "Charts" },
   { id: "sidebar", label: "Sidebar" },
   { id: "ai", label: "AI Chat" },
   { id: "auth", label: "Auth" },
@@ -157,6 +174,85 @@ const BLOCKS: readonly BlockSpec[] = [
     render: () => (
       <div className="rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111111]">
         <FaqAccordion bare />
+      </div>
+    ),
+  },
+  {
+    id: "visitor-traffic",
+    title: "Visitor Traffic",
+    category: "charts",
+    description:
+      "Smooth dual-series area chart with gradient fills, scrubbing tooltips, and ComposeUI chart tokens.",
+    render: () => <VisitorArea />,
+  },
+  {
+    id: "daily-sessions",
+    title: "Daily Sessions",
+    category: "charts",
+    description:
+      "Interactive weekly bar chart with sculpted rounded columns and hover readouts.",
+    render: () => (
+      <BarChart
+        title="Daily sessions"
+        data={weekData([42, 58, 46, 81, 62, 71, 54])}
+      />
+    ),
+  },
+  {
+    id: "visitors-donut",
+    title: "Visitors by Browser",
+    category: "charts",
+    description:
+      "Interactive donut breakdown with active slice elevation and live center readout.",
+    render: () => (
+      <div className="rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111111]">
+        <DonutChartDemo />
+      </div>
+    ),
+  },
+  {
+    id: "sales-goal-gauge",
+    title: "Quarterly Goal Gauge",
+    category: "charts",
+    description:
+      "Radial progress gauge with animated arc sweep and live target percentage.",
+    render: () => <SalesGoalGauge />,
+  },
+  {
+    id: "hatched-revenue",
+    title: "Monthly Revenue",
+    category: "charts",
+    description:
+      "Hatched-pattern bar chart pairing actuals against projected revenue targets.",
+    render: () => <HatchedRevenueChart />,
+  },
+  {
+    id: "segmented-metrics",
+    title: "Resource Allocation & Velocity",
+    category: "charts",
+    description:
+      "Segmented micro-bar strip for comparing proportional usage across categories.",
+    render: () => <SegmentedMetricsChart />,
+  },
+  {
+    id: "contributions-skyline",
+    title: "Contributions Skyline",
+    category: "charts",
+    description:
+      "Isometric 3D activity skyline built in SVG with interactive hover highlights.",
+    render: () => <ContributionsSkyline />,
+  },
+  {
+    id: "hairline-bar-chart-3d",
+    title: "Hairline Bar Chart 3D",
+    category: "charts",
+    description:
+      "Precision hairline 3D isometric bar visualization with responsive autofit scaling.",
+    render: () => (
+      <div className="flex justify-center rounded-[12px] border border-black/[0.06] bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#111111]">
+        <AutoFit>
+          <HairlineBarChart3D width={600} height={320} />
+        </AutoFit>
       </div>
     ),
   },
@@ -315,29 +411,37 @@ function BlockShowcaseCard({
 export default function BlocksDirectory() {
   const [category, setCategory] = useState<BlockCategory>("all");
 
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("category");
+    const match = CATEGORY_OPTIONS.find((option) => option.id === requested);
+    if (match) setCategory(match.id); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
+
   const visibleBlocks =
     category === "all"
       ? BLOCKS
       : BLOCKS.filter((b) => b.category === category);
 
+  const componentCount = COMPONENTS_CATALOG.filter(
+    (item) =>
+      item.category !== "charts" &&
+      item.slug !== "insights-block" &&
+      item.slug !== "github-heatmap" &&
+      item.slug !== "logo-cloud" &&
+      item.slug !== "testimonial"
+  ).length;
+
   return (
     <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:pt-16">
       <header className="space-y-4">
         <div>
-          <div className="mb-3 flex items-center gap-2">
-            <span className="bevel-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
-              {BLOCKS.length} blocks
-            </span>
-            <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-              clean single-purpose screens
-            </span>
-          </div>
           <h1 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[34px] dark:text-zinc-50">
             Blocks
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Ready-to-ship page sections and full-screen application layouts built
-            with ComposeUI. Switch desktop, tablet, or mobile widths live.
+            Ready-to-ship page sections, interactive charts, and full-screen
+            application layouts built with ComposeUI. Switch desktop, tablet, or
+            mobile widths live.
           </p>
         </div>
 
@@ -368,7 +472,7 @@ export default function BlocksDirectory() {
           href="/components"
           className="inline-flex items-center gap-1 font-medium text-zinc-900 underline decoration-zinc-400/70 decoration-dotted underline-offset-[4px] hover:text-zinc-950 dark:text-zinc-100"
         >
-          <span>Browse all {COMPONENTS_CATALOG.length} components</span>
+          <span>Browse all {componentCount} components</span>
           <ArrowRightIcon className="h-3 w-3" />
         </Link>
       </div>

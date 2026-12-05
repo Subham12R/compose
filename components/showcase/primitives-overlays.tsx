@@ -469,7 +469,7 @@ export function DrawerDemo() {
                 <p key={goal} className="micro-pop text-[34px] leading-none font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
                   {goal}
                 </p>
-                <p className="mt-1 text-[10px] tracking-[0.14em] text-zinc-500 uppercase">kcal / day</p>
+                <p className="mt-1 text-xs text-zinc-500">kcal / day</p>
               </div>
               <button
                 type="button"

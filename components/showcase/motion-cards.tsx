@@ -181,7 +181,7 @@ export function BalanceCard() {
           ))}
         </div>
       </div>
-      <p className="mt-3 text-center font-mono text-[10.5px] tracking-[0.18em] text-zinc-500 uppercase">Dec 05, 2026 · refreshed every 6 hrs</p>
+      <p className="mt-3 text-center font-sans text-xs text-zinc-500">Dec 05, 2026 · refreshed every 6 hrs</p>
     </div>
   );
 }

@@ -404,7 +404,7 @@ export function DirectionDemo() {
       >
         <span
           key={`badge-${dir}`}
-          className="bevel-pill micro-pop rounded-md px-2 py-0.5 font-mono text-[10px] uppercase"
+          className="bevel-pill micro-pop rounded-md px-2 py-0.5 font-sans text-xs"
         >
           {dir}
         </span>

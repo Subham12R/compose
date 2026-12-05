@@ -460,12 +460,12 @@
   - `words` (`string[]`): Words to cycle through.
   - `intervalMs` (`number`, default `2200`): Time each word stays on screen.
 
-### TOC Minimap (`toc-minimap`)
-- URL: https://compose.subham12r.dev/components/toc-minimap
-- Registry JSON: https://compose.subham12r.dev/r/toc-minimap.json
-- CLI: `npx compose-ui-cli add toc-minimap`
+### Line Map (`line-map`)
+- URL: https://compose.subham12r.dev/components/line-map
+- Registry JSON: https://compose.subham12r.dev/r/line-map.json
+- CLI: `npx compose-ui-cli add line-map`
 - Category: primitives / Media
-- Description: Table of contents with a tick-mark rail that magnifies around the pointer like a dock, and an active item that slides out.
+- Description: Line map: a tick-mark rail that magnifies around the pointer like a dock, and an active item that slides out.
 - Props:
   - `items` (`string[]`): Section labels.
   - `initial` (`number`, default `4`): Index of the active section.

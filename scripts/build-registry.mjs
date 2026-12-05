@@ -68,7 +68,7 @@ const FILE_OVERRIDES = {
   "testimonial": { repoPath: "components/showcase/motion-text-dev.tsx", targetPath: "components/showcase/motion-text-dev.tsx" },
   "word-swap": { repoPath: "components/showcase/motion-text-dev.tsx", targetPath: "components/showcase/motion-text-dev.tsx" },
   "install-command": { repoPath: "components/showcase/motion-text-dev.tsx", targetPath: "components/showcase/motion-text-dev.tsx" },
-  "toc-minimap": { repoPath: "components/showcase/motion-text-dev.tsx", targetPath: "components/showcase/motion-text-dev.tsx" },
+  "line-map": { repoPath: "components/showcase/motion-text-dev.tsx", targetPath: "components/showcase/motion-text-dev.tsx" },
   "stars-button": { repoPath: "components/showcase/motion-text-dev.tsx", targetPath: "components/showcase/motion-text-dev.tsx" },
   "editor-toolbar": { repoPath: "components/showcase/motion-text-dev.tsx", targetPath: "components/showcase/motion-text-dev.tsx" },
   "toast-stack": { repoPath: "components/showcase/motion-text-dev.tsx", targetPath: "components/showcase/motion-text-dev.tsx" },

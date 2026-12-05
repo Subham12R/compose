@@ -25,21 +25,6 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <header className="mb-6">
-      <div className="mb-3 flex items-center gap-2.5">
-        <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-          {index}
-        </span>
-        <span className="h-px w-6 bg-zinc-300 dark:bg-zinc-700" />
-        <span className="font-mono text-[11px] tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
-          {eyebrow}
-        </span>
-        {count && (
-          <span className="bevel-pill rounded-full px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
-            {count}
-          </span>
-        )}
-      </div>
-
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="max-w-lg">
           <h2 className="font-serif text-[30px] leading-[1.05] tracking-[-0.01em] text-zinc-950 sm:text-[36px] dark:text-zinc-50">

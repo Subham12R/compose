@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
 import "./globals.css";
+import ClickSound from "@/components/ui/click-sound";
 import Footer from "@/components/ui/footer";
 import Navbar from "@/components/ui/navbar";
 import ScrollReveal from "@/components/ui/scroll-reveal";
@@ -15,21 +18,19 @@ import {
   SITE_URL,
 } from "@/lib/seo";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const satoshi = localFont({
+  variable: "--font-satoshi",
+  display: "swap",
+  src: [
+    { path: "./fonts/Satoshi-Variable.woff2", style: "normal", weight: "300 900" },
+    { path: "./fonts/Satoshi-VariableItalic.woff2", style: "italic", weight: "300 900" },
+  ],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const supreme = localFont({
+  variable: "--font-supreme",
+  display: "swap",
+  src: [{ path: "./fonts/Supreme-Variable.woff2", style: "normal", weight: "100 800" }],
 });
 
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("composeui-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
@@ -119,7 +120,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full scroll-smooth antialiased`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${satoshi.variable} ${supreme.variable} h-full scroll-smooth antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
@@ -135,6 +136,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <ScrollReveal />
         <VisitTracker />
+        <ClickSound />
       </body>
     </html>
   );

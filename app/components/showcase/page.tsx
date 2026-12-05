@@ -95,7 +95,7 @@ function Group({ index, label, count, cards }: { index: string; label: string; c
       <div className="mb-4 flex items-center gap-2.5">
         <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">{index}</span>
         <span className="h-px w-6 bg-zinc-300 dark:bg-zinc-700" />
-        <span className="font-mono text-[11px] tracking-wide text-zinc-500 uppercase dark:text-zinc-400">{label}</span>
+        <span className="font-sans text-xs text-zinc-500 dark:text-zinc-400">{label}</span>
         <span className="bevel-pill rounded-full px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">{count}</span>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">

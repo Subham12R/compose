@@ -177,7 +177,7 @@ export function ShowcaseList({ kind }: { kind: ShowcaseKind }) {
                   <h3 className="text-[13px] font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
                     {item.title}
                   </h3>
-                  <span className="bevel-pill rounded-full px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wide text-zinc-700 uppercase dark:text-zinc-200">
+                  <span className="bevel-pill rounded-full px-1.5 py-0.5 font-sans text-xs font-medium text-zinc-700 dark:text-zinc-200">
                     {item.badge}
                   </span>
                   <span className="text-xs text-zinc-500 dark:text-zinc-400">

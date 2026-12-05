@@ -742,7 +742,7 @@ export function LiquidGlassDemo({
           <span className="font-sans text-[56px] leading-none font-bold tracking-[-0.04em] text-white/35 sm:text-[74px]">
             Liquid Glass
           </span>
-          <span className="mt-1 font-mono text-xs tracking-[0.28em] text-white/40 uppercase">
+          <span className="mt-1 font-sans text-xs text-white/40">
             Optical Refraction · IOR 1.52
           </span>
         </div>
