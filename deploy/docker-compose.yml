@@ -1,0 +1,50 @@
+# Lives at /opt/apps/composeui/docker-compose.yml on the VPS (copied there by the deploy workflow),
+# next to its .env and init-mongo.js. nginx proxies composeui.dev -> 127.0.0.1:3100.
+name: composeui
+services:
+  web:
+    image: ${IMAGE:-ghcr.io/subham12r/compose}:${IMAGE_TAG:-latest}
+    container_name: composeui
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://sponsors:${SPONSOR_DB_PASSWORD:?set in .env}@mongo:27017/compose
+      MONGO_ROOT_PASSWORD: ""
+    ports:
+      - "127.0.0.1:${APP_PORT:-3100}:3000"
+    volumes:
+      - uploads:/app/data/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  mongo:
+    image: mongo:8.0
+    container_name: composeui-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set in .env}
+      SPONSOR_DB_PASSWORD: ${SPONSOR_DB_PASSWORD:?set in .env}
+    volumes:
+      - database:/data/db
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/01-sponsors.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok || quit(1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  database:
+  uploads:
