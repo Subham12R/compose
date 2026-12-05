@@ -1,7 +1,7 @@
 # ComposeUI — Complete LLM & Agent Reference
 
 > Canonical URL: https://compose.subham12r.dev
-> Total Entries: 162 (153 components + 9 blocks)
+> Total Entries: 164 (155 components + 9 blocks)
 
 ## Design System Rules
 
@@ -11,12 +11,31 @@
 
 ## Component Specifications
 
+### Liquid Pay Button (`liquid-pay-button`)
+- URL: https://compose.subham12r.dev/components/liquid-pay-button
+- Registry JSON: https://compose.subham12r.dev/r/liquid-pay-button.json
+- CLI: `npx compose-ui-cli add liquid-pay-button`
+- Category: composed / Buttons
+- Description: A glass thumb pulls a green ripple along the track and snaps to a payment confirmation at 80%.
+- Props:
+  - `className` (`string`, default `"min-h-64"`): Sizes the container around the button.
+  - `soundSrc` (`string`): Optional audio URL played as the thumb snaps to confirmation.
+
+### Glass Controls (`glass-controls`)
+- URL: https://compose.subham12r.dev/components/glass-controls
+- Registry JSON: https://compose.subham12r.dev/r/glass-controls.json
+- CLI: `npx compose-ui-cli add glass-controls`
+- Category: composed / Buttons
+- Description: Frosted controls with spring presses, a deploy droplet that merges while loading, branch and review panels, and searchable actions.
+- Props:
+  - Standard HTML/React attributes
+
 ### Liquid Glass (`liquid-glass`)
 - URL: https://compose.subham12r.dev/components/liquid-glass
 - Registry JSON: https://compose.subham12r.dev/r/liquid-glass.json
 - CLI: `npx compose-ui-cli add liquid-glass`
 - Category: composed / Surface
-- Description: Apple-inspired optical liquid glass primitive with Snell's law edge refraction, chromatic rim dispersion, and specular bevels for pills, buttons, and docks.
+- Description: Optical liquid glass with edge refraction, chromatic rim dispersion, and buttons that stretch under a pull and spring back on release.
 - Props:
   - `radius` (`number | "full"`, default `"full"`): Corner radius in pixels or pill capsule geometry used for the SDF bevel map.
   - `bevel` (`number`, default `14`): Rim width in pixels along which Snell's law optical bending occurs.
@@ -24,6 +43,7 @@
   - `dispersion` (`number`, default `0.14`): RGB chromatic wavelength separation along the glass bevel.
   - `frost` (`number`, default `3`): Backdrop blur radius in pixels paired with 185% color saturation.
   - `tint` (`string`): Optional accent hex color blended subtly through the glass body.
+  - `pull` (`boolean`, default `true`): Lets LiquidGlassButton stretch and follow the pointer while held.
 
 ### Gooey Hover (`gooey-hover`)
 - URL: https://compose.subham12r.dev/components/gooey-hover

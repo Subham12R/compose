@@ -16,6 +16,7 @@ import { LiveOrbDemo } from "@/components/showcase/live-orb";
 import { InlineCitationsDemo } from "@/components/showcase/inline-citations";
 import { CoverageScanner } from "@/components/showcase/motion-text-dev";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
+import GalleryPreview from "./gallery-preview";
 import SectionHeader from "./section-header";
 
 type AiCategory = "all" | "voice" | "traces" | "workflow" | "composer";
@@ -148,8 +149,6 @@ export default function AiNative() {
           count="agentic"
           title="Built for agent interfaces"
           description="Primitives for AI products: a WebGL voice orb, code diff review, thinking traces, streaming answers, approvals and a prompt bar."
-          href="/components?category=ai-native"
-          cta="Explore AI components"
         >
           <SegmentedTabs
             options={categoryTabs}
@@ -159,7 +158,7 @@ export default function AiNative() {
           />
         </SectionHeader>
 
-        <div className="space-y-5">
+        <GalleryPreview href="/components?category=ai-native" label="Explore AI components" fullCount={2}>
           {visibleItems.map((item) => (
             <article
               key={item.slug}
@@ -192,7 +191,7 @@ export default function AiNative() {
               </div>
             </article>
           ))}
-        </div>
+        </GalleryPreview>
       </div>
     </section>
   );

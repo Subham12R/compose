@@ -6,6 +6,7 @@ import {
   IphoneMockupDemo,
   MacbookMockupDemo,
 } from "@/components/showcase/mockups-3d";
+import GalleryPreview from "./gallery-preview";
 import SectionHeader from "./section-header";
 
 interface PreviewCard {
@@ -32,11 +33,9 @@ export default function Mockups() {
         count="15 mockups"
         title="Devices that move"
         description="Realistic CSS 3D devices and hairline line-art mockups that tilt, open, flip and fold. No images, no WebGL."
-        href="/components/showcase"
-        cta="Explore all mockups"
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <GalleryPreview href="/components/showcase" label="Explore all mockups" fullCount={2} teaserCount={2} grid="sm:grid-cols-3">
         {CARDS.map((card) => (
           <article
             key={card.slug}
@@ -61,7 +60,7 @@ export default function Mockups() {
             </div>
           </article>
         ))}
-      </div>
+      </GalleryPreview>
     </section>
   );
 }

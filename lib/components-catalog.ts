@@ -27,6 +27,53 @@ export interface ComponentItem {
 }
 
 const SOT_CATALOG: readonly ComponentItem[] = [
+  {
+    slug: "liquid-pay-button",
+    name: "Liquid Pay Button",
+    category: "composed",
+    subCategory: "Buttons",
+    description:
+      "A glass thumb pulls a green ripple along the track and snaps to a payment confirmation at 80%.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "liquid-pay-button",
+    defaultFill: "surface",
+    usageCode: `import { LiquidPayButton } from "@/components/ui/liquid-pay-button";
+
+export function PaymentPreview() {
+  return <LiquidPayButton />;
+}`,
+    sourceCode: `export { LiquidPayButton } from "@/components/ui/liquid-pay-button";`,
+    props: [{
+      name: "className",
+      type: "string",
+      defaultValue: '"min-h-64"',
+      description: "Sizes the container around the button.",
+    }, {
+      name: "soundSrc",
+      type: "string",
+      description: "Optional audio URL played as the thumb snaps to confirmation.",
+    }],
+    relatedSlugs: ["liquid-glass", "animated-buttons"],
+  },
+  {
+    slug: "glass-controls",
+    name: "Glass Controls",
+    category: "composed",
+    subCategory: "Buttons",
+    description: "Frosted controls with spring presses, a deploy droplet that merges while loading, branch and review panels, and searchable actions.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "glass-controls",
+    usageCode: `import { GlassControls } from "@/components/ui/glass-controls";
+
+export function ControlsPreview() {
+  return <GlassControls />;
+}`,
+    sourceCode: `export { GlassControls } from "@/components/ui/glass-controls";`,
+    props: [],
+    relatedSlugs: ["liquid-pay-button", "liquid-glass", "animated-buttons"],
+  },
   /* ------------------------------------------------------------------------ */
   /* COMPOSED FLAGSHIPS (4)                                                   */
   /* ------------------------------------------------------------------------ */
@@ -36,7 +83,7 @@ const SOT_CATALOG: readonly ComponentItem[] = [
     category: "composed",
     subCategory: "Surface",
     description:
-      "Apple-inspired optical liquid glass primitive with Snell's law edge refraction, chromatic rim dispersion, and specular bevels for pills, buttons, and docks.",
+      "Optical liquid glass with edge refraction, chromatic rim dispersion, and buttons that stretch under a pull and spring back on release.",
     isNew: true,
     featured: true,
     updatedAt: "December 2026",
@@ -111,6 +158,12 @@ export function AppleLiquidSurface() {
         name: "tint",
         type: "string",
         description: "Optional accent hex color blended subtly through the glass body.",
+      },
+      {
+        name: "pull",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Lets LiquidGlassButton stretch and follow the pointer while held.",
       },
     ],
     relatedSlugs: ["gooey-hover", "github-heatmap", "insights-block"],

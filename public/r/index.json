@@ -1,17 +1,48 @@
 [
   {
+    "slug": "liquid-pay-button",
+    "cliSlug": "liquid-pay-button",
+    "name": "Liquid Pay Button",
+    "category": "composed",
+    "subCategory": "Buttons",
+    "description": "A glass thumb pulls a green ripple along the track and snaps to a payment confirmation at 80%.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/ui/liquid-pay-button.tsx",
+      "components/ui/glass-swap.tsx"
+    ]
+  },
+  {
+    "slug": "glass-controls",
+    "cliSlug": "glass-controls",
+    "name": "Glass Controls",
+    "category": "composed",
+    "subCategory": "Buttons",
+    "description": "Frosted controls with spring presses, a deploy droplet that merges while loading, branch and review panels, and searchable actions.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/ui/glass-controls.tsx",
+      "components/ui/glass-swap.tsx"
+    ]
+  },
+  {
     "slug": "liquid-glass",
     "cliSlug": "liquid-glass",
     "name": "Liquid Glass",
     "category": "composed",
     "subCategory": "Surface",
-    "description": "Apple-inspired optical liquid glass primitive with Snell's law edge refraction, chromatic rim dispersion, and specular bevels for pills, buttons, and docks.",
+    "description": "Optical liquid glass with edge refraction, chromatic rim dispersion, and buttons that stretch under a pull and spring back on release.",
     "dependencies": [
       "clsx",
       "tailwind-merge"
     ],
     "files": [
-      "components/ui/liquid-glass.tsx"
+      "components/ui/liquid-glass.tsx",
+      "components/ui/glass-swap.tsx"
     ]
   },
   {
@@ -105,8 +136,7 @@
     ],
     "files": [
       "components/ui/logo-cloud.tsx",
-      "lib/use-in-view.ts",
-      "components/ui/figma-frame.tsx"
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -2154,8 +2184,7 @@
     ],
     "files": [
       "components/ui/logo-cloud.tsx",
-      "lib/use-in-view.ts",
-      "components/ui/figma-frame.tsx"
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -2170,8 +2199,7 @@
       "tailwind-merge"
     ],
     "files": [
-      "components/ui/faq-section.tsx",
-      "components/ui/figma-frame.tsx"
+      "components/ui/faq-section.tsx"
     ]
   }
 ]

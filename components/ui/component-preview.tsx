@@ -171,8 +171,10 @@ import { ContributionsSkyline } from "./contributions-skyline";
 import FigmaFrame from "./figma-frame";
 import GithubHeatmap from "./github-heatmap";
 import { GooeyHoverDemo } from "./gooey-hover";
+import { GlassControls } from "./glass-controls";
 import InsightsBlock from "./insights-block";
 import { LiquidGlassDemo } from "./liquid-glass";
+import { LiquidPayPreview } from "@/components/showcase/liquid-pay-preview";
 import { BlurSweepLogosDemo } from "./logo-cloud";
 import { RollingCounterDemo } from "./rolling-counter";
 import { SignatureDemo, type SignatureConfig } from "./signature";
@@ -219,6 +221,8 @@ const WEEK_DATA = [
 
 function workbenchWidthClass(slug: string): string {
   switch (slug) {
+    case "glass-controls":
+      return "w-full max-w-[480px]";
     case "button":
     case "switch":
     case "segmented-control":
@@ -433,6 +437,10 @@ export default function ComponentPreview({
 
   function renderSotComponent() {
     switch (slug) {
+      case "liquid-pay-button":
+        return <LiquidPayPreview compact={compact} />;
+      case "glass-controls":
+        return <GlassControls />;
       /* --------------------- Composed Flagships (5) ---------------------- */
       case "liquid-glass":
         if (bleed) {

@@ -1,13 +1,9 @@
 import Link from "next/link";
 import { BarChart } from "@/components/ui/charts";
-import {
-  HatchedRevenueChart,
-  SalesGoalGauge,
-  SegmentedMetricsChart,
-} from "@/components/ui/extra-charts";
-import { ContributionsSkyline } from "@/components/ui/contributions-skyline";
+import { HatchedRevenueChart, SalesGoalGauge } from "@/components/ui/extra-charts";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import DonutChartDemo from "./donut-demo";
+import GalleryPreview from "./gallery-preview";
 import SectionHeader from "./section-header";
 import VisitorArea from "./visitor-area";
 
@@ -24,11 +20,9 @@ export default function Charts() {
         count="7 interactive"
         title="Charts with a pulse"
         description="Animated data visualizations sculpted in concentric bevels: areas, bars, donuts, gauges and more."
-        href="/charts"
-        cta="Explore all charts"
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 [&>*]:min-w-0">
+      <GalleryPreview href="/charts" label="Explore all charts" fullCount={3} teaserCount={2} grid="sm:grid-cols-2">
         <VisitorArea href="/components/visitor-traffic" />
         <BarChart
           title="Daily sessions"
@@ -52,9 +46,7 @@ export default function Charts() {
         </article>
         <SalesGoalGauge href="/components/sales-goal-gauge" />
         <HatchedRevenueChart href="/components/hatched-revenue" />
-        <SegmentedMetricsChart href="/components/segmented-metrics" />
-        <ContributionsSkyline href="/components/contributions-skyline" />
-      </div>
+      </GalleryPreview>
     </section>
   );
 }

@@ -121,6 +121,8 @@ const FILE_OVERRIDES = {
   "range-selector": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
   "motion-switch": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
   "button-with-icon": { repoPath: "components/ui/button-witn-icon.tsx", targetPath: "components/ui/button-witn-icon.tsx" },
+  "liquid-pay-button": { repoPath: "components/ui/liquid-pay-button.tsx", targetPath: "components/ui/liquid-pay-button.tsx" },
+  "glass-controls": { repoPath: "components/ui/glass-controls.tsx", targetPath: "components/ui/glass-controls.tsx" },
   "liquid-glass": {
     repoPath: "components/ui/liquid-glass.tsx",
     targetPath: "components/ui/liquid-glass.tsx",

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { GlassSwap } from "./glass-swap";
 
 /* -------------------------------------------------------------------------- */
 /* Snell's Law Corner-Weighted Rounded-Rect Displacement Map Generator        */
@@ -362,7 +363,7 @@ export function LiquidGlass({
         style={{
           boxShadow: rimBoxShadow,
           background: interactive
-            ? "radial-gradient(120px circle at var(--lg-mx, 28%) var(--lg-my, 18%), rgba(255,255,255,0.34), transparent 72%)"
+            ? "radial-gradient(100px circle at var(--lg-mx, 28%) var(--lg-my, 18%), rgb(255 255 255 / var(--lg-light, .28)), transparent 75%)"
             : undefined,
         }}
       />
@@ -388,6 +389,7 @@ export interface LiquidGlassButtonProps
   refraction?: number;
   dispersion?: number;
   frost?: number;
+  pull?: boolean;
 }
 
 const BUTTON_SIZE_CLASSES: Record<
@@ -410,15 +412,76 @@ export function LiquidGlassButton({
   refraction = 1.0,
   dispersion = 0.06,
   frost = 1.2,
+  pull = true,
+  style,
+  onPointerDown,
+  onClick,
   ...props
 }: LiquidGlassButtonProps) {
+  const stopPull = useRef<(() => void) | undefined>(undefined);
+  const dragged = useRef(false);
+
+  useEffect(() => () => stopPull.current?.(), []);
+
+  function beginPull(event: React.PointerEvent<HTMLButtonElement>) {
+    onPointerDown?.(event);
+    if (event.defaultPrevented || !event.isPrimary || event.button !== 0 || stopPull.current) return;
+    dragged.current = false;
+    if (!pull || style?.transform || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const button = event.currentTarget;
+    const { clientX, clientY, pointerId } = event;
+    const move = (movement: PointerEvent) => {
+      if (movement.pointerId !== pointerId) return;
+      const dx = movement.clientX - clientX;
+      const dy = movement.clientY - clientY;
+      const x = Math.tanh(dx / 32);
+      const y = Math.tanh(dy / 32);
+      if (Math.hypot(dx, dy) > 8) dragged.current = true;
+      button.style.setProperty("--lg-x", `${x * 10}px`);
+      button.style.setProperty("--lg-y", `${y * 8}px`);
+      button.style.setProperty("--lg-sx", String(1 + Math.abs(x) * .16 - Math.abs(y) * .07));
+      button.style.setProperty("--lg-sy", String(1 + Math.abs(y) * .16 - Math.abs(x) * .07));
+    };
+    const cleanup = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      window.removeEventListener("blur", cleanup);
+      stopPull.current = undefined;
+      delete button.dataset.glassPull;
+      for (const property of ["--lg-x", "--lg-y", "--lg-sx", "--lg-sy", "--lg-light"]) {
+        button.style.removeProperty(property);
+      }
+    };
+    const end = (up: PointerEvent) => {
+      if (up.pointerId === pointerId) cleanup();
+    };
+    stopPull.current = cleanup;
+    button.dataset.glassPull = "";
+    button.style.setProperty("--lg-light", ".52");
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    window.addEventListener("blur", cleanup);
+  }
+
   return (
     <button
       type="button"
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center rounded-full font-medium transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] active:scale-[0.96] disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex cursor-pointer items-center justify-center rounded-full font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-safe:transition-[transform,scale] motion-safe:duration-[470ms] motion-safe:ease-[cubic-bezier(.22,1.45,.36,1)] motion-safe:hover:scale-[1.05] motion-safe:active:scale-[.96] data-[glass-pull]:duration-100 disabled:pointer-events-none disabled:opacity-50",
+        pull && "touch-pan-y",
         className
       )}
+      style={{
+        transform: "translate3d(var(--lg-x, 0px), var(--lg-y, 0px), 0) scale(var(--lg-sx, 1), var(--lg-sy, 1))",
+        ...style,
+      }}
+      onPointerDown={beginPull}
+      onClick={(event) => {
+        if (event.detail === 0 || !dragged.current) onClick?.(event);
+      }}
       {...props}
     >
       <LiquidGlass
@@ -434,9 +497,9 @@ export function LiquidGlassButton({
           BUTTON_SIZE_CLASSES[size]
         )}
       >
-        <span className="inline-flex items-center gap-1.5 font-medium tracking-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+        <GlassSwap value={typeof children === "string" ? children : String(active)} className="inline-flex items-center gap-1.5 font-medium tracking-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
           {children}
-        </span>
+        </GlassSwap>
       </LiquidGlass>
     </button>
   );

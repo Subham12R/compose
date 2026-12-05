@@ -11,6 +11,7 @@ import { SignatureDemo } from "@/components/ui/signature";
 import ThemeToggleControl from "@/components/ui/theme-toggle";
 import { SqueezeCarouselBlock } from "@/components/showcase/squeeze-block";
 import { TestimonialSpotlight } from "@/components/showcase/motion-text-dev";
+import GalleryPreview from "./gallery-preview";
 import SectionHeader from "./section-header";
 
 type ShowcaseKind = "components" | "blocks";
@@ -161,7 +162,7 @@ export function ShowcaseList({ kind }: { kind: ShowcaseKind }) {
     .map((item, i) => ({ ...item, index: String(i + 1).padStart(2, "0") }));
 
   return (
-        <div className="space-y-5">
+        <GalleryPreview href="/blocks" label="Explore all blocks" fullCount={2}>
           {visibleItems.map((item) => (
             <article
               key={item.id}
@@ -201,7 +202,7 @@ export function ShowcaseList({ kind }: { kind: ShowcaseKind }) {
               </div>
             </article>
           ))}
-        </div>
+        </GalleryPreview>
   );
 }
 
@@ -215,8 +216,6 @@ export default function BlocksShowcase() {
           count="multi-part"
           title="Drop-in blocks"
           description="Larger compositions built from ComposeUI pieces: social proof, activity, analytics. Paste one in and ship a whole section."
-          href="/blocks"
-          cta="Explore all blocks"
         />
         <ShowcaseList kind="blocks" />
       </div>

@@ -6,7 +6,7 @@ interface SectionHeaderProps {
   eyebrow: string;
   title: string;
   description: string;
-  href: string;
+  href?: string;
   cta?: string;
   count?: string;
   /** Extra controls (e.g. filter tabs) shown under the header row. */
@@ -50,7 +50,7 @@ export default function SectionHeader({
           </p>
         </div>
 
-        <Link
+        {href && <Link
           href={href}
           className="bevel-btn group relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-start rounded-[10px] px-3.5 py-2 text-xs font-medium text-zinc-800 sm:self-auto dark:text-zinc-100"
         >
@@ -70,7 +70,7 @@ export default function SectionHeader({
               strokeLinejoin="round"
             />
           </svg>
-        </Link>
+        </Link>}
       </div>
 
       {children && <div className="mt-5">{children}</div>}

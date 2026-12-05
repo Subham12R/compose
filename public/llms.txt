@@ -14,14 +14,16 @@
 ## Core Documentation & Directories
 
 - [Home](https://compose.subham12r.dev/): Interactive overview of primitives, AI-native traces, sculpted charts, and blocks.
-- [Components Directory](https://compose.subham12r.dev/components): Browse all 153 primitives, motion widgets, AI-native components, and charts.
+- [Components Directory](https://compose.subham12r.dev/components): Browse all 155 primitives, motion widgets, AI-native components, and charts.
 - [Application & Marketing Blocks](https://compose.subham12r.dev/blocks): Ready-to-ship full-width shells, chat interfaces, auth flows, and tables.
 - [Interactive Charts](https://compose.subham12r.dev/charts): Animated SVG & Recharts data visualizations with scrubbing tooltips.
 - [Documentation](https://compose.subham12r.dev/docs): Installation guide, concentric bevel geometry rules, and CSS token reference.
 
 ## Signature & Optical Surfaces
 
-- [Liquid Glass](https://compose.subham12r.dev/components/liquid-glass): Apple-inspired optical liquid glass primitive with Snell's law edge refraction, chromatic rim dispersion, and specular bevels for pills, buttons, and docks. (Install: `npx compose-ui-cli add liquid-glass`)
+- [Liquid Pay Button](https://compose.subham12r.dev/components/liquid-pay-button): A glass thumb pulls a green ripple along the track and snaps to a payment confirmation at 80%. (Install: `npx compose-ui-cli add liquid-pay-button`)
+- [Glass Controls](https://compose.subham12r.dev/components/glass-controls): Frosted controls with spring presses, a deploy droplet that merges while loading, branch and review panels, and searchable actions. (Install: `npx compose-ui-cli add glass-controls`)
+- [Liquid Glass](https://compose.subham12r.dev/components/liquid-glass): Optical liquid glass with edge refraction, chromatic rim dispersion, and buttons that stretch under a pull and spring back on release. (Install: `npx compose-ui-cli add liquid-glass`)
 - [Gooey Hover](https://compose.subham12r.dev/components/gooey-hover): Two-layer SVG metaball liquid spring hover preview fusing trigger pills into crisp floating cards. (Install: `npx compose-ui-cli add gooey-hover`)
 - [GitHub Heatmap](https://compose.subham12r.dev/components/github-heatmap): 52-week contribution matrix with gooey liquid hover tooltip, glow lights, and twinkle mode. (Install: `npx compose-ui-cli add github-heatmap`)
 - [Insights Block](https://compose.subham12r.dev/components/insights-block): Cookie-free analytics summary paired with a dual-series monotone spline scrubbing chart. (Install: `npx compose-ui-cli add insights-block`)
