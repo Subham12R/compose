@@ -196,33 +196,84 @@ export function buildPublicSlots(db: SponsorsDatabase): PublicSponsorSlot[] {
   });
 }
 
+interface CloudinaryConfig {
+  cloudName: string;
+  apiKey: string;
+  apiSecret: string;
+  folder: string;
+}
+
+/** Reads CLOUDINARY_URL (cloudinary://key:secret@cloud) or the three separate vars. */
+function getCloudinaryConfig(): CloudinaryConfig | null {
+  const folder = process.env.CLOUDINARY_FOLDER?.trim() || "composeui/sponsors";
+  const url = process.env.CLOUDINARY_URL?.trim();
+  if (url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === "cloudinary:" && parsed.hostname && parsed.username && parsed.password) {
+        return {
+          cloudName: parsed.hostname,
+          apiKey: decodeURIComponent(parsed.username),
+          apiSecret: decodeURIComponent(parsed.password),
+          folder,
+        };
+      }
+    } catch {
+      // fall through to the separate vars
+    }
+  }
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
+  const apiKey = process.env.CLOUDINARY_API_KEY?.trim();
+  const apiSecret = process.env.CLOUDINARY_API_SECRET?.trim();
+  if (!cloudName || !apiKey || !apiSecret) return null;
+  return { cloudName, apiKey, apiSecret, folder };
+}
+
+async function uploadToCloudinary(
+  config: CloudinaryConfig,
+  buffer: Buffer,
+  publicId: string,
+  contentType: string
+): Promise<string> {
+  const timestamp = Math.floor(Date.now() / 1000).toString();
+  const signed = { folder: config.folder, public_id: publicId, timestamp };
+  const toSign = Object.entries(signed)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => `${k}=${v}`)
+    .join("&");
+  const signature = crypto.createHash("sha1").update(toSign + config.apiSecret).digest("hex");
+
+  const form = new FormData();
+  form.append("file", new Blob([new Uint8Array(buffer)], { type: contentType }), publicId);
+  form.append("api_key", config.apiKey);
+  form.append("folder", signed.folder);
+  form.append("public_id", signed.public_id);
+  form.append("timestamp", signed.timestamp);
+  form.append("signature", signature);
+
+  const res = await fetch(
+    `https://api.cloudinary.com/v1_1/${encodeURIComponent(config.cloudName)}/image/upload`,
+    { method: "POST", body: form }
+  );
+  if (!res.ok) {
+    throw new Error(`Cloudinary upload failed (${res.status})`);
+  }
+  const json = (await res.json()) as { secure_url?: string };
+  if (!json.secure_url) {
+    throw new Error("Cloudinary response did not return an asset URL.");
+  }
+  return json.secure_url;
+}
+
 export async function saveSponsorLogo(
   buffer: Buffer,
   ext: "png" | "jpg" | "webp" | "svg",
   contentType: string
 ): Promise<string> {
   const filename = `${crypto.randomUUID()}.${ext}`;
-  const blobToken = process.env.BLOB_READ_WRITE_TOKEN?.trim();
-
-  if (blobToken) {
-    const res = await fetch(`https://blob.vercel-storage.com/sponsors/${filename}`, {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${blobToken}`,
-        "Content-Type": contentType,
-        "x-add-random-suffix": "0",
-        "x-content-type": contentType,
-      },
-      body: new Uint8Array(buffer),
-    });
-    if (!res.ok) {
-      throw new Error(`Vercel Blob upload failed (${res.status})`);
-    }
-    const json = (await res.json()) as { url?: string };
-    if (!json.url) {
-      throw new Error("Vercel Blob response did not return an asset URL.");
-    }
-    return json.url;
+  const cloudinary = getCloudinaryConfig();
+  if (cloudinary) {
+    return uploadToCloudinary(cloudinary, buffer, filename.replace(/\.[a-z]+$/, ""), contentType);
   }
 
   await fs.mkdir(UPLOADS_DIR, { recursive: true });

@@ -56,7 +56,9 @@ SPONSOR_GST_PERCENT=18
 SPONSOR_CURRENCY=USD
 # USD_TO_INR_RATE=85
 # APP_PORT=3100                              # keep nginx upstream in sync
-# BLOB_READ_WRITE_TOKEN=                     # empty: logos go to the uploads volume
+# Sponsor logos: Cloudinary when set, otherwise the uploads volume
+CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>   # Cloudinary dashboard > API Keys
+# CLOUDINARY_FOLDER=composeui/sponsors
 ```
 
 ## 3. nginx + TLS
