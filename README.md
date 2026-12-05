@@ -78,20 +78,6 @@ npm run lint
 npm run build
 ```
 
----
-
-## Self-Hosting & VPS Deployment
-
-Push to `main` to build and publish the production container image to GHCR. GitHub Actions deploys the commit-tagged image and MongoDB under `/opt/apps/composeui`. See the [production deployment guide](./deploy/README.md) for setup, Dodo checkout, Nginx, backups, and rollback.
-
-For migrating an existing JSON or Upstash sponsor store before cutover, export `data/sponsors.json` (or `composeui:sponsors:v1`) to `sponsors.json`, start Mongo with `docker compose up -d --wait mongo`, and import once:
-
-```sh
-jq -ce 'select((.ordersById | type) == "object" and (.processedWebhookEventIds | type) == "array") | {_id:"slots",revision:1,state:.}' sponsors.json > sponsor-import.json &&
-docker compose exec -T mongo sh -c 'mongoimport --db compose --collection sponsors --username sponsors --password "$SPONSOR_DB_PASSWORD" --authenticationDatabase compose --stopOnError' < sponsor-import.json
-```
-
----
 
 ## Contributing & Community
 
