@@ -1,0 +1,29 @@
+{
+  "slug": "text-animations",
+  "cliSlug": "text-animations",
+  "name": "Text Animations",
+  "category": "primitives",
+  "subCategory": "Text",
+  "description": "Six text effects with replay: masked line reveal, spring letter stagger, blur-in words, glyph scramble, typewriter caret and a looping wave.",
+  "dependencies": [],
+  "props": [
+    {
+      "name": "effect",
+      "type": "\"reveal\" | \"stagger\" | \"blur\" | \"scramble\" | \"typewriter\" | \"wave\"",
+      "defaultValue": "\"reveal\"",
+      "description": "Which animation plays when the text mounts."
+    },
+    {
+      "name": "text",
+      "type": "string[]",
+      "description": "Lines to animate; each entry renders on its own line."
+    }
+  ],
+  "usageCode": "\"use client\";\n\nimport { TextAnimations } from \"@/components/ui/text-animations\";\n\nexport function TextAnimationsExample() {\n  return <TextAnimations />;\n}",
+  "files": [
+    {
+      "path": "components/ui/text-animations.tsx",
+      "content": "\"use client\";\n\nexport interface TextAnimationsProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function TextAnimations({ className = \"\", variant = \"bevel\" }: TextAnimationsProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Text Animations\n    </div>\n  );\n}"
+    }
+  ]
+}

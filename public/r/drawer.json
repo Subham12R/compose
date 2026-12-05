@@ -4,7 +4,7 @@
   "name": "Drawer",
   "category": "primitives",
   "subCategory": "Overlay",
-  "description": "Bottom slide-up drawer surface suited for mobile and quick edits.",
+  "description": "Spring-loaded bottom sheet with a scaled-back page, dimmed backdrop and drag-to-dismiss handle.",
   "dependencies": [],
   "props": [
     {

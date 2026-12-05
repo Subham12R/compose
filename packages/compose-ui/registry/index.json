@@ -367,6 +367,476 @@
     ]
   },
   {
+    "slug": "text-reveal",
+    "cliSlug": "text-reveal",
+    "name": "Text Reveal",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Each line slides up from behind a mask with a slight rotation, staggered per line.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "text-stagger",
+    "cliSlug": "text-stagger",
+    "name": "Letter Stagger",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Every letter springs up from below with blur, scale and a small rotation, one after another.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "text-blur",
+    "cliSlug": "text-blur",
+    "name": "Blur In",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Words fade in from a heavy blur and settle upward, staggered across the line.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "text-scramble",
+    "cliSlug": "text-scramble",
+    "name": "Scramble",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Random glyphs cycle and lock into the final text from left to right.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "text-typewriter",
+    "cliSlug": "text-typewriter",
+    "name": "Typewriter",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Characters type out at a steady rhythm behind a blinking caret.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "text-wave",
+    "cliSlug": "text-wave",
+    "name": "Wave",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "A continuous ripple travels along the letters, lifting each in turn.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "bookshelf",
+    "cliSlug": "bookshelf",
+    "name": "Bookshelf",
+    "category": "primitives",
+    "subCategory": "Media",
+    "description": "Wooden shelf of cloth-bound books with varied heights, banded spines, a leaning volume, a stack, a bookend and a swaying plant. Hover lifts a book; click pulls it out and springs open its details.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/books.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "word-swap",
+    "cliSlug": "word-swap",
+    "name": "Word Swap",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Rotating headline word: letters spring in with blur and stagger while the slot width stretches elastically to the next word.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-text-dev.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "toc-minimap",
+    "cliSlug": "toc-minimap",
+    "name": "TOC Minimap",
+    "category": "primitives",
+    "subCategory": "Media",
+    "description": "Table of contents with a tick-mark rail that magnifies around the pointer like a dock, and an active item that slides out.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-text-dev.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "install-command",
+    "cliSlug": "install-command",
+    "name": "Install Command",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Package-manager tabs (pnpm, yarn, npm, bun) with a directional underline, a re-typed command and a copy icon that morphs to a check.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-text-dev.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "selection-frame",
+    "cliSlug": "selection-frame",
+    "name": "Selection Frame",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Design-tool selection overlay for any element: hairline box, corner crosshairs and anchor handles stagger in on hover, with a radius callout and a live W × H ruler.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/selection-frame.tsx",
+      "components/ui/figma-frame.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "stars-button",
+    "cliSlug": "stars-button",
+    "name": "Stars Button",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Repository star button: hover pops a spring tooltip whose count rolls up digit by digit; clicking bursts sparks and bumps the total.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-text-dev.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "editor-toolbar",
+    "cliSlug": "editor-toolbar",
+    "name": "Editor Toolbar",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-text-dev.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "toast-stack",
+    "cliSlug": "toast-stack",
+    "name": "Toast Stack",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Stacked answer toasts: the front card flies off and the rest spring forward, with words fading in and key terms highlighted.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-text-dev.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "profile-card",
+    "cliSlug": "profile-card",
+    "name": "Profile Card",
+    "category": "primitives",
+    "subCategory": "Cards",
+    "description": "Profile card in light and dark tones with a drifting banner, popping avatar, counting stats and a button that flips to a sent state.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-cards.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "balance-card",
+    "cliSlug": "balance-card",
+    "name": "Balance Card",
+    "category": "primitives",
+    "subCategory": "Cards",
+    "description": "Account balance with odometer digits, a floating delta chip on top up or transfer, and a currency flip.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-cards.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "swap-widget",
+    "cliSlug": "swap-widget",
+    "name": "Swap Widget",
+    "category": "primitives",
+    "subCategory": "Cards",
+    "description": "Token swap form with a sliding tab thumb, panels that trade places when you flip, a rolling quote and a confirm button that morphs.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-cards.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "delivery-tracker",
+    "cliSlug": "delivery-tracker",
+    "name": "Delivery Tracker",
+    "category": "primitives",
+    "subCategory": "Cards",
+    "description": "Order tracker with a glowing progress rail, steps that pop as they are reached, a title that swaps per stage and a counting ETA.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-cards.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "signature-pad",
+    "cliSlug": "signature-pad",
+    "name": "Signature Pad",
+    "category": "primitives",
+    "subCategory": "Cards",
+    "description": "Canvas signature field with speed-weighted strokes, an auto-write demo that draws itself, and a Continue button that wakes up once signed.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-cards.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "testimonial",
+    "cliSlug": "testimonial",
+    "name": "Testimonial Spotlight",
+    "category": "primitives",
+    "subCategory": "Marketing",
+    "description": "Autoplaying testimonial: the quote blurs word by word into the next voice while the active avatar expands into a name pill with a progress ring.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-text-dev.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "coverage-scanner",
+    "cliSlug": "coverage-scanner",
+    "name": "Coverage Scanner",
+    "category": "ai-native",
+    "subCategory": "Traces",
+    "description": "A scan line sweeps across blurred result pills, sharpening each as it passes, popping checks and counting coverage in a ring badge.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-text-dev.tsx",
+      "components/showcase/motion-kit.tsx"
+    ]
+  },
+  {
+    "slug": "file-dropzone",
+    "cliSlug": "file-dropzone",
+    "name": "File Dropzone",
+    "category": "primitives",
+    "subCategory": "Media",
+    "description": "Drag-and-drop upload zone with marching-ants border, fanned file icons, typed file SVGs (image, PDF, DOCX, XLSX, PPT, ZIP, video, audio, code) and spring-in progress rows.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "text-animations",
+    "cliSlug": "text-animations",
+    "name": "Text Animations",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Six text effects with replay: masked line reveal, spring letter stagger, blur-in words, glyph scramble, typewriter caret and a looping wave.",
+    "dependencies": [],
+    "files": [
+      "components/ui/text-animations.tsx"
+    ]
+  },
+  {
+    "slug": "image-carousel",
+    "cliSlug": "image-carousel",
+    "name": "Image Carousel",
+    "category": "primitives",
+    "subCategory": "Media",
+    "description": "Two renderers for one carousel: a swipeable parallax track with progress dots, or a WebGL shader that dissolves slides through a noisy displacement wipe.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "animated-table",
+    "cliSlug": "animated-table",
+    "name": "Animated Table",
+    "category": "primitives",
+    "subCategory": "Media",
+    "description": "Data table with FLIP row sorting, spring checkboxes, live filter, staggered row entrance, animated usage bars and expandable detail rows.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/books.tsx"
+    ]
+  },
+  {
+    "slug": "book-3d",
+    "cliSlug": "book-3d",
+    "name": "3D Book",
+    "category": "primitives",
+    "subCategory": "Media",
+    "description": "CSS 3D cloth-bound book: plain matte cover with a hinge groove, a real spine, ruled page edges and an endpaper. Tilts toward the pointer and swings open on click.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/books.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "button-with-icon",
+    "cliSlug": "button-with-icon",
+    "name": "Button with Icon",
+    "category": "primitives",
+    "subCategory": "Controls",
+    "description": "shadcn/ui Button whose arrow chip slides across and rotates 45° on hover while the label shifts the other way.",
+    "dependencies": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "lucide-react",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/ui/button-witn-icon.tsx",
+      "components/ui/button.tsx"
+    ]
+  },
+  {
+    "slug": "ai-orb",
+    "cliSlug": "ai-orb",
+    "name": "AI Orb",
+    "category": "ai-native",
+    "subCategory": "Voice",
+    "description": "Noisy gradient orb rendered with a WebGL simplex-noise shader. Eases between idle, listening, thinking and speaking, follows the pointer and falls back to CSS.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/ai-extras.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "code-diff",
+    "cliSlug": "code-diff",
+    "name": "Code Diff",
+    "category": "ai-native",
+    "subCategory": "Review",
+    "description": "Agent code-edit review block with unified and split views, staggered line entrance, add highlights, and accept or reject that collapses the losing lines.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/ai-extras.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "motion-button",
+    "cliSlug": "motion-button",
+    "name": "Motion Button",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Buttons with physics: magnetic pull, hold-to-confirm fill, morphing submit states and a hover glint with press ripple.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-primitives.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "floating-input",
+    "cliSlug": "floating-input",
+    "name": "Floating Input",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Inputs that respond: floating label with a traced outline, scramble-reveal password, shake-or-check validation and a ⌘K search that expands.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-primitives.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "motion-dropdown",
+    "cliSlug": "motion-dropdown",
+    "name": "Motion Dropdown",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Spring-open listbox with staggered items, a highlight that glides under the pointer and drawn checkmarks. Single or multi-select chips.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-primitives.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "flip-calendar",
+    "cliSlug": "flip-calendar",
+    "name": "Flip Calendar",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Directional month slides, pulsing today ring and a stretchy range band that previews as you hover.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-primitives.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "range-selector",
+    "cliSlug": "range-selector",
+    "name": "Range Selector",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Apple-style range controls: a 1D–1Y timeframe pill with a redrawing, scrubbable sparkline, and a dual-thumb price slider over a live histogram.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-primitives.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "motion-switch",
+    "cliSlug": "motion-switch",
+    "name": "Motion Switch",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Switches with character: iOS-style squish, a day/night scene with clouds and stars, and an X-to-check morph.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/motion-primitives.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
     "slug": "accordion",
     "cliSlug": "accordion",
     "name": "Accordion",
@@ -847,7 +1317,7 @@
     "name": "Drawer",
     "category": "primitives",
     "subCategory": "Overlay",
-    "description": "Bottom slide-up drawer surface suited for mobile and quick edits.",
+    "description": "Spring-loaded bottom sheet with a scaled-back page, dimmed backdrop and drag-to-dismiss handle.",
     "dependencies": [],
     "files": [
       "components/ui/drawer.tsx"
@@ -935,18 +1405,6 @@
     "dependencies": [],
     "files": [
       "components/ui/sheet.tsx"
-    ]
-  },
-  {
-    "slug": "sidebar",
-    "cliSlug": "sidebar",
-    "name": "Sidebar",
-    "category": "primitives",
-    "subCategory": "Navigation",
-    "description": "Collapsible vertical workspace navigation rail with active item pills.",
-    "dependencies": [],
-    "files": [
-      "components/ui/sidebar.tsx"
     ]
   },
   {
