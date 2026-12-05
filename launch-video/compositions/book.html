@@ -1,0 +1,102 @@
+<template>
+  <style>
+    @font-face { font-family: "SF Pro"; src: local("SF Pro Display Medium"), local("SFProDisplay-Medium"), local("SF Pro Display"), local("SF Pro"); font-weight: 500; }
+    #root { position: absolute; inset: 0; background: #ffffff; font-family: "SF Pro", Inter, sans-serif; font-weight: 500; color: #111113; overflow: hidden; }
+    .bk-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #bk-cap { font-size: 76px; letter-spacing: -0.025em; }
+    #bk-cap span { display: inline-block; white-space: pre; }
+    /* Book3D (components/showcase/books.tsx) at 3x: W 480, H 696, D 90 */
+    #bk-scene { position: relative; width: 1104px; height: 906px; perspective: 3600px; display: flex; align-items: center; justify-content: center; }
+    #bk-shadow { position: absolute; bottom: 54px; left: 50%; width: 528px; height: 78px; margin-left: -264px; border-radius: 50%; background: rgba(0,0,0,0.25); filter: blur(36px); }
+    #bk-book { position: relative; width: 480px; height: 696px; transform-style: preserve-3d; }
+    .bk-face { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    #bk-back { inset: 0; background: #2f80d1; border-radius: 27px 9px 9px 27px; transform: translateZ(-45px) rotateY(180deg); }
+    #bk-spine { top: 0; height: 696px; left: -45px; width: 90px; border-radius: 9px; transform: rotateY(-90deg); background: linear-gradient(90deg, #2670bb, #2f80d1 45%, #2670bb); display: flex; align-items: center; justify-content: center; }
+    #bk-spine-title { font-size: 31px; letter-spacing: 0.04em; white-space: nowrap; color: #f4f8ff; opacity: 0.85; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .bk-spine-rule { position: absolute; left: 18px; right: 18px; height: 3px; background: #f4f8ff; opacity: 0.35; }
+    #bk-fore { top: 12px; height: 672px; left: 425px; width: 86px; background: repeating-linear-gradient(90deg, #f7f3ea 0 3px, #e8e1d1 3px 6px), #f3eee2; transform: rotateY(90deg); box-shadow: inset 0 0 18px rgba(120,100,70,0.25); }
+    #bk-top { left: 6px; width: 462px; top: -31px; height: 86px; background: repeating-linear-gradient(0deg, #f7f3ea 0 3px, #e8e1d1 3px 6px), #f3eee2; transform: rotateX(90deg); }
+    #bk-bottom { left: 6px; width: 462px; top: 641px; height: 86px; background: repeating-linear-gradient(0deg, #f7f3ea 0 3px, #e8e1d1 3px 6px), #f3eee2; transform: rotateX(-90deg); }
+    #bk-page { top: 12px; bottom: 12px; left: 6px; right: 12px; background: linear-gradient(90deg, rgba(0,0,0,0.12), transparent 14%), #fbf8f1; transform: translateZ(33px); border-radius: 3px 9px 9px 3px; display: flex; flex-direction: column; justify-content: space-between; padding: 48px; color: #3f3f46; }
+    #bk-page h3 { font-size: 39px; line-height: 1.1; letter-spacing: -0.01em; color: #27272a; }
+    .bk-line { display: block; height: 7.5px; border-radius: 999px; background: #d4d4d8; margin-top: 21px; }
+    #bk-pageno { font-size: 27px; color: #a1a1aa; }
+    #bk-board { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: left center; }
+    #bk-front { inset: 0; background: #2f80d1; color: #f4f8ff; border-radius: 9px 27px 27px 9px; box-shadow: inset 0 0 0 3px rgba(255,255,255,0.06); overflow: hidden; padding: 48px 48px 48px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+    .bk-abs { position: absolute; }
+    #bk-title { position: relative; font-size: 57px; line-height: 1.12; letter-spacing: -0.015em; text-shadow: 0 3px 0 rgba(0,0,0,0.12); }
+    #bk-author { position: relative; font-size: 30px; letter-spacing: 0.02em; opacity: 0.7; }
+    #bk-endp { inset: 0; background: #e6eef8; border-radius: 27px 9px 9px 27px; transform: rotateY(180deg); display: flex; align-items: flex-end; justify-content: center; padding: 48px; font-size: 27px; letter-spacing: 0.18em; color: #71717a; text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="book" data-width="1920" data-height="1080">
+    <div id="bk-cap" class="bk-center clip" data-start="0" data-duration="1.8"><span>Even </span><span>details </span><span>have </span><span>depth.</span></div>
+    <div id="bk-stage" class="bk-center clip" data-start="1.8" data-duration="5.2" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="bk-scene">
+        <span id="bk-shadow"></span>
+        <div id="bk-book">
+          <span id="bk-back" class="bk-face"></span>
+          <span id="bk-spine" class="bk-face"><span id="bk-spine-title" data-layout-ignore>The Bevel Handbook</span><span class="bk-spine-rule" style="top:36px"></span><span class="bk-spine-rule" style="bottom:36px"></span></span>
+          <span id="bk-fore" class="bk-face"></span>
+          <span id="bk-top" class="bk-face"></span>
+          <span id="bk-bottom" class="bk-face"></span>
+          <span id="bk-page" class="bk-face">
+            <h3>Chapter one</h3>
+            <span><span class="bk-line" style="width:96%"></span><span class="bk-line" style="width:100%"></span><span class="bk-line" style="width:88%"></span><span class="bk-line" style="width:100%"></span><span class="bk-line" style="width:72%"></span><span class="bk-line" style="width:94%"></span><span class="bk-line" style="width:100%"></span><span class="bk-line" style="width:64%"></span></span>
+            <span id="bk-pageno">1</span>
+          </span>
+          <div id="bk-board">
+            <span id="bk-front" class="bk-face">
+              <span class="bk-abs" style="inset:0;background-image:repeating-linear-gradient(0deg, rgba(255,255,255,0.045) 0 3px, transparent 3px 9px), repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0 3px, transparent 3px 9px)"></span>
+              <span class="bk-abs" style="top:0;bottom:0;left:0;width:27px;background:linear-gradient(90deg, rgba(0,0,0,0.18), rgba(0,0,0,0.04))"></span>
+              <span class="bk-abs" style="top:0;bottom:0;left:27px;width:3px;background:rgba(255,255,255,0.18)"></span>
+              <span class="bk-abs" style="top:0;bottom:0;left:36px;width:6px;background:rgba(0,0,0,0.12)"></span>
+              <span class="bk-abs" style="inset:0;background:linear-gradient(120deg, rgba(255,255,255,0.08), transparent 45%, rgba(0,0,0,0.10))"></span>
+              <span id="bk-title">The Bevel Handbook</span>
+              <span id="bk-author">ComposeUI</span>
+            </span>
+            <span id="bk-endp" class="bk-face" data-layout-ignore>ex libris</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const COVERS = {
+      blue: { cover: "#2f80d1", spine: "#2670bb", ink: "#f4f8ff", endpaper: "#e6eef8" },
+      sage: { cover: "#7d8f74", spine: "#6a7b62", ink: "#f3f1e8", endpaper: "#e9e4d3" },
+      navy: { cover: "#26344f", spine: "#1d2940", ink: "#e8e2d0", endpaper: "#d9d2bd" },
+      clay: { cover: "#b4644a", spine: "#9b543d", ink: "#fbf1e6", endpaper: "#efe0cc" },
+      bone: { cover: "#e6dfcf", spine: "#d4ccb9", ink: "#2b2a26", endpaper: "#f4efe2" },
+    };
+    const cover = (name, at) => {
+      const c = COVERS[name];
+      tl.set("#bk-back", { backgroundColor: c.cover }, at);
+      tl.set("#bk-front", { backgroundColor: c.cover, color: c.ink }, at);
+      tl.set("#bk-spine", { backgroundImage: "linear-gradient(90deg, " + c.spine + ", " + c.cover + " 45%, " + c.spine + ")" }, at);
+      tl.set("#bk-spine-title", { color: c.ink }, at);
+      tl.set(".bk-spine-rule", { backgroundColor: c.ink }, at);
+      tl.set("#bk-endp", { backgroundColor: c.endpaper }, at);
+    };
+
+    tl.fromTo("#bk-cap span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power4.out" }, 0.1);
+    tl.to("#bk-cap span", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 1.55);
+
+    // Rest pose: rotateX 3, rotateY -16. Page is hidden until the cover opens.
+    cover("blue", 0);
+    tl.set("#bk-page", { visibility: "hidden" }, 0);
+    tl.fromTo("#bk-book", { rotationX: 3, rotationY: -16, x: 0, scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "easeOut" }, 1.85);
+    // Pointer tilt (up to +11deg) turns the spine toward the viewer, 900 ms spring.
+    tl.to("#bk-book", { rotationY: 24, rotationX: -2, duration: 0.9, ease: "spring" }, 2.4);
+    // Cloth colourways, one tab press each.
+    cover("sage", 3.1); cover("navy", 3.4); cover("clay", 3.7); cover("bone", 4.0); cover("blue", 4.3);
+    // Back to rest, then open: book slides W*0.5, rest pose -8/4, board swings to -168deg over 1000 ms.
+    tl.set("#bk-page", { visibility: "visible" }, 4.6);
+    tl.to("#bk-book", { rotationY: -8, rotationX: 4, x: 240, duration: 0.9, ease: "spring" }, 4.6);
+    tl.fromTo("#bk-board", { rotationY: 0, z: 45 }, { rotationY: -168, z: 45, duration: 1.0, ease: "easeOut" }, 4.6);
+    tl.to("#bk-shadow", { scaleX: 1.727, duration: 0.8, ease: "easeOut" }, 4.6);
+    tl.fromTo(".bk-line", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.5, ease: "easeOut", stagger: 0.045 }, 5.1);
+    tl.to("#bk-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 6.8);
+    window.__timelines["book"] = tl;
+  </script>
+</template>

@@ -1,0 +1,99 @@
+<template>
+  <style>
+    @font-face { font-family: "SF Pro"; src: local("SF Pro Display Medium"), local("SFProDisplay-Medium"), local("SF Pro Display"), local("SF Pro"); font-weight: 500; }
+    #root { position: absolute; inset: 0; font-family: "SF Pro", Inter, sans-serif; font-weight: 500; color: #111113; overflow: hidden; }
+    #ch-ground { position: absolute; inset: 0; background: #ffffff; }
+    .ch-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #ch-cap { font-size: 76px; letter-spacing: -0.025em; }
+    #ch-cap span { display: inline-block; white-space: pre; }
+    /* SalesGoalGauge (components/ui/extra-charts.tsx), 2.4x */
+    #ch-card { width: 816px; border-radius: 38px; padding: 48px; background: rgba(255,255,255,0.95); border: 2.4px solid rgba(0,0,0,0.06); box-shadow: 0 30px 60px -24px rgba(0,0,0,0.16); }
+    #ch-head { display: flex; align-items: baseline; justify-content: space-between; }
+    #ch-head h3 { font-size: 34px; font-weight: 600; color: #09090b; }
+    #ch-head span { font-size: 29px; color: #71717a; }
+    #ch-gauge { position: relative; margin: 24px 0 10px; display: flex; justify-content: center; padding-top: 28px; }
+    #ch-badge { position: absolute; top: 2px; left: 20px; display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; border: 2.4px solid rgba(0,0,0,0.06); background: #fff; padding: 4px 22px; font-size: 28px; color: #18181b; box-shadow: 0 10px 28px -10px rgba(0,0,0,0.08); font-variant-numeric: tabular-nums; }
+    #ch-badge i { width: 14px; height: 14px; border-radius: 50%; background: #14b8a6; }
+    #ch-svg { width: 586px; height: 330px; display: block; }
+    #ch-pct { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; fill: #09090b; font-variant-numeric: tabular-nums; }
+    #ch-sub { font-size: 11px; fill: #71717a; }
+    #ch-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .ch-stat { border-radius: 24px; background: #fafafa; padding: 18px 28px; }
+    .ch-stat p { font-size: 28px; color: #71717a; }
+    .ch-stat div { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; font-size: 30px; font-weight: 600; color: #09090b; font-variant-numeric: tabular-nums; }
+    .ch-chip { border-radius: 999px; padding: 2px 14px; font-size: 28px; }
+  </style>
+  <div id="root" data-composition-id="charts" data-width="1920" data-height="1080">
+    <div id="ch-ground" class="clip" data-start="0" data-duration="6"></div>
+    <div id="ch-cap" class="ch-center clip" data-start="0" data-duration="2.0"><span>Data, </span><span>composed.</span></div>
+    <div id="ch-s1" class="ch-center clip" data-start="2.0" data-duration="4.0" data-layout-allow-overlap>
+      <article id="ch-card">
+        <header id="ch-head"><h3>Quarterly goal</h3><span>Gauge</span></header>
+        <div id="ch-gauge">
+          <div id="ch-badge"><i></i><span id="ch-badge-v">72.5%</span></div>
+          <svg id="ch-svg" viewBox="0 0 256 144">
+            <defs><linearGradient id="ch-lit" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0%" stop-color="#7fd98f"/><stop offset="100%" stop-color="#19ba62"/></linearGradient></defs>
+            <g id="ch-wedges"></g>
+            <text id="ch-pct" x="128" y="108" text-anchor="middle">72.5%</text>
+            <text id="ch-sub" data-layout-ignore x="128" y="128" text-anchor="middle">sales goals</text>
+          </svg>
+        </div>
+        <div id="ch-stats">
+          <div class="ch-stat"><p>Milestones</p><div><span id="ch-ms">10 / 14</span><span class="ch-chip" style="background:rgba(16,185,129,0.15);color:#047857">↑ 4.2%</span></div></div>
+          <div class="ch-stat"><p>Revenue</p><div><span>$31.4k</span><span class="ch-chip" style="background:rgba(249,115,22,0.15);color:#c2410c">↑ 5.1%</span></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Wedge geometry: buildRoundedWedgePath(128, 122, 56, 94, a1, a2, 3.6), 14 wedges, verbatim maths.
+    const P = (cx, cy, r, a) => ({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) });
+    const f = (p) => p.x.toFixed(2) + " " + p.y.toFixed(2);
+    function wedge(cx, cy, ri, ro, a1, a2, cornerR) {
+      const pad = 0.048, s = a1 + pad, e = a2 - pad;
+      const cr = Math.min(cornerR, (ro - ri) * 0.35), dO = cr / ro, dI = cr / ri;
+      return ["M " + f(P(cx, cy, ro, s + dO)), "A " + ro + " " + ro + " 0 0 1 " + f(P(cx, cy, ro, e - dO)),
+        "Q " + f(P(cx, cy, ro, e)) + " " + f(P(cx, cy, ro - cr, e)), "L " + f(P(cx, cy, ri + cr, e)),
+        "Q " + f(P(cx, cy, ri, e)) + " " + f(P(cx, cy, ri, e - dI)), "A " + ri + " " + ri + " 0 0 0 " + f(P(cx, cy, ri, s + dI)),
+        "Q " + f(P(cx, cy, ri, s)) + " " + f(P(cx, cy, ri + cr, s)), "L " + f(P(cx, cy, ro - cr, s)),
+        "Q " + f(P(cx, cy, ro, s)) + " " + f(P(cx, cy, ro, s + dO)), "Z"].join(" ");
+    }
+    const N = 14, g = document.getElementById("ch-wedges");
+    for (let i = 0; i < N; i++) {
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", wedge(128, 122, 56, 94, Math.PI + (i / N) * Math.PI, Math.PI + ((i + 1) / N) * Math.PI, 3.6));
+      p.setAttribute("id", "ch-w" + i);
+      p.setAttribute("fill", i < 10 ? "url(#ch-lit)" : "#19ba62");
+      p.setAttribute("fill-opacity", i < 10 ? "1" : "0.14");
+      g.appendChild(p);
+    }
+    // Active count drives the label, the badge, the milestones and which wedges are lit (hover in the real card).
+    const state = { n: 10 };
+    const label = (n) => (n === 10 ? "72.5" : ((n / N) * 100).toFixed(1)) + "%";
+    const paint = () => {
+      const n = Math.round(state.n);
+      for (let i = 0; i < N; i++) {
+        const w = document.getElementById("ch-w" + i);
+        w.setAttribute("fill", i < n ? "url(#ch-lit)" : "#19ba62");
+        w.setAttribute("fill-opacity", i < n ? "1" : "0.14");
+      }
+      document.getElementById("ch-pct").textContent = label(n);
+      document.getElementById("ch-badge-v").textContent = label(n);
+      document.getElementById("ch-ms").textContent = n + " / " + N;
+    };
+
+    tl.fromTo("#ch-ground", { backgroundColor: "#0c0c0f" }, { backgroundColor: "#ffffff", duration: 0.4, ease: "power2.inOut" }, 0);
+    tl.fromTo("#ch-cap span", { color: "#e4e4e7" }, { color: "#111113", duration: 0.25, stagger: 0.12, ease: "none" }, 0.45);
+    tl.to("#ch-cap span", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 1.75);
+    tl.fromTo("#ch-card", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 2.05);
+    // chart-wedge-pop: opacity 0 -> 1, scale 0.92 -> 1, 380 ms, 32 ms stagger.
+    tl.fromTo("#ch-wedges path", { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.38, ease: "easeOut", stagger: 0.032 }, 2.2);
+    // Hover sweeps the arc to 14 / 14, then leaves and the card returns to its default 72.5%.
+    tl.fromTo(state, { n: 10 }, { n: 14, duration: 0.7, ease: "power2.inOut", onUpdate: paint }, 3.4);
+    tl.to(state, { n: 10, duration: 0.01, onUpdate: paint }, 4.8);
+    tl.fromTo("#ch-pct", { opacity: 0.7, scale: 0.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "easeOut" }, 4.81);
+    tl.to("#ch-card", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 5.75);
+    window.__timelines["charts"] = tl;
+  </script>
+</template>

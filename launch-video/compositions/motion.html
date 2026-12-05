@@ -1,0 +1,104 @@
+<template>
+  <style>
+    @font-face { font-family: "SF Pro"; src: local("SF Pro Display Medium"), local("SFProDisplay-Medium"), local("SF Pro Display"), local("SF Pro"); font-weight: 500; }
+    #root { position: absolute; inset: 0; background: #ffffff; font-family: "SF Pro", Inter, sans-serif; font-weight: 500; color: #111113; overflow: hidden; }
+    .mo-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #mo-cap { font-size: 76px; letter-spacing: -0.025em; }
+    #mo-cap span { display: inline-block; white-space: pre; }
+    /* Squish switch (motion-primitives.tsx), drawn at 7x */
+    #mo-switch { position: relative; width: 364px; height: 210px; border-radius: 999px; background: #efeff3; box-shadow: inset 0 7px 14px rgba(0,0,0,0.06), inset 0 0 0 7px rgba(0,0,0,0.04), 0 7px 0 rgba(255,255,255,0.85); }
+    #mo-knob { position: absolute; top: 21px; left: 21px; width: 168px; height: 168px; border-radius: 999px; background: linear-gradient(180deg, #ffffff 0%, #f1f1f5 100%); box-shadow: 0 0 0 7px rgba(0,0,0,0.08), 0 7px 14px rgba(0,0,0,0.06), 0 21px 42px -14px rgba(0,0,0,0.05), inset 0 7px 0 rgba(255,255,255,0.96), inset 0 -7px 0 rgba(0,0,0,0.045); }
+    /* Hold to deploy button, drawn at 4x */
+    #mo-hold-wrap { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+    #mo-hold { position: relative; width: 704px; height: 148px; border-radius: 999px; overflow: hidden; font-size: 48px; color: #27272a; background: linear-gradient(180deg, #ffffff 0%, #f1f1f5 100%); box-shadow: 0 0 0 4px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.06), 0 12px 24px -8px rgba(0,0,0,0.05), inset 0 4px 0 rgba(255,255,255,0.96), inset 0 -4px 0 rgba(0,0,0,0.045); }
+    #mo-hold .mo-hl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18px; }
+    #mo-fill { color: #ffffff; background: #18181b; border-radius: 999px; }
+    #mo-check { width: 56px; height: 56px; display: none; }
+    #mo-pct { font-size: 40px; color: #71717a; font-variant-numeric: tabular-nums; }
+    /* Rolling number (motion-kit.tsx RollingNumber), 300 px */
+    #mo-num { display: inline-flex; align-items: flex-start; font-size: 300px; line-height: 1.15em; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .mo-digit { position: relative; display: inline-block; height: 1.15em; overflow: hidden; }
+    .mo-digit .mo-ghost { visibility: hidden; }
+    .mo-col { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; }
+    .mo-col span { height: 1.15em; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="motion" data-width="1920" data-height="1080">
+    <div id="mo-cap" class="mo-center clip" data-start="0" data-duration="2.2"><span>Motion, </span><span>tuned </span><span>by </span><span>hand.</span></div>
+    <div id="mo-s1" class="mo-center clip" data-start="2.2" data-duration="3.2"><div id="mo-switch"><span id="mo-knob"></span></div></div>
+    <div id="mo-s2" class="mo-center clip" data-start="5.4" data-duration="3.4">
+      <div id="mo-hold-wrap">
+        <div id="mo-hold" data-layout-allow-overlap>
+          <span class="mo-hl" id="mo-base" data-layout-allow-occlusion>Hold to deploy</span>
+          <span class="mo-hl" id="mo-fill"><svg id="mo-check" viewBox="0 0 16 16" fill="none"><path id="mo-check-path" d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span id="mo-fill-label">Hold to deploy</span></span>
+        </div>
+        <span id="mo-pct">0%</span>
+      </div>
+    </div>
+    <div id="mo-s3" class="mo-center clip" data-start="8.8" data-duration="3.2">
+      <span id="mo-num">
+        <span class="mo-digit"><span class="mo-ghost">0</span><span class="mo-col" data-layout-ignore id="mo-d2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="mo-digit"><span class="mo-ghost">0</span><span class="mo-col" data-layout-ignore id="mo-d1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="mo-digit"><span class="mo-ghost">0</span><span class="mo-col" data-layout-ignore id="mo-d0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+      </span>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, at);
+    const blurIn = (sel, at) => tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, at);
+
+    // Caption first, then the objects.
+    tl.fromTo("#mo-cap span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power4.out" }, 0.1);
+    out("#mo-cap span", 1.9);
+
+    // 1. Squish switch: press widens the knob 24 -> 31 px (260 ms spring), release travels 3 -> 25 px (420 ms spring),
+    //    track fills #18181b over 300 ms. All x7.
+    blurIn("#mo-switch", 2.25);
+    tl.to("#mo-knob", { width: 217, duration: 0.26, ease: "spring" }, 2.8);
+    tl.to("#mo-switch", { backgroundColor: "#18181b", duration: 0.3, ease: "none" }, 3.1);
+    tl.to("#mo-knob", { width: 168, x: 154, duration: 0.42, ease: "spring" }, 3.1);
+    // and back
+    tl.to("#mo-knob", { width: 217, x: 105, duration: 0.26, ease: "spring" }, 4.2);
+    tl.to("#mo-switch", { backgroundColor: "#efeff3", duration: 0.3, ease: "none" }, 4.5);
+    tl.to("#mo-knob", { width: 168, x: 0, duration: 0.42, ease: "spring" }, 4.5);
+    out("#mo-switch", 5.2);
+
+    // 2. Hold to deploy: progress is linear over HOLD_MS = 1100 ms, the button scales 1 -> 0.96,
+    //    the dark fill is clipped from the right; at 100% it turns emerald and draws its check.
+    blurIn("#mo-hold-wrap", 5.45);
+    const hold = { p: 0 };
+    tl.fromTo(hold, { p: 0 }, {
+      p: 1, duration: 1.1, ease: "none",
+      onUpdate: () => {
+        document.getElementById("mo-fill").style.clipPath = "inset(0 " + ((1 - hold.p) * 100).toFixed(2) + "% 0 0 round 999px)";
+        document.getElementById("mo-pct").textContent = Math.round(hold.p * 100) + "%";
+      },
+    }, 6.0);
+    tl.fromTo("#mo-hold", { scale: 1 }, { scale: 0.96, duration: 1.1, ease: "none" }, 6.0);
+    tl.set("#mo-fill", { backgroundColor: "#059669" }, 7.1);
+    tl.set("#mo-check", { display: "block" }, 7.1);
+    tl.set("#mo-fill-label, #mo-base", { textContent: "Deployed" }, 7.1);
+    tl.set("#mo-pct", { textContent: "shipped ✓" }, 7.1);
+    tl.to("#mo-check-path", { strokeDashoffset: 0, duration: 0.35, ease: "easeOut" }, 7.12);
+    tl.to("#mo-hold", { scale: 1, duration: 0.4, ease: "spring" }, 7.1);
+    tl.set("#mo-fill", { clipPath: "inset(0 0% 0 0 round 999px)" }, 7.1);
+    out("#mo-hold-wrap", 8.6);
+
+    // 3. Rolling number: each digit column slides to -d * 1.15em, 700 ms spring, 35 ms stagger from the right.
+    //    The demo's own presets: 100 -> 256 -> 999.
+    const EM = 300 * 1.15;
+    const setDigits = (val, at, initial) => {
+      const s = String(val).padStart(3, "0");
+      [2, 1, 0].forEach((pos, i) => {
+        const d = Number(s[i]);
+        const sel = "#mo-d" + pos;
+        if (initial) tl.set(sel, { y: -d * EM }, at);
+        else tl.to(sel, { y: -d * EM, duration: 0.7, ease: "spring" }, at + pos * 0.035);
+      });
+    };
+    setDigits(100, 0, true);
+    blurIn("#mo-num", 8.85);
+    setDigits(256, 9.3, false);
+    setDigits(999, 10.3, false);
+    out("#mo-num", 11.8);
+    window.__timelines["motion"] = tl;
+  </script>
+</template>
