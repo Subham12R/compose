@@ -798,6 +798,146 @@
     ]
   },
   {
+    "slug": "hairline-macbook",
+    "cliSlug": "hairline-macbook",
+    "name": "Hairline MacBook",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Line-art laptop built from real CSS 3D planes: the lid swings open on a spring, keys fade in row by row and the screen boots a tiny dashboard. Hairline or filled.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/device-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "hairline-phone",
+    "cliSlug": "hairline-phone",
+    "name": "Hairline Phone",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Line-art phone with a sliced 3D edge, island and side keys. Hover wakes the lock screen and springs in notifications; click flips it to the camera side.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/device-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "hairline-music-pod",
+    "cliSlug": "hairline-music-pod",
+    "name": "Hairline Music Pod",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Pocket music player with a working click wheel: spin it to scroll the song list, press the center to play, and watch the equalizer and progress bar run.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/device-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "hairline-cube",
+    "cliSlug": "hairline-cube",
+    "name": "Hairline Cube",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Customisable wireframe cuboid: set width, height and depth, grid subdivisions and how hidden edges draw (dashed, x-ray or hidden). Springs between shapes and spins on drag.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/device-mockups.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "tablet-mockup",
+    "cliSlug": "tablet-mockup",
+    "name": "Tablet Mockup",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Realistic 3D tablet with a brushed-aluminium edge, thin bezel and camera module. Tilts with the pointer; click spins it to portrait and the screen re-lays out.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/mockups-3d.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "macbook-mockup",
+    "cliSlug": "macbook-mockup",
+    "name": "MacBook Mockup",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Realistic 3D laptop: aluminium deck with speaker grilles and backlit keys, notched display and a lid that opens on a spring while the desktop boots in.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/mockups-3d.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "iphone-mockup",
+    "cliSlug": "iphone-mockup",
+    "name": "iPhone Mockup",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Realistic 3D phone with a titanium frame, dynamic island and triple-lens camera plate. Pointer tilt with glass glare; click flips it to the back.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/mockups-3d.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "samsung-mockup",
+    "cliSlug": "samsung-mockup",
+    "name": "Samsung Phone Mockup",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Realistic 3D Android flagship: flat frame, tighter corners, centered punch-hole and three floating camera rings. Tilt to catch the light, click to flip.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/mockups-3d.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "duo-mockup",
+    "cliSlug": "duo-mockup",
+    "name": "Dual-Screen Phone",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Two-screen folding phone on a real 3D hinge. Fold actions: closed, peek, book, flat, tent and compose (the lower screen turns into a keyboard).",
+    "dependencies": [],
+    "files": [
+      "components/showcase/mockups-3d.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
+    "slug": "airpods-mockup",
+    "cliSlug": "airpods-mockup",
+    "name": "AirPods Mockup",
+    "category": "primitives",
+    "subCategory": "Mockups",
+    "description": "Glossy 3D earbuds case: the lid hinges back, both buds spring out, the status light glows and battery pills rise in.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/mockups-3d.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/showcase/mockup-kit.tsx"
+    ]
+  },
+  {
     "slug": "ai-orb",
     "cliSlug": "ai-orb",
     "name": "AI Orb",

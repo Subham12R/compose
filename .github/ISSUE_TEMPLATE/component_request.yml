@@ -1,0 +1,29 @@
+name: Component or Feature Request
+description: Propose a new ComposeUI primitive, motion widget, chart, block, or CLI enhancement.
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Primitive / Motion Widget
+        - AI-Native Component
+        - Sculpted Chart
+        - Application / Marketing Block
+        - CLI / MCP Tooling
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Proposal Summary
+      description: Describe the component, interaction model, and use case.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Visual References or Inspiration (optional)
+      placeholder: Links, screenshots, or API ideas.

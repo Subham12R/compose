@@ -130,6 +130,20 @@ import {
   WordSwap,
 } from "@/components/showcase/motion-text-dev";
 import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
+import {
+  HairlineCubeDemo,
+  HairlineMacbookDemo,
+  HairlineMusicPodDemo,
+  HairlinePhoneDemo,
+} from "@/components/showcase/device-mockups";
+import {
+  AirpodsMockupDemo,
+  DuoMockupDemo,
+  IphoneMockupDemo,
+  MacbookMockupDemo,
+  SamsungMockupDemo,
+  TabletMockupDemo,
+} from "@/components/showcase/mockups-3d";
 import { BarChart } from "./charts";
 import {
   HatchedRevenueChart,
@@ -319,6 +333,19 @@ function workbenchWidthClass(slug: string): string {
     case "animated-table":
     case "code-diff":
       return "w-full max-w-[580px]";
+    case "hairline-phone":
+    case "hairline-music-pod":
+    case "iphone-mockup":
+    case "samsung-mockup":
+    case "airpods-mockup":
+      return "w-full max-w-[320px]";
+    case "hairline-macbook":
+    case "hairline-cube":
+    case "tablet-mockup":
+      return "w-full max-w-[380px]";
+    case "macbook-mockup":
+    case "duo-mockup":
+      return "w-full max-w-[460px]";
     case "gooey-hover":
       return "w-full max-w-[540px]";
     case "liquid-glass":
@@ -462,6 +489,28 @@ export default function ComponentPreview({
         return compactWrap(<AiOrbDemo compact={compact} />, "w-[260px] scale-[0.72]");
       case "code-diff":
         return compactWrap(<CodeDiffDemo />, "w-[460px] scale-[0.56]");
+
+      /* ----------------------------- Mockups (10) ----------------------------- */
+      case "hairline-macbook":
+        return compactWrap(<HairlineMacbookDemo compact={compact} />, "w-[260px] scale-[0.62]");
+      case "hairline-phone":
+        return compactWrap(<HairlinePhoneDemo compact={compact} />, "w-[200px] scale-[0.5]");
+      case "hairline-music-pod":
+        return compactWrap(<HairlineMusicPodDemo compact={compact} />, "w-[220px] scale-[0.56]");
+      case "hairline-cube":
+        return compactWrap(<HairlineCubeDemo compact={compact} />, "w-[220px] scale-[0.6]");
+      case "tablet-mockup":
+        return compactWrap(<TabletMockupDemo compact={compact} />, "w-[280px] scale-[0.56]");
+      case "macbook-mockup":
+        return compactWrap(<MacbookMockupDemo compact={compact} />, "w-[300px] scale-[0.52]");
+      case "iphone-mockup":
+        return compactWrap(<IphoneMockupDemo compact={compact} />, "w-[220px] scale-[0.46]");
+      case "samsung-mockup":
+        return compactWrap(<SamsungMockupDemo compact={compact} />, "w-[220px] scale-[0.46]");
+      case "duo-mockup":
+        return compactWrap(<DuoMockupDemo compact={compact} />, "w-[300px] scale-[0.5]");
+      case "airpods-mockup":
+        return compactWrap(<AirpodsMockupDemo compact={compact} />, "w-[240px] scale-[0.62]");
 
       /* ---------------------- Explore Primitives (6) ---------------------- */
       case "button":

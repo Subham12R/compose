@@ -606,6 +606,185 @@ export default function Example() {
       },
     ],
   },
+  /* ----------------------------- Mockups (10) ----------------------------- */
+  {
+    slug: "hairline-macbook",
+    name: "Hairline MacBook",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Line-art laptop built from real CSS 3D planes: the lid swings open on a spring, keys fade in row by row and the screen boots a tiny dashboard. Hairline or filled.",
+    relatedSlugs: ["macbook-mockup", "hairline-phone", "hairline-cube"],
+    usageCode: `import { HairlineMacbook } from "@/components/showcase/device-mockups";
+
+export default function Example() {
+  return <HairlineMacbook variant="hairline" width={260} />;
+}`,
+    props: [
+      { name: "variant", type: '"hairline" | "filled"', defaultValue: '"hairline"', description: "1px line-art outline, or a filled beveled surface." },
+      { name: "width", type: "number", defaultValue: "240", description: "Laptop width in px; depth and thickness follow." },
+      { name: "defaultOpen", type: "boolean", defaultValue: "true", description: "Start with the lid open. Click toggles it." },
+    ],
+  },
+  {
+    slug: "hairline-phone",
+    name: "Hairline Phone",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Line-art phone with a sliced 3D edge, island and side keys. Hover wakes the lock screen and springs in notifications; click flips it to the camera side.",
+    relatedSlugs: ["iphone-mockup", "hairline-music-pod", "hairline-macbook"],
+    usageCode: `import { HairlinePhone } from "@/components/showcase/device-mockups";
+
+export default function Example() {
+  return <HairlinePhone variant="filled" width={120} />;
+}`,
+    props: [
+      { name: "variant", type: '"hairline" | "filled"', defaultValue: '"hairline"', description: "1px line-art outline, or a filled beveled surface." },
+      { name: "width", type: "number", defaultValue: "112", description: "Phone width in px; height follows a 1:2.05 ratio." },
+    ],
+  },
+  {
+    slug: "hairline-music-pod",
+    name: "Hairline Music Pod",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Pocket music player with a working click wheel: spin it to scroll the song list, press the center to play, and watch the equalizer and progress bar run.",
+    relatedSlugs: ["hairline-phone", "airpods-mockup", "hairline-cube"],
+    usageCode: `import { HairlineMusicPod } from "@/components/showcase/device-mockups";
+
+export default function Example() {
+  return <HairlineMusicPod variant="hairline" />;
+}`,
+    props: [
+      { name: "variant", type: '"hairline" | "filled"', defaultValue: '"hairline"', description: "1px line-art outline, or a filled beveled surface." },
+      { name: "width", type: "number", defaultValue: "124", description: "Player width in px." },
+    ],
+  },
+  {
+    slug: "hairline-cube",
+    name: "Hairline Cube",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Customisable wireframe cuboid: set width, height and depth, grid subdivisions and how hidden edges draw (dashed, x-ray or hidden). Springs between shapes and spins on drag.",
+    relatedSlugs: ["hairline-macbook", "book-3d", "ai-orb"],
+    usageCode: `import { HairlineCube } from "@/components/showcase/device-mockups";
+
+export default function Example() {
+  return <HairlineCube width={150} height={44} depth={120} divisions={3} edges="dashed" />;
+}`,
+    props: [
+      { name: "width", type: "number", defaultValue: "110", description: "Size along x in px." },
+      { name: "height", type: "number", defaultValue: "110", description: "Size along y in px." },
+      { name: "depth", type: "number", defaultValue: "110", description: "Size along z in px." },
+      { name: "divisions", type: "number", defaultValue: "1", description: "Grid subdivisions drawn on every face." },
+      { name: "edges", type: '"dashed" | "xray" | "none"', defaultValue: '"dashed"', description: "How the faces turned away from you are drawn." },
+      { name: "variant", type: '"hairline" | "filled"', defaultValue: '"hairline"', description: "Wireframe, or shaded solid faces." },
+      { name: "autoRotate", type: "boolean", defaultValue: "true", description: "Slow idle spin (off under reduced motion)." },
+    ],
+  },
+  {
+    slug: "tablet-mockup",
+    name: "Tablet Mockup",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Realistic 3D tablet with a brushed-aluminium edge, thin bezel, blank display and camera module. Tilts with the pointer; click spins it to portrait.",
+    relatedSlugs: ["macbook-mockup", "iphone-mockup", "duo-mockup"],
+    usageCode: `import { TabletMockup } from "@/components/showcase/mockups-3d";
+
+export default function Example() {
+  return <TabletMockup finish="space" width={300} />;
+}`,
+    props: [
+      { name: "finish", type: '"space" | "silver"', defaultValue: '"space"', description: "Aluminium colourway." },
+      { name: "width", type: "number", defaultValue: "300", description: "Landscape width in px." },
+    ],
+  },
+  {
+    slug: "macbook-mockup",
+    name: "MacBook Mockup",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Realistic 3D laptop: aluminium deck with speaker grilles and backlit keys, a blank notched display and a lid that opens on a spring.",
+    relatedSlugs: ["hairline-macbook", "tablet-mockup", "iphone-mockup"],
+    usageCode: `import { MacbookMockup } from "@/components/showcase/mockups-3d";
+
+export default function Example() {
+  return <MacbookMockup finish="silver" width={320} />;
+}`,
+    props: [
+      { name: "finish", type: '"space" | "silver" | "midnight"', defaultValue: '"space"', description: "Aluminium colourway." },
+      { name: "width", type: "number", defaultValue: "300", description: "Laptop width in px." },
+      { name: "defaultOpen", type: "boolean", defaultValue: "true", description: "Start with the lid open. Click toggles it." },
+    ],
+  },
+  {
+    slug: "iphone-mockup",
+    name: "iPhone Mockup",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Realistic 3D phone with a titanium frame, dynamic island, blank display and a full-width triple-lens camera plateau. Pointer tilt with glass glare; click flips it to the back.",
+    relatedSlugs: ["samsung-mockup", "hairline-phone", "duo-mockup"],
+    usageCode: `import { IphoneMockup } from "@/components/showcase/mockups-3d";
+
+export default function Example() {
+  return <IphoneMockup finish="natural" />;
+}`,
+    props: [
+      { name: "finish", type: '"blue" | "natural" | "black" | "white" | "desert"', defaultValue: '"blue"', description: "Titanium frame and back glass colourway." },
+      { name: "width", type: "number", defaultValue: "124", description: "Phone width in px." },
+    ],
+  },
+  {
+    slug: "samsung-mockup",
+    name: "Samsung Phone Mockup",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Realistic 3D Android flagship: flat frame, tighter corners, centered punch-hole and three floating camera rings. Tilt to catch the light, click to flip.",
+    relatedSlugs: ["iphone-mockup", "duo-mockup", "hairline-phone"],
+    usageCode: `import { SamsungMockup } from "@/components/showcase/mockups-3d";
+
+export default function Example() {
+  return <SamsungMockup finish="violet" />;
+}`,
+    props: [
+      { name: "finish", type: '"titanium" | "black" | "violet" | "silver"', defaultValue: '"titanium"', description: "Frame and back colourway." },
+      { name: "width", type: "number", defaultValue: "120", description: "Phone width in px." },
+    ],
+  },
+  {
+    slug: "duo-mockup",
+    name: "Dual-Screen Phone",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Book-style foldable with one seamless inner display, a cover screen and a camera bar. Fold actions: closed, back, peek, book, flat, tent and laptop.",
+    relatedSlugs: ["iphone-mockup", "tablet-mockup", "samsung-mockup"],
+    usageCode: `import { DuoMockup } from "@/components/showcase/mockups-3d";
+
+export default function Example() {
+  return <DuoMockup defaultPosture="book" />;
+}`,
+    props: [
+      { name: "posture", type: '"closed" | "back" | "peek" | "book" | "flat" | "tent" | "compose"', description: "Controlled fold posture. Leave unset to show the posture switcher." },
+      { name: "defaultPosture", type: "DuoPosture", defaultValue: '"book"', description: "Starting posture when uncontrolled. Clicking the device cycles postures." },
+      { name: "width", type: "number", defaultValue: "120", description: "Width of one screen in px." },
+    ],
+  },
+  {
+    slug: "airpods-mockup",
+    name: "AirPods Mockup",
+    subCategory: "Mockups",
+    isNew: true,
+    description: "Glossy Pro-style earbuds case: the lid swings open to the cradle, both buds rise out with ear tips and L/R stems, the status light glows and battery pills rise in.",
+    relatedSlugs: ["hairline-music-pod", "iphone-mockup", "book-3d"],
+    usageCode: `import { AirpodsMockup } from "@/components/showcase/mockups-3d";
+
+export default function Example() {
+  return <AirpodsMockup width={160} />;
+}`,
+    props: [
+      { name: "width", type: "number", defaultValue: "170", description: "Case width in px." },
+      { name: "defaultOpen", type: "boolean", defaultValue: "false", description: "Start with the lid open. Click toggles it." },
+    ],
+  },
   /* ---------------------------- AI-native (2) ---------------------------- */
   {
     slug: "ai-orb",

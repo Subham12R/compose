@@ -1,7 +1,7 @@
 # ComposeUI — Complete LLM & Agent Reference
 
 > Canonical URL: https://compose.subham12r.dev
-> Total Entries: 136 (127 components + 9 blocks)
+> Total Entries: 146 (137 components + 9 blocks)
 
 ## Design System Rules
 
@@ -608,6 +608,114 @@
 - Description: shadcn/ui Button whose arrow chip slides across and rotates 45° on hover while the label shifts the other way.
 - Props:
   - `className` (`string`): Merged onto the shadcn Button via cn().
+
+### Hairline MacBook (`hairline-macbook`)
+- URL: https://compose.subham12r.dev/components/hairline-macbook
+- Registry JSON: https://compose.subham12r.dev/r/hairline-macbook.json
+- CLI: `npx compose-ui-cli add hairline-macbook`
+- Category: primitives / Mockups
+- Description: Line-art laptop built from real CSS 3D planes: the lid swings open on a spring, keys fade in row by row and the screen boots a tiny dashboard. Hairline or filled.
+- Props:
+  - `variant` (`"hairline" | "filled"`, default `"hairline"`): 1px line-art outline, or a filled beveled surface.
+  - `width` (`number`, default `240`): Laptop width in px; depth and thickness follow.
+  - `defaultOpen` (`boolean`, default `true`): Start with the lid open. Click toggles it.
+
+### Hairline Phone (`hairline-phone`)
+- URL: https://compose.subham12r.dev/components/hairline-phone
+- Registry JSON: https://compose.subham12r.dev/r/hairline-phone.json
+- CLI: `npx compose-ui-cli add hairline-phone`
+- Category: primitives / Mockups
+- Description: Line-art phone with a sliced 3D edge, island and side keys. Hover wakes the lock screen and springs in notifications; click flips it to the camera side.
+- Props:
+  - `variant` (`"hairline" | "filled"`, default `"hairline"`): 1px line-art outline, or a filled beveled surface.
+  - `width` (`number`, default `112`): Phone width in px; height follows a 1:2.05 ratio.
+
+### Hairline Music Pod (`hairline-music-pod`)
+- URL: https://compose.subham12r.dev/components/hairline-music-pod
+- Registry JSON: https://compose.subham12r.dev/r/hairline-music-pod.json
+- CLI: `npx compose-ui-cli add hairline-music-pod`
+- Category: primitives / Mockups
+- Description: Pocket music player with a working click wheel: spin it to scroll the song list, press the center to play, and watch the equalizer and progress bar run.
+- Props:
+  - `variant` (`"hairline" | "filled"`, default `"hairline"`): 1px line-art outline, or a filled beveled surface.
+  - `width` (`number`, default `124`): Player width in px.
+
+### Hairline Cube (`hairline-cube`)
+- URL: https://compose.subham12r.dev/components/hairline-cube
+- Registry JSON: https://compose.subham12r.dev/r/hairline-cube.json
+- CLI: `npx compose-ui-cli add hairline-cube`
+- Category: primitives / Mockups
+- Description: Customisable wireframe cuboid: set width, height and depth, grid subdivisions and how hidden edges draw (dashed, x-ray or hidden). Springs between shapes and spins on drag.
+- Props:
+  - `width` (`number`, default `110`): Size along x in px.
+  - `height` (`number`, default `110`): Size along y in px.
+  - `depth` (`number`, default `110`): Size along z in px.
+  - `divisions` (`number`, default `1`): Grid subdivisions drawn on every face.
+  - `edges` (`"dashed" | "xray" | "none"`, default `"dashed"`): How the faces turned away from you are drawn.
+  - `variant` (`"hairline" | "filled"`, default `"hairline"`): Wireframe, or shaded solid faces.
+  - `autoRotate` (`boolean`, default `true`): Slow idle spin (off under reduced motion).
+
+### Tablet Mockup (`tablet-mockup`)
+- URL: https://compose.subham12r.dev/components/tablet-mockup
+- Registry JSON: https://compose.subham12r.dev/r/tablet-mockup.json
+- CLI: `npx compose-ui-cli add tablet-mockup`
+- Category: primitives / Mockups
+- Description: Realistic 3D tablet with a brushed-aluminium edge, thin bezel and camera module. Tilts with the pointer; click spins it to portrait and the screen re-lays out.
+- Props:
+  - `finish` (`"space" | "silver"`, default `"space"`): Aluminium colourway.
+  - `width` (`number`, default `300`): Landscape width in px.
+
+### MacBook Mockup (`macbook-mockup`)
+- URL: https://compose.subham12r.dev/components/macbook-mockup
+- Registry JSON: https://compose.subham12r.dev/r/macbook-mockup.json
+- CLI: `npx compose-ui-cli add macbook-mockup`
+- Category: primitives / Mockups
+- Description: Realistic 3D laptop: aluminium deck with speaker grilles and backlit keys, notched display and a lid that opens on a spring while the desktop boots in.
+- Props:
+  - `finish` (`"space" | "silver" | "midnight"`, default `"space"`): Aluminium colourway.
+  - `width` (`number`, default `300`): Laptop width in px.
+  - `defaultOpen` (`boolean`, default `true`): Start with the lid open. Click toggles it.
+
+### iPhone Mockup (`iphone-mockup`)
+- URL: https://compose.subham12r.dev/components/iphone-mockup
+- Registry JSON: https://compose.subham12r.dev/r/iphone-mockup.json
+- CLI: `npx compose-ui-cli add iphone-mockup`
+- Category: primitives / Mockups
+- Description: Realistic 3D phone with a titanium frame, dynamic island and triple-lens camera plate. Pointer tilt with glass glare; click flips it to the back.
+- Props:
+  - `finish` (`"natural" | "black" | "white" | "desert"`, default `"natural"`): Titanium frame and back glass colourway.
+  - `width` (`number`, default `124`): Phone width in px.
+
+### Samsung Phone Mockup (`samsung-mockup`)
+- URL: https://compose.subham12r.dev/components/samsung-mockup
+- Registry JSON: https://compose.subham12r.dev/r/samsung-mockup.json
+- CLI: `npx compose-ui-cli add samsung-mockup`
+- Category: primitives / Mockups
+- Description: Realistic 3D Android flagship: flat frame, tighter corners, centered punch-hole and three floating camera rings. Tilt to catch the light, click to flip.
+- Props:
+  - `finish` (`"titanium" | "black" | "violet" | "silver"`, default `"titanium"`): Frame and back colourway.
+  - `width` (`number`, default `120`): Phone width in px.
+
+### Dual-Screen Phone (`duo-mockup`)
+- URL: https://compose.subham12r.dev/components/duo-mockup
+- Registry JSON: https://compose.subham12r.dev/r/duo-mockup.json
+- CLI: `npx compose-ui-cli add duo-mockup`
+- Category: primitives / Mockups
+- Description: Two-screen folding phone on a real 3D hinge. Fold actions: closed, peek, book, flat, tent and compose (the lower screen turns into a keyboard).
+- Props:
+  - `posture` (`"closed" | "peek" | "book" | "flat" | "tent" | "compose"`): Controlled fold posture. Leave unset to show the posture switcher.
+  - `defaultPosture` (`DuoPosture`, default `"book"`): Starting posture when uncontrolled. Clicking the device cycles postures.
+  - `width` (`number`, default `120`): Width of one screen in px.
+
+### AirPods Mockup (`airpods-mockup`)
+- URL: https://compose.subham12r.dev/components/airpods-mockup
+- Registry JSON: https://compose.subham12r.dev/r/airpods-mockup.json
+- CLI: `npx compose-ui-cli add airpods-mockup`
+- Category: primitives / Mockups
+- Description: Glossy 3D earbuds case: the lid hinges back, both buds spring out, the status light glows and battery pills rise in.
+- Props:
+  - `width` (`number`, default `150`): Case width in px.
+  - `defaultOpen` (`boolean`, default `false`): Start with the lid open. Click toggles it.
 
 ### AI Orb (`ai-orb`)
 - URL: https://compose.subham12r.dev/components/ai-orb
