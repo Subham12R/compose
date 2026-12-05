@@ -1,0 +1,12 @@
+.git
+.env*
+.next
+node_modules
+**/node_modules
+data
+.claude-tmp
+*.pem
+*.tsbuildinfo
+
+sponsors.json
+sponsor-import.json

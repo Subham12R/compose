@@ -10,12 +10,57 @@ import {
   StatusBadgeDemo,
   SwitchDemo,
 } from "@/components/showcase/explore-demos";
+import {
+  FlipCalendarDemo,
+  FloatingInputDemo,
+  MotionButtonDemo,
+  MotionDropdownDemo,
+  MotionSwitchDemo,
+  RangeSelectorDemo,
+} from "@/components/showcase/motion-primitives";
+import {
+  AnimatedTableDemo,
+  Book3DDemo,
+  Bookshelf,
+  FileDropzoneDemo,
+  ImageCarouselDemo,
+  LoopingText,
+} from "@/components/showcase/media-primitives";
+import {
+  BalanceCard,
+  DeliveryTracker,
+  ProfileCardsDemo,
+  SignaturePad,
+  SwapWidget,
+} from "@/components/showcase/motion-cards";
+import {
+  EditorToolbar,
+  InstallCommand,
+  StarsButton,
+  ToastStack,
+  TocMinimap,
+  WordSwap,
+} from "@/components/showcase/motion-text-dev";
+import { AiOrbDemo } from "@/components/showcase/ai-extras";
+import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
+import { GooeyHoverDemo } from "@/components/ui/gooey-hover";
+import { LiquidGlassDemo } from "@/components/ui/liquid-glass";
+import { RollingCounterDemo } from "@/components/ui/rolling-counter";
+import { SignatureDemo } from "@/components/ui/signature";
+import ThemeToggleControl from "@/components/ui/theme-toggle";
+import ButtonWithIconDemo from "@/components/ui/button-witn-icon";
 import FigmaFrame from "@/components/ui/figma-frame";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
+import SectionHeader from "./section-header";
 
-type Category = "all" | "controls" | "inputs" | "feedback";
+type Category = "all" | "motion" | "text" | "media" | "3d" | "cards" | "controls" | "inputs" | "feedback";
 
 const filterTabs: readonly { id: Category; label: string }[] = [
+  { id: "motion", label: "Motion" },
+  { id: "text", label: "Text" },
+  { id: "media", label: "Media" },
+  { id: "3d", label: "3D" },
+  { id: "cards", label: "Cards" },
   { id: "all", label: "All" },
   { id: "controls", label: "Controls" },
   { id: "inputs", label: "Inputs" },
@@ -23,48 +68,342 @@ const filterTabs: readonly { id: Category; label: string }[] = [
 ];
 
 export default function Explore() {
-  const [category, setCategory] = useState<Category>("all");
+  const [category, setCategory] = useState<Category>("motion");
 
-  const cards = [
+  const cards: {
+    slug: string;
+    title: string;
+    category: Exclude<Category, "all">;
+    description: string;
+    preview: React.ReactNode;
+    tall?: boolean;
+    wide?: boolean;
+  }[] = [
+    {
+      slug: "motion-button",
+      title: "Motion Button",
+      category: "motion",
+      description: "Magnetic, hold-to-confirm, morph and shine variants.",
+      preview: <MotionButtonDemo initial="morph" />,
+      tall: true,
+    },
+    {
+      slug: "floating-input",
+      title: "Floating Input",
+      category: "motion",
+      description: "Traced outline, scramble password, shake validation, ⌘K search.",
+      preview: <FloatingInputDemo />,
+      tall: true,
+    },
+    {
+      slug: "range-selector",
+      title: "Range Selector",
+      category: "motion",
+      description: "Apple-style timeframe pill and dual-thumb histogram slider.",
+      preview: <RangeSelectorDemo />,
+      tall: true,
+    },
+    {
+      slug: "flip-calendar",
+      title: "Flip Calendar",
+      category: "motion",
+      description: "Directional month slides and a stretchy range band.",
+      preview: <FlipCalendarDemo />,
+      tall: true,
+    },
+    {
+      slug: "motion-dropdown",
+      title: "Motion Dropdown",
+      category: "motion",
+      description: "Spring-open list, gliding highlight, animated chips.",
+      preview: <MotionDropdownDemo initial="multi" />,
+      tall: true,
+    },
+    {
+      slug: "motion-switch",
+      title: "Motion Switch",
+      category: "motion",
+      description: "iOS squish, day/night scene and X-to-check morph.",
+      preview: <MotionSwitchDemo initial="daynight" />,
+      tall: true,
+    },
+    {
+      slug: "selection-frame",
+      title: "Selection Frame",
+      category: "motion",
+      description: "Figma-style selection box with handles, radius badge and a live size ruler.",
+      preview: <SelectionFrameDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "liquid-glass",
+      title: "Liquid Glass",
+      category: "media",
+      description: "Optical glass surface with refraction, dispersion and specular bevels.",
+      preview: <LiquidGlassDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "gooey-hover",
+      title: "Gooey Hover",
+      category: "motion",
+      description: "SVG metaball tooltip that fuses trigger pills into preview cards.",
+      preview: <GooeyHoverDemo bare />,
+      tall: true,
+    },
+    {
+      slug: "rolling-counter",
+      title: "Rolling Counter",
+      category: "controls",
+      description: "Odometer stepper with sliding digits and press-and-hold repeat.",
+      preview: <RollingCounterDemo bare />,
+      tall: true,
+    },
+    {
+      slug: "signature",
+      title: "Signature",
+      category: "text",
+      description: "Calligraphy reveal: nib outline first, then a masked ink fill.",
+      preview: <SignatureDemo bare />,
+      tall: true,
+    },
+    {
+      slug: "theme-toggle",
+      title: "Theme Toggle",
+      category: "controls",
+      description: "View Transitions theme switch with seven reveal effects.",
+      preview: <ThemeToggleControl align="left" />,
+    },
+    {
+      slug: "file-dropzone",
+      title: "File Dropzone",
+      category: "media",
+      description: "Drag-and-drop upload with typed file icons and live progress.",
+      preview: <FileDropzoneDemo />,
+      tall: true,
+    },
+    {
+      slug: "book-3d",
+      title: "3D Book",
+      category: "3d",
+      description: "CSS 3D book that tilts to the pointer and opens its cover.",
+      preview: <Book3DDemo />,
+      tall: true,
+    },
+    {
+      slug: "ai-orb",
+      title: "WebGL Orb",
+      category: "3d",
+      description: "Noisy gradient sphere rendered in a fragment shader.",
+      preview: <AiOrbDemo />,
+      tall: true,
+    },
+    {
+      slug: "image-carousel",
+      title: "Image Carousel",
+      category: "media",
+      description: "Swipeable parallax slides, or a WebGL noise-displacement transition.",
+      preview: <ImageCarouselDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "animated-table",
+      title: "Animated Table",
+      category: "media",
+      description: "FLIP sorting, selection, filter and expandable rows.",
+      preview: <AnimatedTableDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "text-reveal",
+      title: "Text Reveal",
+      category: "text",
+      description: "Masked slide-up reveal.",
+      preview: <LoopingText effect="reveal" />,
+    },
+    {
+      slug: "text-stagger",
+      title: "Letter Stagger",
+      category: "text",
+      description: "Letters spring in one by one.",
+      preview: <LoopingText effect="stagger" />,
+    },
+    {
+      slug: "text-blur",
+      title: "Blur In",
+      category: "text",
+      description: "Words sharpen out of a blur.",
+      preview: <LoopingText effect="blur" />,
+    },
+    {
+      slug: "text-scramble",
+      title: "Scramble",
+      category: "text",
+      description: "Glyphs decode into the line.",
+      preview: <LoopingText effect="scramble" />,
+    },
+    {
+      slug: "text-typewriter",
+      title: "Typewriter",
+      category: "text",
+      description: "Typed out with a blinking caret.",
+      preview: <LoopingText effect="typewriter" />,
+    },
+    {
+      slug: "text-wave",
+      title: "Wave",
+      category: "text",
+      description: "A ripple that runs along the letters.",
+      preview: <LoopingText effect="wave" />,
+    },
+    {
+      slug: "bookshelf",
+      title: "Bookshelf",
+      category: "3d",
+      description: "Wooden shelf of cloth-bound books that lift on hover and turn to show their cover on click.",
+      preview: <Bookshelf />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "word-swap",
+      title: "Word Swap",
+      category: "text",
+      description: "Rotating word with springy letter stagger and an elastic width.",
+      preview: <WordSwap />,
+      tall: true,
+    },
+    {
+      slug: "toc-minimap",
+      title: "TOC Minimap",
+      category: "media",
+      description: "Table of contents with fisheye tick marks that follow the pointer.",
+      preview: <TocMinimap />,
+      tall: true,
+    },
+    {
+      slug: "balance-card",
+      title: "Balance Card",
+      category: "cards",
+      description: "Rolling-digit balance with top up, transfer and currency flip.",
+      preview: <BalanceCard />,
+      tall: true,
+    },
+    {
+      slug: "signature-pad",
+      title: "Signature Pad",
+      category: "cards",
+      description: "Draw with pressure-ish strokes, or let it write itself.",
+      preview: <SignaturePad />,
+      tall: true,
+    },
+    {
+      slug: "swap-widget",
+      title: "Swap Widget",
+      category: "cards",
+      description: "Token swap with sliding tabs, flipping panels and rolling quotes.",
+      preview: <SwapWidget />,
+      tall: true,
+    },
+    {
+      slug: "delivery-tracker",
+      title: "Delivery Tracker",
+      category: "cards",
+      description: "Live order progress with a glowing rail, popping steps and ETA.",
+      preview: <DeliveryTracker />,
+      tall: true,
+    },
+    {
+      slug: "profile-card",
+      title: "Profile Card",
+      category: "cards",
+      description: "Light and dark profile cards with animated banners and counting stats.",
+      preview: <ProfileCardsDemo />,
+      tall: true,
+      wide: true,
+    },
+    {
+      slug: "install-command",
+      title: "Install Command",
+      category: "controls",
+      description: "Package-manager tabs with a typed command and copy morph.",
+      preview: <InstallCommand />,
+      tall: true,
+    },
+    {
+      slug: "stars-button",
+      title: "Stars Button",
+      category: "controls",
+      description: "Star count with a springy tooltip, rolling digits and a burst.",
+      preview: <StarsButton />,
+      tall: true,
+    },
+    {
+      slug: "editor-toolbar",
+      title: "Editor Toolbar",
+      category: "controls",
+      description: "Grouped formatting toolbar with undo history and an AI rewrite.",
+      preview: <EditorToolbar />,
+      tall: true,
+    },
+    {
+      slug: "toast-stack",
+      title: "Toast Stack",
+      category: "feedback",
+      description: "Stacked answer toasts that spring forward as the front one leaves.",
+      preview: <ToastStack />,
+      tall: true,
+    },
+    {
+      slug: "button-with-icon",
+      title: "Button with Icon",
+      category: "controls",
+      description: "shadcn Button whose arrow chip slides across on hover.",
+      preview: <ButtonWithIconDemo />,
+    },
     {
       slug: "button",
       title: "Button",
-      category: "controls" as const,
+      category: "controls",
       description: "Tactile primary & secondary beveled triggers.",
       preview: <ButtonDemo />,
     },
     {
       slug: "switch",
       title: "Switch",
-      category: "controls" as const,
+      category: "controls",
       description: "Accessible binary toggle with sculpted thumb.",
       preview: <SwitchDemo />,
     },
     {
       slug: "segmented-control",
       title: "Segmented",
-      category: "controls" as const,
+      category: "controls",
       description: "Recessed rail with smoothly sliding beveled thumb.",
       preview: <SegmentedDemo />,
     },
     {
       slug: "input",
       title: "Input",
-      category: "inputs" as const,
+      category: "inputs",
       description: "Recessed text field with inline keycap hint.",
       preview: <InputDemo />,
     },
     {
       slug: "slider",
       title: "Slider",
-      category: "inputs" as const,
+      category: "inputs",
       description: "Smooth range track with live mono readout.",
       preview: <SliderDemo />,
     },
     {
       slug: "badge",
       title: "Status Badge",
-      category: "feedback" as const,
+      category: "feedback",
       description: "Click to cycle live tactile pill states.",
       preview: <StatusBadgeDemo />,
     },
@@ -75,69 +414,81 @@ export default function Explore() {
       ? cards
       : cards.filter((card) => card.category === category);
 
-  return (
-    <section
-      id="components"
-      className="w-full scroll-mt-24 px-4 py-10 sm:px-0"
+  const narrowCards = visibleCards.filter((card) => !card.wide);
+  const wideCards = visibleCards.filter((card) => card.wide);
+
+  const renderCard = (card: (typeof cards)[number]) => (
+    <article
+      key={card.slug}
+      className="bevel-frame-outer bevel-frame-interactive group relative min-w-0 rounded-[12px] p-1"
     >
-      <div className="mx-auto max-w-4xl px-0 sm:px-4">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-              Explore
-            </h2>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              Basic interactive primitives crafted with premium touch.
+      <FigmaFrame radiusLabel="R 12" showDimensions />
+      <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3.5">
+        <div className={`bevel-well flex items-center justify-center rounded-[8px] px-4 ${card.tall ? "min-h-28 py-5" : "h-28"}`}>
+          {card.preview}
+        </div>
+
+        <div className="mt-3.5 flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h3 className="text-[13px] font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
+                {card.title}
+              </h3>
+              <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                {card.category}
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+              {card.description}
             </p>
           </div>
 
+          <Link
+            href={`/components/${card.slug}`}
+            className="shrink-0 cursor-pointer text-[11px] font-medium text-zinc-600 underline decoration-zinc-400/80 decoration-dotted underline-offset-[4px] transition-colors duration-200 hover:text-zinc-950 hover:decoration-zinc-950 dark:text-zinc-400 dark:decoration-zinc-500/80 dark:hover:text-zinc-50 dark:hover:decoration-zinc-100"
+          >
+            Discover more
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+
+  return (
+    <section
+      id="components"
+      className="w-full scroll-mt-24 px-4 py-12 sm:px-0"
+    >
+      <div className="mx-auto max-w-4xl px-0 sm:px-4">
+        <SectionHeader
+          index="01"
+          eyebrow="Components"
+          count="primitives + signature"
+          title="Components you can feel"
+          description="Everyday primitives with a tactile bevel, plus signature pieces like liquid glass and gooey hovers."
+          href="/components?category=primitives"
+          cta="Explore all components"
+        />
+
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-[13px] font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
+            Primitives
+          </h3>
           <SegmentedTabs
             options={filterTabs}
             value={category}
             onChange={setCategory}
             ariaLabel="Filter components"
-            className="self-start sm:self-auto"
           />
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {visibleCards.map((card) => (
-            <article
-              key={card.slug}
-              className="bevel-frame-outer bevel-frame-interactive group relative rounded-[12px] p-1"
-            >
-              <FigmaFrame radiusLabel="R 12" showDimensions />
-              <div className="bevel-frame-inner flex h-full flex-col justify-between rounded-[8px] p-3.5">
-                <div className="bevel-well flex h-28 items-center justify-center rounded-[8px] px-4">
-                  {card.preview}
-                </div>
-
-                <div className="mt-3.5 flex items-end justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-[13px] font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
-                        {card.title}
-                      </h3>
-                      <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
-                        {card.category}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                      {card.description}
-                    </p>
-                  </div>
-
-                  <Link
-                    href={`/components/${card.slug}`}
-                    className="shrink-0 cursor-pointer text-[11px] font-medium text-zinc-600 underline decoration-zinc-400/80 decoration-dotted underline-offset-[4px] transition-colors duration-200 hover:text-zinc-950 hover:decoration-zinc-950 dark:text-zinc-400 dark:decoration-zinc-500/80 dark:hover:text-zinc-50 dark:hover:decoration-zinc-100"
-                  >
-                    Discover more
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
+        <div className="columns-1 gap-4 sm:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
+          {narrowCards.map((card) => renderCard(card))}
         </div>
+        {wideCards.length > 0 && (
+          <div className="space-y-4">{wideCards.map((card) => renderCard(card))}</div>
+        )}
+
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import CopyButton from "@/components/ui/copy-button";
+import SectionHeader from "./section-header";
 
 const usageSnippet = `import { Button } from "@/components/ui/button";
 
@@ -10,19 +11,19 @@ export default function Manual() {
   return (
     <section
       id="documentation"
-      className="w-full scroll-mt-24 px-4 py-10 sm:px-0"
+      className="w-full scroll-mt-24 px-4 py-12 sm:px-0"
     >
       <div className="mx-auto max-w-4xl px-0 sm:px-4">
-        <div>
-          <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            Manual
-          </h2>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Three steps to start composing in Next.js & Tailwind v4.
-          </p>
-        </div>
+        <SectionHeader
+          index="05"
+          eyebrow="Get started"
+          title="Three steps to compose"
+          description="Start composing in Next.js and Tailwind v4, or hand the whole thing to your agent over MCP."
+          href="/docs"
+          cta="Read the docs"
+        />
 
-        <div className="bevel-frame-outer mt-6 rounded-[12px] p-1">
+        <div className="bevel-frame-outer rounded-[12px] p-1">
           <div className="bevel-frame-inner divide-y divide-black/[0.06] rounded-[8px] dark:divide-white/[0.07]">
             <div className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center">
               <div className="flex items-start gap-3">

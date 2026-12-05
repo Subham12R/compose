@@ -95,7 +95,7 @@ export default function Footer() {
             >
               <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
                 <Image
-                  src="/icon.png"
+                  src="/subham-avatar.png"
                   alt="Subham avatar"
                   width={32}
                   height={32}
@@ -116,7 +116,7 @@ export default function Footer() {
             >
               <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
                 <Image
-                  src="/icon.png"
+                  src="/subham-avatar.png"
                   alt="Subham avatar"
                   width={32}
                   height={32}
@@ -157,7 +157,7 @@ export default function Footer() {
             >
               <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
                 <Image
-                  src="/icon.png"
+                  src="/subham-avatar.png"
                   alt="Subham avatar"
                   width={32}
                   height={32}
@@ -514,6 +514,12 @@ export default function Footer() {
               <span aria-hidden="true">·</span>
               <span>React + Tailwind v4</span>
             </div>
+            <nav aria-label="Legal" className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs">
+              <Link className="hover:underline" href="/privacy">Privacy policy</Link>
+              <Link className="hover:underline" href="/refunds">Refund policy</Link>
+              <Link className="hover:underline" href="/terms">Terms of service</Link>
+              <Link className="hover:underline" href="/usage-guidelines">Usage guidelines</Link>
+            </nav>
           </div>
         </div>
       </div>

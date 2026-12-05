@@ -1,0 +1,35 @@
+name: composeui
+services:
+  web:
+    image: composeui-web:local
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://sponsors:${SPONSOR_DB_PASSWORD:?set a hex password in .env}@mongo:27017/compose
+      MONGO_ROOT_PASSWORD: ""
+    ports:
+      - "127.0.0.1:${APP_PORT:-3100}:3000"
+    volumes:
+      - uploads:/app/data/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set in .env}
+      SPONSOR_DB_PASSWORD: ${SPONSOR_DB_PASSWORD:?set in .env}
+    volumes:
+      - database:/data/db
+      - ./scripts/init-mongo.js:/docker-entrypoint-initdb.d/01-sponsors.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok || quit(1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+volumes:
+  database:
+  uploads:

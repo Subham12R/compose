@@ -34,3 +34,7 @@ Or add manually to your agent's MCP config:
 
 - `compose-ui://catalog` — Full JSON registry index
 - `compose-ui://tokens` — Concentric bevel CSS tokens
+
+## License
+
+The tool code is MIT licensed. Component and block content supplied through the registry follows the [ComposeUI usage guidelines](https://composeui.dev/usage-guidelines). Previously granted licenses remain effective for those copies.

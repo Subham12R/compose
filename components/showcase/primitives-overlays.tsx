@@ -324,49 +324,187 @@ export function DialogDemo() {
 }
 
 /* 6. Drawer */
+const DRAWER_SPRING = "cubic-bezier(0.32, 0.72, 0, 1)";
+const WEEK = [62, 80, 45, 92, 70, 100, 84];
+
 export function DrawerDemo() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [goal, setGoal] = useState(420);
+  const [saved, setSaved] = useState(false);
+  const [drag, setDrag] = useState<{ start: number; dy: number } | null>(null);
+
+  const dy = drag ? (drag.dy > 0 ? drag.dy : drag.dy / 5) : 0; // rubber-band upward
+  const progress = open ? Math.max(0, 1 - Math.max(0, dy) / 180) : 0;
+
+  const close = () => {
+    setOpen(false);
+    setDrag(null);
+  };
 
   return (
-    <div className="bevel-well relative flex h-36 w-full max-w-[270px] flex-col justify-between overflow-hidden rounded-[12px] p-3">
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] text-zinc-500">Viewport</span>
+    <div className="bevel-frame-outer w-full max-w-[300px] rounded-[26px] p-1">
+      <div className="relative h-[300px] overflow-hidden rounded-[22px] bg-zinc-950">
+        {/* App screen behind the drawer: scales back while the drawer is open */}
+        <div
+          className="absolute inset-0 origin-top overflow-hidden bg-white p-4 dark:bg-zinc-900"
+          style={{
+            transform: `translateY(${progress * 10}px) scale(${1 - progress * 0.07})`,
+            borderRadius: 22 * progress + 0,
+            transition: drag ? "none" : `transform 500ms ${DRAWER_SPRING}, border-radius 500ms ${DRAWER_SPRING}`,
+          }}
+        >
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-[11px] text-zinc-500">Today</p>
+              <p className="text-[17px] font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">Activity</p>
+            </div>
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-rose-500/10 text-[13px]">🔥</span>
+          </div>
+          <div className="mt-3 rounded-[14px] bg-zinc-100 p-3 dark:bg-white/[0.05]">
+            <p className="text-[11px] text-zinc-500">Move goal</p>
+            <p className="text-[20px] font-semibold text-zinc-950 tabular-nums dark:text-zinc-50">
+              {goal} <span className="text-[12px] font-normal text-zinc-500">kcal/day</span>
+            </p>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-zinc-200 dark:bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-rose-500 to-orange-400"
+                style={{ width: `${Math.min(100, (310 / goal) * 100)}%`, transition: `width 600ms ${DRAWER_SPRING}` }}
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSaved(false);
+              setOpen(true);
+            }}
+            className="bevel-btn mt-3 w-full cursor-pointer rounded-[12px] py-2 text-[12.5px] font-medium active:scale-[0.97]"
+            style={{ transition: "transform 200ms cubic-bezier(0.34,1.56,0.64,1)" }}
+          >
+            {saved ? "Goal updated ✓" : "Edit goal"}
+          </button>
+          <div className="mt-3 space-y-1.5">
+            {["Morning walk", "Cycling"].map((t, i) => (
+              <div key={t} className="flex items-center justify-between rounded-[10px] px-1 text-[11.5px] text-zinc-600 dark:text-zinc-400">
+                <span>{t}</span>
+                <span className="tabular-nums">{[120, 190][i]} kcal</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Backdrop */}
         <button
           type="button"
-          onClick={() => setOpen((o) => !o)}
-          className="bevel-btn cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-medium"
-        >
-          {open ? "Close" : "Open drawer"}
-        </button>
-      </div>
+          aria-label="Close drawer"
+          tabIndex={open ? 0 : -1}
+          onClick={close}
+          className="absolute inset-0 cursor-default bg-black"
+          style={{
+            opacity: progress * 0.45,
+            pointerEvents: open ? "auto" : "none",
+            transition: drag ? "none" : "opacity 400ms ease",
+          }}
+        />
 
-      <div
-        className={`bevel-frame-outer rounded-[12px] p-1 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          open ? "translate-y-0 opacity-100" : "translate-y-16 opacity-0"
-        }`}
-      >
-        <div className="bevel-frame-inner rounded-[8px] p-2.5 text-center">
-          <span className="mx-auto mb-1.5 block h-1 w-8 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-          <div className="flex items-center justify-between gap-2 px-1">
+        {/* Sheet */}
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-hidden={!open}
+          aria-label="Edit move goal"
+          className="absolute inset-x-0 bottom-0 rounded-t-[22px] border-t border-white/60 bg-white px-4 pt-2 pb-4 shadow-[0_-12px_40px_-12px_rgba(0,0,0,0.45)] dark:border-white/10 dark:bg-zinc-900"
+          style={{
+            transform: open ? `translateY(${dy}px)` : "translateY(105%)",
+            transition: drag ? "none" : `transform 520ms ${DRAWER_SPRING}`,
+          }}
+        >
+          <div
+            className="-mx-4 flex cursor-grab touch-none justify-center pt-0.5 pb-2.5 active:cursor-grabbing"
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              setDrag({ start: e.clientY, dy: 0 });
+            }}
+            onPointerMove={(e) => {
+              if (drag) setDrag({ start: drag.start, dy: e.clientY - drag.start });
+            }}
+            onPointerUp={() => {
+              if (drag && drag.dy > 70) close();
+              else setDrag(null);
+            }}
+            onPointerCancel={() => setDrag(null)}
+          >
+            <span
+              className="block h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-600"
+              style={{ width: drag ? 44 : 36, transition: "width 250ms ease" }}
+            />
+          </div>
+
+          <div key={open ? "open" : "closed"} className="space-y-3">
+            <div className="drawer-rise flex items-start justify-between" style={{ animationDelay: "60ms" }}>
+              <div>
+                <p className="text-[14px] font-semibold text-zinc-950 dark:text-zinc-50">Move goal</p>
+                <p className="text-[11px] text-zinc-500">Set your daily activity goal.</p>
+              </div>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close"
+                className="grid h-6 w-6 cursor-pointer place-items-center rounded-full bg-zinc-100 text-[12px] text-zinc-500 hover:text-zinc-900 dark:bg-white/[0.07] dark:hover:text-zinc-100"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="drawer-rise flex items-center justify-between" style={{ animationDelay: "110ms" }}>
+              <button
+                type="button"
+                onClick={() => setGoal((g) => Math.max(200, g - 10))}
+                aria-label="Decrease goal"
+                className="bevel-btn grid h-8 w-8 cursor-pointer place-items-center rounded-full text-[15px] active:scale-90"
+              >
+                −
+              </button>
+              <div className="text-center">
+                <p key={goal} className="micro-pop text-[34px] leading-none font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
+                  {goal}
+                </p>
+                <p className="mt-1 text-[10px] tracking-[0.14em] text-zinc-500 uppercase">kcal / day</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGoal((g) => Math.min(900, g + 10))}
+                aria-label="Increase goal"
+                className="bevel-btn grid h-8 w-8 cursor-pointer place-items-center rounded-full text-[15px] active:scale-90"
+              >
+                +
+              </button>
+            </div>
+
+            <div className="drawer-rise flex h-14 items-end gap-1.5 px-1" style={{ animationDelay: "160ms" }} aria-hidden="true">
+              {WEEK.map((h, i) => (
+                <span
+                  key={i}
+                  className="drawer-bar flex-1 rounded-t-[6px] rounded-b-[3px] bg-gradient-to-t from-rose-500 to-orange-400"
+                  style={{
+                    height: `${Math.min(100, (h * goal) / 600)}%`,
+                    animationDelay: `${200 + i * 45}ms`,
+                    transition: `height 500ms ${DRAWER_SPRING}`,
+                  }}
+                />
+              ))}
+            </div>
+
             <button
               type="button"
-              onClick={() => setGoal((g) => Math.max(200, g - 20))}
-              aria-label="Decrease goal"
-              className="bevel-btn flex h-5 w-5 cursor-pointer items-center justify-center rounded-full font-mono text-[11px]"
+              onClick={() => {
+                setSaved(true);
+                close();
+              }}
+              className="drawer-rise w-full cursor-pointer rounded-[12px] bg-zinc-950 py-2.5 text-[12.5px] font-medium text-white active:scale-[0.97] dark:bg-white dark:text-zinc-950"
+              style={{ animationDelay: "220ms", transition: "transform 200ms cubic-bezier(0.34,1.56,0.64,1)" }}
             >
-              -
-            </button>
-            <p className="text-xs font-medium text-zinc-950 tabular-nums dark:text-zinc-50">
-              Move goal: {goal} kcal
-            </p>
-            <button
-              type="button"
-              onClick={() => setGoal((g) => Math.min(900, g + 20))}
-              aria-label="Increase goal"
-              className="bevel-btn flex h-5 w-5 cursor-pointer items-center justify-center rounded-full font-mono text-[11px]"
-            >
-              +
+              Set goal
             </button>
           </div>
         </div>
@@ -686,63 +824,6 @@ export function SheetDemo() {
           >
             Done
           </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* 14. Sidebar */
-export function SidebarDemo() {
-  const [collapsed, setCollapsed] = useState(false);
-  const [activeNav, setActiveNav] = useState("Overview");
-
-  return (
-    <div className="bevel-frame-outer w-full max-w-[290px] rounded-[12px] p-1">
-      <div className="bevel-frame-inner flex h-32 overflow-hidden rounded-[8px]">
-        <div
-          className={`border-r border-black/[0.06] bg-zinc-50/70 p-2 transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/[0.08] dark:bg-zinc-900/50 ${
-            collapsed ? "w-11" : "w-32"
-          }`}
-        >
-          <button
-            type="button"
-            onClick={() => setCollapsed((c) => !c)}
-            aria-label={collapsed ? "Expand sidebar rail" : "Collapse sidebar rail"}
-            className="bevel-btn mb-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px]"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              fill="none"
-              className="h-3 w-3 shrink-0"
-            >
-              <rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" strokeWidth="1.3" />
-              <path d="M6 2.5v11" stroke="currentColor" strokeWidth="1.3" />
-            </svg>
-            {!collapsed && <span>Rail</span>}
-          </button>
-          <div className="space-y-1">
-            {["Overview", "Tokens", "Charts"].map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setActiveNav(item)}
-                className={`relative block w-full cursor-pointer truncate overflow-hidden rounded px-2 py-1 text-left text-[11px] transition-colors ${
-                  activeNav === item
-                    ? "bevel-tab-thumb font-medium text-zinc-950 dark:text-zinc-50"
-                    : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200"
-                }`}
-              >
-                {collapsed ? item[0] : item}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-1 items-center justify-center p-3 font-mono text-[11px] text-zinc-500">
-          <span key={activeNav} className="micro-pop">
-            {activeNav}
-          </span>
         </div>
       </div>
     </div>

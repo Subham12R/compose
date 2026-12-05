@@ -1,32 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import FigmaFrame from "@/components/ui/figma-frame";
 import GithubHeatmap from "@/components/ui/github-heatmap";
 import { GooeyHoverDemo } from "@/components/ui/gooey-hover";
-import { ArrowRightIcon } from "@/components/ui/icons";
 import InsightsBlock from "@/components/ui/insights-block";
 import { LiquidGlassDemo } from "@/components/ui/liquid-glass";
 import { BlurSweepLogosDemo } from "@/components/ui/logo-cloud";
 import { RollingCounterDemo } from "@/components/ui/rolling-counter";
-import SegmentedTabs from "@/components/ui/segmented-tabs";
 import { SignatureDemo } from "@/components/ui/signature";
 import ThemeToggleControl from "@/components/ui/theme-toggle";
+import { SqueezeCarouselBlock } from "@/components/showcase/squeeze-block";
+import { TestimonialSpotlight } from "@/components/showcase/motion-text-dev";
+import SectionHeader from "./section-header";
 
-type ComposedFilter = "all" | "components" | "blocks";
-
-const FILTER_OPTIONS: readonly { id: ComposedFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "components", label: "Components" },
-  { id: "blocks", label: "Blocks" },
-];
+type ShowcaseKind = "components" | "blocks";
 
 interface ComposedShowcaseItem {
   id: string;
   index: string;
   title: string;
-  kind: "components" | "blocks";
+  kind: ShowcaseKind;
   badge: string;
   description: string;
   href: string;
@@ -34,10 +28,8 @@ interface ComposedShowcaseItem {
   stage: React.ReactNode;
 }
 
-export default function Composed() {
-  const [filter, setFilter] = useState<ComposedFilter>("all");
-
-  const items: readonly ComposedShowcaseItem[] = [
+function getShowcaseItems(): readonly ComposedShowcaseItem[] {
+  return [
     {
       id: "liquid-glass",
       index: "01",
@@ -71,6 +63,27 @@ export default function Composed() {
       href: "/components/gooey-hover",
       overflowVisible: true,
       stage: <GooeyHoverDemo bare />,
+    },
+    {
+      id: "testimonial",
+      index: "00",
+      title: "Testimonial Spotlight",
+      kind: "blocks",
+      badge: "New",
+      description: "Quote that blurs word by word into the next voice, with an expanding avatar pill.",
+      href: "/blocks",
+      stage: <TestimonialSpotlight />,
+    },
+    {
+      id: "squeeze-carousel",
+      index: "00",
+      title: "Squeeze Carousel",
+      kind: "blocks",
+      badge: "New",
+      description:
+        "Changelog row where the open panel squeezes neighbours into slats, with autoplay and an icon CTA.",
+      href: "/blocks",
+      stage: <SqueezeCarouselBlock />,
     },
     {
       id: "logo-cloud",
@@ -137,48 +150,16 @@ export default function Composed() {
     },
   ];
 
-  const visibleItems =
-    filter === "all" ? items : items.filter((item) => item.kind === filter);
+}
+
+/** Signature showcase cards, filtered to one kind. Used by the Components and Blocks sections. */
+export function ShowcaseList({ kind }: { kind: ShowcaseKind }) {
+  const visibleItems = getShowcaseItems()
+    .filter((item) => item.kind === kind)
+    .map((item, i) => ({ ...item, index: String(i + 1).padStart(2, "0") }));
 
   return (
-    <section
-      id="composed"
-      className="w-full scroll-mt-24 px-4 py-10 sm:px-0"
-    >
-      <div className="mx-auto max-w-4xl px-0 sm:px-4">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                Composed
-              </h2>
-              <span className="bevel-pill rounded-full px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
-                premium
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              Signature components and multi-part blocks crafted in ComposeUI.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 self-start sm:self-auto">
-            <SegmentedTabs
-              options={FILTER_OPTIONS}
-              value={filter}
-              onChange={setFilter}
-              ariaLabel="Filter composed showcase"
-            />
-            <Link
-              href="/blocks"
-              className="hidden shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-medium text-zinc-600 underline decoration-zinc-400/80 decoration-dotted underline-offset-[4px] transition-colors hover:text-zinc-950 sm:inline-flex dark:text-zinc-400 dark:hover:text-zinc-100"
-            >
-              <span>All blocks</span>
-              <ArrowRightIcon className="h-3 w-3" />
-            </Link>
-          </div>
-        </div>
-
-        <div className="mt-6 space-y-5">
+        <div className="space-y-5">
           {visibleItems.map((item) => (
             <article
               key={item.id}
@@ -220,6 +201,23 @@ export default function Composed() {
             </article>
           ))}
         </div>
+  );
+}
+
+export default function BlocksShowcase() {
+  return (
+    <section id="blocks" className="w-full scroll-mt-24 px-4 py-12 sm:px-0">
+      <div className="mx-auto max-w-4xl px-0 sm:px-4">
+        <SectionHeader
+          index="04"
+          eyebrow="Blocks"
+          count="multi-part"
+          title="Drop-in blocks"
+          description="Larger compositions built from ComposeUI pieces: social proof, activity, analytics. Paste one in and ship a whole section."
+          href="/blocks"
+          cta="Explore all blocks"
+        />
+        <ShowcaseList kind="blocks" />
       </div>
     </section>
   );

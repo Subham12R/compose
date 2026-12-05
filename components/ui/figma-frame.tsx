@@ -8,6 +8,11 @@ interface FigmaFrameProps {
   compact?: boolean;
   alwaysVisible?: boolean;
   accent?: "neutral" | "figma";
+  /**
+   * Drive the reveal from state instead of `group-hover`. Use it when the frame
+   * sits inside another `.group` (nested groups would all light up at once).
+   */
+  visible?: boolean;
 }
 
 export default function FigmaFrame({
@@ -16,7 +21,13 @@ export default function FigmaFrame({
   compact = false,
   alwaysVisible = false,
   accent = "neutral",
+  visible,
 }: FigmaFrameProps) {
+  const controlled = visible !== undefined;
+  const ease = "transition-all ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+  // Controlled reveal: same stagger as the hover version, keyed off `visible`.
+  const reveal = (on: string, off: string, delay: string) =>
+    visible ? `${ease} duration-300 ${delay} ${on}` : `${ease} duration-150 delay-0 ${off}`;
   const overlayRef = useRef<HTMLSpanElement | null>(null);
   const dimRef = useRef<HTMLSpanElement | null>(null);
 
@@ -75,15 +86,21 @@ export default function FigmaFrame({
 
   const crosshairClass = alwaysVisible
     ? `${crosshairBgClass} opacity-100 scale-100`
-    : `${crosshairBgClass} opacity-0 scale-50 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-[95ms] group-hover:duration-300 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none`;
+    : controlled
+      ? `${crosshairBgClass} ${reveal("scale-100 opacity-100", "scale-50 opacity-0", "delay-[95ms]")}`
+      : `${crosshairBgClass} opacity-0 scale-50 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-[95ms] group-hover:duration-300 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none`;
 
   const handleClass = alwaysVisible
     ? `border ${handleColorClass} opacity-100 scale-100`
-    : `border ${handleColorClass} opacity-0 scale-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-[145ms] group-hover:duration-300 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none`;
+    : controlled
+      ? `border ${handleColorClass} ${reveal("scale-100 opacity-100", "scale-0 opacity-0", "delay-[145ms]")}`
+      : `border ${handleColorClass} opacity-0 scale-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:delay-[145ms] group-hover:duration-300 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none`;
 
   const containerVisibilityClass = alwaysVisible
     ? "scale-100 opacity-100"
-    : "scale-[0.975] opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-[40ms] group-hover:duration-300 motion-reduce:transition-none";
+    : controlled
+      ? reveal("scale-100 opacity-100", "scale-[0.975] opacity-0", "delay-[40ms]")
+      : "scale-[0.975] opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-[40ms] group-hover:duration-300 motion-reduce:transition-none";
 
   return (
     <span
@@ -144,7 +161,9 @@ export default function FigmaFrame({
           className={`absolute -top-[16px] right-0 rounded-[2px] px-1 py-[1px] font-mono text-[8px] leading-none font-medium shadow-xs ${badgeColorClass} ${
             alwaysVisible
               ? "translate-y-0 opacity-100"
-              : "translate-y-1.5 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-[210ms] group-hover:duration-300 motion-reduce:transition-none"
+              : controlled
+                ? reveal("translate-y-0 opacity-100", "translate-y-1.5 opacity-0", "delay-[210ms]")
+                : "translate-y-1.5 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-[210ms] group-hover:duration-300 motion-reduce:transition-none"
           }`}
         >
           {radiusLabel}
@@ -158,7 +177,9 @@ export default function FigmaFrame({
             className={`relative h-px w-full origin-center ${rulerColorClass} ${
               alwaysVisible
                 ? "scale-x-100 opacity-100"
-                : "scale-x-0 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 group-hover:delay-[180ms] group-hover:duration-[350ms] motion-reduce:transition-none"
+                : controlled
+                  ? reveal("scale-x-100 opacity-100", "scale-x-0 opacity-0", "delay-[180ms]")
+                  : "scale-x-0 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 group-hover:delay-[180ms] group-hover:duration-[350ms] motion-reduce:transition-none"
             }`}
           >
             <span className={`absolute -top-[2px] left-0 h-[5px] w-px ${rulerCapClass}`} />
@@ -169,7 +190,9 @@ export default function FigmaFrame({
             className={`absolute rounded-[2px] px-1.5 py-[1.5px] font-mono text-[8px] leading-none font-medium whitespace-nowrap shadow-xs ${badgeColorClass} ${
               alwaysVisible
                 ? "scale-100 opacity-100"
-                : "scale-90 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-[250ms] group-hover:duration-300 motion-reduce:transition-none"
+                : controlled
+                  ? reveal("scale-100 opacity-100", "scale-90 opacity-0", "delay-[250ms]")
+                  : "scale-90 opacity-0 transition-all delay-0 duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-[250ms] group-hover:duration-300 motion-reduce:transition-none"
             }`}
           />
         </span>

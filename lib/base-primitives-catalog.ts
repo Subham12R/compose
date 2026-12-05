@@ -13,6 +13,9 @@ interface PrimitiveSeed {
   isNew?: boolean;
   props?: readonly PropDoc[];
   relatedSlugs: readonly [string, string, string];
+  /** Real source/usage when the component ships as-is (otherwise a stub is generated). */
+  sourceCode?: string;
+  usageCode?: string;
 }
 
 function makeItem(seed: PrimitiveSeed): ComponentItem {
@@ -27,14 +30,14 @@ function makeItem(seed: PrimitiveSeed): ComponentItem {
     updatedAt: "December 2026",
     cliSlug: seed.slug,
     defaultFill: "surface",
-    usageCode: `"use client";
+    usageCode: seed.usageCode ?? `"use client";
 
 import { ${pascal} } from "@/components/compose/${seed.slug}";
 
 export function ${pascal}Example() {
   return <${pascal} />;
 }`,
-    sourceCode: `"use client";
+    sourceCode: seed.sourceCode ?? `"use client";
 
 export interface ${pascal}Props {
   className?: string;
@@ -68,6 +71,725 @@ export function ${pascal}({ className = "", variant = "bevel" }: ${pascal}Props)
 }
 
 const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
+  /* ------------------------------ Text (6) ------------------------------- */
+  {
+    slug: "text-reveal",
+    name: "Text Reveal",
+    subCategory: "Text",
+    isNew: true,
+    description: "Each line slides up from behind a mask with a slight rotation, staggered per line.",
+    relatedSlugs: ["text-animations", "word-swap", "typography"],
+    props: [
+      {
+        name: "text",
+        type: 'string',
+        description: "The line to animate. Keep it to one line.",
+      },
+      {
+        name: "loopMs",
+        type: 'number',
+        defaultValue: '3600',
+        description: "Replays the effect on this interval.",
+      },
+    ],
+  },
+  {
+    slug: "text-stagger",
+    name: "Letter Stagger",
+    subCategory: "Text",
+    isNew: true,
+    description: "Every letter springs up from below with blur, scale and a small rotation, one after another.",
+    relatedSlugs: ["text-animations", "word-swap", "typography"],
+    props: [
+      {
+        name: "text",
+        type: 'string',
+        description: "The line to animate. Keep it to one line.",
+      },
+      {
+        name: "loopMs",
+        type: 'number',
+        defaultValue: '3600',
+        description: "Replays the effect on this interval.",
+      },
+    ],
+  },
+  {
+    slug: "text-blur",
+    name: "Blur In",
+    subCategory: "Text",
+    isNew: true,
+    description: "Words fade in from a heavy blur and settle upward, staggered across the line.",
+    relatedSlugs: ["text-animations", "word-swap", "typography"],
+    props: [
+      {
+        name: "text",
+        type: 'string',
+        description: "The line to animate. Keep it to one line.",
+      },
+      {
+        name: "loopMs",
+        type: 'number',
+        defaultValue: '3600',
+        description: "Replays the effect on this interval.",
+      },
+    ],
+  },
+  {
+    slug: "text-scramble",
+    name: "Scramble",
+    subCategory: "Text",
+    isNew: true,
+    description: "Random glyphs cycle and lock into the final text from left to right.",
+    relatedSlugs: ["text-animations", "word-swap", "typography"],
+    props: [
+      {
+        name: "text",
+        type: 'string',
+        description: "The line to animate. Keep it to one line.",
+      },
+      {
+        name: "loopMs",
+        type: 'number',
+        defaultValue: '3600',
+        description: "Replays the effect on this interval.",
+      },
+    ],
+  },
+  {
+    slug: "text-typewriter",
+    name: "Typewriter",
+    subCategory: "Text",
+    isNew: true,
+    description: "Characters type out at a steady rhythm behind a blinking caret.",
+    relatedSlugs: ["text-animations", "word-swap", "typography"],
+    props: [
+      {
+        name: "text",
+        type: 'string',
+        description: "The line to animate. Keep it to one line.",
+      },
+      {
+        name: "loopMs",
+        type: 'number',
+        defaultValue: '3600',
+        description: "Replays the effect on this interval.",
+      },
+    ],
+  },
+  {
+    slug: "text-wave",
+    name: "Wave",
+    subCategory: "Text",
+    isNew: true,
+    description: "A continuous ripple travels along the letters, lifting each in turn.",
+    relatedSlugs: ["text-animations", "word-swap", "typography"],
+    props: [
+      {
+        name: "text",
+        type: 'string',
+        description: "The line to animate. Keep it to one line.",
+      },
+      {
+        name: "loopMs",
+        type: 'number',
+        defaultValue: '3600',
+        description: "Replays the effect on this interval.",
+      },
+    ],
+  },
+  {
+    slug: "bookshelf",
+    name: "Bookshelf",
+    subCategory: "Media",
+    isNew: true,
+    description: "Wooden shelf of cloth-bound books with varied heights, banded spines, a leaning volume, a stack, a bookend and a swaying plant. Hover lifts a book; click pulls it out and springs open its details.",
+    relatedSlugs: ["book-3d", "card", "carousel"],
+    props: [
+      {
+        name: "books",
+        type: 'ShelfBook[]',
+        description: "Title, author, colour, spine width and height per book.",
+      },
+      {
+        name: "onSelect",
+        type: '(book: ShelfBook) => void',
+        description: "Called when a book is pulled out.",
+      },
+    ],
+  },
+  /* ---------------------------- Motion set 3 ----------------------------- */
+  {
+    slug: "word-swap",
+    name: "Word Swap",
+    subCategory: "Text",
+    isNew: true,
+    description: "Rotating headline word: letters spring in with blur and stagger while the slot width stretches elastically to the next word.",
+    relatedSlugs: ["text-animations", "typography", "streaming-text"],
+    props: [
+      {
+        name: "prefix",
+        type: 'string',
+        defaultValue: '"I am a"',
+        description: "Static text before the rotating word.",
+      },
+      {
+        name: "words",
+        type: 'string[]',
+        description: "Words to cycle through.",
+      },
+      {
+        name: "intervalMs",
+        type: 'number',
+        defaultValue: '2200',
+        description: "Time each word stays on screen.",
+      },
+    ],
+  },
+  {
+    slug: "toc-minimap",
+    name: "TOC Minimap",
+    subCategory: "Media",
+    isNew: true,
+    description: "Table of contents with a tick-mark rail that magnifies around the pointer like a dock, and an active item that slides out.",
+    relatedSlugs: ["navigation-menu", "scroll-area", "menubar"],
+    props: [
+      {
+        name: "items",
+        type: 'string[]',
+        description: "Section labels.",
+      },
+      {
+        name: "initial",
+        type: 'number',
+        defaultValue: '4',
+        description: "Index of the active section.",
+      },
+    ],
+  },
+  {
+    slug: "install-command",
+    name: "Install Command",
+    subCategory: "Controls",
+    isNew: true,
+    description: "Package-manager tabs (pnpm, yarn, npm, bun) with a directional underline, a re-typed command and a copy icon that morphs to a check.",
+    relatedSlugs: ["code-block", "tabs", "kbd"],
+    props: [
+      {
+        name: "commands",
+        type: 'Record<string, string>',
+        description: "Command per package manager.",
+      },
+    ],
+  },
+  {
+    slug: "selection-frame",
+    name: "Selection Frame",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Design-tool selection overlay for any element: hairline box, corner crosshairs and anchor handles stagger in on hover, with a radius callout and a live W × H ruler.",
+    relatedSlugs: ["hover-card", "card", "tooltip"],
+    props: [
+      { name: "radiusLabel", type: "string", defaultValue: "undefined", description: "Corner-radius badge text, e.g. \"R 10\"." },
+      { name: "showDimensions", type: "boolean", defaultValue: "false", description: "Show the live width × height ruler under the element." },
+      { name: "accent", type: '"neutral" | "figma"', defaultValue: '"neutral"', description: "Monochrome or Figma-blue selection colour." },
+      { name: "alwaysVisible", type: "boolean", defaultValue: "false", description: "Pin the frame instead of revealing it on hover." },
+      { name: "compact", type: "boolean", defaultValue: "false", description: "Smaller ticks and handles for small targets." },
+    ],
+  },
+  {
+    slug: "stars-button",
+    name: "Stars Button",
+    subCategory: "Controls",
+    isNew: true,
+    description: "Repository star button: hover pops a spring tooltip whose count rolls up digit by digit; clicking bursts sparks and bumps the total.",
+    relatedSlugs: ["button", "tooltip", "rolling-counter"],
+    props: [
+      {
+        name: "base",
+        type: 'number',
+        defaultValue: '2050',
+        description: "Star count before the visitor stars.",
+      },
+    ],
+  },
+  {
+    slug: "editor-toolbar",
+    name: "Editor Toolbar",
+    subCategory: "Controls",
+    isNew: true,
+    description: "Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text.",
+    relatedSlugs: ["toggle-group", "button-group", "menubar"],
+    props: [
+      {
+        name: "onChange",
+        type: '(state: DocState) => void',
+        description: "Called with the formatting state after each change.",
+      },
+    ],
+  },
+  {
+    slug: "toast-stack",
+    name: "Toast Stack",
+    subCategory: "Feedback",
+    isNew: true,
+    description: "Stacked answer toasts: the front card flies off and the rest spring forward, with words fading in and key terms highlighted.",
+    relatedSlugs: ["toast", "alert", "streaming-text"],
+    props: [
+      {
+        name: "autoplayMs",
+        type: 'number',
+        defaultValue: '3800',
+        description: "Delay before the front toast is dismissed; pauses on hover.",
+      },
+    ],
+  },
+  {
+    slug: "profile-card",
+    name: "Profile Card",
+    subCategory: "Cards",
+    isNew: true,
+    description: "Profile card in light and dark tones with a drifting banner, popping avatar, counting stats and a button that flips to a sent state.",
+    relatedSlugs: ["card", "avatar", "badge"],
+    props: [
+      {
+        name: "tone",
+        type: '"light" | "dark"',
+        defaultValue: '"light"',
+        description: "Card colourway; scopes its own theme.",
+      },
+    ],
+  },
+  {
+    slug: "balance-card",
+    name: "Balance Card",
+    subCategory: "Cards",
+    isNew: true,
+    description: "Account balance with odometer digits, a floating delta chip on top up or transfer, and a currency flip.",
+    relatedSlugs: ["card", "rolling-counter", "button-group"],
+    props: [
+      {
+        name: "balance",
+        type: 'number',
+        defaultValue: '64434',
+        description: "Starting balance.",
+      },
+    ],
+  },
+  {
+    slug: "swap-widget",
+    name: "Swap Widget",
+    subCategory: "Cards",
+    isNew: true,
+    description: "Token swap form with a sliding tab thumb, panels that trade places when you flip, a rolling quote and a confirm button that morphs.",
+    relatedSlugs: ["input", "select", "segmented-control"],
+    props: [
+      {
+        name: "pair",
+        type: '[Token, Token]',
+        defaultValue: '["ETH", "USDC"]',
+        description: "Sell and buy tokens.",
+      },
+    ],
+  },
+  {
+    slug: "delivery-tracker",
+    name: "Delivery Tracker",
+    subCategory: "Cards",
+    isNew: true,
+    description: "Order tracker with a glowing progress rail, steps that pop as they are reached, a title that swaps per stage and a counting ETA.",
+    relatedSlugs: ["progress", "card", "avatar"],
+    props: [
+      {
+        name: "stepMs",
+        type: 'number',
+        defaultValue: '2400',
+        description: "Time per stage in the demo loop.",
+      },
+    ],
+  },
+  {
+    slug: "signature-pad",
+    name: "Signature Pad",
+    subCategory: "Cards",
+    isNew: true,
+    description: "Canvas signature field with speed-weighted strokes, an auto-write demo that draws itself, and a Continue button that wakes up once signed.",
+    relatedSlugs: ["input", "field", "button"],
+    props: [
+      {
+        name: "onSign",
+        type: '(dataUrl: string) => void',
+        description: "Called with the signature when Continue is pressed.",
+      },
+    ],
+  },
+  {
+    slug: "testimonial",
+    name: "Testimonial Spotlight",
+    subCategory: "Marketing",
+    isNew: true,
+    description: "Autoplaying testimonial: the quote blurs word by word into the next voice while the active avatar expands into a name pill with a progress ring.",
+    relatedSlugs: ["avatar", "carousel", "typography"],
+    props: [
+      {
+        name: "autoplayMs",
+        type: 'number',
+        defaultValue: '5200',
+        description: "Time per testimonial; pauses on hover.",
+      },
+    ],
+  },
+  {
+    slug: "coverage-scanner",
+    name: "Coverage Scanner",
+    category: "ai-native",
+    subCategory: "Traces",
+    isNew: true,
+    description: "A scan line sweeps across blurred result pills, sharpening each as it passes, popping checks and counting coverage in a ring badge.",
+    relatedSlugs: ["loading-state", "thinking", "progress"],
+    props: [
+      {
+        name: "durationMs",
+        type: 'number',
+        defaultValue: '4200',
+        description: "Length of one sweep.",
+      },
+    ],
+  },
+  /* ----------------------------- Media (5) ------------------------------- */
+  {
+    slug: "file-dropzone",
+    name: "File Dropzone",
+    subCategory: "Media",
+    isNew: true,
+    description: "Drag-and-drop upload zone with marching-ants border, fanned file icons, typed file SVGs (image, PDF, DOCX, XLSX, PPT, ZIP, video, audio, code) and spring-in progress rows.",
+    relatedSlugs: ["input", "progress", "attachment"],
+    props: [
+      {
+        name: "accept",
+        type: 'string',
+        description: "Native accept filter passed to the hidden file input.",
+      },
+      {
+        name: "maxFiles",
+        type: 'number',
+        defaultValue: '5',
+        description: "How many rows stay visible before the oldest drops off.",
+      },
+    ],
+  },
+  {
+    slug: "text-animations",
+    name: "Text Animations",
+    subCategory: "Text",
+    isNew: true,
+    description: "Six text effects with replay: masked line reveal, spring letter stagger, blur-in words, glyph scramble, typewriter caret and a looping wave.",
+    relatedSlugs: ["typography", "streaming-text", "skeleton"],
+    props: [
+      {
+        name: "effect",
+        type: '"reveal" | "stagger" | "blur" | "scramble" | "typewriter" | "wave"',
+        defaultValue: '"reveal"',
+        description: "Which animation plays when the text mounts.",
+      },
+      {
+        name: "text",
+        type: 'string[]',
+        description: "Lines to animate; each entry renders on its own line.",
+      },
+    ],
+  },
+  {
+    slug: "image-carousel",
+    name: "Image Carousel",
+    subCategory: "Media",
+    isNew: true,
+    description: "Two renderers for one carousel: a swipeable parallax track with progress dots, or a WebGL shader that dissolves slides through a noisy displacement wipe.",
+    relatedSlugs: ["carousel", "aspect-ratio", "pagination"],
+    props: [
+      {
+        name: "variant",
+        type: '"plain" | "webgl"',
+        defaultValue: '"plain"',
+        description: "CSS parallax track or WebGL displacement transition.",
+      },
+      {
+        name: "autoplayMs",
+        type: 'number',
+        defaultValue: '4200',
+        description: "Delay between slides; pauses on hover and drag.",
+      },
+    ],
+  },
+  {
+    slug: "animated-table",
+    name: "Animated Table",
+    subCategory: "Media",
+    isNew: true,
+    description: "Data table with FLIP row sorting, spring checkboxes, live filter, staggered row entrance, animated usage bars and expandable detail rows.",
+    relatedSlugs: ["table", "data-table", "checkbox"],
+    props: [
+      {
+        name: "rows",
+        type: 'Member[]',
+        description: "Rows to render; sorted and filtered client side.",
+      },
+      {
+        name: "compact",
+        type: 'boolean',
+        defaultValue: 'false',
+        description: "Hides the spend column and limits the row count.",
+      },
+    ],
+  },
+  {
+    slug: "book-3d",
+    name: "3D Book",
+    subCategory: "Media",
+    isNew: true,
+    description: "CSS 3D cloth-bound book: plain matte cover with a hinge groove, a real spine, ruled page edges and an endpaper. Tilts toward the pointer and swings open on click.",
+    relatedSlugs: ["card", "hover-card", "aspect-ratio"],
+    props: [
+      {
+        name: "cover",
+        type: '"blue" | "sage" | "navy" | "clay" | "bone"',
+        defaultValue: '"blue"',
+        description: "Plain cloth colourway.",
+      },
+      {
+        name: "title",
+        type: 'string',
+        description: "Title set on the cover.",
+      },
+      {
+        name: "width",
+        type: 'number',
+        defaultValue: '168',
+        description: "Cover width in px; height follows a 1:1.42 ratio.",
+      },
+    ],
+  },
+  {
+    slug: "button-with-icon",
+    name: "Button with Icon",
+    subCategory: "Controls",
+    isNew: true,
+    description: "shadcn/ui Button whose arrow chip slides across and rotates 45° on hover while the label shifts the other way.",
+    relatedSlugs: ["button", "motion-button", "button-group"],
+    sourceCode: `import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+
+const ButtonWithIconDemo = () => {
+  return (
+    <Button className="relative text-sm font-medium rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit overflow-hidden cursor-pointer">
+      <span className="relative z-10 transition-all duration-500">
+        Let&apos;s Collaborate
+      </span>
+      <div className="absolute right-1 w-10 h-10 bg-background text-foreground rounded-full flex items-center justify-center transition-all duration-500 group-hover:right-[calc(100%-44px)] group-hover:rotate-45">
+        <ArrowUpRight size={16} />
+      </div>
+    </Button>
+  );
+};
+
+export default ButtonWithIconDemo;`,
+    usageCode: `import ButtonWithIconDemo from "@/components/ui/button-witn-icon";
+
+export default function Example() {
+  return <ButtonWithIconDemo />;
+}`,
+    props: [
+      {
+        name: "className",
+        type: 'string',
+        description: "Merged onto the shadcn Button via cn().",
+      },
+    ],
+  },
+  /* ---------------------------- AI-native (2) ---------------------------- */
+  {
+    slug: "ai-orb",
+    name: "AI Orb",
+    category: "ai-native",
+    subCategory: "Voice",
+    isNew: true,
+    description: "Noisy gradient orb rendered with a WebGL simplex-noise shader. Eases between idle, listening, thinking and speaking, follows the pointer and falls back to CSS.",
+    relatedSlugs: ["loading-state", "thinking", "prompt-bar"],
+    props: [
+      {
+        name: "state",
+        type: '"idle" | "listening" | "thinking" | "speaking"',
+        defaultValue: '"idle"',
+        description: "Drives amplitude, swirl and pulse of the shader.",
+      },
+      {
+        name: "palette",
+        type: '"aurora" | "ember" | "mono"',
+        defaultValue: '"aurora"',
+        description: "Four-colour gradient fed to the shader.",
+      },
+      {
+        name: "size",
+        type: 'number',
+        defaultValue: '180',
+        description: "Diameter in px.",
+      },
+    ],
+  },
+  {
+    slug: "code-diff",
+    name: "Code Diff",
+    category: "ai-native",
+    subCategory: "Review",
+    isNew: true,
+    description: "Agent code-edit review block with unified and split views, staggered line entrance, add highlights, and accept or reject that collapses the losing lines.",
+    relatedSlugs: ["tool-chips", "approval-card", "code-block"],
+    props: [
+      {
+        name: "view",
+        type: '"unified" | "split"',
+        defaultValue: '"unified"',
+        description: "Diff layout.",
+      },
+      {
+        name: "onAccept",
+        type: '() => void',
+        description: "Called when the reviewer accepts the change.",
+      },
+      {
+        name: "onReject",
+        type: '() => void',
+        description: "Called when the reviewer rejects the change.",
+      },
+    ],
+  },
+  /* ----------------------------- Motion (6) ------------------------------ */
+  {
+    slug: "motion-button",
+    name: "Motion Button",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Buttons with physics: magnetic pull, hold-to-confirm fill, morphing submit states and a hover glint with press ripple.",
+    relatedSlugs: ["button", "button-group", "spinner"],
+    props: [
+      {
+        name: "variant",
+        type: '"magnetic" | "hold" | "morph" | "shine"',
+        defaultValue: '"magnetic"',
+        description: "Motion behaviour of the button.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional utility classes merged onto the root element.",
+      },
+    ],
+  },
+  {
+    slug: "floating-input",
+    name: "Floating Input",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Inputs that respond: floating label with a traced outline, scramble-reveal password, shake-or-check validation and a ⌘K search that expands.",
+    relatedSlugs: ["input", "field", "input-group"],
+    props: [
+      {
+        name: "variant",
+        type: '"floating" | "password" | "validate" | "search"',
+        defaultValue: '"floating"',
+        description: "Input behaviour and layout.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional utility classes merged onto the root element.",
+      },
+    ],
+  },
+  {
+    slug: "motion-dropdown",
+    name: "Motion Dropdown",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Spring-open listbox with staggered items, a highlight that glides under the pointer and drawn checkmarks. Single or multi-select chips.",
+    relatedSlugs: ["select", "combobox", "dropdown-menu"],
+    props: [
+      {
+        name: "variant",
+        type: '"single" | "multi"',
+        defaultValue: '"single"',
+        description: "Selection mode.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional utility classes merged onto the root element.",
+      },
+    ],
+  },
+  {
+    slug: "flip-calendar",
+    name: "Flip Calendar",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Directional month slides, pulsing today ring and a stretchy range band that previews as you hover.",
+    relatedSlugs: ["calendar", "range-picker", "date-picker"],
+    props: [
+      {
+        name: "variant",
+        type: '"single" | "range"',
+        defaultValue: '"range"',
+        description: "Pick one date or a start and end.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional utility classes merged onto the root element.",
+      },
+    ],
+  },
+  {
+    slug: "range-selector",
+    name: "Range Selector",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Apple-style range controls: a 1D–1Y timeframe pill with a redrawing, scrubbable sparkline, and a dual-thumb price slider over a live histogram.",
+    relatedSlugs: ["slider", "segmented-control", "chart"],
+    props: [
+      {
+        name: "variant",
+        type: '"timeframe" | "dual"',
+        defaultValue: '"timeframe"',
+        description: "Timeframe pill or dual-thumb slider.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional utility classes merged onto the root element.",
+      },
+    ],
+  },
+  {
+    slug: "motion-switch",
+    name: "Motion Switch",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Switches with character: iOS-style squish, a day/night scene with clouds and stars, and an X-to-check morph.",
+    relatedSlugs: ["switch", "toggle", "theme-toggle"],
+    props: [
+      {
+        name: "variant",
+        type: '"squish" | "daynight" | "check"',
+        defaultValue: '"squish"',
+        description: "Switch style.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Optional utility classes merged onto the root element.",
+      },
+    ],
+  },
   /* ----------------------------- Layout (16) ------------------------------ */
   {
     slug: "accordion",
@@ -123,7 +845,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     name: "Direction",
     subCategory: "Layout",
     description: "Toggles directional LTR / RTL context across UI subtrees.",
-    relatedSlugs: ["separator", "typography", "sidebar"],
+    relatedSlugs: ["separator", "typography", "card"],
   },
   {
     slug: "empty",
@@ -158,7 +880,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     name: "Resizable",
     subCategory: "Layout",
     description: "Adjustable multi-pane split container with preset ratio triggers.",
-    relatedSlugs: ["sidebar", "scroll-area", "aspect-ratio"],
+    relatedSlugs: ["scroll-area", "aspect-ratio", "card"],
   },
   {
     slug: "scroll-area",
@@ -392,7 +1114,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     slug: "drawer",
     name: "Drawer",
     subCategory: "Overlay",
-    description: "Bottom slide-up drawer surface suited for mobile and quick edits.",
+    description: "Spring-loaded bottom sheet with a scaled-back page, dimmed backdrop and drag-to-dismiss handle.",
     relatedSlugs: ["sheet", "dialog", "popover"],
   },
   {
@@ -442,14 +1164,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     name: "Sheet",
     subCategory: "Overlay",
     description: "Slide-out side panel extending the main dialog pattern cleanly.",
-    relatedSlugs: ["drawer", "sidebar", "dialog"],
-  },
-  {
-    slug: "sidebar",
-    name: "Sidebar",
-    subCategory: "Navigation",
-    description: "Collapsible vertical workspace navigation rail with active item pills.",
-    relatedSlugs: ["sheet", "resizable", "navigation-menu"],
+    relatedSlugs: ["drawer", "dialog", "popover"],
   },
   {
     slug: "skeleton",

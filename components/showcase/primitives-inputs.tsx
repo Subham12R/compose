@@ -966,54 +966,118 @@ export function PaginationDemo() {
 
 /* 17. Chart Primitive */
 const MINI_BARS = [
-  { label: "Jan", value: 42, color: "var(--chart-1)" },
-  { label: "Feb", value: 68, color: "var(--chart-2)" },
-  { label: "Mar", value: 54, color: "var(--chart-3)" },
-  { label: "Apr", value: 86, color: "var(--chart-4)" },
-  { label: "May", value: 62, color: "var(--chart-5)" },
+  { label: "Jan", value: 42 },
+  { label: "Feb", value: 68 },
+  { label: "Mar", value: 54 },
+  { label: "Apr", value: 86 },
+  { label: "May", value: 62 },
+  { label: "Jun", value: 74 },
 ] as const;
+const MINI_MAX = 100;
+const CHART_SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
 
 export function ChartPrimitiveDemo() {
   const [selected, setSelected] = useState(3);
+  const [hover, setHover] = useState<number | null>(null);
+  const focus = hover ?? selected;
+  const bar = MINI_BARS[focus];
+  const prev = focus > 0 ? MINI_BARS[focus - 1].value : null;
+  const delta = prev === null ? null : Math.round(((bar.value - prev) / prev) * 100);
+  const total = MINI_BARS.reduce((sum, b) => sum + b.value, 0);
 
   return (
-    <div className="w-full max-w-[260px] rounded-[12px] border border-black/[0.06] bg-white/95 p-3.5 dark:border-white/[0.08] dark:bg-zinc-900/80">
-      <div className="mb-2 flex items-baseline justify-between">
-        <span className="text-xs font-semibold text-zinc-950 dark:text-zinc-50">
-          Throughput
-        </span>
-        <span
-          key={selected}
-          className="micro-pop font-mono text-[11px] font-medium tabular-nums"
-        >
-          {MINI_BARS[selected].value}k req
-        </span>
-      </div>
-      <div className="flex h-20 items-end gap-2">
-        {MINI_BARS.map((bar, idx) => (
-          <button
-            key={bar.label}
-            type="button"
-            onClick={() => setSelected(idx)}
-            className="flex flex-1 cursor-pointer flex-col items-center gap-1"
-          >
+    <div className="bevel-frame-outer w-full max-w-[270px] rounded-[16px] p-1">
+      <div className="bevel-frame-inner rounded-[12px] p-3.5">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Throughput</p>
+            <p className="mt-0.5 flex items-baseline gap-1.5">
+              <span key={focus} className="micro-pop text-[20px] font-semibold tracking-tight text-zinc-950 tabular-nums dark:text-zinc-50">
+                {bar.value}k
+              </span>
+              <span className="text-[10.5px] text-zinc-500">req · {bar.label}</span>
+            </p>
+          </div>
+          {delta !== null && (
             <span
-              className={`chart-bar-rise w-full rounded-[5px] transition-[opacity,transform] duration-200 ${
-                idx === selected
-                  ? "scale-y-105 opacity-100"
-                  : "opacity-35 hover:opacity-70"
+              key={`d${focus}`}
+              className={`micro-pop rounded-full px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                delta >= 0
+                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                  : "bg-rose-500/10 text-rose-700 dark:text-rose-400"
               }`}
-              style={{
-                height: `${Math.round((bar.value / 86) * 56)}px`,
-                background: bar.color,
-                animationDelay: `${idx * 45}ms`,
-              }}
-            />
-            <span className="font-mono text-[9px] text-zinc-500">
-              {bar.label}
+            >
+              {delta >= 0 ? "▲" : "▼"} {Math.abs(delta)}%
             </span>
-          </button>
-        ))}
+          )}
+        </div>
+
+        <div className="relative mt-3 h-24" onPointerLeave={() => setHover(null)}>
+          {/* grid */}
+          {[0, 50, 100].map((g) => (
+            <span
+              key={g}
+              aria-hidden="true"
+              className="absolute inset-x-0 border-t border-dashed border-black/[0.07] dark:border-white/[0.08]"
+              style={{ bottom: `${g}%` }}
+            />
+          ))}
+          <div className="relative flex h-full items-end gap-1.5">
+            {MINI_BARS.map((b, idx) => {
+              const on = idx === focus;
+              return (
+                <button
+                  key={b.label}
+                  type="button"
+                  aria-pressed={idx === selected}
+                  aria-label={`${b.label}: ${b.value}k requests`}
+                  onClick={() => setSelected(idx)}
+                  onPointerEnter={() => setHover(idx)}
+                  onFocus={() => setHover(idx)}
+                  onBlur={() => setHover(null)}
+                  className="group relative flex h-full flex-1 cursor-pointer items-end outline-none"
+                >
+                  <span
+                    className={`chart-bar-rise relative w-full rounded-[6px] ${
+                      on
+                        ? "bg-gradient-to-b from-zinc-700 to-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_12px_-6px_rgba(0,0,0,0.5)] dark:from-white dark:to-zinc-300 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_6px_12px_-6px_rgba(0,0,0,0.8)]"
+                        : "bevel-btn"
+                    }`}
+                    style={{
+                      height: `${(b.value / MINI_MAX) * 100}%`,
+                      animationDelay: `${idx * 55}ms`,
+                      transform: `scaleX(${on ? 1 : 0.86})`,
+                      transition: `transform 420ms ${CHART_SPRING}, background-color 200ms`,
+                    }}
+                  >
+                    {!on && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-[inherit] opacity-60 [background-image:repeating-linear-gradient(135deg,rgba(113,113,122,0.28)_0_1px,transparent_1px_5px)]"
+                      />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="mt-1.5 flex gap-1.5">
+          {MINI_BARS.map((b, idx) => (
+            <span
+              key={b.label}
+              className={`flex-1 text-center font-mono text-[9px] transition-colors ${
+                idx === focus ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-400 dark:text-zinc-500"
+              }`}
+            >
+              {b.label}
+            </span>
+          ))}
+        </div>
+        <div className="mt-3 flex items-center justify-between border-t border-black/[0.06] pt-2.5 text-[10.5px] text-zinc-500 dark:border-white/[0.08] dark:text-zinc-400">
+          <span>6-month total</span>
+          <span className="font-mono text-zinc-900 tabular-nums dark:text-zinc-100">{total}k req</span>
+        </div>
       </div>
     </div>
   );

@@ -7,6 +7,8 @@ import LoginBlock from "@/components/blocks/login-block";
 import OtpBlock from "@/components/blocks/otp-block";
 import SidebarBlock from "@/components/blocks/sidebar-block";
 import TableBlock from "@/components/blocks/table-block";
+import { SqueezeCarouselBlock } from "@/components/showcase/squeeze-block";
+import { TestimonialSpotlight } from "@/components/showcase/motion-text-dev";
 import { COMPONENTS_CATALOG } from "@/lib/components-catalog";
 import { cn } from "@/lib/utils";
 import FaqAccordion from "./faq-section";
@@ -47,6 +49,30 @@ const CATEGORY_OPTIONS: readonly { id: BlockCategory; label: string }[] = [
 ];
 
 const BLOCKS: readonly BlockSpec[] = [
+  {
+    id: "testimonial-01",
+    title: "Testimonial Spotlight",
+    category: "marketing",
+    description:
+      "Autoplaying quote with word-by-word blur swaps, springing quote marks and an expanding avatar pill.",
+    render: () => (
+      <div className="rounded-[12px] border border-black/[0.06] bg-white p-6 sm:p-10 dark:border-white/[0.08] dark:bg-[#111114]">
+        <TestimonialSpotlight />
+      </div>
+    ),
+  },
+  {
+    id: "carousel-01",
+    title: "Squeeze Carousel",
+    category: "marketing",
+    description:
+      "Changelog row where the open panel squeezes its neighbours into slats, with hover-grow, autoplay and an icon CTA.",
+    render: () => (
+      <div className="rounded-[12px] border border-black/[0.06] bg-white p-4 sm:p-6 dark:border-white/[0.08] dark:bg-[#111114]">
+        <SqueezeCarouselBlock />
+      </div>
+    ),
+  },
   {
     id: "sidebar-01",
     title: "Workspace Sidebar",
@@ -297,7 +323,7 @@ export default function BlocksDirectory() {
       : BLOCKS.filter((b) => b.category === category);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-12 pb-20 sm:pt-16">
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:pt-16">
       <header className="space-y-4">
         <div>
           <div className="mb-3 flex items-center gap-2">

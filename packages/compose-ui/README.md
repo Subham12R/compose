@@ -35,3 +35,7 @@ All `--agent` options also generate `.compose-ui/SKILL.md` with concentric geome
 ## Registry Resolution
 
 By default, `compose-ui` fetches the latest files from `https://composeui.dev/r` (override via `COMPOSE_UI_REGISTRY_URL`) and automatically falls back to its bundled offline snapshot so every command keeps working even without network access or with `--offline`.
+
+## License
+
+The tool code is MIT licensed. Component and block content supplied through the registry follows the [ComposeUI usage guidelines](https://composeui.dev/usage-guidelines). Previously granted licenses remain effective for those copies.

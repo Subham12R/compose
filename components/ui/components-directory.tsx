@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   COMPONENTS_CATALOG,
   type ComponentCategory,
@@ -16,7 +16,6 @@ type ViewMode = "grid" | "index";
 
 const FILTER_OPTIONS: readonly { id: FilterCategory; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "composed", label: "Composed" },
   { id: "primitives", label: "Primitives" },
   { id: "ai-native", label: "AI-Native" },
   { id: "charts", label: "Charts" },
@@ -52,7 +51,6 @@ const LARGE_PREVIEW_SLUGS = new Set([
   "data-table",
   "message-scroller",
   "command",
-  "sidebar",
   "trace",
 ]);
 
@@ -62,12 +60,21 @@ export default function ComponentsDirectory() {
   const [query, setQuery] = useState("");
   const [showAllGrid, setShowAllGrid] = useState(false);
 
+  // Deep links from the home page, e.g. /components?category=ai-native
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("category");
+    const match = FILTER_OPTIONS.find((option) => option.id === requested);
+    if (match) setCategory(match.id); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
+
   const featuredItem =
     COMPONENTS_CATALOG.find((item) => item.featured) ?? COMPONENTS_CATALOG[0];
 
   const trimmed = query.trim().toLowerCase();
   const filteredItems = COMPONENTS_CATALOG.filter((item) => {
-    const matchesCat = category === "all" || item.category === category;
+    // Signature ("composed") pieces live under Primitives now; there is no separate filter.
+    const itemCat = item.category === "composed" ? "primitives" : item.category;
+    const matchesCat = category === "all" || itemCat === category;
     if (!matchesCat) return false;
     if (!trimmed) return true;
     return (
@@ -95,7 +102,7 @@ export default function ComponentsDirectory() {
       : gridItems.slice(0, INITIAL_GRID_COUNT);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-12 pb-20 sm:pt-16">
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:pt-16">
       <header className="max-w-xl">
         <div className="mb-3 inline-flex items-center gap-2">
           <span className="bevel-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toggleThemeWithTransition, useTheme } from "@/lib/theme-store";
+import ComposeWordmark from "./compose-wordmark";
 import FigmaFrame from "./figma-frame";
-import Image from "next/image";
 import { ThemeToggleIcon } from "./theme-toggle";
 
 const links = [
@@ -19,13 +19,13 @@ const links = [
     label: "Charts",
     href: "/charts",
     matchPrefix: "/charts",
-    sectionId: "blocks",
+    sectionId: "charts",
   },
   {
     label: "Blocks",
     href: "/blocks",
     matchPrefix: "/blocks",
-    sectionId: "ai-native",
+    sectionId: "blocks",
   },
   {
     label: "Docs",
@@ -34,6 +34,53 @@ const links = [
     sectionId: "documentation",
   },
 ] as const;
+
+const navIconPaths: Record<string, React.ReactNode> = {
+  Components: (
+    <>
+      <rect x="2" y="2" width="5" height="5" rx="1.25" />
+      <rect x="9" y="2" width="5" height="5" rx="1.25" />
+      <rect x="2" y="9" width="5" height="5" rx="1.25" />
+      <circle cx="11.5" cy="11.5" r="2.5" />
+    </>
+  ),
+  Charts: (
+    <>
+      <path d="M2 13.5h12" />
+      <path d="M4 11V8M8 11V3.5M12 11V6" />
+    </>
+  ),
+  Blocks: (
+    <>
+      <rect x="2" y="2" width="12" height="4.5" rx="1.25" />
+      <rect x="2" y="9" width="5" height="5" rx="1.25" />
+      <rect x="9" y="9" width="5" height="5" rx="1.25" />
+    </>
+  ),
+  Docs: (
+    <>
+      <path d="M3.5 2.5h6l3 3v8h-9z" />
+      <path d="M9.5 2.5v3h3M5.75 8.5h4.5M5.75 11h3" />
+    </>
+  ),
+};
+
+function NavIcon({ label }: { label: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="hidden h-3.5 w-3.5 shrink-0 opacity-70 transition-opacity duration-200 group-hover:opacity-100 sm:block"
+    >
+      {navIconPaths[label]}
+    </svg>
+  );
+}
 
 type SectionId = (typeof links)[number]["sectionId"] | "";
 
@@ -383,8 +430,7 @@ export default function Navbar() {
               href="/"
               className="group flex shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold tracking-tight text-zinc-950 transition-opacity duration-200 hover:opacity-80 dark:text-zinc-50"
             >
-             <Image src="/icon.png" alt="" width={32} height={32} priority className="h-8 w-8 shrink-0 object-cover" />
-              <span className="hidden font-medium italic min-[440px]:inline">ComposeUI</span>
+              <ComposeWordmark title="ComposeUI home" className="h-[17px] w-auto transition-transform duration-300 group-hover:-translate-y-px sm:h-[19px]" />
             </Link>
 
             <div className="flex items-center gap-0.5 sm:gap-1.5">
@@ -398,11 +444,12 @@ export default function Navbar() {
                     href={link.href}
                     className={
                       isActive
-                        ? "bevel-btn group relative cursor-pointer rounded-lg px-1.5 py-1.5 text-[11px] font-medium text-zinc-950 sm:px-2.5 sm:text-xs dark:text-zinc-50"
-                        : "group relative cursor-pointer rounded-lg px-1.5 py-1.5 text-[11px] font-medium text-zinc-600 transition-all duration-200 ease-out hover:-translate-y-[0.5px] hover:bg-black/[0.05] hover:text-zinc-950 active:translate-y-0 sm:px-2.5 sm:text-xs dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-50"
+                        ? "bevel-btn group relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-[11px] font-medium text-zinc-950 sm:px-2.5 sm:text-xs dark:text-zinc-50"
+                        : "group relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-[11px] font-medium text-zinc-600 transition-all duration-200 ease-out hover:-translate-y-[0.5px] hover:bg-black/[0.05] hover:text-zinc-950 active:translate-y-0 sm:px-2.5 sm:text-xs dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-50"
                     }
                   >
                     <FigmaFrame compact />
+                    <NavIcon label={link.label} />
                     {link.label}
                   </Link>
                 );

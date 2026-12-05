@@ -34,3 +34,43 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### Sponsor backend on a VPS
+
+From the project checkout on a VPS with Docker Compose and curl, create a private
+`.env` file (mode 600). Set `MONGO_ROOT_PASSWORD` and `SPONSOR_DB_PASSWORD`
+to separate values generated with `openssl rand -hex 32`. MongoDB creates its
+users on first startup. Changing credentials later also requires updating the
+database users. Set these server-side variables for sponsor checkout:
+
+- `DODO_PAYMENTS_ENVIRONMENT=test_mode` for testing, or `live_mode` for production.
+- `DODO_PAYMENTS_API_KEY` and `DODO_PAYMENTS_WEBHOOK_KEY` from the matching Dodo environment.
+- `DODO_SPONSOR_PRODUCT_ID` for a one-time pay-what-you-want product in the billing currency. The server supplies the checkout amount. The default is USD 31.10 before applicable checkout taxes.
+- `DODO_RETURN_URL` pointing to the public homepage with `#sponsors`.
+
+If you customized the previous pricing, copy the fee percentage, GST percentage and currency into `SPONSOR_FEE_PERCENT`, `SPONSOR_GST_PERCENT` and `SPONSOR_CURRENCY` respectively. Settle pending Razorpay orders before switching. Existing active sponsor records stay visible.
+
+Run `./scripts/deploy-vps.sh` on the VPS to build the image, start the stack and
+check the public sponsor endpoint. Run the same command after updating the
+checkout. The default upstream for your HTTPS reverse proxy is
+`127.0.0.1:3100`. Set `APP_PORT` to select another port. Configure Dodo to send `payment.succeeded`, `payment.failed`, `payment.cancelled` and `refund.succeeded` to `/api/webhooks/dodo` on the public HTTPS domain. If a late payment conflicts with an occupied slot, review the failed delivery in Dodo and reconcile the charge.
+
+MongoDB is accessible inside the Compose network. The database and uploaded
+logos use separate named volumes. Back up both and avoid `docker compose down -v`.
+For development outside Docker set `MONGODB_URI` to a MongoDB URI with the
+database name, e.g. `mongodb://127.0.0.1:27017/compose`.
+
+For an existing JSON or Upstash deployment, stop the old app before cutover.
+Export the contents of `data/sponsors.json` or the JSON value of
+`composeui:sponsors:v1` into a private file named `sponsors.json`. Start Mongo
+with `docker compose up -d --wait mongo`, then import into the new database once:
+
+```sh
+jq -ce 'select((.ordersById | type) == "object" and (.processedWebhookEventIds | type) == "array") | {_id:"slots",revision:1,state:.}' sponsors.json > sponsor-import.json &&
+docker compose exec -T mongo sh -c 'mongoimport --db compose --collection sponsors --username sponsors --password "$SPONSOR_DB_PASSWORD" --authenticationDatabase compose --stopOnError' < sponsor-import.json
+```
+
+For existing local logos, create the web container with `docker compose create web`
+and copy the assets with `docker compose cp data/uploads/. web:/app/data/uploads/`
+before starting the web service. Keep private exports outside the Docker build
+context. Existing external logo URLs continue to work.

@@ -11,13 +11,17 @@ import {
   ThinkingDemo,
   ToolChipsDemo,
 } from "@/components/showcase/ai-native-demos";
+import { AiOrbDemo, CodeDiffDemo } from "@/components/showcase/ai-extras";
+import { CoverageScanner } from "@/components/showcase/motion-text-dev";
 import FigmaFrame from "@/components/ui/figma-frame";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
+import SectionHeader from "./section-header";
 
-type AiCategory = "all" | "traces" | "workflow" | "composer";
+type AiCategory = "all" | "voice" | "traces" | "workflow" | "composer";
 
 const categoryTabs: readonly { id: AiCategory; label: string }[] = [
   { id: "all", label: "All" },
+  { id: "voice", label: "Voice" },
   { id: "traces", label: "Traces" },
   { id: "workflow", label: "Workflow" },
   { id: "composer", label: "Composer" },
@@ -27,6 +31,30 @@ export default function AiNative() {
   const [category, setCategory] = useState<AiCategory>("all");
 
   const items = [
+    {
+      index: "",
+      slug: "ai-orb",
+      title: "AI Orb",
+      category: "voice" as const,
+      description: "Noisy WebGL gradient orb that listens, thinks and speaks.",
+      stage: <AiOrbDemo />,
+    },
+    {
+      index: "",
+      slug: "coverage-scanner",
+      title: "Coverage Scanner",
+      category: "traces" as const,
+      description: "Scan line that de-blurs results as it sweeps, with a live coverage ring.",
+      stage: <CoverageScanner />,
+    },
+    {
+      index: "",
+      slug: "code-diff",
+      title: "Code Diff",
+      category: "workflow" as const,
+      description: "Agent edit review with unified/split views, accept and reject.",
+      stage: <CodeDiffDemo />,
+    },
     {
       index: "01",
       slug: "loading-state",
@@ -85,46 +113,39 @@ export default function AiNative() {
     },
   ];
 
-  const visibleItems =
+  const visibleItems = (
     category === "all"
       ? items
-      : items.filter((item) => item.category === category);
+      : items.filter((item) => item.category === category)
+  ).map((item, i) => ({ ...item, index: String(i + 1).padStart(2, "0") }));
 
   return (
     <section
       id="ai-native"
-      className="w-full scroll-mt-24 px-4 py-10 sm:px-0"
+      className="w-full scroll-mt-24 px-4 py-12 sm:px-0"
     >
       <div className="mx-auto max-w-4xl px-0 sm:px-4">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                AI-Native
-              </h2>
-              <span className="bevel-pill rounded-full px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
-                agentic
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              Clean, slightly flat primitives with calm motion for AI
-              interfaces.
-            </p>
-          </div>
-
+        <SectionHeader
+          index="02"
+          eyebrow="AI-Native"
+          count="agentic"
+          title="Built for agent interfaces"
+          description="Primitives for AI products: a WebGL voice orb, code diff review, thinking traces, streaming answers, approvals and a prompt bar."
+          href="/components?category=ai-native"
+          cta="Explore AI components"
+        >
           <SegmentedTabs
             options={categoryTabs}
             value={category}
             onChange={setCategory}
             ariaLabel="Filter AI-native primitives"
-            className="self-start sm:self-auto"
           />
-        </div>
+        </SectionHeader>
 
-        <div className="mt-6 space-y-5">
+        <div className="space-y-5">
           {visibleItems.map((item) => (
             <article
-              key={item.index}
+              key={item.slug}
               className="group relative rounded-[14px] border border-black/[0.06] bg-white/75 p-4 backdrop-blur-md transition-[border-color,box-shadow] duration-250 hover:border-black/[0.11] hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.12)] dark:border-white/[0.08] dark:bg-zinc-900/65 dark:hover:border-white/[0.14]"
             >
               <FigmaFrame radiusLabel="R 14" showDimensions />

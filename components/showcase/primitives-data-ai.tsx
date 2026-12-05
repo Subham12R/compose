@@ -102,43 +102,131 @@ export function BubbleDemo() {
 }
 
 /* 3. Code Block (NEW) */
-const SNIPPET = `import { Button } from "@/components/compose/button";
+const CODE_FILES = {
+  "deploy-button.tsx": `"use client";
 
-export function Demo() {
-  return <Button variant="primary">Deploy</Button>;
-}`;
+import { useState } from "react";
+import { Button } from "@/components/compose/button";
+import { toast } from "@/components/compose/toast";
 
-const CODE_LINES = SNIPPET.split("\n");
+// Ships the current branch and reports back inline.
+export function DeployButton({ branch = "main" }: { branch?: string }) {
+  const [state, setState] = useState<"idle" | "busy" | "done">("idle");
+
+  async function deploy() {
+    setState("busy");
+    const res = await fetch(\`/api/deploy?branch=\${branch}\`, { method: "POST" });
+    setState(res.ok ? "done" : "idle");
+    toast(res.ok ? "Deployed to production" : "Deploy failed");
+  }
+
+  return (
+    <Button variant="primary" loading={state === "busy"} onClick={deploy}>
+      {state === "done" ? "Deployed" : "Deploy " + branch}
+    </Button>
+  );
+}`,
+  "route.ts": `import { NextResponse } from "next/server";
+import { triggerBuild } from "@/lib/ci";
+
+export async function POST(req: Request) {
+  const branch = new URL(req.url).searchParams.get("branch") ?? "main";
+  const build = await triggerBuild({ branch, env: "production" });
+
+  if (!build.ok) {
+    return NextResponse.json({ error: build.error }, { status: 502 });
+  }
+  return NextResponse.json({ id: build.id, url: build.url });
+}`,
+} as const;
+type CodeFile = keyof typeof CODE_FILES;
+const HIGHLIGHT: Record<CodeFile, number[]> = { "deploy-button.tsx": [12, 13, 14, 15, 16], "route.ts": [6] };
+
+const TOKEN_RE =
+  /(\/\/.*$)|("(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(import|from|export|function|const|return|async|await|if|new|type)\b|(<\/?[A-Z][A-Za-z]*)|\b([A-Z][A-Za-z]+)\b|(\b\d+\b)/g;
+
+function highlight(line: string) {
+  const out: React.ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  TOKEN_RE.lastIndex = 0;
+  while ((m = TOKEN_RE.exec(line))) {
+    if (m.index > last) out.push(line.slice(last, m.index));
+    const cls = m[1]
+      ? "text-zinc-400 italic dark:text-zinc-500"
+      : m[2]
+        ? "text-emerald-700 dark:text-emerald-300"
+        : m[3]
+          ? "text-violet-700 dark:text-violet-300"
+          : m[4]
+            ? "text-sky-700 dark:text-sky-300"
+            : m[5]
+              ? "text-amber-700 dark:text-amber-200"
+              : "text-orange-700 dark:text-orange-300";
+    out.push(
+      <span key={m.index} className={cls}>
+        {m[0]}
+      </span>
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < line.length) out.push(line.slice(last));
+  return out;
+}
 
 export function CodeBlockDemo() {
+  const [file, setFile] = useState<CodeFile>("deploy-button.tsx");
+  const code = CODE_FILES[file];
+  const lines = code.split("\n");
+  const marked = HIGHLIGHT[file];
+
   return (
-    <div className="bevel-frame-outer w-full max-w-[320px] rounded-[12px] p-1">
-      <div className="bevel-frame-inner rounded-[8px] p-2.5">
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <span
-              className="h-2 w-2 rounded-full"
-              style={{ background: "var(--chart-2)" }}
-            />
-            <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-              demo.tsx
-            </span>
+    <div className="bevel-frame-outer w-full max-w-[440px] rounded-[14px] p-1">
+      <div className="bevel-frame-inner rounded-[10px] p-2">
+        <div className="mb-2 flex items-center justify-between gap-2 pl-1">
+          <div className="flex items-center gap-1" role="tablist" aria-label="Files">
+            {(Object.keys(CODE_FILES) as CodeFile[]).map((f) => (
+              <button
+                key={f}
+                type="button"
+                role="tab"
+                aria-selected={f === file}
+                onClick={() => setFile(f)}
+                className={`flex cursor-pointer items-center gap-1.5 rounded-[7px] px-2 py-1 font-mono text-[10.5px] transition-colors ${
+                  f === file ? "bevel-tab-thumb text-zinc-900 dark:text-zinc-100" : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+                }`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${f.endsWith(".tsx") ? "bg-sky-500" : "bg-amber-500"}`} />
+                {f}
+              </button>
+            ))}
           </div>
-          <CopyButton text={SNIPPET} label="Copy" compact />
+          <CopyButton text={code} label="Copy" compact />
         </div>
-        <div className="bevel-well relative overflow-hidden rounded-[7px]">
-          <pre className="code-scroll overflow-x-auto px-3 py-2.5 font-mono text-[10.5px] leading-[1.65] text-zinc-800 dark:text-zinc-200">
-            <code>
-              {CODE_LINES.map((line, i) => (
-                <span key={i} className="flex gap-3 whitespace-pre">
-                  <span className="w-3 shrink-0 text-right text-zinc-400/70 select-none dark:text-zinc-600">
-                    {i + 1}
+        <div className="bevel-well relative overflow-hidden rounded-[8px]">
+          <pre className="code-scroll max-h-[260px] overflow-auto py-2.5 font-mono text-[10.5px] leading-[1.7] text-zinc-800 dark:text-zinc-200">
+            <code key={file}>
+              {lines.map((line, i) => {
+                const hl = marked.includes(i + 1);
+                return (
+                  <span
+                    key={i}
+                    className={`code-line-in flex gap-3 pr-3 pl-2 whitespace-pre ${
+                      hl ? "border-l-2 border-zinc-900/60 bg-black/[0.035] dark:border-white/50 dark:bg-white/[0.04]" : "border-l-2 border-transparent"
+                    }`}
+                    style={{ animationDelay: `${Math.min(i, 20) * 18}ms` }}
+                  >
+                    <span className="w-4 shrink-0 text-right text-zinc-400/70 select-none dark:text-zinc-600">{i + 1}</span>
+                    <span>{line ? highlight(line) : " "}</span>
                   </span>
-                  <span>{line || " "}</span>
-                </span>
-              ))}
+                );
+              })}
             </code>
           </pre>
+          <div className="flex items-center justify-between border-t border-black/[0.06] px-3 py-1.5 font-mono text-[9.5px] text-zinc-500 dark:border-white/[0.07]">
+            <span>{file.endsWith(".tsx") ? "TypeScript JSX" : "TypeScript"}</span>
+            <span className="tabular-nums">{lines.length} lines · UTF-8</span>
+          </div>
         </div>
       </div>
     </div>

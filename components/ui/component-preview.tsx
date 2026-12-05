@@ -84,12 +84,48 @@ import {
   PopoverDemo,
   ProgressDemo,
   SheetDemo,
-  SidebarDemo,
   SkeletonDemo,
   SpinnerDemo,
   ToastDemo,
   TooltipDemo,
 } from "@/components/showcase/primitives-overlays";
+import {
+  FlipCalendarDemo,
+  FloatingInputDemo,
+  MotionButtonDemo,
+  MotionDropdownDemo,
+  MotionSwitchDemo,
+  RangeSelectorDemo,
+} from "@/components/showcase/motion-primitives";
+import {
+  AnimatedTableDemo,
+  Book3DDemo,
+  Bookshelf,
+  FileDropzoneDemo,
+  LoopingText,
+  ImageCarouselDemo,
+  TextAnimationsDemo,
+} from "@/components/showcase/media-primitives";
+import { AiOrbDemo, CodeDiffDemo } from "@/components/showcase/ai-extras";
+import ButtonWithIconDemo from "@/components/ui/button-witn-icon";
+import {
+  BalanceCard,
+  DeliveryTracker,
+  ProfileCardsDemo,
+  SignaturePad,
+  SwapWidget,
+} from "@/components/showcase/motion-cards";
+import {
+  CoverageScanner,
+  EditorToolbar,
+  InstallCommand,
+  StarsButton,
+  TestimonialSpotlight,
+  ToastStack,
+  TocMinimap,
+  WordSwap,
+} from "@/components/showcase/motion-text-dev";
+import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
 import { BarChart } from "./charts";
 import {
   HatchedRevenueChart,
@@ -177,11 +213,11 @@ function workbenchWidthClass(slug: string): string {
     case "calendar":
     case "range-picker":
     case "context-menu":
-    case "drawer":
     case "menubar":
     case "separator":
     case "scroll-area":
       return "w-full max-w-[270px]";
+    case "drawer":
     case "card":
     case "carousel":
     case "collapsible":
@@ -196,7 +232,6 @@ function workbenchWidthClass(slug: string): string {
     case "dialog":
     case "navigation-menu":
     case "sheet":
-    case "sidebar":
     case "toast":
     case "attachment":
     case "bubble":
@@ -228,8 +263,54 @@ function workbenchWidthClass(slug: string): string {
       return "w-full max-w-[460px]";
     case "signature":
       return "w-full max-w-[460px]";
+    case "motion-button":
+    case "floating-input":
+    case "motion-dropdown":
+    case "flip-calendar":
+    case "range-selector":
+    case "motion-switch":
+      return "w-full max-w-[380px]";
     case "rolling-counter":
       return "w-full max-w-[360px]";
+    case "button-with-icon":
+    case "stars-button":
+      return "w-fit";
+    case "selection-frame":
+      return "w-full max-w-[520px]";
+    case "text-reveal":
+    case "text-stagger":
+    case "text-blur":
+    case "text-scramble":
+    case "text-typewriter":
+    case "text-wave":
+      return "w-full max-w-[460px]";
+    case "bookshelf":
+      return "w-full max-w-[580px]";
+    case "word-swap":
+    case "toc-minimap":
+    case "toast-stack":
+    case "balance-card":
+    case "swap-widget":
+      return "w-full max-w-[400px]";
+    case "install-command":
+    case "editor-toolbar":
+    case "signature-pad":
+    case "delivery-tracker":
+    case "coverage-scanner":
+      return "w-full max-w-[480px]";
+    case "profile-card":
+    case "testimonial":
+      return "w-full max-w-[640px]";
+    case "file-dropzone":
+    case "text-animations":
+    case "book-3d":
+      return "w-full max-w-[420px]";
+    case "image-carousel":
+    case "ai-orb":
+      return "w-full max-w-[480px]";
+    case "animated-table":
+    case "code-diff":
+      return "w-full max-w-[580px]";
     case "gooey-hover":
       return "w-full max-w-[540px]";
     case "liquid-glass":
@@ -301,6 +382,78 @@ export default function ComponentPreview({
           <BlurSweepLogosDemo bare compact />,
           "w-[540px] scale-[0.92]"
         );
+
+      /* ------------------------ Motion Primitives (6) -------------------- */
+      case "motion-button":
+        return compactWrap(<MotionButtonDemo switcher={!compact} initial="morph" />, "w-[260px] scale-[0.9]");
+      case "floating-input":
+        return compactWrap(<FloatingInputDemo switcher={!compact} />, "w-[260px] scale-[0.9]");
+      case "motion-dropdown":
+        return compactWrap(<MotionDropdownDemo switcher={!compact} initial="multi" />, "w-[260px] scale-[0.8]");
+      case "flip-calendar":
+        return compactWrap(<FlipCalendarDemo switcher={!compact} />, "w-[280px] scale-[0.62]");
+      case "range-selector":
+        return compactWrap(<RangeSelectorDemo switcher={!compact} />, "w-[300px] scale-[0.66]");
+      case "motion-switch":
+        return compactWrap(<MotionSwitchDemo switcher={!compact} initial="daynight" />, "w-[220px] scale-[0.95]");
+      case "file-dropzone":
+        return compactWrap(<FileDropzoneDemo compact={compact} />, "w-[300px] scale-[0.8]");
+      case "text-animations":
+        return compactWrap(<TextAnimationsDemo compact={compact} initial="blur" />, "w-[320px] scale-[0.72]");
+      case "image-carousel":
+        return compactWrap(<ImageCarouselDemo switcher={!compact} />, "w-[340px] scale-[0.66]");
+      case "animated-table":
+        return compactWrap(<AnimatedTableDemo compact={compact} />, "w-[440px] scale-[0.62]");
+      case "book-3d":
+        return compactWrap(<Book3DDemo compact={compact} />, "w-[300px] scale-[0.62]");
+      case "button-with-icon":
+        return compactWrap(<ButtonWithIconDemo />, "w-[240px] scale-[0.9]");
+      case "text-reveal":
+        return compactWrap(<LoopingText effect="reveal" />, "w-[380px] scale-[0.72]");
+      case "text-stagger":
+        return compactWrap(<LoopingText effect="stagger" />, "w-[380px] scale-[0.72]");
+      case "text-blur":
+        return compactWrap(<LoopingText effect="blur" />, "w-[380px] scale-[0.72]");
+      case "text-scramble":
+        return compactWrap(<LoopingText effect="scramble" />, "w-[380px] scale-[0.72]");
+      case "text-typewriter":
+        return compactWrap(<LoopingText effect="typewriter" />, "w-[380px] scale-[0.72]");
+      case "text-wave":
+        return compactWrap(<LoopingText effect="wave" />, "w-[380px] scale-[0.72]");
+      case "bookshelf":
+        return compactWrap(<Bookshelf />, "w-[560px] scale-[0.46]");
+      case "word-swap":
+        return compactWrap(<WordSwap />, "w-[320px] scale-[0.7]");
+      case "toc-minimap":
+        return compactWrap(<TocMinimap />, "w-[260px] scale-[0.5]");
+      case "install-command":
+        return compactWrap(<InstallCommand />, "w-[420px] scale-[0.66]");
+      case "stars-button":
+        return compactWrap(<StarsButton />, "w-[200px] scale-[0.85]");
+      case "selection-frame":
+        return compactWrap(<SelectionFrameDemo compact />, "w-[440px] scale-[0.62]");
+      case "editor-toolbar":
+        return compactWrap(<EditorToolbar />, "w-[420px] scale-[0.62]");
+      case "toast-stack":
+        return compactWrap(<ToastStack />, "w-[300px] scale-[0.6]");
+      case "coverage-scanner":
+        return compactWrap(<CoverageScanner />, "w-[440px] scale-[0.56]");
+      case "profile-card":
+        return compactWrap(<ProfileCardsDemo />, "w-[640px] scale-[0.4]");
+      case "balance-card":
+        return compactWrap(<BalanceCard />, "w-[340px] scale-[0.6]");
+      case "swap-widget":
+        return compactWrap(<SwapWidget />, "w-[380px] scale-[0.5]");
+      case "delivery-tracker":
+        return compactWrap(<DeliveryTracker />, "w-[440px] scale-[0.56]");
+      case "signature-pad":
+        return compactWrap(<SignaturePad />, "w-[440px] scale-[0.56]");
+      case "testimonial":
+        return compactWrap(<TestimonialSpotlight />, "w-[560px] scale-[0.46]");
+      case "ai-orb":
+        return compactWrap(<AiOrbDemo compact={compact} />, "w-[260px] scale-[0.72]");
+      case "code-diff":
+        return compactWrap(<CodeDiffDemo />, "w-[460px] scale-[0.56]");
 
       /* ---------------------- Explore Primitives (6) ---------------------- */
       case "button":
@@ -441,7 +594,7 @@ export default function ComponentPreview({
       case "dialog":
         return compactWrap(<DialogDemo />, "w-[280px] scale-[0.84]");
       case "drawer":
-        return compactWrap(<DrawerDemo />, "w-[270px] scale-[0.78]");
+        return compactWrap(<DrawerDemo />, "w-[300px] scale-[0.72]");
       case "dropdown-menu":
         return compactWrap(<DropdownMenuDemo />, "w-[220px] scale-[0.86]");
       case "hover-card":
@@ -456,8 +609,6 @@ export default function ComponentPreview({
         return compactWrap(<ProgressDemo />, "w-[260px] scale-[0.84]");
       case "sheet":
         return compactWrap(<SheetDemo />, "w-[290px] scale-[0.78]");
-      case "sidebar":
-        return compactWrap(<SidebarDemo />, "w-[380px] scale-[0.88]");
       case "skeleton":
         return compactWrap(<SkeletonDemo />, "w-[270px] scale-[0.8]");
       case "spinner":
@@ -472,7 +623,7 @@ export default function ComponentPreview({
       case "bubble":
         return compactWrap(<BubbleDemo />, "w-[300px] scale-[0.78]");
       case "code-block":
-        return compactWrap(<CodeBlockDemo />, "w-[420px] scale-[0.88]");
+        return compactWrap(<CodeBlockDemo />, "w-[440px] scale-[0.8]");
       case "data-table":
         return compactWrap(<DataTableDemo />, "w-[420px] scale-[0.88]");
       case "marker":
