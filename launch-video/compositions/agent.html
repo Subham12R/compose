@@ -32,7 +32,7 @@
     #ag-cap span { display: inline-block; white-space: pre; }
   </style>
   <div id="root" data-composition-id="agent" data-width="1920" data-height="1080">
-    <div id="ag-s1" class="ag-center clip" data-start="0" data-duration="5.3" data-layout-allow-overlap>
+    <div id="ag-s1" class="ag-center clip" data-start="0.0" data-duration="3.655" data-layout-allow-overlap>
       <div id="ag-col">
         <div id="ag-outer"><div id="ag-inner">
           <span id="ag-plus">+</span>
@@ -44,17 +44,18 @@
         <div id="ag-cmd"><b>$</b><span>npx compose-ui-cli add switch</span><span id="ag-ok">✓</span></div>
       </div>
     </div>
-    <div id="ag-s2" class="clip" data-start="5.3" data-duration="4.2" data-layout-allow-overflow style="position:absolute;inset:0">
+    <div id="ag-s2" class="clip" data-start="3.655" data-duration="2.897" data-layout-allow-overflow style="position:absolute;inset:0">
       <div id="ag-box">
         <span id="ag-h1" class="ag-handle"></span><span id="ag-h2" class="ag-handle"></span>
         <span id="ag-h3" class="ag-handle"></span><span id="ag-h4" class="ag-handle"></span>
         <div id="ag-switch"><span id="ag-knob"></span></div>
       </div>
     </div>
-    <div id="ag-cap" class="clip" data-start="6.8" data-duration="2.7"><span>Your </span><span>agent </span><span>has </span><span>taste </span><span>now.</span></div>
+    <div id="ag-cap" class="clip" data-start="4.69" data-duration="1.862"><span>Your </span><span>agent </span><span>has </span><span>taste </span><span>now.</span></div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const root = gsap.timeline({ paused: true });
+    const tl = gsap.timeline();
     const PROMPT = "add a pricing switch with ComposeUI";
     const typing = { n: 0 };
     const typed = document.getElementById("ag-typed");
@@ -82,6 +83,8 @@
     tl.to("#ag-knob", { width: 168, x: 154, duration: 0.42, ease: "spring" }, 6.55);
     tl.fromTo("#ag-cap span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power4.out" }, 6.9);
     tl.to("#ag-cap span, #ag-box", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 9.25);
-    window.__timelines["agent"] = tl;
+    tl.timeScale(1.45); // faster cut: scene plays 1.45x
+    root.add(tl, 0);
+    window.__timelines["agent"] = root;
   </script>
 </template>

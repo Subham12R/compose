@@ -40,6 +40,8 @@ const LARGE_PREVIEW_SLUGS = new Set([
   "inline-citations",
   "streaming-text",
   "genie-viewer",
+  "genie-menu",
+  "reviewer-select",
   "approval-card",
   "tool-chips",
   "task-rows",

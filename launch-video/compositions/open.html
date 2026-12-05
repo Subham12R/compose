@@ -11,19 +11,20 @@
     #op-l4 { top: 780px; bottom: auto; height: 120px; font-size: 56px; }
   </style>
   <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
-    <div id="op-l1" data-hold class="op-line clip" data-start="0" data-duration="4"><span>So </span><span>you </span><span>build </span><span>with </span><span>an </span><span>agent.</span></div>
-    <div id="op-l2" class="op-line clip" data-start="3.6" data-duration="3.2"><span>It </span><span>ships </span><span>in </span><span>minutes.</span></div>
-    <div id="op-l3" class="op-line clip" data-start="6.4" data-duration="3.4"><span>It looks like everyone else’s.</span></div>
-    <div id="op-frame" class="clip" data-start="9.8" data-duration="4.2" data-layout-allow-overflow style="position:absolute;inset:0">
+    <div id="op-l1" data-hold class="op-line clip" data-start="0.0" data-duration="2.286"><span>So </span><span>you </span><span>build </span><span>with </span><span>an </span><span>agent.</span></div>
+    <div id="op-l2" class="op-line clip" data-start="2.057" data-duration="1.829"><span>It </span><span>ships </span><span>in </span><span>minutes.</span></div>
+    <div id="op-l3" class="op-line clip" data-start="3.657" data-duration="1.943"><span>It looks like everyone else’s.</span></div>
+    <div id="op-frame" class="clip" data-start="5.6" data-duration="2.4" data-layout-allow-overflow style="position:absolute;inset:0">
       <div id="op-box">
         <span id="op-h1" class="op-handle"></span><span id="op-h2" class="op-handle"></span>
         <span id="op-h3" class="op-handle"></span><span id="op-h4" class="op-handle"></span>
       </div>
     </div>
-    <div id="op-l4" class="op-line clip" data-start="10.8" data-duration="3.0"><span>You </span><span>want </span><span>it </span><span>to </span><span>feel </span><span>designed.</span></div>
+    <div id="op-l4" class="op-line clip" data-start="6.171" data-duration="1.714"><span>You </span><span>want </span><span>it </span><span>to </span><span>feel </span><span>designed.</span></div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const root = gsap.timeline({ paused: true });
+    const tl = gsap.timeline();
         // Frame 0 is the thumbnail, so line 1 is already on screen.
     tl.to("#op-l1 span", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.35);
     // Line 2: per word from light grey to ink, no position change.
@@ -38,6 +39,8 @@
     // Line 4 under the box: grey to ink.
     tl.fromTo("#op-l4 span", { color: "#f4f4f5" }, { color: "#111113", duration: 0.25, stagger: 0.08, ease: "none" }, 10.9);
     tl.to("#op-l4 span", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 13.5);
-    window.__timelines["open"] = tl;
+    tl.timeScale(1.75); // faster cut: scene plays 1.75x
+    root.add(tl, 0);
+    window.__timelines["open"] = root;
   </script>
 </template>

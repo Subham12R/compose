@@ -153,6 +153,27 @@ function drawGenieFlight(
   // u = 0 => full 4:3 hero stage; u = 1 => docked inside small bottom thumbnail.
   const u = clamp01(1 - p);
 
+  // At settled full hero frame (p >= 0.998), draw a single crisp rounded quad matching the DOM <img>
+  if (u <= 0.002) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(hero.left, hero.top, hero.width, hero.height, 12);
+    ctx.clip();
+    ctx.drawImage(
+      source,
+      cropX,
+      cropY,
+      cropW,
+      cropH,
+      hero.left,
+      hero.top,
+      hero.width,
+      hero.height
+    );
+    ctx.restore();
+    return;
+  }
+
   // Staggered macOS Genie phases:
   // 1) Pinch forms the hourglass S-funnel first (0 -> 0.44)
   // 2) Bottom edge reaches the dock early (0 -> 0.36) while top edge slides down through the funnel (0.18 -> 1.0)
@@ -267,13 +288,18 @@ export function GenieViewer({
         decodedRef.current.set(idx, createFallbackCanvas(photo.fallback));
       }
       const img = new Image();
-      img.decoding = "async";
-      img.onload = () => {
+      img.decoding = "sync";
+      img.src = photo.src;
+      const commitImg = () => {
         if (!cancelled && img.naturalWidth > 0) {
           decodedRef.current.set(idx, img);
         }
       };
-      img.src = photo.src;
+      if (typeof img.decode === "function") {
+        img.decode().then(commitImg).catch(commitImg);
+      } else {
+        img.onload = commitImg;
+      }
     });
     return () => {
       cancelled = true;
@@ -342,11 +368,30 @@ export function GenieViewer({
     if (activeFlights.length > 0) {
       rafRef.current = window.requestAnimationFrame(loop);
     } else {
-      ctx.clearRect(0, 0, cw, ch);
+      // Keep the final p=1 frame painted on canvas until React commits the pre-decoded DOM <img> underneath
       rafRef.current = null;
       setIsAnimating(false);
     }
   }, []);
+
+  /* Clear & hide the warp canvas two frames AFTER the settled DOM <img> is visible underneath */
+  useEffect(() => {
+    if (isAnimating) return;
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        ctx?.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.visibility = "hidden";
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [isAnimating]);
 
   const triggerGenie = useCallback(
     (nextIdx: number | null) => {
@@ -356,8 +401,9 @@ export function GenieViewer({
         compact || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const root = rootRef.current;
       const hero = heroRef.current;
+      const canvas = canvasRef.current;
 
-      if (reduced || !root || !hero) {
+      if (reduced || !root || !hero || !canvas) {
         flightsRef.current = [];
         setIsAnimating(false);
         setTargetIdx(nextIdx);
@@ -405,14 +451,19 @@ export function GenieViewer({
       }
 
       flightsRef.current = queued;
-      setTargetIdx(nextIdx);
-      setSettledIdx(nextIdx);
-      setIsAnimating(true);
 
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
       }
-      rafRef.current = window.requestAnimationFrame(stepAnimation);
+
+      // Synchronously paint frame 0 onto the canvas BEFORE hiding the DOM <img> so zero gap frame occurs
+      canvas.style.visibility = "visible";
+      stepAnimation(now);
+
+      setTargetIdx(nextIdx);
+      setSettledIdx(nextIdx);
+      setIsAnimating(true);
     },
     [compact, durationMs, isAnimating, stepAnimation, targetIdx]
   );
@@ -432,8 +483,7 @@ export function GenieViewer({
     triggerGenie(next);
   }
 
-  const displayedPhoto =
-    settledIdx !== null && !isAnimating ? safePhotos[settledIdx] : null;
+  const showSettledHero = settledIdx !== null && !isAnimating;
   const activeMetaPhoto =
     targetIdx !== null ? safePhotos[targetIdx] : null;
 
@@ -460,10 +510,8 @@ export function GenieViewer({
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-0 z-30 h-full w-full transition-opacity duration-75",
-          isAnimating ? "opacity-100" : "opacity-0"
-        )}
+        style={{ visibility: "hidden" }}
+        className="pointer-events-none absolute inset-0 z-30 h-full w-full"
       />
 
       {/* Concentric Bevel 4:3 Preview Stage */}
@@ -474,7 +522,7 @@ export function GenieViewer({
         >
           {/* Empty / Minimized Dock Well State */}
           {targetIdx === null && !isAnimating && (
-            <div className="ai-fade-up flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
               <span className="bevel-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
                 4:3 Stage Minimized
               </span>
@@ -484,73 +532,60 @@ export function GenieViewer({
             </div>
           )}
 
-          {/* Settled Crisp 4:3 Hero Photo */}
-          {displayedPhoto && (
-            <div
-              className="absolute inset-0 h-full w-full"
-              style={{
-                background: `linear-gradient(135deg, ${displayedPhoto.fallback[0]}, ${displayedPhoto.fallback[1]})`,
-              }}
-            >
-              {!brokenUrls[displayedPhoto.src] && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={displayedPhoto.src}
-                  alt={displayedPhoto.title}
-                  draggable={false}
-                  onError={() =>
-                    setBrokenUrls((prev) => ({ ...prev, [displayedPhoto.src]: true }))
-                  }
-                  className="h-full w-full object-cover"
-                />
-              )}
-
-              {/* Specular Inner Rim */}
+          {/* Pre-mounted, GPU-decoded 4:3 Hero Layers (prevents mount/decode flash on settle) */}
+          {safePhotos.map((photo, idx) => {
+            const isVisible = showSettledHero && settledIdx === idx;
+            return (
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[12px] ring-1 ring-white/20 ring-inset"
-              />
-            </div>
-          )}
-
-          {/* Top Controls Overlay (Minimize to Dock + Aspect Badge) */}
-          {activeMetaPhoto && (
-            <div
-              className={cn(
-                "absolute inset-x-0 top-0 z-20 flex items-center justify-between p-2.5 transition-opacity duration-200",
-                isAnimating ? "pointer-events-none opacity-0" : "opacity-100"
-              )}
-            >
-              <button
-                type="button"
-                onClick={() => triggerGenie(null)}
-                aria-label="Minimize preview into dock"
-                title="Minimize into dock (Esc)"
-                className="group/min inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 font-mono text-[10px] font-medium text-white/95 shadow-xs ring-1 ring-white/20 backdrop-blur-md transition-all hover:bg-black/65 active:scale-95"
+                key={photo.id}
+                aria-hidden={!isVisible}
+                className={cn(
+                  "absolute inset-0 h-full w-full",
+                  isVisible ? "opacity-100" : "pointer-events-none opacity-0"
+                )}
+                style={{
+                  background: `linear-gradient(135deg, ${photo.fallback[0]}, ${photo.fallback[1]})`,
+                }}
               >
-                <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.65)]" />
-                <span>Minimize</span>
-              </button>
+                {!brokenUrls[photo.src] && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={photo.src}
+                    alt={isVisible ? photo.title : ""}
+                    decoding="sync"
+                    loading="eager"
+                    draggable={false}
+                    onError={() =>
+                      setBrokenUrls((prev) => ({ ...prev, [photo.src]: true }))
+                    }
+                    className="h-full w-full object-cover"
+                  />
+                )}
+              </div>
+            );
+          })}
 
-              <span className="rounded-full bg-black/40 px-2 py-0.5 font-mono text-[9.5px] text-white/90 ring-1 ring-white/15 backdrop-blur-md tabular-nums">
-                {(targetIdx ?? 0) + 1} / {safePhotos.length} · 4:3
-              </span>
-            </div>
+          {/* Specular Inner Rim */}
+          {showSettledHero && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-10 rounded-[12px] ring-1 ring-white/20 ring-inset"
+            />
           )}
 
           {/* Prev / Next Quick Step Triggers + Bottom Caption */}
           {activeMetaPhoto && (
             <div
               className={cn(
-                "pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between bg-gradient-to-t from-black/70 via-black/25 to-transparent p-3.5 pt-12 text-white transition-opacity duration-200",
+                "pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-end justify-between bg-gradient-to-t from-black/80 via-black/40 to-transparent p-3.5 pt-14 text-white transition-opacity duration-200",
                 isAnimating ? "opacity-0" : "opacity-100"
               )}
             >
-              <div className="min-w-0">
+              <div className="min-w-0 drop-shadow-xs">
                 <p className="truncate text-sm font-semibold tracking-tight">
                   {activeMetaPhoto.title}
                 </p>
-                <p className="truncate font-mono text-[10.5px] text-white/75">
+                <p className="truncate font-mono text-[10.5px] text-white/85">
                   {activeMetaPhoto.location} · {activeMetaPhoto.meta}
                 </p>
               </div>

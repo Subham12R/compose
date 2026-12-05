@@ -24,9 +24,9 @@
     .ch-chip { border-radius: 999px; padding: 2px 14px; font-size: 28px; }
   </style>
   <div id="root" data-composition-id="charts" data-width="1920" data-height="1080">
-    <div id="ch-ground" class="clip" data-start="0" data-duration="6"></div>
-    <div id="ch-cap" class="ch-center clip" data-start="0" data-duration="2.0"><span>Data, </span><span>composed.</span></div>
-    <div id="ch-s1" class="ch-center clip" data-start="2.0" data-duration="4.0" data-layout-allow-overlap>
+    <div id="ch-ground" class="clip" data-start="0.0" data-duration="4.0"></div>
+    <div id="ch-cap" class="ch-center clip" data-start="0.0" data-duration="1.333"><span>Data, </span><span>composed.</span></div>
+    <div id="ch-s1" class="ch-center clip" data-start="1.333" data-duration="2.667" data-layout-allow-overlap>
       <article id="ch-card">
         <header id="ch-head"><h3>Quarterly goal</h3><span>Gauge</span></header>
         <div id="ch-gauge">
@@ -46,7 +46,8 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const root = gsap.timeline({ paused: true });
+    const tl = gsap.timeline();
     // Wedge geometry: buildRoundedWedgePath(128, 122, 56, 94, a1, a2, 3.6), 14 wedges, verbatim maths.
     const P = (cx, cy, r, a) => ({ x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) });
     const f = (p) => p.x.toFixed(2) + " " + p.y.toFixed(2);
@@ -94,6 +95,8 @@
     tl.to(state, { n: 10, duration: 0.01, onUpdate: paint }, 4.8);
     tl.fromTo("#ch-pct", { opacity: 0.7, scale: 0.9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "easeOut" }, 4.81);
     tl.to("#ch-card", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 5.75);
-    window.__timelines["charts"] = tl;
+    tl.timeScale(1.5); // faster cut: scene plays 1.5x
+    root.add(tl, 0);
+    window.__timelines["charts"] = root;
   </script>
 </template>

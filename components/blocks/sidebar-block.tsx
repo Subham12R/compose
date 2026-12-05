@@ -497,8 +497,8 @@ export function SidebarBlock() {
 
     return (
       <div className="flex h-full shrink-0 select-none">
-        {/* Tier 1: Primary Icon Rail */}
-        <div className="flex w-12 shrink-0 flex-col items-center justify-between py-2">
+        {/* Tier 1: Primary Icon Rail (z-40 so switching between rail popovers works in a single click) */}
+        <div className="relative z-40 flex w-12 shrink-0 flex-col items-center justify-between py-2">
           <div className="flex flex-col items-center gap-2.5">
             {/* Brand / Workspace Switcher Trigger */}
             <button
@@ -641,10 +641,19 @@ export function SidebarBlock() {
         <div
           className={cn(
             "overflow-hidden transition-[width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-            showSecondary ? "w-[210px] opacity-100" : "w-0 opacity-0"
+            showSecondary
+              ? inDrawer
+                ? "w-[210px] opacity-100"
+                : "w-[180px] opacity-100 @2xl:w-[210px]"
+              : "w-0 opacity-0"
           )}
         >
-          <div className="flex h-full w-[210px] flex-col justify-between border-l border-black/[0.06] px-2.5 py-2.5 dark:border-white/[0.07]">
+          <div
+            className={cn(
+              "flex h-full flex-col justify-between border-l border-black/[0.06] px-2.5 py-2.5 dark:border-white/[0.07]",
+              inDrawer ? "w-[210px]" : "w-[180px] @2xl:w-[210px]"
+            )}
+          >
             <div className="min-h-0 flex-1 overflow-y-auto pr-0.5">
               {/* Module Header */}
               <div className="flex items-center justify-between gap-2 px-1">
@@ -853,17 +862,17 @@ export function SidebarBlock() {
       onKeyDown={handleKeyDown}
       className="@container relative flex min-h-[520px] w-full overflow-hidden rounded-[14px] p-1.5 bevel-well"
     >
-      {/* Desktop / Tablet (>= 640px container width): Inline Two-Tier Sidebar */}
+      {/* Desktop / Tablet (>= 576px container width): Inline Two-Tier Sidebar */}
       <aside
         aria-label="Workspace navigation"
-        className="hidden @2xl:flex"
+        className="hidden @xl:flex"
       >
         {renderNavigationChrome(false)}
       </aside>
 
-      {/* Mobile / Narrow Container (< 640px): Scoped Slide-Over Drawer */}
+      {/* Mobile / Narrow Container (< 576px): Scoped Slide-Over Drawer */}
       {mobileDrawerOpen && (
-        <div className="absolute inset-0 z-30 flex @2xl:hidden">
+        <div className="absolute inset-0 z-30 flex @xl:hidden">
           <div
             aria-hidden="true"
             onClick={() => setMobileDrawerOpen(false)}
@@ -1144,24 +1153,24 @@ export function SidebarBlock() {
       )}
 
       {/* Concentric Inset Main Content Stage */}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-black/[0.07] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/[0.08] dark:bg-[#121216] dark:shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div className="@container/stage flex min-w-0 flex-1 flex-col overflow-hidden rounded-[10px] border border-black/[0.07] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)] dark:border-white/[0.08] dark:bg-[#121216] dark:shadow-[0_2px_8px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]">
         {/* Stage Top Header */}
         <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-black/[0.06] px-3.5 @lg:px-4 dark:border-white/[0.07]">
           <div className="flex min-w-0 items-center gap-2.5">
-            {/* Mobile Drawer Trigger (< @2xl) */}
+            {/* Mobile Drawer Trigger (< @xl) */}
             <button
               type="button"
               onClick={() => setMobileDrawerOpen((o) => !o)}
               aria-label="Open navigation menu"
               aria-expanded={mobileDrawerOpen}
-              className="bevel-btn flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-zinc-600 @2xl:hidden dark:text-zinc-300"
+              className="bevel-btn flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-zinc-600 @xl:hidden dark:text-zinc-300"
             >
               <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
                 <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h7.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
               </svg>
             </button>
 
-            {/* Desktop Panel Collapse Trigger (>= @2xl) */}
+            {/* Desktop/Tablet Panel Collapse Trigger (>= @xl) */}
             <button
               type="button"
               onClick={() => setPanelCollapsed((c) => !c)}
@@ -1169,7 +1178,7 @@ export function SidebarBlock() {
                 panelCollapsed ? "Expand secondary sidebar" : "Collapse secondary sidebar"
               }
               title={panelCollapsed ? "Expand panel" : "Collapse panel"}
-              className="bevel-btn hidden h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-zinc-600 @2xl:flex dark:text-zinc-300"
+              className="bevel-btn hidden h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[7px] text-zinc-600 @xl:flex dark:text-zinc-300"
             >
               <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
                 <rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" strokeWidth="1.3" />
@@ -1251,8 +1260,8 @@ export function SidebarBlock() {
               </button>
             </div>
 
-            {/* 3 Contextual Tactile Metric Cards */}
-            <div className="grid grid-cols-1 gap-2.5 @lg:grid-cols-3">
+            {/* 3 Contextual Tactile Metric Cards (adapts to stage width, including when sidebar collapses) */}
+            <div className="grid grid-cols-1 gap-2.5 @md/stage:grid-cols-3">
               {activeRoute.metrics.map((metric) => (
                 <div
                   key={metric.label}
@@ -1264,7 +1273,7 @@ export function SidebarBlock() {
                     </span>
                     <span
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 font-mono text-[9.5px]",
+                        "shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[9.5px] whitespace-nowrap",
                         metric.positive
                           ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                           : "bg-black/[0.05] text-zinc-600 dark:bg-white/[0.07] dark:text-zinc-300"

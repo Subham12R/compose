@@ -6,10 +6,17 @@ import { buildPublicSlots, readSponsorsDb } from "@/lib/sponsors-store";
 export async function GET() {
   await connection();
 
-  const db = await readSponsorsDb();
-  const slots = buildPublicSlots(db);
   const pricing = getSponsorPricing();
-  const checkoutConfigured = isDodoConfigured();
+  let slots = buildPublicSlots({ ordersById: {}, processedWebhookEventIds: [] });
+  let checkoutConfigured = isDodoConfigured();
+
+  try {
+    const db = await readSponsorsDb();
+    slots = buildPublicSlots(db);
+  } catch {
+    // Gracefully serve empty sponsor slots when MongoDB is unavailable in local dev/preview
+    checkoutConfigured = false;
+  }
 
   return NextResponse.json(
     {

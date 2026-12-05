@@ -29,8 +29,8 @@
     #bk-endp { inset: 0; background: #e6eef8; border-radius: 27px 9px 9px 27px; transform: rotateY(180deg); display: flex; align-items: flex-end; justify-content: center; padding: 48px; font-size: 27px; letter-spacing: 0.18em; color: #71717a; text-transform: uppercase; }
   </style>
   <div id="root" data-composition-id="book" data-width="1920" data-height="1080">
-    <div id="bk-cap" class="bk-center clip" data-start="0" data-duration="1.8"><span>Even </span><span>details </span><span>have </span><span>depth.</span></div>
-    <div id="bk-stage" class="bk-center clip" data-start="1.8" data-duration="5.2" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="bk-cap" class="bk-center clip" data-start="0.0" data-duration="1.286"><span>Even </span><span>details </span><span>have </span><span>depth.</span></div>
+    <div id="bk-stage" class="bk-center clip" data-start="1.286" data-duration="3.714" data-layout-allow-overflow data-layout-allow-overlap>
       <div id="bk-scene">
         <span id="bk-shadow"></span>
         <div id="bk-book">
@@ -61,7 +61,8 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const root = gsap.timeline({ paused: true });
+    const tl = gsap.timeline();
     const COVERS = {
       blue: { cover: "#2f80d1", spine: "#2670bb", ink: "#f4f8ff", endpaper: "#e6eef8" },
       sage: { cover: "#7d8f74", spine: "#6a7b62", ink: "#f3f1e8", endpaper: "#e9e4d3" },
@@ -97,6 +98,8 @@
     tl.to("#bk-shadow", { scaleX: 1.727, duration: 0.8, ease: "easeOut" }, 4.6);
     tl.fromTo(".bk-line", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.5, ease: "easeOut", stagger: 0.045 }, 5.1);
     tl.to("#bk-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 6.8);
-    window.__timelines["book"] = tl;
+    tl.timeScale(1.4); // faster cut: scene plays 1.4x
+    root.add(tl, 0);
+    window.__timelines["book"] = root;
   </script>
 </template>

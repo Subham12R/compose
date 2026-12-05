@@ -42,7 +42,9 @@ import {
   WordSwap,
 } from "@/components/showcase/motion-text-dev";
 import { AiOrbDemo } from "@/components/showcase/ai-extras";
+import { GenieMenuDemo } from "@/components/showcase/genie-menu";
 import { GenieViewerDemo } from "@/components/showcase/genie-viewer";
+import { ReviewerSelectDemo } from "@/components/showcase/reviewer-select";
 import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
 import { GooeyHoverDemo } from "@/components/ui/gooey-hover";
 import { LiquidGlassDemo } from "@/components/ui/liquid-glass";
@@ -127,6 +129,23 @@ export default function Explore() {
       description: "iOS squish, day/night scene and X-to-check morph.",
       preview: <MotionSwitchDemo initial="daynight" />,
       tall: true,
+    },
+    {
+      slug: "genie-menu",
+      title: "Genie Floating Menu",
+      category: "motion",
+      description: "3-dot contextual action menu that unfurls and docks through a curved S-bezier genie funnel.",
+      preview: <GenieMenuDemo />,
+      tall: true,
+    },
+    {
+      slug: "reviewer-select",
+      title: "Reviewer Input Bar",
+      category: "motion",
+      description: "Multi-chip reviewer combobox with removable avatars, edge-masked directory, and genie dropdown mode.",
+      preview: <ReviewerSelectDemo />,
+      tall: true,
+      wide: true,
     },
     {
       slug: "genie-viewer",

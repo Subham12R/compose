@@ -195,6 +195,40 @@
     ]
   },
   {
+    "slug": "genie-menu",
+    "cliSlug": "genie-menu",
+    "name": "Genie Floating Menu",
+    "category": "primitives",
+    "subCategory": "Menus & Overlays",
+    "description": "Tactile 3-dot overflow menu that unfurls and docks through a macOS Aqua S-curve cubic-bezier genie funnel in either upward or downward placement.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/showcase/genie-menu.tsx",
+      "components/ui/genie-popover.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
+    "slug": "reviewer-select",
+    "cliSlug": "reviewer-select",
+    "name": "Reviewer Input Bar",
+    "category": "primitives",
+    "subCategory": "Inputs & Pickers",
+    "description": "Multi-select reviewer tag input bar with removable avatar/initials chips, inline search filter, edge-masked directory list, and switchable Genie funnel dropdown.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/showcase/reviewer-select.tsx",
+      "components/ui/genie-popover.tsx",
+      "components/ui/segmented-tabs.tsx"
+    ]
+  },
+  {
     "slug": "approval-card",
     "cliSlug": "approval-card",
     "name": "Approval Card",

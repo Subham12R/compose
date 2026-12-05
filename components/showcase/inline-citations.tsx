@@ -380,100 +380,104 @@ export function InlineCitations({
       className="relative mx-auto w-full max-w-[540px] pt-2 pb-1"
     >
       {/* Floating Citation Preview Popover Card */}
-      {activeSegment && activeSource && cardCoords && (
+      {!compact && activeSegment && activeSource && cardCoords && (
         <div
-          role="dialog"
-          aria-label={`${activeSource.publisher} citation preview`}
-          onMouseEnter={clearCloseTimer}
-          onMouseLeave={scheduleClose}
           style={{
             left: `${cardCoords.left}px`,
             top: `${cardCoords.top}px`,
             transform: "translateY(calc(-100% - 8px))",
           }}
-          className="motion-pop-in absolute z-40 w-[min(340px,calc(100%-16px))] rounded-[14px] border border-black/[0.08] bg-white/98 p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-xl dark:border-white/[0.11] dark:bg-[#17171c]/98 dark:shadow-[0_22px_46px_-10px_rgba(0,0,0,0.75),0_2px_8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)]"
+          className="absolute z-40 w-[min(340px,calc(100%-16px))]"
         >
-          {/* Invisible bottom bridge so pointer travel from chip -> card never drops hover */}
-          <div aria-hidden="true" className="absolute inset-x-0 -bottom-3 h-3" />
-
-          {/* Publisher Row */}
-          <div className="flex items-center gap-2">
-            <BrandBadge brand={activeSource.brand} size="sm" />
-            <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
-              {activeSource.publisher}
-            </span>
-          </div>
-
-          {/* Document Title */}
-          <h4 className="mt-2 text-[13.5px] leading-snug font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            {activeSource.title}
-          </h4>
-
-          {/* Supporting Excerpt with Highlighted Passage */}
-          <p className="mt-1.5 text-[12px] leading-[1.55] text-zinc-500 dark:text-zinc-400">
-            {activeSource.beforeHighlight}
-            <mark className="rounded-[4px] bg-amber-200/55 px-1 py-[0.5px] font-medium text-zinc-900 dark:bg-amber-400/20 dark:text-amber-100">
-              {activeSource.highlight}
-            </mark>
-            {activeSource.afterHighlight}
-          </p>
-
-          {/* Monospace Source URL Pill */}
-          <a
-            href={activeSource.url}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2.5 block truncate rounded-[7px] bg-zinc-100 px-2.5 py-1.5 font-mono text-[10.5px] text-zinc-500 transition-colors hover:bg-zinc-200/75 hover:text-zinc-900 dark:bg-zinc-800/85 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          <div
+            role="dialog"
+            aria-label={`${activeSource.publisher} citation preview`}
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleClose}
+            className="motion-pop-in relative rounded-[14px] border border-black/[0.08] bg-white/98 p-3.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-xl dark:border-white/[0.11] dark:bg-[#17171c]/98 dark:shadow-[0_22px_46px_-10px_rgba(0,0,0,0.75),0_2px_8px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)]"
           >
-            {activeSource.displayUrl}
-          </a>
+            {/* Invisible bottom bridge so pointer travel from chip -> card never drops hover */}
+            <div aria-hidden="true" className="absolute inset-x-0 -bottom-3 h-3" />
 
-          {/* Multi-Source Pager (< 1/2 >) */}
-          {activeSegment.sources.length > 1 && (
-            <div className="mt-2.5 flex items-center justify-between">
-              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-500 tabular-nums dark:text-zinc-400">
-                <button
-                  type="button"
-                  aria-label="Previous source"
-                  onClick={() =>
-                    setSourcePageIdx(
-                      (i) =>
-                        (i - 1 + activeSegment.sources.length) %
-                        activeSegment.sources.length
-                    )
-                  }
-                  className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-black/[0.05] hover:text-zinc-900 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3 w-3">
-                    <path d="M10 4 6 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-                <span>
-                  <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
-                    {sourcePageIdx + 1}
-                  </strong>
-                  /{activeSegment.sources.length}
-                </span>
-                <button
-                  type="button"
-                  aria-label="Next source"
-                  onClick={() =>
-                    setSourcePageIdx(
-                      (i) => (i + 1) % activeSegment.sources.length
-                    )
-                  }
-                  className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-black/[0.05] hover:text-zinc-900 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3 w-3">
-                    <path d="m6 4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </div>
-              <span className="font-mono text-[10px] text-zinc-400">
-                Verified quote
+            {/* Publisher Row */}
+            <div className="flex items-center gap-2">
+              <BrandBadge brand={activeSource.brand} size="sm" />
+              <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
+                {activeSource.publisher}
               </span>
             </div>
-          )}
+
+            {/* Document Title */}
+            <h4 className="mt-2 text-[13.5px] leading-snug font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+              {activeSource.title}
+            </h4>
+
+            {/* Supporting Excerpt with Highlighted Passage */}
+            <p className="mt-1.5 text-[12px] leading-[1.55] text-zinc-500 dark:text-zinc-400">
+              {activeSource.beforeHighlight}
+              <mark className="rounded-[4px] bg-amber-200/55 px-1 py-[0.5px] font-medium text-zinc-900 dark:bg-amber-400/20 dark:text-amber-100">
+                {activeSource.highlight}
+              </mark>
+              {activeSource.afterHighlight}
+            </p>
+
+            {/* Monospace Source URL Pill */}
+            <a
+              href={activeSource.url}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2.5 block truncate rounded-[7px] bg-zinc-100 px-2.5 py-1.5 font-mono text-[10.5px] text-zinc-500 transition-colors hover:bg-zinc-200/75 hover:text-zinc-900 dark:bg-zinc-800/85 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            >
+              {activeSource.displayUrl}
+            </a>
+
+            {/* Multi-Source Pager (< 1/2 >) */}
+            {activeSegment.sources.length > 1 && (
+              <div className="mt-2.5 flex items-center justify-between">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-500 tabular-nums dark:text-zinc-400">
+                  <button
+                    type="button"
+                    aria-label="Previous source"
+                    onClick={() =>
+                      setSourcePageIdx(
+                        (i) =>
+                          (i - 1 + activeSegment.sources.length) %
+                          activeSegment.sources.length
+                      )
+                    }
+                    className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-black/[0.05] hover:text-zinc-900 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3 w-3">
+                      <path d="M10 4 6 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <span>
+                    <strong className="font-semibold text-zinc-900 dark:text-zinc-100">
+                      {sourcePageIdx + 1}
+                    </strong>
+                    /{activeSegment.sources.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Next source"
+                    onClick={() =>
+                      setSourcePageIdx(
+                        (i) => (i + 1) % activeSegment.sources.length
+                      )
+                    }
+                    className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-black/[0.05] hover:text-zinc-900 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3 w-3">
+                      <path d="m6 4 4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+                <span className="font-mono text-[10px] text-zinc-400">
+                  Verified quote
+                </span>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -641,51 +645,53 @@ export function InlineCitations({
         </button>
       </div>
 
-      {/* Expandable All-Sources List */}
-      <div
-        className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-          sourcesDrawerOpen
-            ? "mt-2.5 grid-rows-[1fr] opacity-100"
-            : "mt-0 grid-rows-[0fr] opacity-0"
-        )}
-      >
-        <div className="overflow-hidden">
-          <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-            {uniqueSources.map((src) => {
-              const ownerSeg = tokenized.find((seg) =>
-                seg.sources.some((s) => s.id === src.id)
-              );
-              return (
-                <a
-                  key={src.id}
-                  href={src.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  onMouseEnter={() => {
-                    if (ownerSeg) {
-                      clearCloseTimer();
-                      setActiveSegId(ownerSeg.id);
-                    }
-                  }}
-                  onMouseLeave={scheduleClose}
-                  className="ai-card flex items-center gap-2.5 rounded-[10px] px-3 py-2 transition-transform hover:-translate-y-0.5"
-                >
-                  <BrandBadge brand={src.brand} size="md" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-medium text-zinc-900 dark:text-zinc-100">
-                      {src.title}
-                    </p>
-                    <p className="truncate font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
-                      {src.displayUrl}
-                    </p>
-                  </div>
-                </a>
-              );
-            })}
+      {/* Expandable All-Sources List (omitted in compact Link cards to prevent nested <a> hydration errors) */}
+      {!compact && (
+        <div
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            sourcesDrawerOpen
+              ? "mt-2.5 grid-rows-[1fr] opacity-100"
+              : "mt-0 grid-rows-[0fr] opacity-0"
+          )}
+        >
+          <div className="overflow-hidden">
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              {uniqueSources.map((src) => {
+                const ownerSeg = tokenized.find((seg) =>
+                  seg.sources.some((s) => s.id === src.id)
+                );
+                return (
+                  <a
+                    key={src.id}
+                    href={src.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onMouseEnter={() => {
+                      if (ownerSeg) {
+                        clearCloseTimer();
+                        setActiveSegId(ownerSeg.id);
+                      }
+                    }}
+                    onMouseLeave={scheduleClose}
+                    className="ai-card flex items-center gap-2.5 rounded-[10px] px-3 py-2 transition-transform hover:-translate-y-0.5"
+                  >
+                    <BrandBadge brand={src.brand} size="md" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-medium text-zinc-900 dark:text-zinc-100">
+                        {src.title}
+                      </p>
+                      <p className="truncate font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                        {src.displayUrl}
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

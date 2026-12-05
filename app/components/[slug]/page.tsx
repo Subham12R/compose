@@ -8,6 +8,7 @@ import {
   getComponentBySlug,
   getRelatedComponents,
 } from "@/lib/components-catalog";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return COMPONENTS_CATALOG.map((item) => ({
@@ -24,13 +25,21 @@ export async function generateMetadata({
   const item = getComponentBySlug(slug);
   if (!item) {
     return {
-      title: "Component Not Found — ComposeUI",
+      title: "Component Not Found",
     };
   }
-  return {
-    title: `${item.name} — ComposeUI`,
+  return buildPageMetadata({
+    title: item.name,
     description: item.description,
-  };
+    path: `/components/${item.slug}`,
+    keywords: [
+      item.name,
+      item.slug,
+      item.category,
+      item.subCategory,
+      `npx compose-ui-cli add ${item.cliSlug}`,
+    ],
+  });
 }
 
 function ComponentDetailFallback() {

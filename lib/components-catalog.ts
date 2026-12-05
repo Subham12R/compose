@@ -933,7 +933,114 @@ export function GeniePhotoStage() {
         description: "Flight duration in milliseconds for the S-curve genie funnel animation.",
       },
     ],
-    relatedSlugs: ["image-carousel", "liquid-glass", "gooey-hover"],
+    relatedSlugs: ["genie-menu", "image-carousel", "liquid-glass", "gooey-hover"],
+  },
+  {
+    slug: "genie-menu",
+    name: "Genie Floating Menu",
+    category: "primitives",
+    subCategory: "Menus & Overlays",
+    description:
+      "Tactile 3-dot overflow menu that unfurls and docks through a macOS Aqua S-curve cubic-bezier genie funnel in either upward or downward placement.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "genie-menu",
+    defaultFill: "surface",
+    usageCode: `"use client";
+
+import { GenieMenu } from "@/components/showcase/genie-menu";
+
+export function ContextMenuBar() {
+  return <GenieMenu placement="up" defaultOpen />;
+}`,
+    sourceCode: `"use client";
+
+import { GenieMenu } from "@/components/showcase/genie-menu";
+
+export function FloatingGenieActions() {
+  return (
+    <GenieMenu
+      placement="up"
+      defaultOpen
+      onSelect={(id) => console.log("Action:", id)}
+    />
+  );
+}`,
+    props: [
+      {
+        name: "placement",
+        type: '"up" | "down"',
+        defaultValue: '"up"',
+        description: "Controls whether the genie funnel blooms above or drops below the 3-dot trigger.",
+      },
+      {
+        name: "defaultOpen",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Initial open state of the floating action menu.",
+      },
+      {
+        name: "onSelect",
+        type: "(id: string) => void",
+        description: "Callback invoked when a menu command is activated.",
+      },
+    ],
+    relatedSlugs: ["genie-viewer", "reviewer-select", "motion-dropdown"],
+  },
+  {
+    slug: "reviewer-select",
+    name: "Reviewer Input Bar",
+    category: "primitives",
+    subCategory: "Inputs & Pickers",
+    description:
+      "Multi-select reviewer tag input bar with removable avatar/initials chips, inline search filter, edge-masked directory list, and switchable Genie funnel dropdown.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "reviewer-select",
+    defaultFill: "dark",
+    usageCode: `"use client";
+
+import { ReviewerSelect } from "@/components/showcase/reviewer-select";
+
+export function AssignReviewers() {
+  return <ReviewerSelect mode="genie" defaultOpen />;
+}`,
+    sourceCode: `"use client";
+
+import {
+  ReviewerSelect,
+  DEFAULT_REVIEWERS,
+} from "@/components/showcase/reviewer-select";
+
+export function PullRequestReviewers() {
+  return (
+    <ReviewerSelect
+      people={DEFAULT_REVIEWERS}
+      mode="genie"
+      defaultOpen
+    />
+  );
+}`,
+    props: [
+      {
+        name: "people",
+        type: "readonly ReviewerPerson[]",
+        defaultValue: "DEFAULT_REVIEWERS",
+        description: "Directory of selectable team members with initials or avatar colors and role subtitle.",
+      },
+      {
+        name: "mode",
+        type: '"genie" | "input"',
+        defaultValue: '"genie"',
+        description: "Animates the directory dropdown via S-curve Genie funnel or crisp standard combobox fade.",
+      },
+      {
+        name: "defaultSelectedIds",
+        type: "readonly string[]",
+        description: "Initial reviewer IDs rendered as removable pills inside the input bar.",
+      },
+    ],
+    relatedSlugs: ["genie-menu", "motion-dropdown", "floating-input"],
   },
   {
     slug: "approval-card",

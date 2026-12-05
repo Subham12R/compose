@@ -1,6 +1,6 @@
 {
   "name": "compose-ui-cli",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "CLI for ComposeUI — initialize concentric bevel tokens, configure AI coding agents, and install components or blocks into Next.js + Tailwind v4 projects.",
   "type": "module",
   "bin": {

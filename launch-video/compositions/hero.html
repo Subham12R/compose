@@ -28,12 +28,12 @@
     .hr-cube svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 20px 28px rgba(0,0,0,0.08)); color: #27272a; }
   </style>
   <div id="root" data-composition-id="hero" data-width="1920" data-height="1080">
-    <div id="hr-bg" class="clip" data-start="0" data-duration="8" data-layout-allow-overflow>
+    <div id="hr-bg" class="clip" data-start="0.0" data-duration="5.517" data-layout-allow-overflow>
       <div class="hr-rail" style="left:0"></div><div class="hr-rail" style="right:0"></div>
       <div class="hr-vline" style="left:72px"></div><div class="hr-vline" style="right:72px"></div>
       <div id="hr-c1" class="hr-circle"></div><div id="hr-c2" class="hr-circle"></div>
     </div>
-    <div id="hr-stage" class="clip" data-start="0" data-duration="8" data-layout-allow-overflow data-layout-allow-overlap style="position:absolute;inset:0">
+    <div id="hr-stage" class="clip" data-start="0.0" data-duration="5.517" data-layout-allow-overflow data-layout-allow-overlap style="position:absolute;inset:0">
       <div id="hr-gl" class="hr-guide"><span class="hr-g-line"></span><span class="hr-g-tick"></span><span class="hr-g-label">672 px</span></div>
       <div id="hr-gr" class="hr-guide"><span class="hr-g-line"></span><span class="hr-g-tick"></span><span class="hr-g-label">max-w-2xl</span></div>
       <div id="hr-box">
@@ -54,7 +54,8 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const root = gsap.timeline({ paused: true });
+    const tl = gsap.timeline();
     tl.fromTo("#hr-bg", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 0);
     // hero-word-in: translateY 0.4em, rotate 2deg, blur 10px, 0.8 s, 0.08 s apart.
     tl.fromTo("#hr-title .hr-w", { opacity: 0, y: 49, rotation: 2, filter: "blur(10px)" }, { opacity: 1, y: 0, rotation: 0, filter: "blur(0px)", duration: 0.8, ease: "wordIn", stagger: 0.08 }, 0.2);
@@ -73,6 +74,8 @@
     });
     // Blur swap out onto the same white ground.
     tl.to("#hr-stage, #hr-bg", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 7.7);
-    window.__timelines["hero"] = tl;
+    tl.timeScale(1.45); // faster cut: scene plays 1.45x
+    root.add(tl, 0);
+    window.__timelines["hero"] = root;
   </script>
 </template>

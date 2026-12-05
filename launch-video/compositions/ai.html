@@ -36,16 +36,16 @@
     #ai-done-sum { margin-top: 28px; font-size: 34px; color: #a1a1aa; }
   </style>
   <div id="root" data-composition-id="ai" data-width="1920" data-height="1080">
-    <div id="ai-ground" class="clip" data-start="0" data-duration="12.5"></div>
-    <div id="ai-cap" class="ai-center clip" data-start="0" data-duration="2.3"><span>Built </span><span>for </span><span>interfaces </span><span>that </span><span>think.</span></div>
-    <div id="ai-s1" class="ai-center clip" data-start="2.3" data-duration="6.3" data-layout-allow-overlap>
+    <div id="ai-ground" class="clip" data-start="0.0" data-duration="8.333"></div>
+    <div id="ai-cap" class="ai-center clip" data-start="0.0" data-duration="1.533"><span>Built </span><span>for </span><span>interfaces </span><span>that </span><span>think.</span></div>
+    <div id="ai-s1" class="ai-center clip" data-start="1.533" data-duration="4.2" data-layout-allow-overlap>
       <div id="ai-orb-wrap">
         <div id="ai-orb-box"><span id="ai-halo"></span><canvas id="ai-orb" width="500" height="500"></canvas></div>
         <div id="ai-orb-cap"><span id="ai-c0">Tap a state to wake the orb</span><span id="ai-c1">Listening…</span><span id="ai-c2">Thinking through 4 sources…</span><span id="ai-c3">Here’s what I found.</span></div>
         <div id="ai-tabs"><span id="ai-thumb"></span><span class="ai-tab" id="ai-t0">Idle</span><span class="ai-tab" id="ai-t1">Listen</span><span class="ai-tab" id="ai-t2">Think</span><span class="ai-tab" id="ai-t3">Speak</span></div>
       </div>
     </div>
-    <div id="ai-s2" class="ai-center clip" data-start="8.6" data-duration="3.9" data-layout-allow-overlap>
+    <div id="ai-s2" class="ai-center clip" data-start="5.733" data-duration="2.6" data-layout-allow-overlap>
       <div id="ai-card-outer">
         <div id="ai-card">
           <div id="ai-q">
@@ -65,7 +65,8 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const root = gsap.timeline({ paused: true });
+    const tl = gsap.timeline();
 
     // ---- AiOrb shader, verbatim from ai-extras.tsx, driven by timeline time ----
     const VERT = "attribute vec2 p;varying vec2 vUv;void main(){ vUv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }";
@@ -216,7 +217,9 @@ void main(){
     tl.to("#ai-q", { opacity: 0, duration: 0.15 }, 10.2);
     tl.fromTo("#ai-done-row, #ai-done-sum", { opacity: 0, y: 12 }, { opacity: 1, y: 0, stagger: 0.12, duration: 0.4, ease: "easeOut" }, 10.3);
     tl.to("#ai-card-outer", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 12.25);
-    window.__timelines["ai"] = tl;
+    tl.timeScale(1.5); // faster cut: scene plays 1.5x
+    root.add(tl, 0);
+    window.__timelines["ai"] = root;
     draw(0);
   </script>
 </template>

@@ -85,6 +85,8 @@ const FILE_OVERRIDES = {
   "selection-frame": { repoPath: "components/showcase/selection-frame.tsx", targetPath: "components/showcase/selection-frame.tsx" },
   "inline-citations": { repoPath: "components/showcase/inline-citations.tsx", targetPath: "components/showcase/inline-citations.tsx" },
   "genie-viewer": { repoPath: "components/showcase/genie-viewer.tsx", targetPath: "components/showcase/genie-viewer.tsx" },
+  "genie-menu": { repoPath: "components/showcase/genie-menu.tsx", targetPath: "components/showcase/genie-menu.tsx" },
+  "reviewer-select": { repoPath: "components/showcase/reviewer-select.tsx", targetPath: "components/showcase/reviewer-select.tsx" },
   "code-diff": { repoPath: "components/showcase/ai-extras.tsx", targetPath: "components/showcase/ai-extras.tsx" },
   "ai-orb": { repoPath: "components/showcase/ai-extras.tsx", targetPath: "components/showcase/ai-extras.tsx" },
   "motion-button": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
@@ -392,6 +394,115 @@ function syncDir(srcDir, destDir) {
   }
 }
 
+function buildLlmsDocs(siteUrl, catalogItems, blockItems) {
+  const composed = catalogItems.filter((i) => i.category === "composed");
+  const aiNative = catalogItems.filter((i) => i.category === "ai-native");
+  const charts = catalogItems.filter((i) => i.category === "charts");
+  const primitives = catalogItems.filter((i) => i.category === "primitives");
+
+  const fmtItem = (item) =>
+    `- [${item.name}](${siteUrl}/components/${item.slug}): ${item.description} (Install: \`npx compose-ui-cli add ${item.cliSlug}\`)`;
+  const fmtBlock = (b) =>
+    `- [${b.name}](${siteUrl}/blocks#${b.slug}): ${b.description} (Install: \`npx compose-ui-cli add ${b.cliSlug}\`)`;
+
+  const llmsShort = [
+    "# ComposeUI",
+    "",
+    "> ComposeUI is an open-code React 19 & Tailwind CSS v4 component, motion, WebGL, chart, and AI-native interface library crafted with tactile concentric bevels (`outerRadius - padding = innerRadius`). Components copy directly into your source tree with zero runtime lock-in via CLI or Model Context Protocol (MCP).",
+    "",
+    "## Quick Start & Tooling",
+    "",
+    "- Initialize tokens & CSS utilities: `npx compose-ui-cli init`",
+    "- Add any component or block: `npx compose-ui-cli add <slug>`",
+    "- Start MCP server for AI coding agents: `npx -y compose-ui-mcp`",
+    `- Static JSON Registry Index: ${siteUrl}/r/index.json`,
+    `- Design Tokens Stylesheet: ${siteUrl}/r/tokens.css`,
+    `- Full Machine-Readable Catalog: ${siteUrl}/llms-full.txt`,
+    "",
+    "## Core Documentation & Directories",
+    "",
+    `- [Home](${siteUrl}/): Interactive overview of primitives, AI-native traces, sculpted charts, and blocks.`,
+    `- [Components Directory](${siteUrl}/components): Browse all ${catalogItems.length} primitives, motion widgets, AI-native components, and charts.`,
+    `- [Application & Marketing Blocks](${siteUrl}/blocks): Ready-to-ship full-width shells, chat interfaces, auth flows, and tables.`,
+    `- [Interactive Charts](${siteUrl}/charts): Animated SVG & Recharts data visualizations with scrubbing tooltips.`,
+    `- [Documentation](${siteUrl}/docs): Installation guide, concentric bevel geometry rules, and CSS token reference.`,
+    "",
+    "## Signature & Optical Surfaces",
+    "",
+    ...composed.map(fmtItem),
+    "",
+    "## AI-Native Agent Primitives",
+    "",
+    ...aiNative.map(fmtItem),
+    "",
+    "## Sculpted Data Charts",
+    "",
+    ...charts.map(fmtItem),
+    "",
+    "## Application & Marketing Blocks",
+    "",
+    ...blockItems.map(fmtBlock),
+    "",
+    "## Motion, Media & UI Primitives",
+    "",
+    ...primitives.map(fmtItem),
+    "",
+  ].join("\n");
+
+  const llmsFullSections = [
+    "# ComposeUI — Complete LLM & Agent Reference",
+    "",
+    `> Canonical URL: ${siteUrl}`,
+    `> Total Entries: ${catalogItems.length + blockItems.length} (${catalogItems.length} components + ${blockItems.length} blocks)`,
+    "",
+    "## Design System Rules",
+    "",
+    "1. **Concentric Radii**: Always satisfy `outerRadius - padding = innerRadius` (e.g. `rounded-[14px] p-1` outer shell wrapping `rounded-[10px]` inner card).",
+    "2. **Tactile Bevel Surfaces**: Prefer `.bevel-frame-outer`, `.bevel-frame-inner`, `.bevel-surface`, `.bevel-well`, `.bevel-btn`, `.bevel-btn-primary`, `.bevel-tab-thumb`, and `.bevel-pill` from `tokens.css`.",
+    "3. **Motion & Accessibility**: Pair `cubic-bezier(0.22, 1, 0.36, 1)` transitions with `prefers-reduced-motion` fallbacks and keyboard-reachable controls.",
+    "",
+    "## Component Specifications",
+    "",
+    ...catalogItems.map((item) => {
+      const propsLines =
+        item.props && item.props.length > 0
+          ? item.props
+              .map(
+                (p) =>
+                  `  - \`${p.name}\` (\`${p.type}\`${p.defaultValue ? `, default \`${p.defaultValue}\`` : ""}): ${p.description}`
+              )
+              .join("\n")
+          : "  - Standard HTML/React attributes";
+      return [
+        `### ${item.name} (\`${item.slug}\`)`,
+        `- URL: ${siteUrl}/components/${item.slug}`,
+        `- Registry JSON: ${siteUrl}/r/${item.slug}.json`,
+        `- CLI: \`npx compose-ui-cli add ${item.cliSlug}\``,
+        `- Category: ${item.category} / ${item.subCategory}`,
+        `- Description: ${item.description}`,
+        "- Props:",
+        propsLines,
+        "",
+      ].join("\n");
+    }),
+    "## Block Specifications",
+    "",
+    ...blockItems.map((b) =>
+      [
+        `### ${b.name} (\`${b.slug}\`)`,
+        `- URL: ${siteUrl}/blocks#${b.slug}`,
+        `- Registry JSON: ${siteUrl}/r/${b.slug}.json`,
+        `- CLI: \`npx compose-ui-cli add ${b.cliSlug}\``,
+        `- Category: ${b.subCategory}`,
+        `- Description: ${b.description}`,
+        "",
+      ].join("\n")
+    ),
+  ].join("\n");
+
+  return { llmsShort, llmsFullSections };
+}
+
 function main() {
   const { COMPONENTS_CATALOG } = loadTsCatalogModules();
   const outDir = path.join(ROOT, "public/r");
@@ -498,8 +609,14 @@ function main() {
   syncDir(outDir, path.join(ROOT, "packages/compose-ui/registry"));
   syncDir(outDir, path.join(ROOT, "packages/compose-ui-mcp/registry"));
 
+  // Generate public/llms.txt and public/llms-full.txt for AI crawlers & coding agents
+  const siteUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://compose.subham12r.dev").replace(/\/$/, "");
+  const { llmsShort, llmsFullSections } = buildLlmsDocs(siteUrl, COMPONENTS_CATALOG, BLOCK_ITEMS);
+  fs.writeFileSync(path.join(ROOT, "public/llms.txt"), llmsShort, "utf8");
+  fs.writeFileSync(path.join(ROOT, "public/llms-full.txt"), llmsFullSections, "utf8");
+
   console.log(
-    `Built ComposeUI registry: ${index.length} entries (${COMPONENTS_CATALOG.length} components + ${BLOCK_ITEMS.length} blocks) -> public/r/, packages/compose-ui/registry, packages/compose-ui-mcp/registry`
+    `Built ComposeUI registry: ${index.length} entries (${COMPONENTS_CATALOG.length} components + ${BLOCK_ITEMS.length} blocks) + llms.txt -> public/`
   );
 }
 

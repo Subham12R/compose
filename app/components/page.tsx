@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import ComponentsDirectory from "@/components/ui/components-directory";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Components — ComposeUI",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Components",
   description:
-    "Animated React components, AI-native traces, and sculpted charts crafted with tactile concentric bevels.",
-};
+    "Browse 127+ animated React components, macOS genie primitives, AI-native streaming citations, and sculpted charts crafted with tactile concentric bevels.",
+  path: "/components",
+  keywords: ["React primitives", "motion components", "AI citations UI", "genie effect"],
+});
 
 export default function ComponentsPage() {
   return <ComponentsDirectory />;

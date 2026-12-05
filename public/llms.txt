@@ -1,0 +1,171 @@
+# ComposeUI
+
+> ComposeUI is an open-code React 19 & Tailwind CSS v4 component, motion, WebGL, chart, and AI-native interface library crafted with tactile concentric bevels (`outerRadius - padding = innerRadius`). Components copy directly into your source tree with zero runtime lock-in via CLI or Model Context Protocol (MCP).
+
+## Quick Start & Tooling
+
+- Initialize tokens & CSS utilities: `npx compose-ui-cli init`
+- Add any component or block: `npx compose-ui-cli add <slug>`
+- Start MCP server for AI coding agents: `npx -y compose-ui-mcp`
+- Static JSON Registry Index: https://compose.subham12r.dev/r/index.json
+- Design Tokens Stylesheet: https://compose.subham12r.dev/r/tokens.css
+- Full Machine-Readable Catalog: https://compose.subham12r.dev/llms-full.txt
+
+## Core Documentation & Directories
+
+- [Home](https://compose.subham12r.dev/): Interactive overview of primitives, AI-native traces, sculpted charts, and blocks.
+- [Components Directory](https://compose.subham12r.dev/components): Browse all 127 primitives, motion widgets, AI-native components, and charts.
+- [Application & Marketing Blocks](https://compose.subham12r.dev/blocks): Ready-to-ship full-width shells, chat interfaces, auth flows, and tables.
+- [Interactive Charts](https://compose.subham12r.dev/charts): Animated SVG & Recharts data visualizations with scrubbing tooltips.
+- [Documentation](https://compose.subham12r.dev/docs): Installation guide, concentric bevel geometry rules, and CSS token reference.
+
+## Signature & Optical Surfaces
+
+- [Liquid Glass](https://compose.subham12r.dev/components/liquid-glass): Apple-inspired optical liquid glass primitive with Snell's law edge refraction, chromatic rim dispersion, and specular bevels for pills, buttons, and docks. (Install: `npx compose-ui-cli add liquid-glass`)
+- [Gooey Hover](https://compose.subham12r.dev/components/gooey-hover): Two-layer SVG metaball liquid spring hover preview fusing trigger pills into crisp floating cards. (Install: `npx compose-ui-cli add gooey-hover`)
+- [GitHub Heatmap](https://compose.subham12r.dev/components/github-heatmap): 52-week contribution matrix with gooey liquid hover tooltip, glow lights, and twinkle mode. (Install: `npx compose-ui-cli add github-heatmap`)
+- [Insights Block](https://compose.subham12r.dev/components/insights-block): Cookie-free analytics summary paired with a dual-series monotone spline scrubbing chart. (Install: `npx compose-ui-cli add insights-block`)
+- [Signature](https://compose.subham12r.dev/components/signature): Customizable calligraphy SVG reveal combining nib outline drawing with stroke-masked ink fill across any custom text. (Install: `npx compose-ui-cli add signature`)
+- [Rolling Counter](https://compose.subham12r.dev/components/rolling-counter): Tactile odometer stepper with vertical digit slot transitions, press-and-hold repeat, and edge-fade masking. (Install: `npx compose-ui-cli add rolling-counter`)
+- [Blur Sweep Logos](https://compose.subham12r.dev/components/logo-cloud): Social-proof partner strip over a faded dot matrix with staggered left-to-right blur-sweep transitions. (Install: `npx compose-ui-cli add logo-cloud`)
+
+## AI-Native Agent Primitives
+
+- [Prompt Bar](https://compose.subham12r.dev/components/prompt-bar): Multi-source @mention prompt bar with sculpted connector icons and concentric model selector. (Install: `npx compose-ui-cli add prompt-bar`)
+- [Loading State](https://compose.subham12r.dev/components/loading-state): 3×3 animated pixel-grid matrix with linear shimmer status text and live elapsed timer. (Install: `npx compose-ui-cli add loading-state`)
+- [Thinking](https://compose.subham12r.dev/components/thinking): Collapsible reasoning trace accordion with staggered step entrance and trace-mode tabs. (Install: `npx compose-ui-cli add thinking`)
+- [Streaming Text](https://compose.subham12r.dev/components/streaming-text): Word-by-word token reveal with inline citation pills, action bar, and follow-up prompts. (Install: `npx compose-ui-cli add streaming-text`)
+- [Inline Citations](https://compose.subham12r.dev/components/inline-citations): Token-streamed grounded answer with sentence spotlighting, floating multi-source hover card (< 1/2 > pager + highlighted quote), stacked source strip, and replay. (Install: `npx compose-ui-cli add inline-citations`)
+- [Approval Card](https://compose.subham12r.dev/components/approval-card): Multi-step human-in-the-loop confirmation card with keyboard shortcuts and custom fallback input. (Install: `npx compose-ui-cli add approval-card`)
+- [Tool Chips](https://compose.subham12r.dev/components/tool-chips): Structured agent execution trace with SVG tool indicators and clickable +/- file diff chips. (Install: `npx compose-ui-cli add tool-chips`)
+- [Task Rows](https://compose.subham12r.dev/components/task-rows): Multi-step agent checklist expandable between tactile capsules and clean list rows. (Install: `npx compose-ui-cli add task-rows`)
+- [Coverage Scanner](https://compose.subham12r.dev/components/coverage-scanner): A scan line sweeps across blurred result pills, sharpening each as it passes, popping checks and counting coverage in a ring badge. (Install: `npx compose-ui-cli add coverage-scanner`)
+- [AI Orb](https://compose.subham12r.dev/components/ai-orb): Noisy gradient orb rendered with a WebGL simplex-noise shader. Eases between idle, listening, thinking and speaking, follows the pointer and falls back to CSS. (Install: `npx compose-ui-cli add ai-orb`)
+- [Code Diff](https://compose.subham12r.dev/components/code-diff): Agent code-edit review block with unified and split views, staggered line entrance, add highlights, and accept or reject that collapses the losing lines. (Install: `npx compose-ui-cli add code-diff`)
+- [Attachment](https://compose.subham12r.dev/components/attachment): Removable file chips displaying filename, size, and quick restore. (Install: `npx compose-ui-cli add attachment`)
+- [Bubble](https://compose.subham12r.dev/components/bubble): Opposing user and assistant message bubbles tuned for chat threads. (Install: `npx compose-ui-cli add bubble`)
+- [Marker](https://compose.subham12r.dev/components/marker): Inline numbered citation markers revealing clickable source cards. (Install: `npx compose-ui-cli add marker`)
+- [Message](https://compose.subham12r.dev/components/message): Structured assistant response block with inline helpful action. (Install: `npx compose-ui-cli add message`)
+- [Message Scroller](https://compose.subham12r.dev/components/message-scroller): Scrollable message viewport supporting live stream append actions. (Install: `npx compose-ui-cli add message-scroller`)
+- [Questionnaire](https://compose.subham12r.dev/components/questionnaire): Interactive single- or multi-step intake card with submission state. (Install: `npx compose-ui-cli add questionnaire`)
+- [Trace](https://compose.subham12r.dev/components/trace): Nested execution span waterfall showing timing bars across agent phases. (Install: `npx compose-ui-cli add trace`)
+
+## Sculpted Data Charts
+
+- [Visitor Traffic](https://compose.subham12r.dev/components/visitor-traffic): Stacked interactive Recharts area graph with 7d/30d/90d segmented range switcher and gliding tooltip. (Install: `npx compose-ui-cli add visitor-area`)
+- [Daily sessions](https://compose.subham12r.dev/components/daily-sessions): Luminous active-bar chart featuring a live 1 Week Avg. dashed rule and pointer-scrubbing marker. (Install: `npx compose-ui-cli add bar-chart`)
+- [Visitors by browser](https://compose.subham12r.dev/components/visitors-donut): Sculpted 3D-beveled donut chart with SVG inset lighting, interactive slices, and compact center metric. (Install: `npx compose-ui-cli add donut-chart`)
+- [Quarterly goal](https://compose.subham12r.dev/components/sales-goal-gauge): Segmented 14-wedge semi-circular progress gauge with crisp pad angles and sculpted 3D bevels. (Install: `npx compose-ui-cli add sales-goal-gauge`)
+- [Monthly revenue](https://compose.subham12r.dev/components/hatched-revenue): Dual-segment diagonal-hatched monthly revenue chart with gliding floating tooltip. (Install: `npx compose-ui-cli add hatched-revenue-chart`)
+- [Resource allocation & velocity](https://compose.subham12r.dev/components/segmented-metrics): Segmented allocation strip paired with dual micro-bar adoption and sales target meters. (Install: `npx compose-ui-cli add segmented-metrics-chart`)
+- [Chart](https://compose.subham12r.dev/components/chart): Composable flat bar chart container powered by ComposeUI palette tokens. (Install: `npx compose-ui-cli add chart`)
+
+## Application & Marketing Blocks
+
+- [Workspace Sidebar](https://compose.subham12r.dev/blocks#sidebar-01): Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer. (Install: `npx compose-ui-cli add sidebar-01`)
+- [AI Chat Interface](https://compose.subham12r.dev/blocks#chat-01): Full conversational workspace with model selector, citation chips, quick prompts, and streaming state. (Install: `npx compose-ui-cli add chat-01`)
+- [OTP Verification](https://compose.subham12r.dev/blocks#otp-01): Focused 6-digit verification card supporting auto-advance focus, full paste, and resend timer. (Install: `npx compose-ui-cli add otp-01`)
+- [Sign In](https://compose.subham12r.dev/blocks#login-01): Authentication card with OAuth providers, password visibility toggle, and email sign-in state. (Install: `npx compose-ui-cli add login-01`)
+- [Deployments Data Table](https://compose.subham12r.dev/blocks#table-01): Searchable, sortable, and paginated table with status filters and multi-row selection. (Install: `npx compose-ui-cli add table-01`)
+- [Analytics Insights](https://compose.subham12r.dev/blocks#insights-01): Cookie-free traffic overview paired with a monotonic cubic dual-series scrubbing chart. (Install: `npx compose-ui-cli add insights-01`)
+- [Contribution Heatmap](https://compose.subham12r.dev/blocks#github-01): 52-week activity calendar with interactive gooey hover tooltip, glow lights, and twinkle mode. (Install: `npx compose-ui-cli add github-01`)
+- [Blur Sweeping Logo Cloud](https://compose.subham12r.dev/blocks#logos-01): Social-proof partner strip over a faded dot matrix with staggered left-to-right blur sweep. (Install: `npx compose-ui-cli add logos-01`)
+- [FAQ Section](https://compose.subham12r.dev/blocks#faq-01): Accessible single-open accordion section with smooth height expansion and rotating plus triggers. (Install: `npx compose-ui-cli add faq-01`)
+
+## Motion, Media & UI Primitives
+
+- [Genie Image Viewer](https://compose.subham12r.dev/components/genie-viewer): macOS Aqua Genie S-curve scanline warp viewer with 5 docked bottom thumbnails funneling smoothly into and out of a 4:3 hero stage. (Install: `npx compose-ui-cli add genie-viewer`)
+- [Genie Floating Menu](https://compose.subham12r.dev/components/genie-menu): Tactile 3-dot overflow menu that unfurls and docks through a macOS Aqua S-curve cubic-bezier genie funnel in either upward or downward placement. (Install: `npx compose-ui-cli add genie-menu`)
+- [Reviewer Input Bar](https://compose.subham12r.dev/components/reviewer-select): Multi-select reviewer tag input bar with removable avatar/initials chips, inline search filter, edge-masked directory list, and switchable Genie funnel dropdown. (Install: `npx compose-ui-cli add reviewer-select`)
+- [Button](https://compose.subham12r.dev/components/button): Tactile primary & secondary beveled triggers with subtle bottom noise illumination. (Install: `npx compose-ui-cli add button`)
+- [Switch](https://compose.subham12r.dev/components/switch): Accessible binary toggle with recessed well track and sculpted beveled thumb. (Install: `npx compose-ui-cli add switch`)
+- [Segmented](https://compose.subham12r.dev/components/segmented-control): Recessed rail with spring-gliding beveled active thumb and non-overlapping shadow hover pill. (Install: `npx compose-ui-cli add segmented-tabs`)
+- [Input](https://compose.subham12r.dev/components/input): Recessed bevel search and command input with inline tactile keycap shortcut hint. (Install: `npx compose-ui-cli add input`)
+- [Slider](https://compose.subham12r.dev/components/slider): Smooth range track with wide beveled squircle thumb and overlapping scale hover feedback. (Install: `npx compose-ui-cli add slider`)
+- [Status Badge](https://compose.subham12r.dev/components/badge): Interactive beveled telemetry pill cycling live status indicators with soft glow dots. (Install: `npx compose-ui-cli add status-badge`)
+- [Text Reveal](https://compose.subham12r.dev/components/text-reveal): Each line slides up from behind a mask with a slight rotation, staggered per line. (Install: `npx compose-ui-cli add text-reveal`)
+- [Letter Stagger](https://compose.subham12r.dev/components/text-stagger): Every letter springs up from below with blur, scale and a small rotation, one after another. (Install: `npx compose-ui-cli add text-stagger`)
+- [Blur In](https://compose.subham12r.dev/components/text-blur): Words fade in from a heavy blur and settle upward, staggered across the line. (Install: `npx compose-ui-cli add text-blur`)
+- [Scramble](https://compose.subham12r.dev/components/text-scramble): Random glyphs cycle and lock into the final text from left to right. (Install: `npx compose-ui-cli add text-scramble`)
+- [Typewriter](https://compose.subham12r.dev/components/text-typewriter): Characters type out at a steady rhythm behind a blinking caret. (Install: `npx compose-ui-cli add text-typewriter`)
+- [Wave](https://compose.subham12r.dev/components/text-wave): A continuous ripple travels along the letters, lifting each in turn. (Install: `npx compose-ui-cli add text-wave`)
+- [Bookshelf](https://compose.subham12r.dev/components/bookshelf): Wooden shelf of cloth-bound books with varied heights, banded spines, a leaning volume, a stack, a bookend and a swaying plant. Hover lifts a book; click pulls it out and springs open its details. (Install: `npx compose-ui-cli add bookshelf`)
+- [Word Swap](https://compose.subham12r.dev/components/word-swap): Rotating headline word: letters spring in with blur and stagger while the slot width stretches elastically to the next word. (Install: `npx compose-ui-cli add word-swap`)
+- [TOC Minimap](https://compose.subham12r.dev/components/toc-minimap): Table of contents with a tick-mark rail that magnifies around the pointer like a dock, and an active item that slides out. (Install: `npx compose-ui-cli add toc-minimap`)
+- [Install Command](https://compose.subham12r.dev/components/install-command): Package-manager tabs (pnpm, yarn, npm, bun) with a directional underline, a re-typed command and a copy icon that morphs to a check. (Install: `npx compose-ui-cli add install-command`)
+- [Selection Frame](https://compose.subham12r.dev/components/selection-frame): Design-tool selection overlay for any element: hairline box, corner crosshairs and anchor handles stagger in on hover, with a radius callout and a live W × H ruler. (Install: `npx compose-ui-cli add selection-frame`)
+- [Stars Button](https://compose.subham12r.dev/components/stars-button): Repository star button: hover pops a spring tooltip whose count rolls up digit by digit; clicking bursts sparks and bumps the total. (Install: `npx compose-ui-cli add stars-button`)
+- [Editor Toolbar](https://compose.subham12r.dev/components/editor-toolbar): Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text. (Install: `npx compose-ui-cli add editor-toolbar`)
+- [Toast Stack](https://compose.subham12r.dev/components/toast-stack): Stacked answer toasts: the front card flies off and the rest spring forward, with words fading in and key terms highlighted. (Install: `npx compose-ui-cli add toast-stack`)
+- [Profile Card](https://compose.subham12r.dev/components/profile-card): Profile card in light and dark tones with a drifting banner, popping avatar, counting stats and a button that flips to a sent state. (Install: `npx compose-ui-cli add profile-card`)
+- [Balance Card](https://compose.subham12r.dev/components/balance-card): Account balance with odometer digits, a floating delta chip on top up or transfer, and a currency flip. (Install: `npx compose-ui-cli add balance-card`)
+- [Swap Widget](https://compose.subham12r.dev/components/swap-widget): Token swap form with a sliding tab thumb, panels that trade places when you flip, a rolling quote and a confirm button that morphs. (Install: `npx compose-ui-cli add swap-widget`)
+- [Delivery Tracker](https://compose.subham12r.dev/components/delivery-tracker): Order tracker with a glowing progress rail, steps that pop as they are reached, a title that swaps per stage and a counting ETA. (Install: `npx compose-ui-cli add delivery-tracker`)
+- [Signature Pad](https://compose.subham12r.dev/components/signature-pad): Canvas signature field with speed-weighted strokes, an auto-write demo that draws itself, and a Continue button that wakes up once signed. (Install: `npx compose-ui-cli add signature-pad`)
+- [Testimonial Spotlight](https://compose.subham12r.dev/components/testimonial): Autoplaying testimonial: the quote blurs word by word into the next voice while the active avatar expands into a name pill with a progress ring. (Install: `npx compose-ui-cli add testimonial`)
+- [File Dropzone](https://compose.subham12r.dev/components/file-dropzone): Drag-and-drop upload zone with marching-ants border, fanned file icons, typed file SVGs (image, PDF, DOCX, XLSX, PPT, ZIP, video, audio, code) and spring-in progress rows. (Install: `npx compose-ui-cli add file-dropzone`)
+- [Text Animations](https://compose.subham12r.dev/components/text-animations): Six text effects with replay: masked line reveal, spring letter stagger, blur-in words, glyph scramble, typewriter caret and a looping wave. (Install: `npx compose-ui-cli add text-animations`)
+- [Image Carousel](https://compose.subham12r.dev/components/image-carousel): Two renderers for one carousel: a swipeable parallax track with progress dots, or a WebGL shader that dissolves slides through a noisy displacement wipe. (Install: `npx compose-ui-cli add image-carousel`)
+- [Animated Table](https://compose.subham12r.dev/components/animated-table): Data table with FLIP row sorting, spring checkboxes, live filter, staggered row entrance, animated usage bars and expandable detail rows. (Install: `npx compose-ui-cli add animated-table`)
+- [3D Book](https://compose.subham12r.dev/components/book-3d): CSS 3D cloth-bound book: plain matte cover with a hinge groove, a real spine, ruled page edges and an endpaper. Tilts toward the pointer and swings open on click. (Install: `npx compose-ui-cli add book-3d`)
+- [Button with Icon](https://compose.subham12r.dev/components/button-with-icon): shadcn/ui Button whose arrow chip slides across and rotates 45° on hover while the label shifts the other way. (Install: `npx compose-ui-cli add button-with-icon`)
+- [Motion Button](https://compose.subham12r.dev/components/motion-button): Buttons with physics: magnetic pull, hold-to-confirm fill, morphing submit states and a hover glint with press ripple. (Install: `npx compose-ui-cli add motion-button`)
+- [Floating Input](https://compose.subham12r.dev/components/floating-input): Inputs that respond: floating label with a traced outline, scramble-reveal password, shake-or-check validation and a ⌘K search that expands. (Install: `npx compose-ui-cli add floating-input`)
+- [Motion Dropdown](https://compose.subham12r.dev/components/motion-dropdown): Spring-open listbox with staggered items, a highlight that glides under the pointer and drawn checkmarks. Single or multi-select chips. (Install: `npx compose-ui-cli add motion-dropdown`)
+- [Flip Calendar](https://compose.subham12r.dev/components/flip-calendar): Directional month slides, pulsing today ring and a stretchy range band that previews as you hover. (Install: `npx compose-ui-cli add flip-calendar`)
+- [Range Selector](https://compose.subham12r.dev/components/range-selector): Apple-style range controls: a 1D–1Y timeframe pill with a redrawing, scrubbable sparkline, and a dual-thumb price slider over a live histogram. (Install: `npx compose-ui-cli add range-selector`)
+- [Motion Switch](https://compose.subham12r.dev/components/motion-switch): Switches with character: iOS-style squish, a day/night scene with clouds and stars, and an X-to-check morph. (Install: `npx compose-ui-cli add motion-switch`)
+- [Accordion](https://compose.subham12r.dev/components/accordion): Vertically stacked interactive headings expanding recessed content panels. (Install: `npx compose-ui-cli add accordion`)
+- [Aspect Ratio](https://compose.subham12r.dev/components/aspect-ratio): Maintains locked geometric proportions across responsive containers. (Install: `npx compose-ui-cli add aspect-ratio`)
+- [Avatar](https://compose.subham12r.dev/components/avatar): Circular user identity frame with live status indicator and fallback. (Install: `npx compose-ui-cli add avatar`)
+- [Breadcrumb](https://compose.subham12r.dev/components/breadcrumb): Interactive hierarchy trail revealing current route depth. (Install: `npx compose-ui-cli add breadcrumb`)
+- [Card](https://compose.subham12r.dev/components/card): Concentric 12px/8px surface container for headers, wells, and footers. (Install: `npx compose-ui-cli add card`)
+- [Carousel](https://compose.subham12r.dev/components/carousel): Interactive deck slider with tactile circular triggers and dot indicators. (Install: `npx compose-ui-cli add carousel`)
+- [Collapsible](https://compose.subham12r.dev/components/collapsible): Smooth animated container expanding or hiding secondary details. (Install: `npx compose-ui-cli add collapsible`)
+- [Direction](https://compose.subham12r.dev/components/direction): Toggles directional LTR / RTL context across UI subtrees. (Install: `npx compose-ui-cli add direction`)
+- [Empty](https://compose.subham12r.dev/components/empty): Dashed blank-state surface prompting creation or recovery actions. (Install: `npx compose-ui-cli add empty`)
+- [Item](https://compose.subham12r.dev/components/item): Compact actionable list row pairing metadata with trailing bevel triggers. (Install: `npx compose-ui-cli add item`)
+- [Kbd](https://compose.subham12r.dev/components/kbd): Keycap badge rendering sculpted shortcut combinations. (Install: `npx compose-ui-cli add kbd`)
+- [Label](https://compose.subham12r.dev/components/label): Accessible form label paired seamlessly with recessed text inputs. (Install: `npx compose-ui-cli add label`)
+- [Resizable](https://compose.subham12r.dev/components/resizable): Adjustable multi-pane split container with preset ratio triggers. (Install: `npx compose-ui-cli add resizable`)
+- [Scroll Area](https://compose.subham12r.dev/components/scroll-area): Tactile wheel-blur scrollable container with progressive edge depth. (Install: `npx compose-ui-cli add scroll-area`)
+- [Separator](https://compose.subham12r.dev/components/separator): Subtle 1px horizontal and vertical hairline dividers. (Install: `npx compose-ui-cli add separator`)
+- [Typography](https://compose.subham12r.dev/components/typography): Geist Sans and Geist Mono scale pairings for clear hierarchy. (Install: `npx compose-ui-cli add typography`)
+- [Button Group](https://compose.subham12r.dev/components/button-group): Attached multi-action beveled group sharing a unified recessed rail. (Install: `npx compose-ui-cli add button-group`)
+- [Calendar](https://compose.subham12r.dev/components/calendar): Interactive day grid selector for scheduling and range workflows. (Install: `npx compose-ui-cli add calendar`)
+- [Checkbox](https://compose.subham12r.dev/components/checkbox): Tactile square control with animated SVG checkmark transition. (Install: `npx compose-ui-cli add checkbox`)
+- [Combobox](https://compose.subham12r.dev/components/combobox): Filterable autocomplete dropdown menu with live keyboard search. (Install: `npx compose-ui-cli add combobox`)
+- [Date Picker](https://compose.subham12r.dev/components/date-picker): Popover calendar trigger updating formatted date strings live. (Install: `npx compose-ui-cli add date-picker`)
+- [Range Picker](https://compose.subham12r.dev/components/range-picker): Dual-endpoint calendar range selector with live hover span preview and quick presets. (Install: `npx compose-ui-cli add range-picker`)
+- [Field](https://compose.subham12r.dev/components/field): Complete form input wrapper with label and live validation copy. (Install: `npx compose-ui-cli add field`)
+- [Input Group](https://compose.subham12r.dev/components/input-group): Recessed input paired with inline leading protocol prefix and suffix. (Install: `npx compose-ui-cli add input-group`)
+- [Input OTP](https://compose.subham12r.dev/components/input-otp): Multi-digit one-time verification code slots with auto-advance focus. (Install: `npx compose-ui-cli add input-otp`)
+- [Native Select](https://compose.subham12r.dev/components/native-select): Accessible browser-native select wrapped in tactile ComposeUI styling. (Install: `npx compose-ui-cli add native-select`)
+- [Radio Group](https://compose.subham12r.dev/components/radio-group): Mutually exclusive beveled option cards with animated dot selection. (Install: `npx compose-ui-cli add radio-group`)
+- [Select](https://compose.subham12r.dev/components/select): Custom floating menu selector with animated checkmark state. (Install: `npx compose-ui-cli add select`)
+- [Textarea](https://compose.subham12r.dev/components/textarea): Multiline beveled text editor with live character counter and reset. (Install: `npx compose-ui-cli add textarea`)
+- [Toggle](https://compose.subham12r.dev/components/toggle): Two-state pressed button for toolbar modes and pin toggles. (Install: `npx compose-ui-cli add toggle`)
+- [Toggle Group](https://compose.subham12r.dev/components/toggle-group): Multi-select formatting bar with active beveled thumb pills. (Install: `npx compose-ui-cli add toggle-group`)
+- [Theme Toggle](https://compose.subham12r.dev/components/theme-toggle): View Transitions powered theme switcher with selectable geometric reveal effects. (Install: `npx compose-ui-cli add theme-toggle`)
+- [Pagination](https://compose.subham12r.dev/components/pagination): Page index switcher with directional previous and next triggers. (Install: `npx compose-ui-cli add pagination`)
+- [Alert](https://compose.subham12r.dev/components/alert): Flat callout banner communicating neutral, success, or error states. (Install: `npx compose-ui-cli add alert`)
+- [Alert Dialog](https://compose.subham12r.dev/components/alert-dialog): Blocking confirmation modal requiring explicit user confirmation. (Install: `npx compose-ui-cli add alert-dialog`)
+- [Command](https://compose.subham12r.dev/components/command): Fast filterable command menu with shortcut badges and action rows. (Install: `npx compose-ui-cli add command`)
+- [Context Menu](https://compose.subham12r.dev/components/context-menu): Right-click triggered action menu sculpted in concentric frames. (Install: `npx compose-ui-cli add context-menu`)
+- [Dialog](https://compose.subham12r.dev/components/dialog): Focused modal container overlaid over inactive page surfaces. (Install: `npx compose-ui-cli add dialog`)
+- [Drawer](https://compose.subham12r.dev/components/drawer): Spring-loaded bottom sheet with a scaled-back page, dimmed backdrop and drag-to-dismiss handle. (Install: `npx compose-ui-cli add drawer`)
+- [Dropdown Menu](https://compose.subham12r.dev/components/dropdown-menu): Floating account and action menu triggered cleanly from a bevel button. (Install: `npx compose-ui-cli add dropdown-menu`)
+- [Hover Card](https://compose.subham12r.dev/components/hover-card): Preview card surfacing rich context on pointer hover or focus. (Install: `npx compose-ui-cli add hover-card`)
+- [Menubar](https://compose.subham12r.dev/components/menubar): Desktop-style persistent top menu bar with expandable sub-options. (Install: `npx compose-ui-cli add menubar`)
+- [Navigation Menu](https://compose.subham12r.dev/components/navigation-menu): Horizontal navigation links with expandable multi-column descriptions. (Install: `npx compose-ui-cli add navigation-menu`)
+- [Popover](https://compose.subham12r.dev/components/popover): Floating concentric container for compact inline editing. (Install: `npx compose-ui-cli add popover`)
+- [Progress](https://compose.subham12r.dev/components/progress): Smooth animated completion bar tracking async tasks and builds. (Install: `npx compose-ui-cli add progress`)
+- [Sheet](https://compose.subham12r.dev/components/sheet): Slide-out side panel extending the main dialog pattern cleanly. (Install: `npx compose-ui-cli add sheet`)
+- [Skeleton](https://compose.subham12r.dev/components/skeleton): Pulsing placeholder frame displayed while async content hydrates. (Install: `npx compose-ui-cli add skeleton`)
+- [Spinner](https://compose.subham12r.dev/components/spinner): Crisp SVG radial activity ring across small, medium, and large sizes. (Install: `npx compose-ui-cli add spinner`)
+- [Toast](https://compose.subham12r.dev/components/toast): Transient notification pill with inline Undo trigger. (Install: `npx compose-ui-cli add toast`)
+- [Tooltip](https://compose.subham12r.dev/components/tooltip): Compact high-contrast helper label shown on hover or keyboard focus. (Install: `npx compose-ui-cli add tooltip`)
+- [Code Block](https://compose.subham12r.dev/components/code-block): Syntax-framed code card with language dot, filename header, and copy trigger. (Install: `npx compose-ui-cli add code-block`)
+- [Data Table](https://compose.subham12r.dev/components/data-table): Filterable and sortable invoice grid wrapped in concentric frames. (Install: `npx compose-ui-cli add data-table`)
+- [Table](https://compose.subham12r.dev/components/table): Responsive flat hairline table for structured metrics and inventories. (Install: `npx compose-ui-cli add table`)
+- [Tabs](https://compose.subham12r.dev/components/tabs): Beveled tab bar switching cleanly between stacked content views. (Install: `npx compose-ui-cli add tabs`)

@@ -10,12 +10,15 @@ import {
 } from "@/components/ui/extra-charts";
 import FigmaFrame from "@/components/ui/figma-frame";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/ui/icons";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Charts — ComposeUI",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Charts",
   description:
-    "Animated React & SVG data visualizations sculpted in ComposeUI concentric bevels.",
-};
+    "Animated React & SVG data visualizations sculpted in ComposeUI concentric bevels with scrubbing tooltips and live metrics.",
+  path: "/charts",
+  keywords: ["React charts", "SVG data visualization", "donut chart", "area chart"],
+});
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const week = (values: number[]) =>

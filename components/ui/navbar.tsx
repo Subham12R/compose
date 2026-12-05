@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { toggleThemeWithTransition, useTheme } from "@/lib/theme-store";
 import ComposeWordmark from "./compose-wordmark";
 import FigmaFrame from "./figma-frame";
+import GeniePopover from "./genie-popover";
 import { ThemeToggleIcon } from "./theme-toggle";
 
 const links = [
@@ -14,24 +15,28 @@ const links = [
     href: "/components",
     matchPrefix: "/components",
     sectionId: "components",
+    hint: "Primitives & AI",
   },
   {
     label: "Charts",
     href: "/charts",
     matchPrefix: "/charts",
     sectionId: "charts",
+    hint: "6 interactive",
   },
   {
     label: "Blocks",
     href: "/blocks",
     matchPrefix: "/blocks",
     sectionId: "blocks",
+    hint: "App shells",
   },
   {
     label: "Docs",
     href: "/docs",
     matchPrefix: "/docs",
     sectionId: "documentation",
+    hint: "CLI & tokens",
   },
 ] as const;
 
@@ -65,7 +70,7 @@ const navIconPaths: Record<string, React.ReactNode> = {
   ),
 };
 
-function NavIcon({ label }: { label: string }) {
+function NavIcon({ label, alwaysShow = false }: { label: string; alwaysShow?: boolean }) {
   return (
     <svg
       aria-hidden="true"
@@ -75,7 +80,11 @@ function NavIcon({ label }: { label: string }) {
       strokeWidth="1.4"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="hidden h-3.5 w-3.5 shrink-0 opacity-70 transition-opacity duration-200 group-hover:opacity-100 sm:block"
+      className={
+        alwaysShow
+          ? "h-3.5 w-3.5 shrink-0 opacity-80"
+          : "hidden h-3.5 w-3.5 shrink-0 opacity-70 transition-opacity duration-200 group-hover:opacity-100 sm:block"
+      }
     >
       {navIconPaths[label]}
     </svg>
@@ -96,8 +105,10 @@ function smoothstep(edge0: number, edge1: number, x: number) {
 export default function Navbar() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<SectionId>("");
+  const [mobileOpen, setMobileOpen] = useState(false);
   const { isDark } = useTheme();
 
+  const navRootRef = useRef<HTMLElement | null>(null);
   const outerRef = useRef<HTMLDivElement | null>(null);
   const innerRef = useRef<HTMLDivElement | null>(null);
   const outerSvgRef = useRef<SVGSVGElement | null>(null);
@@ -135,6 +146,24 @@ export default function Navbar() {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRootRef.current && !navRootRef.current.contains(e.target as Node)) {
+        setMobileOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -277,6 +306,7 @@ export default function Navbar() {
 
   return (
     <nav
+      ref={navRootRef}
       aria-label="Primary"
       className="sticky top-0 z-50 w-full px-4 sm:px-0"
     >
@@ -428,33 +458,38 @@ export default function Navbar() {
           <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-4">
             <Link
               href="/"
+              onClick={() => setMobileOpen(false)}
               className="group flex shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold tracking-tight text-zinc-950 transition-opacity duration-200 hover:opacity-80 dark:text-zinc-50"
             >
               <ComposeWordmark title="ComposeUI home" className="h-[17px] w-auto transition-transform duration-300 group-hover:-translate-y-px sm:h-[19px]" />
             </Link>
 
-            <div className="flex items-center gap-0.5 sm:gap-1.5">
-              {links.map((link) => {
-                const isActive =
-                  pathname.startsWith(link.matchPrefix) ||
-                  (pathname === "/" && activeSection === link.sectionId);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={
-                      isActive
-                        ? "bevel-btn group relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-[11px] font-medium text-zinc-950 sm:px-2.5 sm:text-xs dark:text-zinc-50"
-                        : "group relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-1.5 py-1.5 text-[11px] font-medium text-zinc-600 transition-all duration-200 ease-out hover:-translate-y-[0.5px] hover:bg-black/[0.05] hover:text-zinc-950 active:translate-y-0 sm:px-2.5 sm:text-xs dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-50"
-                    }
-                  >
-                    <FigmaFrame compact />
-                    <NavIcon label={link.label} />
-                    {link.label}
-                  </Link>
-                );
-              })}
+            <div className="flex items-center gap-1.5">
+              {/* Desktop Horizontal Navigation Links */}
+              <div className="hidden items-center gap-1.5 sm:flex">
+                {links.map((link) => {
+                  const isActive =
+                    pathname.startsWith(link.matchPrefix) ||
+                    (pathname === "/" && activeSection === link.sectionId);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={
+                        isActive
+                          ? "bevel-btn group relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-950 dark:text-zinc-50"
+                          : "group relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-600 transition-all duration-200 ease-out hover:-translate-y-[0.5px] hover:bg-black/[0.05] hover:text-zinc-950 active:translate-y-0 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-50"
+                      }
+                    >
+                      <FigmaFrame compact />
+                      <NavIcon label={link.label} />
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </div>
 
+              {/* Theme Switcher */}
               <button
                 type="button"
                 onClick={(e) => {
@@ -471,12 +506,79 @@ export default function Navbar() {
                   isDark ? "Switch to light mode" : "Switch to dark mode"
                 }
                 aria-pressed={isDark}
-                className="bevel-btn group relative ml-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-[10px]"
+                className="bevel-btn group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-[10px]"
               >
                 <FigmaFrame compact />
                 <ThemeToggleIcon isDark={isDark} />
               </button>
+
+              {/* Mobile Genie Menu Trigger (< sm) */}
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-genie-nav"
+                className="bevel-btn group relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-[10px] sm:hidden"
+              >
+                <FigmaFrame compact />
+                {mobileOpen ? (
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
+                    <path d="M4.25 4.25 11.75 11.75M11.75 4.25 4.25 11.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  </svg>
+                ) : (
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" className="h-3.5 w-3.5">
+                    <circle cx="3.5" cy="8" r="1.35" />
+                    <circle cx="8" cy="8" r="1.35" />
+                    <circle cx="12.5" cy="8" r="1.35" />
+                  </svg>
+                )}
+              </button>
             </div>
+
+            {/* Mobile Genie Dropdown Menu (< sm) */}
+            <GeniePopover
+              id="mobile-genie-nav"
+              open={mobileOpen}
+              direction="down"
+              anchorAlign="right"
+              neckWidth={34}
+              durationMs={410}
+              ariaLabel="Mobile navigation"
+              className="bevel-frame-outer absolute top-full right-0 z-50 mt-3 w-60 rounded-[14px] p-1 shadow-xl sm:hidden"
+              innerClassName="bevel-surface rounded-[10px] bg-white/97 p-1.5 backdrop-blur-xl dark:bg-[#16161b]/97"
+            >
+              <div className="space-y-0.5">
+                {links.map((link) => {
+                  const isActive =
+                    pathname.startsWith(link.matchPrefix) ||
+                    (pathname === "/" && activeSection === link.sectionId);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={
+                        isActive
+                          ? "bevel-tab-thumb flex items-center justify-between rounded-[8px] px-2.5 py-2 text-xs font-semibold text-zinc-950 dark:text-zinc-50"
+                          : "flex items-center justify-between rounded-[8px] px-2.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-black/[0.045] hover:text-zinc-950 dark:text-zinc-200 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                      }
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <NavIcon label={link.label} alwaysShow />
+                        <span>{link.label}</span>
+                      </span>
+                      <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                        {link.hint}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="mt-1.5 border-t border-black/[0.06] px-2.5 pt-2 pb-1 font-mono text-[10px] text-zinc-500 dark:border-white/[0.08] dark:text-zinc-400">
+                npx compose-ui-cli init
+              </div>
+            </GeniePopover>
           </div>
         </div>
       </div>

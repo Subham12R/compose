@@ -1,0 +1,1379 @@
+# ComposeUI — Complete LLM & Agent Reference
+
+> Canonical URL: https://compose.subham12r.dev
+> Total Entries: 136 (127 components + 9 blocks)
+
+## Design System Rules
+
+1. **Concentric Radii**: Always satisfy `outerRadius - padding = innerRadius` (e.g. `rounded-[14px] p-1` outer shell wrapping `rounded-[10px]` inner card).
+2. **Tactile Bevel Surfaces**: Prefer `.bevel-frame-outer`, `.bevel-frame-inner`, `.bevel-surface`, `.bevel-well`, `.bevel-btn`, `.bevel-btn-primary`, `.bevel-tab-thumb`, and `.bevel-pill` from `tokens.css`.
+3. **Motion & Accessibility**: Pair `cubic-bezier(0.22, 1, 0.36, 1)` transitions with `prefers-reduced-motion` fallbacks and keyboard-reachable controls.
+
+## Component Specifications
+
+### Liquid Glass (`liquid-glass`)
+- URL: https://compose.subham12r.dev/components/liquid-glass
+- Registry JSON: https://compose.subham12r.dev/r/liquid-glass.json
+- CLI: `npx compose-ui-cli add liquid-glass`
+- Category: composed / Surface
+- Description: Apple-inspired optical liquid glass primitive with Snell's law edge refraction, chromatic rim dispersion, and specular bevels for pills, buttons, and docks.
+- Props:
+  - `radius` (`number | "full"`, default `"full"`): Corner radius in pixels or pill capsule geometry used for the SDF bevel map.
+  - `bevel` (`number`, default `14`): Rim width in pixels along which Snell's law optical bending occurs.
+  - `refraction` (`number`, default `1`): Intensity multiplier applied to the displacement scale.
+  - `dispersion` (`number`, default `0.14`): RGB chromatic wavelength separation along the glass bevel.
+  - `frost` (`number`, default `3`): Backdrop blur radius in pixels paired with 185% color saturation.
+  - `tint` (`string`): Optional accent hex color blended subtly through the glass body.
+
+### Gooey Hover (`gooey-hover`)
+- URL: https://compose.subham12r.dev/components/gooey-hover
+- Registry JSON: https://compose.subham12r.dev/r/gooey-hover.json
+- CLI: `npx compose-ui-cli add gooey-hover`
+- Category: composed / Motion
+- Description: Two-layer SVG metaball liquid spring hover preview fusing trigger pills into crisp floating cards.
+- Props:
+  - `variant` (`"pill" | "tile"`, default `"pill"`): Switches trigger geometry between pill chip and 42px icon tile.
+  - `align` (`"start" | "center" | "end"`, default `"center"`): Horizontal anchor of the expanded preview card relative to the trigger.
+  - `cardWidth` (`number`, default `228`): Expanded preview card width in pixels.
+  - `defaultOpen` (`boolean`, default `false`): Keeps the metaball preview expanded initially.
+
+### GitHub Heatmap (`github-heatmap`)
+- URL: https://compose.subham12r.dev/components/github-heatmap
+- Registry JSON: https://compose.subham12r.dev/r/github-heatmap.json
+- CLI: `npx compose-ui-cli add github-heatmap`
+- Category: composed / Activity
+- Description: 52-week contribution matrix with gooey liquid hover tooltip, glow lights, and twinkle mode.
+- Props:
+  - `username` (`string`, default `"subham12r"`): Handle displayed alongside total annual contribution count.
+  - `bare` (`boolean`, default `false`): Renders only the grid and controls without the outer ComposeUI frame.
+  - `compact` (`boolean`, default `false`): Uses a denser 36-week preview layout for compact directories.
+
+### Insights Block (`insights-block`)
+- URL: https://compose.subham12r.dev/components/insights-block
+- Registry JSON: https://compose.subham12r.dev/r/insights-block.json
+- CLI: `npx compose-ui-cli add insights-block`
+- Category: composed / Analytics
+- Description: Cookie-free analytics summary paired with a dual-series monotone spline scrubbing chart.
+- Props:
+  - `bare` (`boolean`, default `false`): Omits the outer card shell when embedding inside another workbench or frame.
+  - `compact` (`boolean`, default `false`): Hides series filter pills and reduces chart height for previews.
+  - `href` (`string`): Optional inspect link rendered in the card header.
+
+### Signature (`signature`)
+- URL: https://compose.subham12r.dev/components/signature
+- Registry JSON: https://compose.subham12r.dev/r/signature.json
+- CLI: `npx compose-ui-cli add signature`
+- Category: composed / Typography
+- Description: Customizable calligraphy SVG reveal combining nib outline drawing with stroke-masked ink fill across any custom text.
+- Props:
+  - `text` (`string`, default `"Subham"`): Any custom word or name laid out cleanly using the built-in Lastoria glyph atlas.
+  - `inkMode` (`"calligraphy" | "outline"`, default `"calligraphy"`): Switches between full masked ink fill and crisp architectural nib outline.
+  - `duration` (`number`, default `1.25`): Stroke drawing duration in seconds per glyph.
+  - `strokeWidth` (`number`, default `1.2`): Non-scaling nib outline weight in pixels.
+  - `inView` (`boolean`, default `false`): Delays drawing until scrolled into viewport via IntersectionObserver.
+
+### Rolling Counter (`rolling-counter`)
+- URL: https://compose.subham12r.dev/components/rolling-counter
+- Registry JSON: https://compose.subham12r.dev/r/rolling-counter.json
+- CLI: `npx compose-ui-cli add rolling-counter`
+- Category: composed / Inputs
+- Description: Tactile odometer stepper with vertical digit slot transitions, press-and-hold repeat, and edge-fade masking.
+- Props:
+  - `value` (`number`): Controlled numeric value animating vertically across digit columns.
+  - `defaultValue` (`number`, default `100`): Initial value when uncontrolled.
+  - `min` (`number`, default `0`): Lower bound clamping decrement holds and arrow keys.
+  - `max` (`number`, default `9999`): Upper bound clamping increment holds and arrow keys.
+
+### Blur Sweep Logos (`logo-cloud`)
+- URL: https://compose.subham12r.dev/components/logo-cloud
+- Registry JSON: https://compose.subham12r.dev/r/logo-cloud.json
+- CLI: `npx compose-ui-cli add logo-cloud`
+- Category: composed / Marketing
+- Description: Social-proof partner strip over a faded dot matrix with staggered left-to-right blur-sweep transitions.
+- Props:
+  - `eyebrowCount` (`string`, default `"16,573"`): Highlighted tabular count displayed above the sweeping logo row.
+  - `eyebrowLabel` (`string`, default `"designers and developers at"`): Supporting phrase rendered beside the highlighted count.
+  - `intervalMs` (`number`, default `3400`): Auto-cycle interval in milliseconds between logo groups (pauses on hover).
+
+### Prompt Bar (`prompt-bar`)
+- URL: https://compose.subham12r.dev/components/prompt-bar
+- Registry JSON: https://compose.subham12r.dev/r/prompt-bar.json
+- CLI: `npx compose-ui-cli add prompt-bar`
+- Category: ai-native / Composer
+- Description: Multi-source @mention prompt bar with sculpted connector icons and concentric model selector.
+- Props:
+  - `model` (`"compose-1" | "compose-pro" | "compose-fast"`, default `"compose-pro"`): Currently selected inference profile shown in the dropdown pill.
+  - `shape` (`"rounded" | "pill"`, default `"rounded"`): Corner geometry of the outer composer shell.
+  - `sources` (`SourceConnector[]`, default `DEFAULT_SOURCES`): Triggerable @mention tools, files, and integrations displayed above the bar.
+  - `onSubmit` (`(prompt: string, attached: string[]) => void`): Invoked when the user submits via Enter or the primary send button.
+
+### Loading State (`loading-state`)
+- URL: https://compose.subham12r.dev/components/loading-state
+- Registry JSON: https://compose.subham12r.dev/r/loading-state.json
+- CLI: `npx compose-ui-cli add loading-state`
+- Category: ai-native / Traces
+- Description: 3×3 animated pixel-grid matrix with linear shimmer status text and live elapsed timer.
+- Props:
+  - `pattern` (`"drive" | "dots" | "orbit" | "surfer"`, default `"drive"`): Frame choreography used across the 3×3 micro-LED matrix.
+  - `label` (`string`, default `"Churning"`): Shimmering status label rendered beside the grid.
+  - `showElapsed` (`boolean`, default `true`): Displays a live tenths-of-a-second tabular counter.
+
+### Thinking (`thinking`)
+- URL: https://compose.subham12r.dev/components/thinking
+- Registry JSON: https://compose.subham12r.dev/r/thinking.json
+- CLI: `npx compose-ui-cli add thinking`
+- Category: ai-native / Traces
+- Description: Collapsible reasoning trace accordion with staggered step entrance and trace-mode tabs.
+- Props:
+  - `summary` (`string`): Shimmer header label summarizing duration or phase count.
+  - `mode` (`"steps" | "reasoning" | "search" | "coding"`, default `"steps"`): Controls which reasoning trace preset is active.
+  - `defaultOpen` (`boolean`, default `true`): Whether the step list starts expanded on initial mount.
+  - `items` (`{ text: string; meta?: string }[]`): Ordered reasoning milestones revealed with staggered fade-up motion.
+
+### Streaming Text (`streaming-text`)
+- URL: https://compose.subham12r.dev/components/streaming-text
+- Registry JSON: https://compose.subham12r.dev/r/streaming-text.json
+- CLI: `npx compose-ui-cli add streaming-text`
+- Category: ai-native / Traces
+- Description: Word-by-word token reveal with inline citation pills, action bar, and follow-up prompts.
+- Props:
+  - `text` (`string`): Assistant response string split and animated per word token.
+  - `sourceDomain` (`string`): Optional inline citation pill displayed mid-stream or at completion.
+  - `tokenIntervalMs` (`number`, default `45`): Cadence in milliseconds between word token appearances.
+
+### Inline Citations (`inline-citations`)
+- URL: https://compose.subham12r.dev/components/inline-citations
+- Registry JSON: https://compose.subham12r.dev/r/inline-citations.json
+- CLI: `npx compose-ui-cli add inline-citations`
+- Category: ai-native / Traces
+- Description: Token-streamed grounded answer with sentence spotlighting, floating multi-source hover card (< 1/2 > pager + highlighted quote), stacked source strip, and replay.
+- Props:
+  - `segments` (`readonly CitedSegment[]`, default `DEFAULT_CITED_SEGMENTS`): Ordered claim segments paired with one or more verifiable citation sources.
+  - `tokenIntervalMs` (`number`, default `30`): Cadence in milliseconds between streamed word tokens.
+  - `autoPlayOnMount` (`boolean`, default `true`): Streams tokens automatically on initial mount when motion is allowed.
+
+### Genie Image Viewer (`genie-viewer`)
+- URL: https://compose.subham12r.dev/components/genie-viewer
+- Registry JSON: https://compose.subham12r.dev/r/genie-viewer.json
+- CLI: `npx compose-ui-cli add genie-viewer`
+- Category: primitives / Media & Motion
+- Description: macOS Aqua Genie S-curve scanline warp viewer with 5 docked bottom thumbnails funneling smoothly into and out of a 4:3 hero stage.
+- Props:
+  - `photos` (`readonly GeniePhoto[]`, default `DEFAULT_GENIE_PHOTOS`): Up to 5 docked frames rendered in the bottom tray and 4:3 preview stage.
+  - `initialIndex` (`number`, default `0`): Index of the initially expanded frame in the 4:3 preview stage.
+  - `durationMs` (`number`, default `640`): Flight duration in milliseconds for the S-curve genie funnel animation.
+
+### Genie Floating Menu (`genie-menu`)
+- URL: https://compose.subham12r.dev/components/genie-menu
+- Registry JSON: https://compose.subham12r.dev/r/genie-menu.json
+- CLI: `npx compose-ui-cli add genie-menu`
+- Category: primitives / Menus & Overlays
+- Description: Tactile 3-dot overflow menu that unfurls and docks through a macOS Aqua S-curve cubic-bezier genie funnel in either upward or downward placement.
+- Props:
+  - `placement` (`"up" | "down"`, default `"up"`): Controls whether the genie funnel blooms above or drops below the 3-dot trigger.
+  - `defaultOpen` (`boolean`, default `true`): Initial open state of the floating action menu.
+  - `onSelect` (`(id: string) => void`): Callback invoked when a menu command is activated.
+
+### Reviewer Input Bar (`reviewer-select`)
+- URL: https://compose.subham12r.dev/components/reviewer-select
+- Registry JSON: https://compose.subham12r.dev/r/reviewer-select.json
+- CLI: `npx compose-ui-cli add reviewer-select`
+- Category: primitives / Inputs & Pickers
+- Description: Multi-select reviewer tag input bar with removable avatar/initials chips, inline search filter, edge-masked directory list, and switchable Genie funnel dropdown.
+- Props:
+  - `people` (`readonly ReviewerPerson[]`, default `DEFAULT_REVIEWERS`): Directory of selectable team members with initials or avatar colors and role subtitle.
+  - `mode` (`"genie" | "input"`, default `"genie"`): Animates the directory dropdown via S-curve Genie funnel or crisp standard combobox fade.
+  - `defaultSelectedIds` (`readonly string[]`): Initial reviewer IDs rendered as removable pills inside the input bar.
+
+### Approval Card (`approval-card`)
+- URL: https://compose.subham12r.dev/components/approval-card
+- Registry JSON: https://compose.subham12r.dev/r/approval-card.json
+- CLI: `npx compose-ui-cli add approval-card`
+- Category: ai-native / Workflow
+- Description: Multi-step human-in-the-loop confirmation card with keyboard shortcuts and custom fallback input.
+- Props:
+  - `questions` (`ApprovalQuestion[]`): Sequential decision prompts presented with option rows and index badges.
+  - `allowCustom` (`boolean`, default `true`): Shows an inline fallback text input when preset options are skipped.
+  - `onComplete` (`(answers: Record<number, string>) => void`): Fires after the user confirms the final step.
+
+### Tool Chips (`tool-chips`)
+- URL: https://compose.subham12r.dev/components/tool-chips
+- Registry JSON: https://compose.subham12r.dev/r/tool-chips.json
+- CLI: `npx compose-ui-cli add tool-chips`
+- Category: ai-native / Workflow
+- Description: Structured agent execution trace with SVG tool indicators and clickable +/- file diff chips.
+- Props:
+  - `traces` (`{ icon: TraceIcon; label: string; pill: string }[]`): Chronological tool execution lines inside the expandable trace block.
+  - `diffs` (`DiffChip[]`): Interactive file pills displaying +/- line deltas and inline hunk previews.
+  - `defaultExpanded` (`boolean`, default `true`): Expands the tool log header by default.
+
+### Task Rows (`task-rows`)
+- URL: https://compose.subham12r.dev/components/task-rows
+- Registry JSON: https://compose.subham12r.dev/r/task-rows.json
+- CLI: `npx compose-ui-cli add task-rows`
+- Category: ai-native / Workflow
+- Description: Multi-step agent checklist expandable between tactile capsules and clean list rows.
+- Props:
+  - `tasks` (`AgentTask[]`): Ordered steps containing title, status badge, and expandable substeps.
+  - `view` (`"capsules" | "list"`, default `"capsules"`): Switches between individual beveled capsules and a connected flat list.
+
+### Button (`button`)
+- URL: https://compose.subham12r.dev/components/button
+- Registry JSON: https://compose.subham12r.dev/r/button.json
+- CLI: `npx compose-ui-cli add button`
+- Category: primitives / Controls
+- Description: Tactile primary & secondary beveled triggers with subtle bottom noise illumination.
+- Props:
+  - `variant` (`"primary" | "secondary"`, default `"secondary"`): Selects dark obsidian primary fill or crisp brushed light bevel.
+  - `size` (`"sm" | "md" | "lg"`, default `"md"`): Controls horizontal padding and typographic scale.
+  - `disabled` (`boolean`, default `false`): Disables pointer interaction and softens specular elevation.
+
+### Switch (`switch`)
+- URL: https://compose.subham12r.dev/components/switch
+- Registry JSON: https://compose.subham12r.dev/r/switch.json
+- CLI: `npx compose-ui-cli add switch`
+- Category: primitives / Controls
+- Description: Accessible binary toggle with recessed well track and sculpted beveled thumb.
+- Props:
+  - `checked` (`boolean`, default `false`): Controlled checked state of the switch track.
+  - `onCheckedChange` (`(checked: boolean) => void`): Callback fired when the user clicks or toggles via keyboard.
+  - `aria-label` (`string`): Accessible name announced to assistive technologies.
+
+### Segmented (`segmented-control`)
+- URL: https://compose.subham12r.dev/components/segmented-control
+- Registry JSON: https://compose.subham12r.dev/r/segmented-control.json
+- CLI: `npx compose-ui-cli add segmented-tabs`
+- Category: primitives / Controls
+- Description: Recessed rail with spring-gliding beveled active thumb and non-overlapping shadow hover pill.
+- Props:
+  - `options` (`readonly { id: T; label: string }[]`): Ordered tabs rendered inside the recessed segmented well.
+  - `value` (`T`): Identifier matching the currently selected tab.
+  - `onChange` (`(value: T) => void`): Invoked immediately when a tab is clicked.
+  - `ariaLabel` (`string`): Accessible role='tablist' description.
+
+### Input (`input`)
+- URL: https://compose.subham12r.dev/components/input
+- Registry JSON: https://compose.subham12r.dev/r/input.json
+- CLI: `npx compose-ui-cli add input`
+- Category: primitives / Inputs
+- Description: Recessed bevel search and command input with inline tactile keycap shortcut hint.
+- Props:
+  - `value` (`string`): Current controlled input value.
+  - `shortcut` (`string`, default `"⌘K"`): Keycap badge displayed on the trailing edge when empty.
+  - `placeholder` (`string`, default `"Search primitives..."`): Muted helper prompt when no query is entered.
+
+### Slider (`slider`)
+- URL: https://compose.subham12r.dev/components/slider
+- Registry JSON: https://compose.subham12r.dev/r/slider.json
+- CLI: `npx compose-ui-cli add slider`
+- Category: primitives / Inputs
+- Description: Smooth range track with wide beveled squircle thumb and overlapping scale hover feedback.
+- Props:
+  - `value` (`number`, default `64`): Numeric position mapped to track fill and squircle thumb offset.
+  - `min / max` (`number`, default `0 / 100`): Lower and upper numeric bounds of the native range input.
+  - `label` (`string`, default `"opacity"`): Mono caption shown opposite the tabular numeric readout.
+
+### Status Badge (`badge`)
+- URL: https://compose.subham12r.dev/components/badge
+- Registry JSON: https://compose.subham12r.dev/r/badge.json
+- CLI: `npx compose-ui-cli add status-badge`
+- Category: primitives / Feedback
+- Description: Interactive beveled telemetry pill cycling live status indicators with soft glow dots.
+- Props:
+  - `status` (`"operational" | "syncing" | "idle"`, default `"operational"`): Controls dot color, glow intensity, and status copy.
+  - `interactive` (`boolean`, default `true`): Allows clicking the pill to cycle cleanly through telemetry states.
+
+### Visitor Traffic (`visitor-traffic`)
+- URL: https://compose.subham12r.dev/components/visitor-traffic
+- Registry JSON: https://compose.subham12r.dev/r/visitor-traffic.json
+- CLI: `npx compose-ui-cli add visitor-area`
+- Category: charts / Area Chart
+- Description: Stacked interactive Recharts area graph with 7d/30d/90d segmented range switcher and gliding tooltip.
+- Props:
+  - `bare` (`boolean`, default `false`): Renders only the chart body without the concentric outer bevel card.
+  - `href` (`string`): Optional studio deep-link displayed beside the chart heading.
+
+### Daily sessions (`daily-sessions`)
+- URL: https://compose.subham12r.dev/components/daily-sessions
+- Registry JSON: https://compose.subham12r.dev/r/daily-sessions.json
+- CLI: `npx compose-ui-cli add bar-chart`
+- Category: charts / Bar Chart
+- Description: Luminous active-bar chart featuring a live 1 Week Avg. dashed rule and pointer-scrubbing marker.
+- Props:
+  - `title` (`string`): Header label rendered above the large tabular readout.
+  - `data` (`{ label: string; value: number }[]`): Daily metric samples mapped into scrubbed rounded bars.
+  - `formatValue` (`(value: number) => string`, default `String`): Formatter applied to the active bar metric readout.
+  - `bare` (`boolean`, default `false`): Omits the outer concentric card shell for custom studio framing.
+
+### Visitors by browser (`visitors-donut`)
+- URL: https://compose.subham12r.dev/components/visitors-donut
+- Registry JSON: https://compose.subham12r.dev/r/visitors-donut.json
+- CLI: `npx compose-ui-cli add donut-chart`
+- Category: charts / Donut Chart
+- Description: Sculpted 3D-beveled donut chart with SVG inset lighting, interactive slices, and compact center metric.
+- Props:
+  - `data` (`{ name: string; value: number; color?: string }[]`): Browser breakdown slices colored from ComposeUI chart tokens.
+  - `centerLabel` (`ReactNode`): Label rendered inside the hollow donut center below the formatted total.
+  - `showLegend` (`boolean`, default `false`): Toggles interactive color legend below the chart.
+
+### Quarterly goal (`sales-goal-gauge`)
+- URL: https://compose.subham12r.dev/components/sales-goal-gauge
+- Registry JSON: https://compose.subham12r.dev/r/sales-goal-gauge.json
+- CLI: `npx compose-ui-cli add sales-goal-gauge`
+- Category: charts / Radial Gauge
+- Description: Segmented 14-wedge semi-circular progress gauge with crisp pad angles and sculpted 3D bevels.
+- Props:
+  - `bare` (`boolean`, default `false`): Renders only the gauge body without the concentric outer card frame.
+  - `href` (`string`): Optional documentation link shown in the top-right badge slot.
+
+### Monthly revenue (`hatched-revenue`)
+- URL: https://compose.subham12r.dev/components/hatched-revenue
+- Registry JSON: https://compose.subham12r.dev/r/hatched-revenue.json
+- CLI: `npx compose-ui-cli add hatched-revenue-chart`
+- Category: charts / Hatched Bar
+- Description: Dual-segment diagonal-hatched monthly revenue chart with gliding floating tooltip.
+- Props:
+  - `bare` (`boolean`, default `false`): Omits the outer concentric bevel card wrapper when embedded inside a stage.
+  - `href` (`string`): Optional studio deep-link displayed next to the chart title.
+
+### Resource allocation & velocity (`segmented-metrics`)
+- URL: https://compose.subham12r.dev/components/segmented-metrics
+- Registry JSON: https://compose.subham12r.dev/r/segmented-metrics.json
+- CLI: `npx compose-ui-cli add segmented-metrics-chart`
+- Category: charts / Micro-Bar Strip
+- Description: Segmented allocation strip paired with dual micro-bar adoption and sales target meters.
+- Props:
+  - `bare` (`boolean`, default `false`): Omit the concentric card wrapper for custom studio canvases.
+  - `href` (`string`): Optional route link rendered beside total allocation readout.
+
+### Text Reveal (`text-reveal`)
+- URL: https://compose.subham12r.dev/components/text-reveal
+- Registry JSON: https://compose.subham12r.dev/r/text-reveal.json
+- CLI: `npx compose-ui-cli add text-reveal`
+- Category: primitives / Text
+- Description: Each line slides up from behind a mask with a slight rotation, staggered per line.
+- Props:
+  - `text` (`string`): The line to animate. Keep it to one line.
+  - `loopMs` (`number`, default `3600`): Replays the effect on this interval.
+
+### Letter Stagger (`text-stagger`)
+- URL: https://compose.subham12r.dev/components/text-stagger
+- Registry JSON: https://compose.subham12r.dev/r/text-stagger.json
+- CLI: `npx compose-ui-cli add text-stagger`
+- Category: primitives / Text
+- Description: Every letter springs up from below with blur, scale and a small rotation, one after another.
+- Props:
+  - `text` (`string`): The line to animate. Keep it to one line.
+  - `loopMs` (`number`, default `3600`): Replays the effect on this interval.
+
+### Blur In (`text-blur`)
+- URL: https://compose.subham12r.dev/components/text-blur
+- Registry JSON: https://compose.subham12r.dev/r/text-blur.json
+- CLI: `npx compose-ui-cli add text-blur`
+- Category: primitives / Text
+- Description: Words fade in from a heavy blur and settle upward, staggered across the line.
+- Props:
+  - `text` (`string`): The line to animate. Keep it to one line.
+  - `loopMs` (`number`, default `3600`): Replays the effect on this interval.
+
+### Scramble (`text-scramble`)
+- URL: https://compose.subham12r.dev/components/text-scramble
+- Registry JSON: https://compose.subham12r.dev/r/text-scramble.json
+- CLI: `npx compose-ui-cli add text-scramble`
+- Category: primitives / Text
+- Description: Random glyphs cycle and lock into the final text from left to right.
+- Props:
+  - `text` (`string`): The line to animate. Keep it to one line.
+  - `loopMs` (`number`, default `3600`): Replays the effect on this interval.
+
+### Typewriter (`text-typewriter`)
+- URL: https://compose.subham12r.dev/components/text-typewriter
+- Registry JSON: https://compose.subham12r.dev/r/text-typewriter.json
+- CLI: `npx compose-ui-cli add text-typewriter`
+- Category: primitives / Text
+- Description: Characters type out at a steady rhythm behind a blinking caret.
+- Props:
+  - `text` (`string`): The line to animate. Keep it to one line.
+  - `loopMs` (`number`, default `3600`): Replays the effect on this interval.
+
+### Wave (`text-wave`)
+- URL: https://compose.subham12r.dev/components/text-wave
+- Registry JSON: https://compose.subham12r.dev/r/text-wave.json
+- CLI: `npx compose-ui-cli add text-wave`
+- Category: primitives / Text
+- Description: A continuous ripple travels along the letters, lifting each in turn.
+- Props:
+  - `text` (`string`): The line to animate. Keep it to one line.
+  - `loopMs` (`number`, default `3600`): Replays the effect on this interval.
+
+### Bookshelf (`bookshelf`)
+- URL: https://compose.subham12r.dev/components/bookshelf
+- Registry JSON: https://compose.subham12r.dev/r/bookshelf.json
+- CLI: `npx compose-ui-cli add bookshelf`
+- Category: primitives / Media
+- Description: Wooden shelf of cloth-bound books with varied heights, banded spines, a leaning volume, a stack, a bookend and a swaying plant. Hover lifts a book; click pulls it out and springs open its details.
+- Props:
+  - `books` (`ShelfBook[]`): Title, author, colour, spine width and height per book.
+  - `onSelect` (`(book: ShelfBook) => void`): Called when a book is pulled out.
+
+### Word Swap (`word-swap`)
+- URL: https://compose.subham12r.dev/components/word-swap
+- Registry JSON: https://compose.subham12r.dev/r/word-swap.json
+- CLI: `npx compose-ui-cli add word-swap`
+- Category: primitives / Text
+- Description: Rotating headline word: letters spring in with blur and stagger while the slot width stretches elastically to the next word.
+- Props:
+  - `prefix` (`string`, default `"I am a"`): Static text before the rotating word.
+  - `words` (`string[]`): Words to cycle through.
+  - `intervalMs` (`number`, default `2200`): Time each word stays on screen.
+
+### TOC Minimap (`toc-minimap`)
+- URL: https://compose.subham12r.dev/components/toc-minimap
+- Registry JSON: https://compose.subham12r.dev/r/toc-minimap.json
+- CLI: `npx compose-ui-cli add toc-minimap`
+- Category: primitives / Media
+- Description: Table of contents with a tick-mark rail that magnifies around the pointer like a dock, and an active item that slides out.
+- Props:
+  - `items` (`string[]`): Section labels.
+  - `initial` (`number`, default `4`): Index of the active section.
+
+### Install Command (`install-command`)
+- URL: https://compose.subham12r.dev/components/install-command
+- Registry JSON: https://compose.subham12r.dev/r/install-command.json
+- CLI: `npx compose-ui-cli add install-command`
+- Category: primitives / Controls
+- Description: Package-manager tabs (pnpm, yarn, npm, bun) with a directional underline, a re-typed command and a copy icon that morphs to a check.
+- Props:
+  - `commands` (`Record<string, string>`): Command per package manager.
+
+### Selection Frame (`selection-frame`)
+- URL: https://compose.subham12r.dev/components/selection-frame
+- Registry JSON: https://compose.subham12r.dev/r/selection-frame.json
+- CLI: `npx compose-ui-cli add selection-frame`
+- Category: primitives / Motion
+- Description: Design-tool selection overlay for any element: hairline box, corner crosshairs and anchor handles stagger in on hover, with a radius callout and a live W × H ruler.
+- Props:
+  - `radiusLabel` (`string`, default `undefined`): Corner-radius badge text, e.g. "R 10".
+  - `showDimensions` (`boolean`, default `false`): Show the live width × height ruler under the element.
+  - `accent` (`"neutral" | "figma"`, default `"neutral"`): Monochrome or Figma-blue selection colour.
+  - `alwaysVisible` (`boolean`, default `false`): Pin the frame instead of revealing it on hover.
+  - `compact` (`boolean`, default `false`): Smaller ticks and handles for small targets.
+
+### Stars Button (`stars-button`)
+- URL: https://compose.subham12r.dev/components/stars-button
+- Registry JSON: https://compose.subham12r.dev/r/stars-button.json
+- CLI: `npx compose-ui-cli add stars-button`
+- Category: primitives / Controls
+- Description: Repository star button: hover pops a spring tooltip whose count rolls up digit by digit; clicking bursts sparks and bumps the total.
+- Props:
+  - `base` (`number`, default `2050`): Star count before the visitor stars.
+
+### Editor Toolbar (`editor-toolbar`)
+- URL: https://compose.subham12r.dev/components/editor-toolbar
+- Registry JSON: https://compose.subham12r.dev/r/editor-toolbar.json
+- CLI: `npx compose-ui-cli add editor-toolbar`
+- Category: primitives / Controls
+- Description: Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text.
+- Props:
+  - `onChange` (`(state: DocState) => void`): Called with the formatting state after each change.
+
+### Toast Stack (`toast-stack`)
+- URL: https://compose.subham12r.dev/components/toast-stack
+- Registry JSON: https://compose.subham12r.dev/r/toast-stack.json
+- CLI: `npx compose-ui-cli add toast-stack`
+- Category: primitives / Feedback
+- Description: Stacked answer toasts: the front card flies off and the rest spring forward, with words fading in and key terms highlighted.
+- Props:
+  - `autoplayMs` (`number`, default `3800`): Delay before the front toast is dismissed; pauses on hover.
+
+### Profile Card (`profile-card`)
+- URL: https://compose.subham12r.dev/components/profile-card
+- Registry JSON: https://compose.subham12r.dev/r/profile-card.json
+- CLI: `npx compose-ui-cli add profile-card`
+- Category: primitives / Cards
+- Description: Profile card in light and dark tones with a drifting banner, popping avatar, counting stats and a button that flips to a sent state.
+- Props:
+  - `tone` (`"light" | "dark"`, default `"light"`): Card colourway; scopes its own theme.
+
+### Balance Card (`balance-card`)
+- URL: https://compose.subham12r.dev/components/balance-card
+- Registry JSON: https://compose.subham12r.dev/r/balance-card.json
+- CLI: `npx compose-ui-cli add balance-card`
+- Category: primitives / Cards
+- Description: Account balance with odometer digits, a floating delta chip on top up or transfer, and a currency flip.
+- Props:
+  - `balance` (`number`, default `64434`): Starting balance.
+
+### Swap Widget (`swap-widget`)
+- URL: https://compose.subham12r.dev/components/swap-widget
+- Registry JSON: https://compose.subham12r.dev/r/swap-widget.json
+- CLI: `npx compose-ui-cli add swap-widget`
+- Category: primitives / Cards
+- Description: Token swap form with a sliding tab thumb, panels that trade places when you flip, a rolling quote and a confirm button that morphs.
+- Props:
+  - `pair` (`[Token, Token]`, default `["ETH", "USDC"]`): Sell and buy tokens.
+
+### Delivery Tracker (`delivery-tracker`)
+- URL: https://compose.subham12r.dev/components/delivery-tracker
+- Registry JSON: https://compose.subham12r.dev/r/delivery-tracker.json
+- CLI: `npx compose-ui-cli add delivery-tracker`
+- Category: primitives / Cards
+- Description: Order tracker with a glowing progress rail, steps that pop as they are reached, a title that swaps per stage and a counting ETA.
+- Props:
+  - `stepMs` (`number`, default `2400`): Time per stage in the demo loop.
+
+### Signature Pad (`signature-pad`)
+- URL: https://compose.subham12r.dev/components/signature-pad
+- Registry JSON: https://compose.subham12r.dev/r/signature-pad.json
+- CLI: `npx compose-ui-cli add signature-pad`
+- Category: primitives / Cards
+- Description: Canvas signature field with speed-weighted strokes, an auto-write demo that draws itself, and a Continue button that wakes up once signed.
+- Props:
+  - `onSign` (`(dataUrl: string) => void`): Called with the signature when Continue is pressed.
+
+### Testimonial Spotlight (`testimonial`)
+- URL: https://compose.subham12r.dev/components/testimonial
+- Registry JSON: https://compose.subham12r.dev/r/testimonial.json
+- CLI: `npx compose-ui-cli add testimonial`
+- Category: primitives / Marketing
+- Description: Autoplaying testimonial: the quote blurs word by word into the next voice while the active avatar expands into a name pill with a progress ring.
+- Props:
+  - `autoplayMs` (`number`, default `5200`): Time per testimonial; pauses on hover.
+
+### Coverage Scanner (`coverage-scanner`)
+- URL: https://compose.subham12r.dev/components/coverage-scanner
+- Registry JSON: https://compose.subham12r.dev/r/coverage-scanner.json
+- CLI: `npx compose-ui-cli add coverage-scanner`
+- Category: ai-native / Traces
+- Description: A scan line sweeps across blurred result pills, sharpening each as it passes, popping checks and counting coverage in a ring badge.
+- Props:
+  - `durationMs` (`number`, default `4200`): Length of one sweep.
+
+### File Dropzone (`file-dropzone`)
+- URL: https://compose.subham12r.dev/components/file-dropzone
+- Registry JSON: https://compose.subham12r.dev/r/file-dropzone.json
+- CLI: `npx compose-ui-cli add file-dropzone`
+- Category: primitives / Media
+- Description: Drag-and-drop upload zone with marching-ants border, fanned file icons, typed file SVGs (image, PDF, DOCX, XLSX, PPT, ZIP, video, audio, code) and spring-in progress rows.
+- Props:
+  - `accept` (`string`): Native accept filter passed to the hidden file input.
+  - `maxFiles` (`number`, default `5`): How many rows stay visible before the oldest drops off.
+
+### Text Animations (`text-animations`)
+- URL: https://compose.subham12r.dev/components/text-animations
+- Registry JSON: https://compose.subham12r.dev/r/text-animations.json
+- CLI: `npx compose-ui-cli add text-animations`
+- Category: primitives / Text
+- Description: Six text effects with replay: masked line reveal, spring letter stagger, blur-in words, glyph scramble, typewriter caret and a looping wave.
+- Props:
+  - `effect` (`"reveal" | "stagger" | "blur" | "scramble" | "typewriter" | "wave"`, default `"reveal"`): Which animation plays when the text mounts.
+  - `text` (`string[]`): Lines to animate; each entry renders on its own line.
+
+### Image Carousel (`image-carousel`)
+- URL: https://compose.subham12r.dev/components/image-carousel
+- Registry JSON: https://compose.subham12r.dev/r/image-carousel.json
+- CLI: `npx compose-ui-cli add image-carousel`
+- Category: primitives / Media
+- Description: Two renderers for one carousel: a swipeable parallax track with progress dots, or a WebGL shader that dissolves slides through a noisy displacement wipe.
+- Props:
+  - `variant` (`"plain" | "webgl"`, default `"plain"`): CSS parallax track or WebGL displacement transition.
+  - `autoplayMs` (`number`, default `4200`): Delay between slides; pauses on hover and drag.
+
+### Animated Table (`animated-table`)
+- URL: https://compose.subham12r.dev/components/animated-table
+- Registry JSON: https://compose.subham12r.dev/r/animated-table.json
+- CLI: `npx compose-ui-cli add animated-table`
+- Category: primitives / Media
+- Description: Data table with FLIP row sorting, spring checkboxes, live filter, staggered row entrance, animated usage bars and expandable detail rows.
+- Props:
+  - `rows` (`Member[]`): Rows to render; sorted and filtered client side.
+  - `compact` (`boolean`, default `false`): Hides the spend column and limits the row count.
+
+### 3D Book (`book-3d`)
+- URL: https://compose.subham12r.dev/components/book-3d
+- Registry JSON: https://compose.subham12r.dev/r/book-3d.json
+- CLI: `npx compose-ui-cli add book-3d`
+- Category: primitives / Media
+- Description: CSS 3D cloth-bound book: plain matte cover with a hinge groove, a real spine, ruled page edges and an endpaper. Tilts toward the pointer and swings open on click.
+- Props:
+  - `cover` (`"blue" | "sage" | "navy" | "clay" | "bone"`, default `"blue"`): Plain cloth colourway.
+  - `title` (`string`): Title set on the cover.
+  - `width` (`number`, default `168`): Cover width in px; height follows a 1:1.42 ratio.
+
+### Button with Icon (`button-with-icon`)
+- URL: https://compose.subham12r.dev/components/button-with-icon
+- Registry JSON: https://compose.subham12r.dev/r/button-with-icon.json
+- CLI: `npx compose-ui-cli add button-with-icon`
+- Category: primitives / Controls
+- Description: shadcn/ui Button whose arrow chip slides across and rotates 45° on hover while the label shifts the other way.
+- Props:
+  - `className` (`string`): Merged onto the shadcn Button via cn().
+
+### AI Orb (`ai-orb`)
+- URL: https://compose.subham12r.dev/components/ai-orb
+- Registry JSON: https://compose.subham12r.dev/r/ai-orb.json
+- CLI: `npx compose-ui-cli add ai-orb`
+- Category: ai-native / Voice
+- Description: Noisy gradient orb rendered with a WebGL simplex-noise shader. Eases between idle, listening, thinking and speaking, follows the pointer and falls back to CSS.
+- Props:
+  - `state` (`"idle" | "listening" | "thinking" | "speaking"`, default `"idle"`): Drives amplitude, swirl and pulse of the shader.
+  - `palette` (`"aurora" | "ember" | "mono"`, default `"aurora"`): Four-colour gradient fed to the shader.
+  - `size` (`number`, default `180`): Diameter in px.
+
+### Code Diff (`code-diff`)
+- URL: https://compose.subham12r.dev/components/code-diff
+- Registry JSON: https://compose.subham12r.dev/r/code-diff.json
+- CLI: `npx compose-ui-cli add code-diff`
+- Category: ai-native / Review
+- Description: Agent code-edit review block with unified and split views, staggered line entrance, add highlights, and accept or reject that collapses the losing lines.
+- Props:
+  - `view` (`"unified" | "split"`, default `"unified"`): Diff layout.
+  - `onAccept` (`() => void`): Called when the reviewer accepts the change.
+  - `onReject` (`() => void`): Called when the reviewer rejects the change.
+
+### Motion Button (`motion-button`)
+- URL: https://compose.subham12r.dev/components/motion-button
+- Registry JSON: https://compose.subham12r.dev/r/motion-button.json
+- CLI: `npx compose-ui-cli add motion-button`
+- Category: primitives / Motion
+- Description: Buttons with physics: magnetic pull, hold-to-confirm fill, morphing submit states and a hover glint with press ripple.
+- Props:
+  - `variant` (`"magnetic" | "hold" | "morph" | "shine"`, default `"magnetic"`): Motion behaviour of the button.
+  - `className` (`string`): Optional utility classes merged onto the root element.
+
+### Floating Input (`floating-input`)
+- URL: https://compose.subham12r.dev/components/floating-input
+- Registry JSON: https://compose.subham12r.dev/r/floating-input.json
+- CLI: `npx compose-ui-cli add floating-input`
+- Category: primitives / Motion
+- Description: Inputs that respond: floating label with a traced outline, scramble-reveal password, shake-or-check validation and a ⌘K search that expands.
+- Props:
+  - `variant` (`"floating" | "password" | "validate" | "search"`, default `"floating"`): Input behaviour and layout.
+  - `className` (`string`): Optional utility classes merged onto the root element.
+
+### Motion Dropdown (`motion-dropdown`)
+- URL: https://compose.subham12r.dev/components/motion-dropdown
+- Registry JSON: https://compose.subham12r.dev/r/motion-dropdown.json
+- CLI: `npx compose-ui-cli add motion-dropdown`
+- Category: primitives / Motion
+- Description: Spring-open listbox with staggered items, a highlight that glides under the pointer and drawn checkmarks. Single or multi-select chips.
+- Props:
+  - `variant` (`"single" | "multi"`, default `"single"`): Selection mode.
+  - `className` (`string`): Optional utility classes merged onto the root element.
+
+### Flip Calendar (`flip-calendar`)
+- URL: https://compose.subham12r.dev/components/flip-calendar
+- Registry JSON: https://compose.subham12r.dev/r/flip-calendar.json
+- CLI: `npx compose-ui-cli add flip-calendar`
+- Category: primitives / Motion
+- Description: Directional month slides, pulsing today ring and a stretchy range band that previews as you hover.
+- Props:
+  - `variant` (`"single" | "range"`, default `"range"`): Pick one date or a start and end.
+  - `className` (`string`): Optional utility classes merged onto the root element.
+
+### Range Selector (`range-selector`)
+- URL: https://compose.subham12r.dev/components/range-selector
+- Registry JSON: https://compose.subham12r.dev/r/range-selector.json
+- CLI: `npx compose-ui-cli add range-selector`
+- Category: primitives / Motion
+- Description: Apple-style range controls: a 1D–1Y timeframe pill with a redrawing, scrubbable sparkline, and a dual-thumb price slider over a live histogram.
+- Props:
+  - `variant` (`"timeframe" | "dual"`, default `"timeframe"`): Timeframe pill or dual-thumb slider.
+  - `className` (`string`): Optional utility classes merged onto the root element.
+
+### Motion Switch (`motion-switch`)
+- URL: https://compose.subham12r.dev/components/motion-switch
+- Registry JSON: https://compose.subham12r.dev/r/motion-switch.json
+- CLI: `npx compose-ui-cli add motion-switch`
+- Category: primitives / Motion
+- Description: Switches with character: iOS-style squish, a day/night scene with clouds and stars, and an X-to-check morph.
+- Props:
+  - `variant` (`"squish" | "daynight" | "check"`, default `"squish"`): Switch style.
+  - `className` (`string`): Optional utility classes merged onto the root element.
+
+### Accordion (`accordion`)
+- URL: https://compose.subham12r.dev/components/accordion
+- Registry JSON: https://compose.subham12r.dev/r/accordion.json
+- CLI: `npx compose-ui-cli add accordion`
+- Category: primitives / Disclosure
+- Description: Vertically stacked interactive headings expanding recessed content panels.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Aspect Ratio (`aspect-ratio`)
+- URL: https://compose.subham12r.dev/components/aspect-ratio
+- Registry JSON: https://compose.subham12r.dev/r/aspect-ratio.json
+- CLI: `npx compose-ui-cli add aspect-ratio`
+- Category: primitives / Layout
+- Description: Maintains locked geometric proportions across responsive containers.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Avatar (`avatar`)
+- URL: https://compose.subham12r.dev/components/avatar
+- Registry JSON: https://compose.subham12r.dev/r/avatar.json
+- CLI: `npx compose-ui-cli add avatar`
+- Category: primitives / Display
+- Description: Circular user identity frame with live status indicator and fallback.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Breadcrumb (`breadcrumb`)
+- URL: https://compose.subham12r.dev/components/breadcrumb
+- Registry JSON: https://compose.subham12r.dev/r/breadcrumb.json
+- CLI: `npx compose-ui-cli add breadcrumb`
+- Category: primitives / Navigation
+- Description: Interactive hierarchy trail revealing current route depth.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Card (`card`)
+- URL: https://compose.subham12r.dev/components/card
+- Registry JSON: https://compose.subham12r.dev/r/card.json
+- CLI: `npx compose-ui-cli add card`
+- Category: primitives / Container
+- Description: Concentric 12px/8px surface container for headers, wells, and footers.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Carousel (`carousel`)
+- URL: https://compose.subham12r.dev/components/carousel
+- Registry JSON: https://compose.subham12r.dev/r/carousel.json
+- CLI: `npx compose-ui-cli add carousel`
+- Category: primitives / Display
+- Description: Interactive deck slider with tactile circular triggers and dot indicators.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Collapsible (`collapsible`)
+- URL: https://compose.subham12r.dev/components/collapsible
+- Registry JSON: https://compose.subham12r.dev/r/collapsible.json
+- CLI: `npx compose-ui-cli add collapsible`
+- Category: primitives / Disclosure
+- Description: Smooth animated container expanding or hiding secondary details.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Direction (`direction`)
+- URL: https://compose.subham12r.dev/components/direction
+- Registry JSON: https://compose.subham12r.dev/r/direction.json
+- CLI: `npx compose-ui-cli add direction`
+- Category: primitives / Layout
+- Description: Toggles directional LTR / RTL context across UI subtrees.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Empty (`empty`)
+- URL: https://compose.subham12r.dev/components/empty
+- Registry JSON: https://compose.subham12r.dev/r/empty.json
+- CLI: `npx compose-ui-cli add empty`
+- Category: primitives / Feedback
+- Description: Dashed blank-state surface prompting creation or recovery actions.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Item (`item`)
+- URL: https://compose.subham12r.dev/components/item
+- Registry JSON: https://compose.subham12r.dev/r/item.json
+- CLI: `npx compose-ui-cli add item`
+- Category: primitives / Container
+- Description: Compact actionable list row pairing metadata with trailing bevel triggers.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Kbd (`kbd`)
+- URL: https://compose.subham12r.dev/components/kbd
+- Registry JSON: https://compose.subham12r.dev/r/kbd.json
+- CLI: `npx compose-ui-cli add kbd`
+- Category: primitives / Display
+- Description: Keycap badge rendering sculpted shortcut combinations.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Label (`label`)
+- URL: https://compose.subham12r.dev/components/label
+- Registry JSON: https://compose.subham12r.dev/r/label.json
+- CLI: `npx compose-ui-cli add label`
+- Category: primitives / Forms
+- Description: Accessible form label paired seamlessly with recessed text inputs.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Resizable (`resizable`)
+- URL: https://compose.subham12r.dev/components/resizable
+- Registry JSON: https://compose.subham12r.dev/r/resizable.json
+- CLI: `npx compose-ui-cli add resizable`
+- Category: primitives / Layout
+- Description: Adjustable multi-pane split container with preset ratio triggers.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Scroll Area (`scroll-area`)
+- URL: https://compose.subham12r.dev/components/scroll-area
+- Registry JSON: https://compose.subham12r.dev/r/scroll-area.json
+- CLI: `npx compose-ui-cli add scroll-area`
+- Category: primitives / Layout
+- Description: Tactile wheel-blur scrollable container with progressive edge depth.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Separator (`separator`)
+- URL: https://compose.subham12r.dev/components/separator
+- Registry JSON: https://compose.subham12r.dev/r/separator.json
+- CLI: `npx compose-ui-cli add separator`
+- Category: primitives / Layout
+- Description: Subtle 1px horizontal and vertical hairline dividers.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Typography (`typography`)
+- URL: https://compose.subham12r.dev/components/typography
+- Registry JSON: https://compose.subham12r.dev/r/typography.json
+- CLI: `npx compose-ui-cli add typography`
+- Category: primitives / Display
+- Description: Geist Sans and Geist Mono scale pairings for clear hierarchy.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Button Group (`button-group`)
+- URL: https://compose.subham12r.dev/components/button-group
+- Registry JSON: https://compose.subham12r.dev/r/button-group.json
+- CLI: `npx compose-ui-cli add button-group`
+- Category: primitives / Controls
+- Description: Attached multi-action beveled group sharing a unified recessed rail.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Calendar (`calendar`)
+- URL: https://compose.subham12r.dev/components/calendar
+- Registry JSON: https://compose.subham12r.dev/r/calendar.json
+- CLI: `npx compose-ui-cli add calendar`
+- Category: primitives / Inputs
+- Description: Interactive day grid selector for scheduling and range workflows.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Checkbox (`checkbox`)
+- URL: https://compose.subham12r.dev/components/checkbox
+- Registry JSON: https://compose.subham12r.dev/r/checkbox.json
+- CLI: `npx compose-ui-cli add checkbox`
+- Category: primitives / Controls
+- Description: Tactile square control with animated SVG checkmark transition.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Combobox (`combobox`)
+- URL: https://compose.subham12r.dev/components/combobox
+- Registry JSON: https://compose.subham12r.dev/r/combobox.json
+- CLI: `npx compose-ui-cli add combobox`
+- Category: primitives / Inputs
+- Description: Filterable autocomplete dropdown menu with live keyboard search.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Date Picker (`date-picker`)
+- URL: https://compose.subham12r.dev/components/date-picker
+- Registry JSON: https://compose.subham12r.dev/r/date-picker.json
+- CLI: `npx compose-ui-cli add date-picker`
+- Category: primitives / Inputs
+- Description: Popover calendar trigger updating formatted date strings live.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Range Picker (`range-picker`)
+- URL: https://compose.subham12r.dev/components/range-picker
+- Registry JSON: https://compose.subham12r.dev/r/range-picker.json
+- CLI: `npx compose-ui-cli add range-picker`
+- Category: primitives / Date
+- Description: Dual-endpoint calendar range selector with live hover span preview and quick presets.
+- Props:
+  - `defaultRange` (`[number, number]`, default `[4, 11]`): Initial start and end day indices highlighted on mount.
+  - `presets` (`readonly { label: string; days: number }[]`, default `[3d, 7d, 14d]`): Quick duration preset pills displayed inside the popover.
+  - `onRangeChange` (`(range: [number, number] | null) => void`): Callback fired when a new start/end range is applied or cleared.
+
+### Field (`field`)
+- URL: https://compose.subham12r.dev/components/field
+- Registry JSON: https://compose.subham12r.dev/r/field.json
+- CLI: `npx compose-ui-cli add field`
+- Category: primitives / Forms
+- Description: Complete form input wrapper with label and live validation copy.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Input Group (`input-group`)
+- URL: https://compose.subham12r.dev/components/input-group
+- Registry JSON: https://compose.subham12r.dev/r/input-group.json
+- CLI: `npx compose-ui-cli add input-group`
+- Category: primitives / Inputs
+- Description: Recessed input paired with inline leading protocol prefix and suffix.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Input OTP (`input-otp`)
+- URL: https://compose.subham12r.dev/components/input-otp
+- Registry JSON: https://compose.subham12r.dev/r/input-otp.json
+- CLI: `npx compose-ui-cli add input-otp`
+- Category: primitives / Inputs
+- Description: Multi-digit one-time verification code slots with auto-advance focus.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Native Select (`native-select`)
+- URL: https://compose.subham12r.dev/components/native-select
+- Registry JSON: https://compose.subham12r.dev/r/native-select.json
+- CLI: `npx compose-ui-cli add native-select`
+- Category: primitives / Inputs
+- Description: Accessible browser-native select wrapped in tactile ComposeUI styling.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Radio Group (`radio-group`)
+- URL: https://compose.subham12r.dev/components/radio-group
+- Registry JSON: https://compose.subham12r.dev/r/radio-group.json
+- CLI: `npx compose-ui-cli add radio-group`
+- Category: primitives / Controls
+- Description: Mutually exclusive beveled option cards with animated dot selection.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Select (`select`)
+- URL: https://compose.subham12r.dev/components/select
+- Registry JSON: https://compose.subham12r.dev/r/select.json
+- CLI: `npx compose-ui-cli add select`
+- Category: primitives / Inputs
+- Description: Custom floating menu selector with animated checkmark state.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Textarea (`textarea`)
+- URL: https://compose.subham12r.dev/components/textarea
+- Registry JSON: https://compose.subham12r.dev/r/textarea.json
+- CLI: `npx compose-ui-cli add textarea`
+- Category: primitives / Inputs
+- Description: Multiline beveled text editor with live character counter and reset.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Toggle (`toggle`)
+- URL: https://compose.subham12r.dev/components/toggle
+- Registry JSON: https://compose.subham12r.dev/r/toggle.json
+- CLI: `npx compose-ui-cli add toggle`
+- Category: primitives / Controls
+- Description: Two-state pressed button for toolbar modes and pin toggles.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Toggle Group (`toggle-group`)
+- URL: https://compose.subham12r.dev/components/toggle-group
+- Registry JSON: https://compose.subham12r.dev/r/toggle-group.json
+- CLI: `npx compose-ui-cli add toggle-group`
+- Category: primitives / Controls
+- Description: Multi-select formatting bar with active beveled thumb pills.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Theme Toggle (`theme-toggle`)
+- URL: https://compose.subham12r.dev/components/theme-toggle
+- Registry JSON: https://compose.subham12r.dev/r/theme-toggle.json
+- CLI: `npx compose-ui-cli add theme-toggle`
+- Category: primitives / Controls
+- Description: View Transitions powered theme switcher with selectable geometric reveal effects.
+- Props:
+  - `effect` (`"triangle" | "triangle-blur" | "circle" | "circle-blur" | "circle-blur-top-left" | "polygon" | "polygon-gradient"`, default `"circle-blur"`): Geometric View Transition reveal preset persisted in localStorage.
+  - `showEffectPicker` (`boolean`, default `true`): Displays the compact Effect selector dropdown next to the toggle button.
+  - `compact` (`boolean`, default `false`): Condenses the effect trigger label for navigation bars.
+
+### Pagination (`pagination`)
+- URL: https://compose.subham12r.dev/components/pagination
+- Registry JSON: https://compose.subham12r.dev/r/pagination.json
+- CLI: `npx compose-ui-cli add pagination`
+- Category: primitives / Navigation
+- Description: Page index switcher with directional previous and next triggers.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Chart (`chart`)
+- URL: https://compose.subham12r.dev/components/chart
+- Registry JSON: https://compose.subham12r.dev/r/chart.json
+- CLI: `npx compose-ui-cli add chart`
+- Category: charts / Primitives
+- Description: Composable flat bar chart container powered by ComposeUI palette tokens.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Alert (`alert`)
+- URL: https://compose.subham12r.dev/components/alert
+- Registry JSON: https://compose.subham12r.dev/r/alert.json
+- CLI: `npx compose-ui-cli add alert`
+- Category: primitives / Feedback
+- Description: Flat callout banner communicating neutral, success, or error states.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Alert Dialog (`alert-dialog`)
+- URL: https://compose.subham12r.dev/components/alert-dialog
+- Registry JSON: https://compose.subham12r.dev/r/alert-dialog.json
+- CLI: `npx compose-ui-cli add alert-dialog`
+- Category: primitives / Overlay
+- Description: Blocking confirmation modal requiring explicit user confirmation.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Command (`command`)
+- URL: https://compose.subham12r.dev/components/command
+- Registry JSON: https://compose.subham12r.dev/r/command.json
+- CLI: `npx compose-ui-cli add command`
+- Category: primitives / Overlay
+- Description: Fast filterable command menu with shortcut badges and action rows.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Context Menu (`context-menu`)
+- URL: https://compose.subham12r.dev/components/context-menu
+- Registry JSON: https://compose.subham12r.dev/r/context-menu.json
+- CLI: `npx compose-ui-cli add context-menu`
+- Category: primitives / Overlay
+- Description: Right-click triggered action menu sculpted in concentric frames.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Dialog (`dialog`)
+- URL: https://compose.subham12r.dev/components/dialog
+- Registry JSON: https://compose.subham12r.dev/r/dialog.json
+- CLI: `npx compose-ui-cli add dialog`
+- Category: primitives / Overlay
+- Description: Focused modal container overlaid over inactive page surfaces.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Drawer (`drawer`)
+- URL: https://compose.subham12r.dev/components/drawer
+- Registry JSON: https://compose.subham12r.dev/r/drawer.json
+- CLI: `npx compose-ui-cli add drawer`
+- Category: primitives / Overlay
+- Description: Spring-loaded bottom sheet with a scaled-back page, dimmed backdrop and drag-to-dismiss handle.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Dropdown Menu (`dropdown-menu`)
+- URL: https://compose.subham12r.dev/components/dropdown-menu
+- Registry JSON: https://compose.subham12r.dev/r/dropdown-menu.json
+- CLI: `npx compose-ui-cli add dropdown-menu`
+- Category: primitives / Overlay
+- Description: Floating account and action menu triggered cleanly from a bevel button.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Hover Card (`hover-card`)
+- URL: https://compose.subham12r.dev/components/hover-card
+- Registry JSON: https://compose.subham12r.dev/r/hover-card.json
+- CLI: `npx compose-ui-cli add hover-card`
+- Category: primitives / Overlay
+- Description: Preview card surfacing rich context on pointer hover or focus.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Menubar (`menubar`)
+- URL: https://compose.subham12r.dev/components/menubar
+- Registry JSON: https://compose.subham12r.dev/r/menubar.json
+- CLI: `npx compose-ui-cli add menubar`
+- Category: primitives / Navigation
+- Description: Desktop-style persistent top menu bar with expandable sub-options.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Navigation Menu (`navigation-menu`)
+- URL: https://compose.subham12r.dev/components/navigation-menu
+- Registry JSON: https://compose.subham12r.dev/r/navigation-menu.json
+- CLI: `npx compose-ui-cli add navigation-menu`
+- Category: primitives / Navigation
+- Description: Horizontal navigation links with expandable multi-column descriptions.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Popover (`popover`)
+- URL: https://compose.subham12r.dev/components/popover
+- Registry JSON: https://compose.subham12r.dev/r/popover.json
+- CLI: `npx compose-ui-cli add popover`
+- Category: primitives / Overlay
+- Description: Floating concentric container for compact inline editing.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Progress (`progress`)
+- URL: https://compose.subham12r.dev/components/progress
+- Registry JSON: https://compose.subham12r.dev/r/progress.json
+- CLI: `npx compose-ui-cli add progress`
+- Category: primitives / Feedback
+- Description: Smooth animated completion bar tracking async tasks and builds.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Sheet (`sheet`)
+- URL: https://compose.subham12r.dev/components/sheet
+- Registry JSON: https://compose.subham12r.dev/r/sheet.json
+- CLI: `npx compose-ui-cli add sheet`
+- Category: primitives / Overlay
+- Description: Slide-out side panel extending the main dialog pattern cleanly.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Skeleton (`skeleton`)
+- URL: https://compose.subham12r.dev/components/skeleton
+- Registry JSON: https://compose.subham12r.dev/r/skeleton.json
+- CLI: `npx compose-ui-cli add skeleton`
+- Category: primitives / Feedback
+- Description: Pulsing placeholder frame displayed while async content hydrates.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Spinner (`spinner`)
+- URL: https://compose.subham12r.dev/components/spinner
+- Registry JSON: https://compose.subham12r.dev/r/spinner.json
+- CLI: `npx compose-ui-cli add spinner`
+- Category: primitives / Feedback
+- Description: Crisp SVG radial activity ring across small, medium, and large sizes.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Toast (`toast`)
+- URL: https://compose.subham12r.dev/components/toast
+- Registry JSON: https://compose.subham12r.dev/r/toast.json
+- CLI: `npx compose-ui-cli add toast`
+- Category: primitives / Feedback
+- Description: Transient notification pill with inline Undo trigger.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Tooltip (`tooltip`)
+- URL: https://compose.subham12r.dev/components/tooltip
+- Registry JSON: https://compose.subham12r.dev/r/tooltip.json
+- CLI: `npx compose-ui-cli add tooltip`
+- Category: primitives / Overlay
+- Description: Compact high-contrast helper label shown on hover or keyboard focus.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Attachment (`attachment`)
+- URL: https://compose.subham12r.dev/components/attachment
+- Registry JSON: https://compose.subham12r.dev/r/attachment.json
+- CLI: `npx compose-ui-cli add attachment`
+- Category: ai-native / Composer
+- Description: Removable file chips displaying filename, size, and quick restore.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Bubble (`bubble`)
+- URL: https://compose.subham12r.dev/components/bubble
+- Registry JSON: https://compose.subham12r.dev/r/bubble.json
+- CLI: `npx compose-ui-cli add bubble`
+- Category: ai-native / Conversation
+- Description: Opposing user and assistant message bubbles tuned for chat threads.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Code Block (`code-block`)
+- URL: https://compose.subham12r.dev/components/code-block
+- Registry JSON: https://compose.subham12r.dev/r/code-block.json
+- CLI: `npx compose-ui-cli add code-block`
+- Category: primitives / Display
+- Description: Syntax-framed code card with language dot, filename header, and copy trigger.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Data Table (`data-table`)
+- URL: https://compose.subham12r.dev/components/data-table
+- Registry JSON: https://compose.subham12r.dev/r/data-table.json
+- CLI: `npx compose-ui-cli add data-table`
+- Category: primitives / Data
+- Description: Filterable and sortable invoice grid wrapped in concentric frames.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Marker (`marker`)
+- URL: https://compose.subham12r.dev/components/marker
+- Registry JSON: https://compose.subham12r.dev/r/marker.json
+- CLI: `npx compose-ui-cli add marker`
+- Category: ai-native / Traces
+- Description: Inline numbered citation markers revealing clickable source cards.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Message (`message`)
+- URL: https://compose.subham12r.dev/components/message
+- Registry JSON: https://compose.subham12r.dev/r/message.json
+- CLI: `npx compose-ui-cli add message`
+- Category: ai-native / Conversation
+- Description: Structured assistant response block with inline helpful action.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Message Scroller (`message-scroller`)
+- URL: https://compose.subham12r.dev/components/message-scroller
+- Registry JSON: https://compose.subham12r.dev/r/message-scroller.json
+- CLI: `npx compose-ui-cli add message-scroller`
+- Category: ai-native / Conversation
+- Description: Scrollable message viewport supporting live stream append actions.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Questionnaire (`questionnaire`)
+- URL: https://compose.subham12r.dev/components/questionnaire
+- Registry JSON: https://compose.subham12r.dev/r/questionnaire.json
+- CLI: `npx compose-ui-cli add questionnaire`
+- Category: ai-native / Workflow
+- Description: Interactive single- or multi-step intake card with submission state.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Table (`table`)
+- URL: https://compose.subham12r.dev/components/table
+- Registry JSON: https://compose.subham12r.dev/r/table.json
+- CLI: `npx compose-ui-cli add table`
+- Category: primitives / Data
+- Description: Responsive flat hairline table for structured metrics and inventories.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Tabs (`tabs`)
+- URL: https://compose.subham12r.dev/components/tabs
+- Registry JSON: https://compose.subham12r.dev/r/tabs.json
+- CLI: `npx compose-ui-cli add tabs`
+- Category: primitives / Navigation
+- Description: Beveled tab bar switching cleanly between stacked content views.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+### Trace (`trace`)
+- URL: https://compose.subham12r.dev/components/trace
+- Registry JSON: https://compose.subham12r.dev/r/trace.json
+- CLI: `npx compose-ui-cli add trace`
+- Category: ai-native / Traces
+- Description: Nested execution span waterfall showing timing bars across agent phases.
+- Props:
+  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
+  - `className` (`string`): Optional utility classes merged onto the root container.
+
+## Block Specifications
+
+### Workspace Sidebar (`sidebar-01`)
+- URL: https://compose.subham12r.dev/blocks#sidebar-01
+- Registry JSON: https://compose.subham12r.dev/r/sidebar-01.json
+- CLI: `npx compose-ui-cli add sidebar-01`
+- Category: Sidebar
+- Description: Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer.
+
+### AI Chat Interface (`chat-01`)
+- URL: https://compose.subham12r.dev/blocks#chat-01
+- Registry JSON: https://compose.subham12r.dev/r/chat-01.json
+- CLI: `npx compose-ui-cli add chat-01`
+- Category: AI Chat
+- Description: Full conversational workspace with model selector, citation chips, quick prompts, and streaming state.
+
+### OTP Verification (`otp-01`)
+- URL: https://compose.subham12r.dev/blocks#otp-01
+- Registry JSON: https://compose.subham12r.dev/r/otp-01.json
+- CLI: `npx compose-ui-cli add otp-01`
+- Category: Auth
+- Description: Focused 6-digit verification card supporting auto-advance focus, full paste, and resend timer.
+
+### Sign In (`login-01`)
+- URL: https://compose.subham12r.dev/blocks#login-01
+- Registry JSON: https://compose.subham12r.dev/r/login-01.json
+- CLI: `npx compose-ui-cli add login-01`
+- Category: Auth
+- Description: Authentication card with OAuth providers, password visibility toggle, and email sign-in state.
+
+### Deployments Data Table (`table-01`)
+- URL: https://compose.subham12r.dev/blocks#table-01
+- Registry JSON: https://compose.subham12r.dev/r/table-01.json
+- CLI: `npx compose-ui-cli add table-01`
+- Category: Data Table
+- Description: Searchable, sortable, and paginated table with status filters and multi-row selection.
+
+### Analytics Insights (`insights-01`)
+- URL: https://compose.subham12r.dev/blocks#insights-01
+- Registry JSON: https://compose.subham12r.dev/r/insights-01.json
+- CLI: `npx compose-ui-cli add insights-01`
+- Category: Analytics
+- Description: Cookie-free traffic overview paired with a monotonic cubic dual-series scrubbing chart.
+
+### Contribution Heatmap (`github-01`)
+- URL: https://compose.subham12r.dev/blocks#github-01
+- Registry JSON: https://compose.subham12r.dev/r/github-01.json
+- CLI: `npx compose-ui-cli add github-01`
+- Category: Analytics
+- Description: 52-week activity calendar with interactive gooey hover tooltip, glow lights, and twinkle mode.
+
+### Blur Sweeping Logo Cloud (`logos-01`)
+- URL: https://compose.subham12r.dev/blocks#logos-01
+- Registry JSON: https://compose.subham12r.dev/r/logos-01.json
+- CLI: `npx compose-ui-cli add logos-01`
+- Category: Marketing
+- Description: Social-proof partner strip over a faded dot matrix with staggered left-to-right blur sweep.
+
+### FAQ Section (`faq-01`)
+- URL: https://compose.subham12r.dev/blocks#faq-01
+- Registry JSON: https://compose.subham12r.dev/r/faq-01.json
+- CLI: `npx compose-ui-cli add faq-01`
+- Category: Marketing
+- Description: Accessible single-open accordion section with smooth height expansion and rotating plus triggers.
