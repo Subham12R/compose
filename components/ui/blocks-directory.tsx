@@ -78,7 +78,7 @@ const BLOCKS: readonly BlockSpec[] = [
     title: "Workspace Sidebar",
     category: "sidebar",
     description:
-      "Collapsible application navigation rail with workspace switcher, grouped routes, and user footer.",
+      "Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer.",
     render: () => <SidebarBlock />,
   },
   {

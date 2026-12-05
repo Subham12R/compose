@@ -42,6 +42,7 @@ import {
   WordSwap,
 } from "@/components/showcase/motion-text-dev";
 import { AiOrbDemo } from "@/components/showcase/ai-extras";
+import { GenieViewerDemo } from "@/components/showcase/genie-viewer";
 import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
 import { GooeyHoverDemo } from "@/components/ui/gooey-hover";
 import { LiquidGlassDemo } from "@/components/ui/liquid-glass";
@@ -126,6 +127,15 @@ export default function Explore() {
       description: "iOS squish, day/night scene and X-to-check morph.",
       preview: <MotionSwitchDemo initial="daynight" />,
       tall: true,
+    },
+    {
+      slug: "genie-viewer",
+      title: "Genie Image Viewer",
+      category: "motion",
+      description: "macOS Dock S-curve genie warp funneling 5 bottom thumbnails into a 4:3 preview stage.",
+      preview: <GenieViewerDemo />,
+      tall: true,
+      wide: true,
     },
     {
       slug: "selection-frame",

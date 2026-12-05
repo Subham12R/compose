@@ -107,6 +107,8 @@ import {
   TextAnimationsDemo,
 } from "@/components/showcase/media-primitives";
 import { AiOrbDemo, CodeDiffDemo } from "@/components/showcase/ai-extras";
+import { GenieViewerDemo } from "@/components/showcase/genie-viewer";
+import { InlineCitationsDemo } from "@/components/showcase/inline-citations";
 import ButtonWithIconDemo from "@/components/ui/button-witn-icon";
 import {
   BalanceCard,
@@ -251,6 +253,8 @@ function workbenchWidthClass(slug: string): string {
     case "tool-chips":
       return "w-full max-w-[460px]";
     case "streaming-text":
+    case "inline-citations":
+    case "genie-viewer":
     case "task-rows":
     case "prompt-bar":
       return "w-full max-w-[520px]";
@@ -476,6 +480,10 @@ export default function ComponentPreview({
         return compactWrap(<ThinkingDemo />, "w-[460px] scale-[0.92]");
       case "streaming-text":
         return compactWrap(<StreamingTextDemo />, "w-[520px] scale-[0.9]");
+      case "inline-citations":
+        return compactWrap(<InlineCitationsDemo compact={compact} />, "w-[520px] scale-[0.86]");
+      case "genie-viewer":
+        return compactWrap(<GenieViewerDemo compact={compact} />, "w-[420px] scale-[0.68]");
       case "approval-card":
         return compactWrap(<ApprovalCardDemo />, "w-[440px] scale-[0.88]");
       case "tool-chips":

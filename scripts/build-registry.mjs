@@ -83,6 +83,8 @@ const FILE_OVERRIDES = {
   "image-carousel": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "animated-table": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "selection-frame": { repoPath: "components/showcase/selection-frame.tsx", targetPath: "components/showcase/selection-frame.tsx" },
+  "inline-citations": { repoPath: "components/showcase/inline-citations.tsx", targetPath: "components/showcase/inline-citations.tsx" },
+  "genie-viewer": { repoPath: "components/showcase/genie-viewer.tsx", targetPath: "components/showcase/genie-viewer.tsx" },
   "code-diff": { repoPath: "components/showcase/ai-extras.tsx", targetPath: "components/showcase/ai-extras.tsx" },
   "ai-orb": { repoPath: "components/showcase/ai-extras.tsx", targetPath: "components/showcase/ai-extras.tsx" },
   "motion-button": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
@@ -166,7 +168,7 @@ const BLOCK_ITEMS = [
     category: "blocks",
     subCategory: "Sidebar",
     description:
-      "Collapsible application navigation rail with workspace switcher, grouped routes, and user footer.",
+      "Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer.",
     repoPath: "components/blocks/sidebar-block.tsx",
     targetPath: "components/blocks/sidebar-block.tsx",
   },

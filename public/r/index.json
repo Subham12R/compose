@@ -164,6 +164,37 @@
     ]
   },
   {
+    "slug": "inline-citations",
+    "cliSlug": "inline-citations",
+    "name": "Inline Citations",
+    "category": "ai-native",
+    "subCategory": "Traces",
+    "description": "Token-streamed grounded answer with sentence spotlighting, floating multi-source hover card (< 1/2 > pager + highlighted quote), stacked source strip, and replay.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/showcase/inline-citations.tsx",
+      "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "genie-viewer",
+    "cliSlug": "genie-viewer",
+    "name": "Genie Image Viewer",
+    "category": "primitives",
+    "subCategory": "Media & Motion",
+    "description": "macOS Aqua Genie S-curve scanline warp viewer with 5 docked bottom thumbnails funneling smoothly into and out of a 4:3 hero stage.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/showcase/genie-viewer.tsx"
+    ]
+  },
+  {
     "slug": "approval-card",
     "cliSlug": "approval-card",
     "name": "Approval Card",
@@ -1593,7 +1624,7 @@
     "name": "Workspace Sidebar",
     "category": "blocks",
     "subCategory": "Sidebar",
-    "description": "Collapsible application navigation rail with workspace switcher, grouped routes, and user footer.",
+    "description": "Two-tier application shell with module icon rail, collapsible nested routes, Cmd+K launcher, and container-responsive drawer.",
     "dependencies": [
       "clsx",
       "tailwind-merge"

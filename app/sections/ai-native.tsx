@@ -12,6 +12,7 @@ import {
   ToolChipsDemo,
 } from "@/components/showcase/ai-native-demos";
 import { AiOrbDemo, CodeDiffDemo } from "@/components/showcase/ai-extras";
+import { InlineCitationsDemo } from "@/components/showcase/inline-citations";
 import { CoverageScanner } from "@/components/showcase/motion-text-dev";
 import FigmaFrame from "@/components/ui/figma-frame";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
@@ -73,6 +74,14 @@ export default function AiNative() {
     },
     {
       index: "03",
+      slug: "inline-citations",
+      title: "Inline Citations",
+      category: "traces" as const,
+      description: "Token-streamed answer with sentence spotlight, multi-source hover card, and replay.",
+      stage: <InlineCitationsDemo />,
+    },
+    {
+      index: "04",
       slug: "streaming-text",
       title: "Streaming Text",
       category: "traces" as const,

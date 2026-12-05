@@ -827,7 +827,113 @@ export function StreamingText({
         description: "Cadence in milliseconds between word token appearances.",
       },
     ],
-    relatedSlugs: ["thinking", "loading-state", "prompt-bar"],
+    relatedSlugs: ["inline-citations", "thinking", "loading-state", "prompt-bar"],
+  },
+  {
+    slug: "inline-citations",
+    name: "Inline Citations",
+    category: "ai-native",
+    subCategory: "Traces",
+    description:
+      "Token-streamed grounded answer with sentence spotlighting, floating multi-source hover card (< 1/2 > pager + highlighted quote), stacked source strip, and replay.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "inline-citations",
+    defaultFill: "surface",
+    usageCode: `"use client";
+
+import { InlineCitations } from "@/components/showcase/inline-citations";
+
+export function CitedSecurityAnswer() {
+  return <InlineCitations tokenIntervalMs={30} autoPlayOnMount />;
+}`,
+    sourceCode: `"use client";
+
+import {
+  InlineCitations,
+  DEFAULT_CITED_SEGMENTS,
+} from "@/components/showcase/inline-citations";
+
+export function SecurityGroundedStream() {
+  return (
+    <InlineCitations
+      segments={DEFAULT_CITED_SEGMENTS}
+      tokenIntervalMs={30}
+      autoPlayOnMount
+    />
+  );
+}`,
+    props: [
+      {
+        name: "segments",
+        type: "readonly CitedSegment[]",
+        defaultValue: "DEFAULT_CITED_SEGMENTS",
+        description: "Ordered claim segments paired with one or more verifiable citation sources.",
+      },
+      {
+        name: "tokenIntervalMs",
+        type: "number",
+        defaultValue: "30",
+        description: "Cadence in milliseconds between streamed word tokens.",
+      },
+      {
+        name: "autoPlayOnMount",
+        type: "boolean",
+        defaultValue: "true",
+        description: "Streams tokens automatically on initial mount when motion is allowed.",
+      },
+    ],
+    relatedSlugs: ["streaming-text", "thinking", "prompt-bar"],
+  },
+  {
+    slug: "genie-viewer",
+    name: "Genie Image Viewer",
+    category: "primitives",
+    subCategory: "Media & Motion",
+    description:
+      "macOS Aqua Genie S-curve scanline warp viewer with 5 docked bottom thumbnails funneling smoothly into and out of a 4:3 hero stage.",
+    isNew: true,
+    updatedAt: "December 2026",
+    cliSlug: "genie-viewer",
+    defaultFill: "surface",
+    usageCode: `"use client";
+
+import { GenieViewer } from "@/components/showcase/genie-viewer";
+
+export function DockedGallery() {
+  return <GenieViewer initialIndex={0} durationMs={640} />;
+}`,
+    sourceCode: `"use client";
+
+import {
+  GenieViewer,
+  DEFAULT_GENIE_PHOTOS,
+} from "@/components/showcase/genie-viewer";
+
+export function GeniePhotoStage() {
+  return <GenieViewer photos={DEFAULT_GENIE_PHOTOS} durationMs={640} />;
+}`,
+    props: [
+      {
+        name: "photos",
+        type: "readonly GeniePhoto[]",
+        defaultValue: "DEFAULT_GENIE_PHOTOS",
+        description: "Up to 5 docked frames rendered in the bottom tray and 4:3 preview stage.",
+      },
+      {
+        name: "initialIndex",
+        type: "number",
+        defaultValue: "0",
+        description: "Index of the initially expanded frame in the 4:3 preview stage.",
+      },
+      {
+        name: "durationMs",
+        type: "number",
+        defaultValue: "640",
+        description: "Flight duration in milliseconds for the S-curve genie funnel animation.",
+      },
+    ],
+    relatedSlugs: ["image-carousel", "liquid-glass", "gooey-hover"],
   },
   {
     slug: "approval-card",
