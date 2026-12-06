@@ -1,8 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, BookOpen, Copy, FileText, Layers3, ListChecks, Plus, SquarePen } from "lucide-react";
 import { ArrowUpIcon, CheckIcon } from "@/components/ui/icons";
+import { createIcon } from "@/components/ui/compose-icons";
+
+const ArrowDown = createIcon("arrow-down", { strokeWidth: 2 });
+const BookOpen = createIcon("book", { strokeWidth: 2 });
+const Copy = createIcon("copy", { strokeWidth: 2 });
+const FileText = createIcon("file-text", { strokeWidth: 2 });
+const Layers3 = createIcon("layers", { strokeWidth: 2 });
+const ListChecks = createIcon("clipboard-list", { strokeWidth: 2 });
+const Plus = createIcon("plus", { strokeWidth: 2 });
+const SquarePen = createIcon("edit", { strokeWidth: 2 });
 
 interface ChatMessage {
   id: string;

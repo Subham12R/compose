@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
+import { createIcon } from "@/components/ui/compose-icons";
+
+const ArrowUpRight = createIcon("arrow-up-right", { strokeWidth: 2 });
 
 const ButtonWithIconDemo = () => {
   return (

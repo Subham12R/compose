@@ -9,189 +9,63 @@
  * 
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
+import { Icon, type IconName } from "./compose-icons";
+
+/**
+ * Small UI icons used across the site. They draw from the ComposeUI icon set
+ * (components/ui/compose-icons.tsx), so they animate when their link or button is hovered.
+ */
 interface IconProps {
   className?: string;
+  /** Set false for a static icon. */
+  animate?: "hover" | "loop" | false;
 }
 
-export function ArrowRightIcon({ className = "h-3.5 w-3.5" }: IconProps) {
+/** The old 16px icons used a 1.5 stroke; 2.25 on the 24 grid keeps the same weight. */
+function SiteIcon({ name, className, animate = "hover", strokeWidth = 2.25 }: IconProps & { name: IconName; strokeWidth?: number }) {
+  return <Icon name={name} size="1em" strokeWidth={strokeWidth} animate={animate} className={className} />;
+}
+
+export function ArrowRightIcon({ className = "h-3.5 w-3.5", animate }: IconProps) {
+  return <SiteIcon name="arrow-right" className={className} animate={animate} />;
+}
+
+export function ArrowLeftIcon({ className = "h-3.5 w-3.5", animate }: IconProps) {
+  return <SiteIcon name="arrow-left" className={className} animate={animate} />;
+}
+
+export function ArrowUpRightIcon({ className = "h-3.5 w-3.5", animate }: IconProps) {
+  return <SiteIcon name="arrow-up-right" className={className} animate={animate} />;
+}
+
+export function ArrowUpIcon({ className = "h-3 w-3", animate }: IconProps) {
+  return <SiteIcon name="arrow-up" className={className} animate={animate} />;
+}
+
+export function ChevronDownIcon({ className = "h-3 w-3", animate }: IconProps) {
+  return <SiteIcon name="chevron-down" className={className} animate={animate} />;
+}
+
+export function ChevronRightIcon({ className = "h-3 w-3", animate }: IconProps) {
+  return <SiteIcon name="chevron-right" className={className} animate={animate} />;
+}
+
+/** `drawn` writes the tick in once when it mounts (for confirmations). */
+export function CheckIcon({ className = "h-3 w-3", drawn = false, animate }: IconProps & { drawn?: boolean }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M3.5 8h9M8.75 4.25 12.5 8l-3.75 3.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <SiteIcon
+      name="check"
+      strokeWidth={2.5}
+      className={drawn ? `cicon-drawn ${className}` : className}
+      animate={drawn ? false : animate}
+    />
   );
 }
 
-export function ArrowLeftIcon({ className = "h-3.5 w-3.5" }: IconProps) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M12.5 8h-9M7.25 4.25 3.5 8l3.75 3.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+export function CalendarIcon({ className = "h-3.5 w-3.5", animate }: IconProps) {
+  return <SiteIcon name="calendar" strokeWidth={2} className={className} animate={animate} />;
 }
 
-export function ArrowUpRightIcon({ className = "h-3.5 w-3.5" }: IconProps) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M4.75 11.25 11.25 4.75M6.25 4.75h5v5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function ArrowUpIcon({ className = "h-3 w-3" }: IconProps) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M8 12.25V3.75M4.5 7.25 8 3.75l3.5 3.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function ChevronDownIcon({ className = "h-3 w-3" }: IconProps) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="m4 6 4 4 4-4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function ChevronRightIcon({ className = "h-3 w-3" }: IconProps) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="m6 4 4 4-4 4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function CheckIcon({
-  className = "h-3 w-3",
-  drawn = false,
-}: IconProps & { drawn?: boolean }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M3.25 8.5 6.5 11.75 12.75 4.75"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={drawn ? "motion-check-draw" : undefined}
-      />
-    </svg>
-  );
-}
-
-export function CalendarIcon({ className = "h-3.5 w-3.5" }: IconProps) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <rect
-        x="2.25"
-        y="3.25"
-        width="11.5"
-        height="10.5"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.35"
-      />
-      <path
-        d="M2.25 6.5h11.5M5.5 2v2.25M10.5 2v2.25"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-export function CornerDownLeftIcon({ className = "h-3 w-3" }: IconProps) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M12.25 4.5v3.25a1.5 1.5 0 0 1-1.5 1.5H4.25M6.75 6.75 4.25 9.25l2.5 2.5"
-        stroke="currentColor"
-        strokeWidth="1.45"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+export function CornerDownLeftIcon({ className = "h-3 w-3", animate }: IconProps) {
+  return <SiteIcon name="corner-down-left" className={className} animate={animate} />;
 }

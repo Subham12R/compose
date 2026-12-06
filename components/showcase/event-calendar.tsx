@@ -7,8 +7,15 @@ import {
   useSyncExternalStore,
   type CSSProperties,
 } from "react";
-import { CalendarClock, Check, ChevronDown, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { AnimatedButton, AnimatedButtonStyles } from "./animated-buttons";
+import { createIcon } from "@/components/ui/compose-icons";
+
+const CalendarClock = createIcon("calendar", { strokeWidth: 2, animate: false });
+const Check = createIcon("check", { strokeWidth: 2, animate: false });
+const ChevronDown = createIcon("chevron-down", { strokeWidth: 2, animate: false });
+const ChevronLeft = createIcon("chevron-left", { strokeWidth: 2, animate: false });
+const ChevronRight = createIcon("chevron-right", { strokeWidth: 2, animate: false });
+const Plus = createIcon("plus", { strokeWidth: 2, animate: false });
 
 /* -------------------------------------------------------------------------- */
 /* Types + date helpers                                                        */

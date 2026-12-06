@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import FigmaFrame from "./figma-frame";
+import { Icon } from "@/components/ui/compose-icons";
 
 interface CopyButtonProps {
   text: string;
@@ -94,31 +95,16 @@ export default function CopyButton({
         aria-hidden="true"
         className="relative flex h-3.5 w-3.5 shrink-0 items-center justify-center"
       >
-        <svg
-          viewBox="0 0 16 16"
-          fill="none"
+        <Icon
+          name="copy"
+          size="1em"
+          strokeWidth={2}
           className={`absolute h-3 w-3 text-zinc-400 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-zinc-700 motion-reduce:transition-none dark:text-zinc-500 dark:group-hover:text-zinc-200 ${
             copied
               ? "scale-50 -rotate-12 opacity-0 blur-[1px]"
               : "scale-100 rotate-0 opacity-100 blur-0"
           }`}
-        >
-          <rect
-            x="5.5"
-            y="5.5"
-            width="7.5"
-            height="7.5"
-            rx="1.5"
-            stroke="currentColor"
-            strokeWidth="1.35"
-          />
-          <path
-            d="M10.5 3.5H4.5C3.67 3.5 3 4.17 3 5V11"
-            stroke="currentColor"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-          />
-        </svg>
+        />
 
         <svg
           viewBox="0 0 16 16"

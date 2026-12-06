@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useInView } from "@/lib/use-in-view";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
+import { BrandIcon } from "@/components/ui/brand-icons";
 
 /* -------------------------------------------------------------------------- */
 /*  Logo grid: rounded-cell and hairline (+ markers) partner clouds            */
@@ -52,9 +53,7 @@ export const DEFAULT_LOGOS: readonly LogoItem[] = [
     label: "Supabase",
     logo: (
       <span className={MARK}>
-        <svg viewBox="0 0 16 16" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
-          <path d="M9.2 1.7c.4-.5 1.2-.2 1.2.4v5.2h3.4c.7 0 1.1.8.6 1.3l-7.6 5.7c-.4.5-1.2.2-1.2-.4V8.7H2.2c-.7 0-1.1-.8-.6-1.3l7.6-5.7Z" />
-        </svg>
+        <BrandIcon name="supabase" title="" className="h-[18px] w-[18px]" />
         <Word className="font-medium tracking-[-0.01em]">supabase</Word>
       </span>
     ),
@@ -64,9 +63,7 @@ export const DEFAULT_LOGOS: readonly LogoItem[] = [
     label: "GitHub",
     logo: (
       <span className={MARK}>
-        <svg viewBox="0 0 16 16" className="h-[18px] w-[18px] fill-current" aria-hidden="true">
-          <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
-        </svg>
+        <BrandIcon name="github" title="" className="h-[18px] w-[18px]" />
         <Word className="font-bold">GitHub</Word>
       </span>
     ),
@@ -115,11 +112,7 @@ export const DEFAULT_LOGOS: readonly LogoItem[] = [
     label: "Claude",
     logo: (
       <span className={MARK}>
-        <svg viewBox="0 0 16 16" className="h-[17px] w-[17px]" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-          {[0, 30, 60, 90, 120, 150].map((r, i) => (
-            <path key={r} d={`M8 ${i % 2 ? 2.4 : 1.2}V${i % 2 ? 13.6 : 14.8}`} transform={`rotate(${r + 8} 8 8)`} />
-          ))}
-        </svg>
+        <BrandIcon name="claude" title="" className="h-[17px] w-[17px]" />
         <span className="font-serif text-[19px] tracking-[-0.01em]">Claude</span>
       </span>
     ),
@@ -129,9 +122,7 @@ export const DEFAULT_LOGOS: readonly LogoItem[] = [
     label: "Vercel",
     logo: (
       <span className={`${MARK} gap-1.5`}>
-        <svg viewBox="0 0 16 16" className="h-[17px] w-[17px] fill-current" aria-hidden="true">
-          <path d="M8 1.5 15.2 14H.8L8 1.5Z" />
-        </svg>
+        <BrandIcon name="vercel" title="" className="h-[17px] w-[17px]" />
         <Word className="text-[19px] font-semibold tracking-[-0.05em]">Vercel</Word>
       </span>
     ),
@@ -141,10 +132,7 @@ export const DEFAULT_LOGOS: readonly LogoItem[] = [
     label: "Linear",
     logo: (
       <span className={MARK}>
-        <svg viewBox="0 0 16 16" fill="none" className="h-[17px] w-[17px]" aria-hidden="true">
-          <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M3.5 10.5 10.5 3.5M5.5 12.5 12.5 5.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
+        <BrandIcon name="linear" title="" className="h-[17px] w-[17px]" />
         <Word>Linear</Word>
       </span>
     ),
@@ -154,9 +142,7 @@ export const DEFAULT_LOGOS: readonly LogoItem[] = [
     label: "Figma",
     logo: (
       <span className={MARK}>
-        <svg viewBox="0 0 16 16" className="h-[17px] w-[17px] fill-current" aria-hidden="true">
-          <path d="M5.5 2a2 2 0 0 0 0 4h2.5V2H5.5Zm0 4a2 2 0 0 0 0 4h2.5V6H5.5Zm0 4a2 2 0 1 0 2.5 1.94V10H5.5Zm2.5-8v4h2.5a2 2 0 1 0 0-4H8Zm2.5 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
-        </svg>
+        <BrandIcon name="figma" title="" className="h-[17px] w-[17px]" />
         <Word>Figma</Word>
       </span>
     ),

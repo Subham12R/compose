@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useInView } from "@/lib/use-in-view";
+import { BrandIcon } from "@/components/ui/brand-icons";
 
 interface LogoMark {
   id: string;
@@ -17,13 +18,7 @@ const LOGO_SETS: readonly (readonly LogoMark[])[] = [
       label: "GitHub",
       render: () => (
         <span className="inline-flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="h-5 w-5 shrink-0 fill-current"
-          >
-            <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
-          </svg>
+          <BrandIcon name="github" title="" className="h-5 w-5 shrink-0" />
           <span className="text-[15px] font-semibold tracking-tight">GitHub</span>
         </span>
       ),
@@ -90,13 +85,7 @@ const LOGO_SETS: readonly (readonly LogoMark[])[] = [
       label: "Vercel",
       render: () => (
         <span className="inline-flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="h-4 w-4 shrink-0 fill-current"
-          >
-            <path d="M8 2 15 14H1L8 2Z" />
-          </svg>
+          <BrandIcon name="vercel" title="" className="h-4 w-4 shrink-0" />
           <span className="text-[15px] font-semibold tracking-tight">Vercel</span>
         </span>
       ),
@@ -106,20 +95,7 @@ const LOGO_SETS: readonly (readonly LogoMark[])[] = [
       label: "Linear",
       render: () => (
         <span className="inline-flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            fill="none"
-            className="h-4 w-4 shrink-0"
-          >
-            <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
-            <path
-              d="M3.5 10.5 10.5 3.5M5.5 12.5 12.5 5.5"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          </svg>
+          <BrandIcon name="linear" title="" className="h-4 w-4 shrink-0" />
           <span className="text-[15px] font-semibold tracking-tight">Linear</span>
         </span>
       ),
@@ -145,13 +121,7 @@ const LOGO_SETS: readonly (readonly LogoMark[])[] = [
       label: "Figma",
       render: () => (
         <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="h-4 w-4 shrink-0 fill-current"
-          >
-            <path d="M5.5 2a2 2 0 0 0 0 4h2.5V2H5.5Zm0 4a2 2 0 0 0 0 4h2.5V6H5.5Zm0 4a2 2 0 1 0 2.5 1.94V10H5.5Zm2.5-8v4h2.5a2 2 0 1 0 0-4H8Zm2.5 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
-          </svg>
+          <BrandIcon name="figma" title="" className="h-4 w-4 shrink-0" />
           <span className="text-[15px] font-semibold tracking-tight">Figma</span>
         </span>
       ),
@@ -172,13 +142,7 @@ const LOGO_SETS: readonly (readonly LogoMark[])[] = [
       label: "Supabase",
       render: () => (
         <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="h-4 w-4 shrink-0 fill-current"
-          >
-            <path d="M9.2 1.7c.4-.5 1.2-.2 1.2.4v5.2h3.4c.7 0 1.1.8.6 1.3l-7.6 5.7c-.4.5-1.2.2-1.2-.4V8.7H2.2c-.7 0-1.1-.8-.6-1.3l7.6-5.7Z" />
-          </svg>
+          <BrandIcon name="supabase" title="" className="h-4 w-4 shrink-0" />
           <span className="text-[15px] font-semibold tracking-tight">Supabase</span>
         </span>
       ),
@@ -188,13 +152,7 @@ const LOGO_SETS: readonly (readonly LogoMark[])[] = [
       label: "Framer",
       render: () => (
         <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="h-4 w-4 shrink-0 fill-current"
-          >
-            <path d="M3 2h10v4H8l5 4H3V6h5L3 2Zm0 8h5v4l-5-4Z" />
-          </svg>
+          <BrandIcon name="framer" title="" className="h-4 w-4 shrink-0" />
           <span className="text-[15px] font-semibold tracking-tight">Framer</span>
         </span>
       ),

@@ -8,6 +8,7 @@ import ComposeWordmark from "./compose-wordmark";
 import FigmaFrame from "./figma-frame";
 import GeniePopover from "./genie-popover";
 import { ThemeToggleIcon } from "./theme-toggle";
+import { Icon, type IconName } from "@/components/ui/compose-icons";
 
 const links = [
   {
@@ -32,6 +33,13 @@ const links = [
     hint: "10 devices",
   },
   {
+    label: "Icons",
+    href: "/icons",
+    matchPrefix: "/icons",
+    sectionId: "icons",
+    hint: "Icons & brands",
+  },
+  {
     label: "Blocks",
     href: "/blocks",
     matchPrefix: "/blocks",
@@ -47,60 +55,29 @@ const links = [
   },
 ] as const;
 
-const navIconPaths: Record<string, React.ReactNode> = {
-  Components: (
-    <>
-      <rect x="2" y="2" width="5" height="5" rx="1.25" />
-      <rect x="9" y="2" width="5" height="5" rx="1.25" />
-      <rect x="2" y="9" width="5" height="5" rx="1.25" />
-      <circle cx="11.5" cy="11.5" r="2.5" />
-    </>
-  ),
-  Charts: (
-    <>
-      <path d="M2 13.5h12" />
-      <path d="M4 11V8M8 11V3.5M12 11V6" />
-    </>
-  ),
-  Mockups: (
-    <>
-      <rect x="4.5" y="1.75" width="7" height="12.5" rx="1.75" />
-      <path d="M7 4h2" />
-    </>
-  ),
-  Blocks: (
-    <>
-      <rect x="2" y="2" width="12" height="4.5" rx="1.25" />
-      <rect x="2" y="9" width="5" height="5" rx="1.25" />
-      <rect x="9" y="9" width="5" height="5" rx="1.25" />
-    </>
-  ),
-  Docs: (
-    <>
-      <path d="M3.5 2.5h6l3 3v8h-9z" />
-      <path d="M9.5 2.5v3h3M5.75 8.5h4.5M5.75 11h3" />
-    </>
-  ),
+const navIcons: Record<string, IconName> = {
+  Components: "shapes",
+  Charts: "bar-chart",
+  Mockups: "monitor",
+  Icons: "sparkles",
+  Blocks: "layers",
+  Docs: "book",
 };
 
 function NavIcon({ label, alwaysShow = false }: { label: string; alwaysShow?: boolean }) {
+  const name = navIcons[label];
+  if (!name) return null;
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <Icon
+      name={name}
+      size="1em"
+      strokeWidth={2}
       className={
         alwaysShow
           ? "h-3.5 w-3.5 shrink-0 opacity-80"
           : "hidden h-3.5 w-3.5 shrink-0 opacity-70 transition-opacity duration-200 group-hover:opacity-100 md:block"
       }
-    >
-      {navIconPaths[label]}
-    </svg>
+    />
   );
 }
 
@@ -540,15 +517,9 @@ export default function Navbar() {
               >
                 <FigmaFrame compact />
                 {mobileOpen ? (
-                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
-                    <path d="M4.25 4.25 11.75 11.75M11.75 4.25 4.25 11.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
+                  <Icon name="x" size="1em" strokeWidth={2.25} className="h-3.5 w-3.5" />
                 ) : (
-                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" className="h-3.5 w-3.5">
-                    <circle cx="3.5" cy="8" r="1.35" />
-                    <circle cx="8" cy="8" r="1.35" />
-                    <circle cx="12.5" cy="8" r="1.35" />
-                  </svg>
+                  <Icon name="more-horizontal" size="1em" strokeWidth={3} className="h-3.5 w-3.5" />
                 )}
               </button>
             </div>

@@ -304,6 +304,38 @@ const BLOCK_ITEMS = [
     repoPath: "components/ui/faq-section.tsx",
     targetPath: "components/ui/faq-section.tsx",
   },
+  // Icon library: ships as source so the motion engine (./icon-motion) comes along.
+  {
+    slug: "compose-icons",
+    cliSlug: "compose-icons",
+    name: "Compose Icons",
+    category: "primitives",
+    subCategory: "Icons",
+    description:
+      "Animated stroke icon set with a per-icon motion (ring, nudge, spin, pop). Animates on hover, loop or off, and stays still under reduced motion.",
+    repoPath: "components/ui/compose-icons.tsx",
+    targetPath: "components/ui/compose-icons.tsx",
+  },
+  {
+    slug: "brand-icons",
+    cliSlug: "brand-icons",
+    name: "Brand Icons",
+    category: "primitives",
+    subCategory: "Icons",
+    description: "Brand and framework logos as one BrandIcon component with mono, brand-color and tile variants.",
+    repoPath: "components/ui/brand-icons.tsx",
+    targetPath: "components/ui/brand-icons.tsx",
+  },
+  {
+    slug: "icon-explorer",
+    cliSlug: "icon-explorer",
+    name: "Icon Explorer",
+    category: "primitives",
+    subCategory: "Icons",
+    description: "Searchable grid of the icon and brand sets with category filters, a motion setting and copy-to-clipboard.",
+    repoPath: "components/showcase/icon-explorer.tsx",
+    targetPath: "components/showcase/icon-explorer.tsx",
+  },
 ];
 
 const BUILTIN_SPECIFIERS = new Set(["react", "react-dom", "next"]);

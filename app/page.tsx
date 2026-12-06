@@ -5,6 +5,7 @@ import Crafted from "./sections/crafted";
 import Explore from "./sections/explore";
 import Faq from "./sections/faq";
 import Hero from "./sections/hero";
+import Icons from "./sections/icons";
 import LiveStrip from "./sections/live-strip";
 import Manual from "./sections/manual";
 import Mockups from "./sections/mockups";
@@ -16,12 +17,13 @@ export default function Home() {
     <>
       <Hero />
       <LiveStrip />
-      {/* 01 Components · 02 AI-Native · 03 Charts · 04 Mockups · 05 Blocks · 06 Get started */}
+      {/* 01 Components · 02 AI-Native · 03 Charts · 04 Mockups · 05 Icons · 06 Blocks · 07 Get started */}
       <Explore />
       <Crafted />
       <AiNative />
       <Charts />
       <Mockups />
+      <Icons />
       <BlocksShowcase />
       <Manual />
       <Sponsors />

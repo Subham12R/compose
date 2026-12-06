@@ -6,12 +6,12 @@
     "category": "composed",
     "subCategory": "Buttons",
     "description": "A glass thumb pulls a green ripple along the track and snaps to a payment confirmation at 80%.",
-    "dependencies": [
-      "lucide-react"
-    ],
+    "dependencies": [],
     "files": [
       "components/ui/liquid-pay-button.tsx",
-      "components/ui/glass-swap.tsx"
+      "components/ui/glass-swap.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -21,12 +21,12 @@
     "category": "composed",
     "subCategory": "Buttons",
     "description": "Frosted controls with spring presses, a deploy droplet that merges while loading, branch and review panels, and searchable actions.",
-    "dependencies": [
-      "lucide-react"
-    ],
+    "dependencies": [],
     "files": [
       "components/ui/glass-controls.tsx",
-      "components/ui/glass-swap.tsx"
+      "components/ui/glass-swap.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -73,7 +73,9 @@
     ],
     "files": [
       "components/ui/github-heatmap.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -89,7 +91,9 @@
     ],
     "files": [
       "components/ui/insights-block.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -136,7 +140,8 @@
     ],
     "files": [
       "components/ui/logo-cloud.tsx",
-      "lib/use-in-view.ts"
+      "lib/use-in-view.ts",
+      "components/ui/brand-icons.tsx"
     ]
   },
   {
@@ -202,6 +207,8 @@
     "files": [
       "components/showcase/inline-citations.tsx",
       "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
       "lib/use-in-view.ts"
     ]
   },
@@ -378,6 +385,8 @@
       "components/ui/visitor-area.tsx",
       "components/ui/chart.tsx",
       "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
       "components/ui/segmented-tabs.tsx",
       "lib/reduced-motion.ts"
     ]
@@ -394,7 +403,9 @@
       "components/ui/charts.tsx",
       "lib/use-in-view.ts",
       "lib/tactile-sound.ts",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -427,7 +438,9 @@
     "files": [
       "components/ui/extra-charts.tsx",
       "lib/tactile-sound.ts",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -441,7 +454,9 @@
     "files": [
       "components/ui/extra-charts.tsx",
       "lib/tactile-sound.ts",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -455,7 +470,9 @@
     "files": [
       "components/ui/extra-charts.tsx",
       "lib/tactile-sound.ts",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -469,7 +486,9 @@
     "files": [
       "components/ui/contributions-skyline.tsx",
       "lib/tactile-sound.ts",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -805,7 +824,8 @@
     "files": [
       "components/showcase/logo-grid.tsx",
       "lib/use-in-view.ts",
-      "components/ui/segmented-tabs.tsx"
+      "components/ui/segmented-tabs.tsx",
+      "components/ui/brand-icons.tsx"
     ]
   },
   {
@@ -1065,12 +1085,13 @@
       "@radix-ui/react-slot",
       "class-variance-authority",
       "clsx",
-      "lucide-react",
       "tailwind-merge"
     ],
     "files": [
       "components/ui/button-witn-icon.tsx",
-      "components/ui/button.tsx"
+      "components/ui/button.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -1671,11 +1692,11 @@
     "category": "primitives",
     "subCategory": "Controls",
     "description": "Primary, secondary, outline, ghost, destructive, icon-only and link buttons with a spring press, shine sweep, ink ripple, per-icon hover motion and loading/done states.",
-    "dependencies": [
-      "lucide-react"
-    ],
+    "dependencies": [],
     "files": [
-      "components/showcase/animated-buttons.tsx"
+      "components/showcase/animated-buttons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -1685,12 +1706,12 @@
     "category": "primitives",
     "subCategory": "Date",
     "description": "Month and week calendar with colored event chips, multi-day spans laid out in lanes, cancelled strikethrough, today highlight, a live now-line and animated month navigation.",
-    "dependencies": [
-      "lucide-react"
-    ],
+    "dependencies": [],
     "files": [
       "components/showcase/event-calendar.tsx",
-      "components/showcase/animated-buttons.tsx"
+      "components/showcase/animated-buttons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -1838,7 +1859,9 @@
       "components/ui/theme-toggle.tsx",
       "lib/theme-store.ts",
       "components/ui/figma-frame.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -2228,12 +2251,13 @@
     "description": "Standalone sidebar with connected routes, a workspace switcher, route search, and compact flyouts.",
     "dependencies": [
       "clsx",
-      "lucide-react",
       "tailwind-merge"
     ],
     "files": [
       "components/blocks/sidebar-block.tsx",
-      "components/blocks/sidebar-avatar.ts"
+      "components/blocks/sidebar-avatar.ts",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -2243,12 +2267,12 @@
     "category": "blocks",
     "subCategory": "AI Chat",
     "description": "Chat demo with streamed replies, source links, model selection, and a docked composer.",
-    "dependencies": [
-      "lucide-react"
-    ],
+    "dependencies": [],
     "files": [
       "components/blocks/ai-chat-block.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -2265,6 +2289,8 @@
     "files": [
       "components/blocks/otp-block.tsx",
       "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
       "lib/tactile-sound.ts"
     ]
   },
@@ -2279,7 +2305,10 @@
     "files": [
       "components/blocks/login-block.tsx",
       "components/ui/icons.tsx",
-      "lib/tactile-sound.ts"
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "lib/tactile-sound.ts",
+      "components/ui/brand-icons.tsx"
     ]
   },
   {
@@ -2295,7 +2324,9 @@
     ],
     "files": [
       "components/blocks/table-block.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -2311,7 +2342,9 @@
     ],
     "files": [
       "components/ui/insights-block.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -2327,7 +2360,9 @@
     ],
     "files": [
       "components/ui/github-heatmap.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {
@@ -2343,7 +2378,8 @@
     ],
     "files": [
       "components/ui/logo-cloud.tsx",
-      "lib/use-in-view.ts"
+      "lib/use-in-view.ts",
+      "components/ui/brand-icons.tsx"
     ]
   },
   {
@@ -2360,6 +2396,49 @@
     "files": [
       "components/ui/faq-section.tsx",
       "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "compose-icons",
+    "cliSlug": "compose-icons",
+    "name": "Compose Icons",
+    "category": "primitives",
+    "subCategory": "Icons",
+    "description": "Animated stroke icon set with a per-icon motion (ring, nudge, spin, pop). Animates on hover, loop or off, and stays still under reduced motion.",
+    "dependencies": [],
+    "files": [
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
+    ]
+  },
+  {
+    "slug": "brand-icons",
+    "cliSlug": "brand-icons",
+    "name": "Brand Icons",
+    "category": "primitives",
+    "subCategory": "Icons",
+    "description": "Brand and framework logos as one BrandIcon component with mono, brand-color and tile variants.",
+    "dependencies": [],
+    "files": [
+      "components/ui/brand-icons.tsx"
+    ]
+  },
+  {
+    "slug": "icon-explorer",
+    "cliSlug": "icon-explorer",
+    "name": "Icon Explorer",
+    "category": "primitives",
+    "subCategory": "Icons",
+    "description": "Searchable grid of the icon and brand sets with category filters, a motion setting and copy-to-clipboard.",
+    "dependencies": [
+      "@ui-sdk/react"
+    ],
+    "files": [
+      "components/showcase/icon-explorer.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/ui/brand-icons.tsx"
     ]
   }
 ]

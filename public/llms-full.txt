@@ -1,7 +1,7 @@
 # ComposeUI — Complete LLM & Agent Reference
 
 > Canonical URL: https://compose.subham12r.dev
-> Total Entries: 175 (166 components + 9 blocks)
+> Total Entries: 178 (166 components + 12 blocks)
 
 ## Design System Rules
 
@@ -1843,3 +1843,24 @@
 - CLI: `npx compose-ui-cli add faq-01`
 - Category: Marketing
 - Description: Accessible single-open accordion section with smooth height expansion and rotating plus triggers.
+
+### Compose Icons (`compose-icons`)
+- URL: https://compose.subham12r.dev/blocks#compose-icons
+- Registry JSON: https://compose.subham12r.dev/r/compose-icons.json
+- CLI: `npx compose-ui-cli add compose-icons`
+- Category: Icons
+- Description: Animated stroke icon set with a per-icon motion (ring, nudge, spin, pop). Animates on hover, loop or off, and stays still under reduced motion.
+
+### Brand Icons (`brand-icons`)
+- URL: https://compose.subham12r.dev/blocks#brand-icons
+- Registry JSON: https://compose.subham12r.dev/r/brand-icons.json
+- CLI: `npx compose-ui-cli add brand-icons`
+- Category: Icons
+- Description: Brand and framework logos as one BrandIcon component with mono, brand-color and tile variants.
+
+### Icon Explorer (`icon-explorer`)
+- URL: https://compose.subham12r.dev/blocks#icon-explorer
+- Registry JSON: https://compose.subham12r.dev/r/icon-explorer.json
+- CLI: `npx compose-ui-cli add icon-explorer`
+- Category: Icons
+- Description: Searchable grid of the icon and brand sets with category filters, a motion setting and copy-to-clipboard.

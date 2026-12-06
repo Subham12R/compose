@@ -1,8 +1,11 @@
 "use client";
 
-import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { GlassSwap } from "./glass-swap";
+import { createIcon } from "@/components/ui/compose-icons";
+
+const ArrowRight = createIcon("arrow-right", { strokeWidth: 2 });
+const Check = createIcon("check", { strokeWidth: 2 });
 
 const VERTEX = `#version 300 es
 in vec2 position;

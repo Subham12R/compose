@@ -81,6 +81,9 @@
 - [Contribution Heatmap](https://compose.subham12r.dev/blocks#github-01): 52-week activity calendar with interactive gooey hover tooltip, glow lights, and twinkle mode. (Install: `npx compose-ui-cli add github-01`)
 - [Blur Sweeping Logo Cloud](https://compose.subham12r.dev/blocks#logos-01): Social-proof partner strip over a faded dot matrix with staggered left-to-right blur sweep. (Install: `npx compose-ui-cli add logos-01`)
 - [FAQ Section](https://compose.subham12r.dev/blocks#faq-01): Accessible single-open accordion section with smooth height expansion and rotating plus triggers. (Install: `npx compose-ui-cli add faq-01`)
+- [Compose Icons](https://compose.subham12r.dev/blocks#compose-icons): Animated stroke icon set with a per-icon motion (ring, nudge, spin, pop). Animates on hover, loop or off, and stays still under reduced motion. (Install: `npx compose-ui-cli add compose-icons`)
+- [Brand Icons](https://compose.subham12r.dev/blocks#brand-icons): Brand and framework logos as one BrandIcon component with mono, brand-color and tile variants. (Install: `npx compose-ui-cli add brand-icons`)
+- [Icon Explorer](https://compose.subham12r.dev/blocks#icon-explorer): Searchable grid of the icon and brand sets with category filters, a motion setting and copy-to-clipboard. (Install: `npx compose-ui-cli add icon-explorer`)
 
 ## Motion, Media & UI Primitives
 

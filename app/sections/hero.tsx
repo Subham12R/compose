@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import FigmaFrame from "@/components/ui/figma-frame";
 import McpMetal from "@/components/ui/mcp-metal";
+import { Icon } from "@/components/ui/compose-icons";
 
 /* ------------------------------------------------------------------ */
 /* Isometric cube                                                      */
@@ -196,9 +197,7 @@ export default function Hero() {
                 <span className="relative">MCP</span>
               </span>
               <span>Your agent can compose<span className="hidden sm:inline"> with ComposeUI</span> now</span>
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3 w-3 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5">
-                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <Icon name="chevron-right" size="1em" strokeWidth={2.4} className="h-3 w-3 text-zinc-400" />
             </Link>
 
             <div className="relative px-3 py-1.5 sm:px-5 sm:py-2">
@@ -253,9 +252,7 @@ export default function Hero() {
               >
                 <FigmaFrame radiusLabel="R 10" showDimensions />
                 <span>Browse components</span>
-                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3 w-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5">
-                  <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <Icon name="arrow-right" size="1em" strokeWidth={2.4} className="h-3 w-3" />
               </Link>
 
               <Link
@@ -263,9 +260,7 @@ export default function Hero() {
                 className="bevel-btn group relative inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] px-3.5 py-2 text-xs font-medium text-zinc-800 dark:text-zinc-100"
               >
                 <FigmaFrame radiusLabel="R 10" showDimensions />
-                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400">
-                  <path d="M5.5 2.5v3M10.5 2.5v3M4 5.5h8v2.5a4 4 0 01-8 0V5.5zM8 12v1.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <Icon name="plug" size="1em" strokeWidth={2} className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
                 <span>Connect your agent</span>
               </Link>
             </div>

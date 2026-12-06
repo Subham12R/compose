@@ -5,6 +5,8 @@ import Link from "next/link";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import FigmaFrame from "@/components/ui/figma-frame";
+import { Icon } from "@/components/ui/compose-icons";
+import { BrandIcon } from "@/components/ui/brand-icons";
 
 interface SponsorSlotView {
   slotId: string;
@@ -343,19 +345,7 @@ export default function Sponsors() {
                       : "border-zinc-300/90 bg-white/60 text-zinc-400 dark:border-zinc-700/90 dark:bg-zinc-900/45 dark:text-zinc-500"
                   }`}
                 >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="h-5 w-5 transition-transform duration-200 group-hover:rotate-90"
-                  >
-                    <path
-                      d="M8 3.25v9.5M3.25 8h9.5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  <Icon name="plus" size="1em" strokeWidth={2.25} className="h-5 w-5" />
                 </span>
 
                 <span className="max-w-full truncate text-[11px] font-medium text-zinc-500 transition-colors group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-zinc-100">
@@ -377,29 +367,7 @@ export default function Sponsors() {
               className="bevel-btn group relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200"
             >
               <FigmaFrame compact />
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 16 16"
-                fill="none"
-                className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-zinc-50"
-              >
-                <rect
-                  x="2"
-                  y="3.5"
-                  width="12"
-                  height="9"
-                  rx="1.5"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                />
-                <path
-                  d="m2.5 4.5 5.5 4 5.5-4"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <Icon name="mail" size="1em" strokeWidth={2} className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-zinc-50" />
               <span>Email</span>
             </Link>
 
@@ -410,19 +378,7 @@ export default function Sponsors() {
               className="bevel-btn group relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200"
             >
               <FigmaFrame compact />
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 16 16"
-                fill="none"
-                className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-zinc-50"
-              >
-                <path
-                  d="M2.5 2.5 13.5 13.5M13.5 2.5 2.5 13.5"
-                  stroke="currentColor"
-                  strokeWidth="1.3"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <BrandIcon name="x" title="" className="h-3.5 w-3.5 text-zinc-500 transition-colors group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-zinc-50" />
               <span>X / Twitter</span>
             </Link>
           </div>
@@ -486,14 +442,7 @@ export default function Sponsors() {
                         aria-label="Close sponsor popup"
                         className="bevel-btn flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[8px] text-zinc-500 hover:text-zinc-950 disabled:opacity-50 dark:text-zinc-400 dark:hover:text-zinc-50"
                       >
-                        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
-                          <path
-                            d="M4 4l8 8M12 4l-8 8"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                          />
-                        </svg>
+                        <Icon name="x" size="1em" strokeWidth={2.25} className="h-3.5 w-3.5" />
                       </button>
                     </div>
 

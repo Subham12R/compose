@@ -1,8 +1,18 @@
 "use client";
 
-import { ArrowRight, Check, GitBranch, GitPullRequest, LoaderCircle, Rocket, Play, Search, Square } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { GlassSwap } from "./glass-swap";
+import { createIcon } from "@/components/ui/compose-icons";
+
+const ArrowRight = createIcon("arrow-right", { strokeWidth: 2 });
+const Check = createIcon("check", { strokeWidth: 2 });
+const GitBranch = createIcon("git-branch", { strokeWidth: 2 });
+const GitPullRequest = createIcon("git-pull-request", { strokeWidth: 2 });
+const LoaderCircle = createIcon("loader", { strokeWidth: 2, animate: false });
+const Rocket = createIcon("rocket", { strokeWidth: 2 });
+const Play = createIcon("play", { strokeWidth: 2 });
+const Search = createIcon("search", { strokeWidth: 2 });
+const Square = createIcon("stop", { strokeWidth: 2 });
 
 const PILL = "inline-flex h-10 items-center justify-center rounded-full border text-[13px] font-medium backdrop-blur-md focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-500 motion-safe:transition-[scale,background-color,box-shadow] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.22,1.36,.36,1)]";
 const PRESS = "motion-safe:hover:scale-[1.035] motion-safe:active:scale-[.96]";

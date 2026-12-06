@@ -9,7 +9,8 @@
 let ctx: AudioContext | null = null;
 const lastPlayed: Record<string, number> = {};
 
-function getCtx(): AudioContext | null {
+/** Returns the shared context (created lazily), whatever its state. */
+function ensureCtx(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!ctx) {
     const AudioCtx =
@@ -18,11 +19,70 @@ function getCtx(): AudioContext | null {
     if (!AudioCtx) return null;
     ctx = new AudioCtx();
   }
-  if (ctx.state === "suspended") {
-    ctx.resume().catch(() => {});
-  }
-  return ctx.state === "running" ? ctx : null;
+  return ctx;
 }
+
+function getCtx(): AudioContext | null {
+  const audio = ensureCtx();
+  if (!audio) return null;
+  if (audio.state === "suspended") {
+    audio.resume().catch(() => {});
+  }
+  return audio.state === "running" ? audio : null;
+}
+
+/* ------------------------------ samples ------------------------------ */
+
+const rawSamples: Record<string, Promise<ArrayBuffer | null>> = {};
+const decodedSamples: Record<string, Promise<AudioBuffer | null>> = {};
+
+/** Starts fetching a sample's bytes (no AudioContext needed yet). */
+function preloadSample(url: string) {
+  if (typeof window === "undefined") return;
+  rawSamples[url] ??= fetch(url)
+    .then((res) => (res.ok ? res.arrayBuffer() : null))
+    .catch(() => null);
+}
+
+function decodeSample(audio: AudioContext, url: string): Promise<AudioBuffer | null> {
+  preloadSample(url);
+  decodedSamples[url] ??= (rawSamples[url] ?? Promise.resolve(null))
+    .then((raw) => (raw ? audio.decodeAudioData(raw.slice(0)) : null))
+    .catch(() => {
+      delete decodedSamples[url];
+      return null;
+    });
+  return decodedSamples[url];
+}
+
+/**
+ * Plays a recorded sample through the shared context. Unlike synthesized
+ * tones it waits for a suspended context to resume, so the very first
+ * user gesture on the page still sounds.
+ */
+function sample(url: string, opts: { gain: number; rateJitter?: number }) {
+  const audio = ensureCtx();
+  if (!audio) return;
+  const ready = audio.state === "running" ? Promise.resolve() : audio.resume();
+  Promise.all([ready, decodeSample(audio, url)])
+    .then(([, buffer]) => {
+      if (!buffer || audio.state !== "running") return;
+      const src = audio.createBufferSource();
+      src.buffer = buffer;
+      const jitter = opts.rateJitter ?? 0;
+      src.playbackRate.value = 1 - jitter + Math.random() * jitter * 2;
+      const env = audio.createGain();
+      env.gain.value = opts.gain;
+      src.connect(env);
+      env.connect(audio.destination);
+      src.start();
+    })
+    .catch(() => {
+      // Ignore audio errors when autoplay is blocked.
+    });
+}
+
+const CLICK_URL = "/sounds/click.wav";
 
 function throttle(key: string, gapMs: number): boolean {
   const now = performance.now();
@@ -79,6 +139,17 @@ function tone(opts: {
 }
 
 export const tactile = {
+  /** Fetch sample bytes ahead of the first gesture so clicks feel instant. */
+  preload() {
+    preloadSample(CLICK_URL);
+  },
+
+  /** Global UI click (buttons, links, tabs). Kept quiet so it sits under the UI. */
+  click() {
+    if (!throttle("click", 30)) return;
+    sample(CLICK_URL, { gain: 0.22, rateJitter: 0.02 });
+  },
+
   /** Soft pitched detent tick for chart scrubbers, bars, wedges, and meters. */
   tick(fraction = 0.5, gapMs = 28) {
     if (!throttle("tick", gapMs)) return;

@@ -2,12 +2,24 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import {
-  Box, Boxes, ChevronDown, ChevronLeft, ChevronRight, Cloud, Globe2, Layers3,
-  LayoutGrid, Rocket, Search, Settings2, Shapes, X,
-} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SIDEBAR_AVATAR } from "./sidebar-avatar";
+import { createIcon } from "@/components/ui/compose-icons";
+
+const Box = createIcon("box", { strokeWidth: 2 });
+const Boxes = createIcon("package", { strokeWidth: 2 });
+const ChevronDown = createIcon("chevron-down", { strokeWidth: 2 });
+const ChevronLeft = createIcon("chevron-left", { strokeWidth: 2 });
+const ChevronRight = createIcon("chevron-right", { strokeWidth: 2 });
+const Cloud = createIcon("cloud", { strokeWidth: 2 });
+const Globe2 = createIcon("globe", { strokeWidth: 2 });
+const Layers3 = createIcon("layers", { strokeWidth: 2 });
+const LayoutGrid = createIcon("grid", { strokeWidth: 2 });
+const Rocket = createIcon("rocket", { strokeWidth: 2 });
+const Search = createIcon("search", { strokeWidth: 2 });
+const Settings2 = createIcon("settings", { strokeWidth: 2 });
+const Shapes = createIcon("shapes", { strokeWidth: 2 });
+const X = createIcon("x", { strokeWidth: 2 });
 
 const WORKSPACES = [
   { name: "Compose Inc", detail: "Design and engineering", icon: Box },

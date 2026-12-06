@@ -10,14 +10,14 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import {
-  ArrowRight,
-  Check,
-  Download,
-  LoaderCircle,
-  Mail,
-  Trash2,
-} from "lucide-react";
+import { createIcon } from "@/components/ui/compose-icons";
+
+const ArrowRight = createIcon("arrow-right", { strokeWidth: 2, animate: false });
+const Check = createIcon("check", { strokeWidth: 2, animate: false });
+const Download = createIcon("download", { strokeWidth: 2, animate: false });
+const LoaderCircle = createIcon("loader", { strokeWidth: 2, animate: false });
+const Mail = createIcon("mail", { strokeWidth: 2, animate: false });
+const Trash2 = createIcon("trash", { strokeWidth: 2, animate: false });
 
 /* -------------------------------------------------------------------------- */
 /* Animated Button                                                             */

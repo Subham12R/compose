@@ -8,6 +8,8 @@ import BottomScrollGlow from "./bottom-scroll-glow";
 import { ArrowUpRightIcon, CalendarIcon } from "./icons";
 import { Signature } from "./signature";
 import VisitorCounter from "./visitor-counter";
+import { Icon } from "@/components/ui/compose-icons";
+import { CheckIcon } from "@/components/ui/icons";
 
 export default function Footer() {
   const engraveLightId = useId();
@@ -227,43 +229,9 @@ export default function Footer() {
                 className="bevel-btn flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-zinc-500 dark:text-zinc-400"
               >
                 {emailCopied ? (
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="micro-pop h-3 w-3 text-emerald-600 dark:text-emerald-400"
-                  >
-                    <path
-                      d="M3.25 8.5 6.5 11.75 12.75 4.5"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <CheckIcon drawn className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                 ) : (
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="h-3 w-3"
-                  >
-                    <rect
-                      x="5.5"
-                      y="5.5"
-                      width="7.5"
-                      height="7.5"
-                      rx="1.5"
-                      stroke="currentColor"
-                      strokeWidth="1.3"
-                    />
-                    <path
-                      d="M10.5 3.5H4.5C3.67 3.5 3 4.17 3 5V11"
-                      stroke="currentColor"
-                      strokeWidth="1.3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  <Icon name="copy" size="1em" strokeWidth={2} className="h-3 w-3" />
                 )}
               </button>
             </div>
