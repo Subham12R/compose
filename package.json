@@ -1,6 +1,6 @@
 {
   "name": "compose",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "private": true,
   "license": "MIT",
   "author": "Subham Karmakar <hello@subham12r.dev> (https://subham12r.dev)",
@@ -22,6 +22,8 @@
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
     "@radix-ui/react-slot": "^1.5.1",
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "d3-geo": "^3.1.2",

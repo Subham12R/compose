@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon } from "@/components/ui/icons";
+import { tactile } from "@/lib/tactile-sound";
 import { cn } from "@/lib/utils";
 
 const INITIAL_DIGITS = ["4", "8", "2", "", "", ""] as const;
@@ -29,6 +30,7 @@ export function OtpBlock() {
       const next = [...digits];
       next[index] = "";
       setDigits(next);
+      tactile.off();
       return;
     }
 
@@ -38,6 +40,7 @@ export function OtpBlock() {
         next[index + i] = clean[i];
       }
       setDigits(next);
+      tactile.pop();
       const focusIdx = Math.min(5, index + clean.length);
       inputRefs.current[focusIdx]?.focus();
       return;
@@ -46,6 +49,7 @@ export function OtpBlock() {
     const next = [...digits];
     next[index] = clean;
     setDigits(next);
+    tactile.tick(index / 5, 24);
     if (index < 5) {
       inputRefs.current[index + 1]?.focus();
     }
@@ -102,7 +106,12 @@ export function OtpBlock() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (isComplete) setVerified(true);
+                if (isComplete) {
+                  tactile.chime();
+                  setVerified(true);
+                } else {
+                  tactile.deny();
+                }
               }}
               className="flex flex-col items-center text-center"
             >
@@ -161,7 +170,7 @@ export function OtpBlock() {
                     onKeyDown={(event) => handleKeyDown(index, event)}
                     onPaste={handlePaste}
                     className={cn(
-                      "bevel-well h-11 w-full min-w-0 rounded-[8px] text-center font-mono text-sm font-semibold text-zinc-950 transition-shadow focus:ring-2 focus:ring-zinc-400 focus:outline-none dark:text-zinc-50",
+                      "bevel-well h-11 w-full min-w-0 rounded-[8px] text-center font-mono text-sm font-semibold text-zinc-950 transition-[box-shadow,transform] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] focus:scale-[1.04] focus:ring-2 focus:ring-zinc-400 focus:outline-none dark:text-zinc-50",
                       index === 3 && "col-start-5",
                       digit && "ring-1 ring-black/[0.12] dark:ring-white/[0.16]"
                     )}

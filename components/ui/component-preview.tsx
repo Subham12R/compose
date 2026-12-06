@@ -132,6 +132,21 @@ import {
   LineMap,
   WordSwap,
 } from "@/components/showcase/motion-text-dev";
+import {
+  MagneticProximityText,
+  ParagraphMaskReveal,
+  ScrollHighlightParagraph,
+  ScrollTextReveal,
+  ScrollVelocityMarquee,
+  SplitHeadlineFlip,
+} from "@/components/showcase/text-scroll-animations";
+import { TickSlider } from "@/components/showcase/tick-slider";
+import {
+  EmojiReactor,
+  ImageCompare,
+  ThermalHeatmap,
+} from "@/components/showcase/crafted-widgets";
+import { CreditCard, type CreditCardConfig } from "@/components/showcase/credit-card";
 import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
 import { StatusBadgesDemo } from "@/components/showcase/status-badges";
 import { LogoGridDemo } from "@/components/showcase/logo-grid";
@@ -207,6 +222,8 @@ interface ComponentPreviewProps {
   scale?: number;
   replayKey?: number;
   signatureConfig?: SignatureConfig;
+  creditCardConfig?: CreditCardConfig;
+  onCreditCardFlip?: (flipped: boolean) => void;
 }
 
 const WEEK_DATA = [
@@ -427,6 +444,8 @@ export default function ComponentPreview({
   scale = 100,
   replayKey = 0,
   signatureConfig,
+  creditCardConfig,
+  onCreditCardFlip,
 }: ComponentPreviewProps) {
   const isWorkbench = !compact && !spotlight;
   const accentHex =
@@ -514,6 +533,32 @@ export default function ComponentPreview({
         return compactWrap(<Book3DDemo compact={compact} />, "w-[300px] scale-[0.62]");
       case "button-with-icon":
         return compactWrap(<ButtonWithIconDemo />, "w-[240px] scale-[0.9]");
+      case "credit-card":
+        return compact ? (
+          compactWrap(<CreditCard compact />, "w-[330px] scale-[0.74]")
+        ) : (
+          <CreditCard config={creditCardConfig} onToggleFlip={onCreditCardFlip} />
+        );
+      case "thermal-heatmap":
+        return compact ? compactWrap(<ThermalHeatmap compact />, "w-[360px] scale-[0.82]") : <ThermalHeatmap />;
+      case "image-compare":
+        return compact ? compactWrap(<ImageCompare compact />, "w-[320px] scale-[0.76]") : <ImageCompare />;
+      case "emoji-reactor":
+        return compact ? compactWrap(<EmojiReactor compact />, "w-[320px] scale-[0.84]") : <EmojiReactor />;
+      case "tick-slider":
+        return compact ? compactWrap(<TickSlider />, "w-[300px] scale-[0.9]") : <TickSlider />;
+      case "scroll-text-reveal":
+        return compact ? compactWrap(<ScrollTextReveal compact />, "w-[400px] scale-[0.76]") : <ScrollTextReveal />;
+      case "paragraph-mask-reveal":
+        return compact ? compactWrap(<ParagraphMaskReveal compact />, "w-[360px] scale-[0.82]") : <ParagraphMaskReveal />;
+      case "scroll-highlight-paragraph":
+        return compact ? compactWrap(<ScrollHighlightParagraph compact />, "w-[380px] scale-[0.8]") : <ScrollHighlightParagraph />;
+      case "split-headline-flip":
+        return compact ? compactWrap(<SplitHeadlineFlip compact />, "w-[320px] scale-[0.88]") : <SplitHeadlineFlip />;
+      case "scroll-velocity-marquee":
+        return compact ? compactWrap(<ScrollVelocityMarquee compact />, "w-[440px] scale-[0.8]") : <ScrollVelocityMarquee />;
+      case "magnetic-proximity-text":
+        return compact ? compactWrap(<MagneticProximityText compact />, "w-[340px] scale-[0.86]") : <MagneticProximityText />;
       case "text-reveal":
         return compactWrap(<LoopingText effect="reveal" />, "w-[380px] scale-[0.72]");
       case "text-stagger":

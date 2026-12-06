@@ -71,7 +71,198 @@ export function ${pascal}({ className = "", variant = "bevel" }: ${pascal}Props)
 }
 
 const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
-  /* ------------------------------ Text (6) ------------------------------- */
+  /* ---------------------------- Crafted (4) ------------------------------ */
+  {
+    slug: "credit-card",
+    name: "Credit Card",
+    category: "composed",
+    subCategory: "Cards",
+    isNew: true,
+    description: "Flippable 3D physical credit card with authentic bank and network logos, metallic EMV chip, live 3D tilt sheen, and full inspector customization.",
+    relatedSlugs: ["liquid-pay-button", "balance-card", "liquid-glass"],
+    props: [
+      {
+        name: "config",
+        type: "Partial<CreditCardConfig>",
+        description: "Customize bank, network, metallic finish, holder, expiry, CVV, masking, and flip state.",
+      },
+    ],
+  },
+  {
+    slug: "thermal-heatmap",
+    name: "Thermal Heatmap",
+    category: "composed",
+    subCategory: "Surface",
+    isNew: true,
+    description: "Interactive metaball contour density field that reacts to pointer heat with aurora, infrared, and cobalt palettes.",
+    relatedSlugs: ["liquid-glass", "gooey-hover", "image-compare"],
+    props: [],
+  },
+  {
+    slug: "image-compare",
+    name: "Image Compare",
+    category: "composed",
+    subCategory: "Media",
+    isNew: true,
+    description: "Sculpted before/after image comparison previewer built on @ui-sdk/react/slider with keyboard scrubbing and tactile detents.",
+    relatedSlugs: ["liquid-glass", "genie-viewer", "tick-slider"],
+    props: [
+      {
+        name: "src",
+        type: "string",
+        defaultValue: '"/lakeside.png"',
+        description: "Image URL to compare.",
+      },
+      {
+        name: "beforeLabel",
+        type: "string",
+        defaultValue: '"Raw"',
+        description: "Label for the left side.",
+      },
+      {
+        name: "afterLabel",
+        type: "string",
+        defaultValue: '"Graded"',
+        description: "Label for the right side.",
+      },
+    ],
+  },
+  {
+    slug: "emoji-reactor",
+    name: "Emoji Reactor",
+    category: "composed",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Tactile message reaction bar with a floating picker and flying emoji particles that arc and pop into the reaction pills.",
+    relatedSlugs: ["stars-button", "notification-pill", "gooey-hover"],
+    props: [
+      {
+        name: "message",
+        type: "string",
+        defaultValue: '"Shipped the new onboarding flow"',
+        description: "Message bubble text above the reactions.",
+      },
+    ],
+  },
+  /* ------------------------------ Text (12) ------------------------------ */
+  {
+    slug: "tick-slider",
+    name: "Tick Slider",
+    subCategory: "Inputs",
+    isNew: true,
+    description: "Segmented vertical tick-bar slider built on @ui-sdk/react/slider with keyboard support and value-pitched detent ticks.",
+    relatedSlugs: ["slider", "range-selector", "line-map"],
+    props: [
+      {
+        name: "defaultValue",
+        type: "number",
+        defaultValue: "50",
+        description: "Initial slider value.",
+      },
+      {
+        name: "min",
+        type: "number",
+        defaultValue: "0",
+        description: "Minimum value.",
+      },
+      {
+        name: "max",
+        type: "number",
+        defaultValue: "100",
+        description: "Maximum value.",
+      },
+      {
+        name: "step",
+        type: "number",
+        defaultValue: "1",
+        description: "Step increment.",
+      },
+    ],
+  },
+  {
+    slug: "scroll-text-reveal",
+    name: "Scroll Word Reveal",
+    subCategory: "Text",
+    isNew: true,
+    description: "Scroll-driven paragraph illumination where each word sharpens from muted blur into full ink.",
+    relatedSlugs: ["scroll-highlight-paragraph", "paragraph-mask-reveal", "text-blur"],
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Paragraph text revealed word by word as you scroll.",
+      },
+    ],
+  },
+  {
+    slug: "paragraph-mask-reveal",
+    name: "Paragraph Line Mask",
+    subCategory: "Text",
+    isNew: true,
+    description: "Multi-line editorial paragraph rising cleanly from baseline masks with staggered cadence.",
+    relatedSlugs: ["text-reveal", "scroll-text-reveal", "typography"],
+    props: [
+      {
+        name: "lines",
+        type: "readonly string[]",
+        description: "Lines of the paragraph revealed in sequence.",
+      },
+    ],
+  },
+  {
+    slug: "scroll-highlight-paragraph",
+    name: "Scroll Highlight",
+    subCategory: "Text",
+    isNew: true,
+    description: "Editorial paragraph with scroll-scrubbed highlighter sweeps across key phrases.",
+    relatedSlugs: ["scroll-text-reveal", "paragraph-mask-reveal", "text-reveal"],
+    props: [],
+  },
+  {
+    slug: "split-headline-flip",
+    name: "3D Split Flip",
+    subCategory: "Text",
+    isNew: true,
+    description: "Perspective 3D character flip headline with overshoot spring cadence and click-to-cycle.",
+    relatedSlugs: ["word-swap", "text-stagger", "text-reveal"],
+    props: [
+      {
+        name: "phrases",
+        type: "readonly string[]",
+        description: "Headlines cycled on an interval or click.",
+      },
+    ],
+  },
+  {
+    slug: "scroll-velocity-marquee",
+    name: "Scroll Velocity Text",
+    subCategory: "Text",
+    isNew: true,
+    description: "Kinetic display ribbon whose speed and slant respond dynamically to scroll velocity.",
+    relatedSlugs: ["text-wave", "magnetic-proximity-text", "scroll-text-reveal"],
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Repeating display phrase driven by scroll momentum.",
+      },
+    ],
+  },
+  {
+    slug: "magnetic-proximity-text",
+    name: "Proximity Weight & Lift",
+    subCategory: "Text",
+    isNew: true,
+    description: "Variable-font headline where letters swell in weight and lift with Gaussian pointer falloff.",
+    relatedSlugs: ["text-wave", "text-stagger", "split-headline-flip"],
+    props: [
+      {
+        name: "text",
+        type: "string",
+        description: "Display line that reacts to pointer proximity.",
+      },
+    ],
+  },
   {
     slug: "text-reveal",
     name: "Text Reveal",
@@ -391,6 +582,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   {
     slug: "editor-toolbar",
     name: "Editor Toolbar",
+    category: "composed",
     subCategory: "Controls",
     isNew: true,
     description: "Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text.",

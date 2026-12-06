@@ -2,6 +2,7 @@
 
 import { subscribeToReducedMotion, getReducedMotionSnapshot, getReducedMotionServerSnapshot } from "@/lib/reduced-motion"
 import * as React from "react"
+import { tactile } from "@/lib/tactile-sound"
 import { Cell, Label, Pie, PieChart, Sector } from "recharts"
 
 import { cn } from "@/lib/utils"
@@ -284,10 +285,16 @@ function DonutChart({
             activeIndex={activeIndex ?? undefined}
             activeShape={renderActiveSector}
             inactiveShape={renderInactiveSector}
-            onMouseEnter={(_, idx) => setActiveIndex(idx)}
-            onClick={(_, idx) =>
+            onMouseEnter={(_, idx) => {
+              if (activeIndex !== idx) {
+                tactile.tick(slices.length > 1 ? idx / (slices.length - 1) : 0.5, 32)
+              }
+              setActiveIndex(idx)
+            }}
+            onClick={(_, idx) => {
+              tactile.tick(slices.length > 1 ? idx / (slices.length - 1) : 0.5, 32)
               setActiveIndex((prev) => (prev === idx ? null : idx))
-            }
+            }}
             isAnimationActive={animate && !reducedMotion}
             animationDuration={animationDuration}
             animationEasing="ease-in-out"

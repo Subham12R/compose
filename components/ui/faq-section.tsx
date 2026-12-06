@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { tactile } from "@/lib/tactile-sound";
 import { cn } from "@/lib/utils";
 
 export interface FaqItem {
@@ -65,7 +66,11 @@ export function FaqAccordion({
               type="button"
               aria-expanded={isOpen}
               aria-controls={panelId}
-              onClick={() => setOpenId(isOpen ? null : item.id)}
+              onClick={() => {
+                if (isOpen) tactile.off();
+                else tactile.pop();
+                setOpenId(isOpen ? null : item.id);
+              }}
               className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
             >
               <span className="text-[13px] font-medium tracking-tight text-zinc-900 sm:text-sm dark:text-zinc-100">
@@ -74,7 +79,7 @@ export function FaqAccordion({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "bevel-btn flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] dark:text-zinc-300",
+                  "bevel-btn flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-zinc-600 transition-transform duration-320 ease-[cubic-bezier(0.34,1.45,0.64,1)] dark:text-zinc-300",
                   isOpen && "rotate-45"
                 )}
               >

@@ -38,7 +38,7 @@ export default function SegmentedTabs<T extends string>({
         pill.style.transition = "none";
       } else {
         pill.style.transition =
-          "transform 300ms cubic-bezier(0.22, 1, 0.36, 1), width 300ms cubic-bezier(0.22, 1, 0.36, 1)";
+          "transform 320ms cubic-bezier(0.34, 1.38, 0.64, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1)";
       }
 
       pill.style.width = `${btn.offsetWidth}px`;
@@ -92,13 +92,13 @@ export default function SegmentedTabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       onMouseLeave={handleHoverLeave}
-      className={`bevel-well relative inline-flex items-center gap-1 rounded-[10px] p-1 ${className}`}
+      className={`bevel-well relative inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-[10px] p-1 ${className}`}
     >
       {/* Sliding soft shadow hover pill */}
       <span
         ref={hoverPillRef}
         aria-hidden="true"
-        className="bevel-tab-hover pointer-events-none absolute top-1 bottom-1 left-0 z-0 rounded-[7px] opacity-0 transition-[transform,width,opacity] duration-240 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+        className="bevel-tab-hover pointer-events-none absolute top-1 bottom-1 left-0 z-0 rounded-[7px] opacity-0 transition-[transform,width,opacity] duration-160 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
       />
 
       {/* Sliding active beveled thumb */}
@@ -126,7 +126,7 @@ export default function SegmentedTabs<T extends string>({
               }
               onChange(opt.id);
             }}
-            className={`relative z-20 cursor-pointer rounded-[7px] px-2.5 py-1 text-[11px] font-medium transition-colors duration-200 ${
+            className={`relative z-20 shrink-0 cursor-pointer rounded-[7px] px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition-[color,transform] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96] motion-reduce:active:scale-100 ${
               active
                 ? "text-zinc-950 dark:text-zinc-50"
                 : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"

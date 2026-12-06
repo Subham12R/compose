@@ -45,17 +45,30 @@ export function SelectionFrameDemo({ compact = false }: { compact?: boolean }) {
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-10 pt-3 pb-4">
-        <a
-          href="#components"
-          {...target("button")}
-          className="relative inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-b from-white to-zinc-100 px-4 py-2 text-[13px] font-medium text-zinc-950 shadow-[inset_0_1px_0_white,0_1px_2px_rgba(0,0,0,0.12),0_0_0_1px_rgba(0,0,0,0.06)] dark:from-zinc-50 dark:to-zinc-200"
-        >
-          <FigmaFrame radiusLabel="R 10" showDimensions accent={accent} visible={pinned || hot === "button"} />
-          Browse components
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
-            <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </a>
+        {compact ? (
+          <span
+            {...target("button")}
+            className="relative inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-b from-white to-zinc-100 px-4 py-2 text-[13px] font-medium text-zinc-950 shadow-[inset_0_1px_0_white,0_1px_2px_rgba(0,0,0,0.12),0_0_0_1px_rgba(0,0,0,0.06)] dark:from-zinc-50 dark:to-zinc-200"
+          >
+            <FigmaFrame radiusLabel="R 10" showDimensions accent={accent} visible={pinned || hot === "button"} />
+            Browse components
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+              <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        ) : (
+          <a
+            href="#components"
+            {...target("button")}
+            className="relative inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-b from-white to-zinc-100 px-4 py-2 text-[13px] font-medium text-zinc-950 shadow-[inset_0_1px_0_white,0_1px_2px_rgba(0,0,0,0.12),0_0_0_1px_rgba(0,0,0,0.06)] dark:from-zinc-50 dark:to-zinc-200"
+          >
+            <FigmaFrame radiusLabel="R 10" showDimensions accent={accent} visible={pinned || hot === "button"} />
+            Browse components
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+              <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        )}
 
         <div {...target("card")} tabIndex={0} className="bevel-frame-outer relative rounded-[14px] p-1 outline-none">
           <FigmaFrame radiusLabel="R 14" showDimensions accent={accent} visible={pinned || hot === "card"} />

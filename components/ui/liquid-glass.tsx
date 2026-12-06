@@ -46,20 +46,20 @@ function buildDisplacementMap(
     4,
     Math.min(bevel, Math.min(width, height) * 0.46)
   );
-  const key = `v3-${Math.round(width)}x${Math.round(height)}-r${Math.round(clampedR)}-b${Math.round(clampedBevel)}`;
+  const key = `v4-${Math.round(width)}x${Math.round(height)}-r${Math.round(clampedR)}-b${Math.round(clampedBevel)}`;
 
   const cached = DISPLACEMENT_CACHE.get(key);
   if (cached) return cached;
 
-  const scale = Math.min(1, 240 / Math.max(width, height));
-  const cw = Math.max(48, Math.round(width * scale));
-  const ch = Math.max(48, Math.round(height * scale));
+  const scale = Math.min(1, 360 / Math.max(width, height));
+  const cw = Math.max(64, Math.round(width * scale));
+  const ch = Math.max(64, Math.round(height * scale));
   const hx = cw / 2;
   const hy = ch / 2;
   const r = clampedR * scale;
-  const bw = Math.max(3, clampedBevel * scale);
+  const bw = Math.max(4, clampedBevel * scale);
 
-  // Smooth C2 convex lens heightfield: flat H=1, H'=0 across the interior before any miter line
+  // Silky C2 quintic-sine bevel profile: zero infinite-slope spike at the outer edge
   const H = new Float32Array(cw * ch);
   for (let y = 0; y < ch; y++) {
     const py = y + 0.5 - hy;
@@ -68,31 +68,38 @@ function buildDisplacementMap(
       const sd = sdRoundedBox(px, py, hx, hy, r);
       const s = -sd;
       if (s <= 0) continue;
-      const t = Math.min(1, s / bw);
-      const inv = 1 - t;
-      H[y * cw + x] = Math.pow(1 - inv * inv * inv * inv, 0.25);
+      const u = Math.min(1, s / bw);
+      const smooth = u * u * u * (u * (u * 6 - 15) + 10);
+      H[y * cw + x] = Math.sin(smooth * Math.PI * 0.5);
     }
   }
 
-  // Separable 3x3 smoothing pass eliminates quantization jitter along curved edges
-  const H1 = new Float32Array(cw * ch);
-  for (let y = 0; y < ch; y++) {
-    for (let x = 0; x < cw; x++) {
-      const i = y * cw + x;
-      const l = x > 0 ? H[i - 1] : 0;
-      const rVal = x + 1 < cw ? H[i + 1] : 0;
-      H1[i] = 0.25 * l + 0.5 * H[i] + 0.25 * rVal;
+  // 3 separable Gaussian smoothing passes for buttery-smooth continuous gradients
+  let src = H;
+  const tmp = new Float32Array(cw * ch);
+  let dst = new Float32Array(cw * ch);
+  for (let pass = 0; pass < 3; pass++) {
+    for (let y = 0; y < ch; y++) {
+      const row = y * cw;
+      for (let x = 0; x < cw; x++) {
+        const l = x > 0 ? src[row + x - 1] : src[row + x];
+        const rVal = x + 1 < cw ? src[row + x + 1] : src[row + x];
+        tmp[row + x] = 0.25 * l + 0.5 * src[row + x] + 0.25 * rVal;
+      }
     }
-  }
-  const H2 = new Float32Array(cw * ch);
-  for (let y = 0; y < ch; y++) {
-    for (let x = 0; x < cw; x++) {
-      const i = y * cw + x;
-      const uVal = y > 0 ? H1[i - cw] : 0;
-      const dVal = y + 1 < ch ? H1[i + cw] : 0;
-      H2[i] = 0.25 * uVal + 0.5 * H1[i] + 0.25 * dVal;
+    for (let y = 0; y < ch; y++) {
+      const ym = y > 0 ? (y - 1) * cw : 0;
+      const y0 = y * cw;
+      const yp = y + 1 < ch ? (y + 1) * cw : (ch - 1) * cw;
+      for (let x = 0; x < cw; x++) {
+        dst[y0 + x] = 0.25 * tmp[ym + x] + 0.5 * tmp[y0 + x] + 0.25 * tmp[yp + x];
+      }
     }
+    const swap = src;
+    src = dst;
+    dst = swap;
   }
+  const H2 = src;
 
   const gradX = new Float32Array(cw * ch);
   const gradY = new Float32Array(cw * ch);
@@ -101,12 +108,15 @@ function buildDisplacementMap(
   for (let y = 0; y < ch; y++) {
     const ym = y > 0 ? y - 1 : 0;
     const yp = y + 1 < ch ? y + 1 : ch - 1;
+    const ny = (y + 0.5 - hy) / Math.max(1, hy);
     for (let x = 0; x < cw; x++) {
       const xm = x > 0 ? x - 1 : 0;
       const xp = x + 1 < cw ? x + 1 : cw - 1;
+      const nx = (x + 0.5 - hx) / Math.max(1, hx);
       const i = y * cw + x;
-      const gx = (H2[y * cw + xp] - H2[y * cw + xm]) * 0.5;
-      const gy = (H2[yp * cw + x] - H2[ym * cw + x]) * 0.5;
+      const interior = H2[i];
+      const gx = (H2[y * cw + xp] - H2[y * cw + xm]) * 0.55 - nx * interior * 0.032;
+      const gy = (H2[yp * cw + x] - H2[ym * cw + x]) * 0.55 - ny * interior * 0.032;
       gradX[i] = gx;
       gradY[i] = gy;
       const mag = Math.hypot(gx, gy);
@@ -134,7 +144,7 @@ function buildDisplacementMap(
   }
 
   ctx.putImageData(img, 0, 0);
-  const maxDisp = Math.min(18, Math.max(7, clampedBevel * 0.95));
+  const maxDisp = Math.min(20, Math.max(9, clampedBevel * 1.05));
   const result = { url: canvas.toDataURL("image/png"), maxDisp };
 
   if (DISPLACEMENT_CACHE.size >= MAX_CACHE_ENTRIES) {
@@ -215,15 +225,20 @@ export function LiquidGlass({
   const gScale = baseScale;
   const bScale = baseScale * Math.max(0.2, 1 - dispersion);
 
+  const isClear = frost <= 2;
   const bodyBackground = tint
-    ? `linear-gradient(155deg, color-mix(in srgb, ${tint} 24%, rgba(255,255,255,0.34)) 0%, color-mix(in srgb, ${tint} 14%, rgba(255,255,255,0.14)) 100%)`
-    : isDark
-      ? "linear-gradient(155deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 55%, rgba(255,255,255,0.1) 100%)"
-      : "linear-gradient(155deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.26) 100%)";
+    ? `linear-gradient(155deg, color-mix(in srgb, ${tint} 18%, rgba(255,255,255,0.14)) 0%, color-mix(in srgb, ${tint} 8%, rgba(255,255,255,0.03)) 100%)`
+    : isClear
+      ? isDark
+        ? "linear-gradient(155deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.015) 50%, rgba(255,255,255,0.06) 100%)"
+        : "linear-gradient(155deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 48%, rgba(255,255,255,0.12) 100%)"
+      : isDark
+        ? "linear-gradient(155deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 55%, rgba(255,255,255,0.12) 100%)"
+        : "linear-gradient(155deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.14) 55%, rgba(255,255,255,0.24) 100%)";
 
   const rimBoxShadow = isDark
-    ? "inset 0 1px 0.75px rgba(255,255,255,0.52), inset 0 -1px 1px rgba(255,255,255,0.18), 0 12px 30px -8px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.2)"
-    : "inset 0 1px 0.75px rgba(255,255,255,0.85), inset 0 -1px 1px rgba(255,255,255,0.32), 0 12px 28px -10px rgba(0,0,0,0.28), 0 0 0 1px rgba(255,255,255,0.38)";
+    ? "inset 0 1.25px 1px rgba(255,255,255,0.62), inset 0 -1.25px 1.5px rgba(255,255,255,0.22), inset 1px 0 1px rgba(255,255,255,0.24), inset 0 0 14px rgba(0,0,0,0.22), 0 16px 36px -10px rgba(0,0,0,0.58), 0 0 0 0.75px rgba(255,255,255,0.26)"
+    : "inset 0 1.25px 1px rgba(255,255,255,0.92), inset 0 -1.25px 1.5px rgba(255,255,255,0.42), inset 1px 0 1px rgba(255,255,255,0.38), inset 0 0 12px rgba(0,0,0,0.08), 0 14px 32px -10px rgba(0,0,0,0.32), 0 0 0 0.75px rgba(255,255,255,0.48)";
 
   return (
     <div
@@ -311,34 +326,41 @@ export function LiquidGlass({
                 result="chanB"
               />
               <feBlend in="chanR" in2="chanG" mode="screen" result="rg" />
-              <feBlend in="rg" in2="chanB" mode="screen" />
+              <feBlend in="rg" in2="chanB" mode="screen" result="rgb" />
+              <feGaussianBlur in="rgb" stdDeviation="0.45" />
             </filter>
           </defs>
         </svg>
       )}
 
-      {/* Layer 1: Universal Saturated Frost Glass */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit]"
-        style={{
-          background: bodyBackground,
-          backdropFilter: `blur(${frost}px) saturate(185%) brightness(${isDark ? 1.08 : 1.04})`,
-          WebkitBackdropFilter: `blur(${frost}px) saturate(185%) brightness(${isDark ? 1.08 : 1.04})`,
-        }}
-      />
-
-      {/* Layer 2: Snell's Law Chromatic Refraction Overlay */}
+      {/* Layer 1: Snell's Law Chromatic Refraction directly on crisp backdrop */}
       {mapData && (
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-[inherit]"
           style={{
-            backdropFilter: `url(#${filterId})`,
-            WebkitBackdropFilter: `url(#${filterId})`,
+            backdropFilter: `url(#${filterId}) saturate(165%) contrast(1.06)`,
+            WebkitBackdropFilter: `url(#${filterId}) saturate(165%) contrast(1.06)`,
           }}
         />
       )}
+
+      {/* Layer 2: Crystal-clear or frosted optical body */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit]"
+        style={{
+          background: bodyBackground,
+          backdropFilter:
+            frost > 0.5
+              ? `blur(${frost}px) saturate(150%) brightness(${isDark ? 1.06 : 1.03})`
+              : `saturate(135%) brightness(${isDark ? 1.05 : 1.02})`,
+          WebkitBackdropFilter:
+            frost > 0.5
+              ? `blur(${frost}px) saturate(150%) brightness(${isDark ? 1.06 : 1.03})`
+              : `saturate(135%) brightness(${isDark ? 1.05 : 1.02})`,
+        }}
+      />
 
       {/* Layer 3a: Angled Apple Corner Specular Rim Catchlights */}
       <span
@@ -623,12 +645,12 @@ const FINISH_PARAMS: Record<
   GlassFinish,
   { frost: number; refraction: number; dispersion: number; label: string }
 > = {
-  clear: { frost: 1.2, refraction: 1.0, dispersion: 0.06, label: "Clear" },
-  frosted: { frost: 8, refraction: 0.75, dispersion: 0.04, label: "Frosted" },
+  clear: { frost: 0.45, refraction: 1.15, dispersion: 0.08, label: "Clear" },
+  frosted: { frost: 6.5, refraction: 0.75, dispersion: 0.04, label: "Frosted" },
   prismatic: {
-    frost: 0.8,
-    refraction: 1.35,
-    dispersion: 0.16,
+    frost: 0.3,
+    refraction: 1.45,
+    dispersion: 0.18,
     label: "Prismatic",
   },
 };
@@ -706,8 +728,8 @@ export function LiquidGlassDemo({
       {/* Scenic Print or Mesh Backdrop */}
       {backdrop === "scenic" ? (
         <Image
-          src="/liquid-glass-bg.jpg"
-          alt="Himalayan monastery backdrop"
+          src="/liquid-glass-street.jpg"
+          alt="Chinatown street market backdrop"
           fill
           loading="eager"
           sizes="(max-width: 768px) 100vw, 840px"
@@ -723,14 +745,32 @@ export function LiquidGlassDemo({
           }}
         />
       ) : (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(55% 65% at 22% 28%, rgba(56,189,248,0.62) 0%, transparent 65%), radial-gradient(55% 65% at 78% 72%, rgba(244,63,94,0.58) 0%, transparent 65%), linear-gradient(160deg, #09090f 0%, #141422 50%, #0b0b12 100%)",
-          }}
-        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden bg-[#070709]">
+          {/* Sculpted monochrome obsidian studio light ribs */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(58% 68% at 18% 18%, rgba(255,255,255,0.16) 0%, transparent 62%), radial-gradient(50% 60% at 82% 78%, rgba(212,175,130,0.16) 0%, transparent 64%), radial-gradient(45% 45% at 50% 50%, rgba(161,161,170,0.09) 0%, transparent 70%), linear-gradient(155deg, #060608 0%, #121216 46%, #08080b 100%)",
+            }}
+          />
+          {/* Subtle architectural ribbed texture so refraction bends crisp lines */}
+          <div
+            className="absolute inset-0 opacity-[0.12]"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(112deg, rgba(255,255,255,0.5) 0px, transparent 1px, transparent 18px)",
+            }}
+          />
+          {/* Rich tactile film-grain noise */}
+          <div
+            className="absolute inset-0 opacity-75 mix-blend-overlay"
+            style={{
+              backgroundImage: "var(--bevel-noise)",
+              backgroundRepeat: "repeat",
+            }}
+          />
+        </div>
       )}
 
       {/* Typography layer on synthetic backdrops only */}

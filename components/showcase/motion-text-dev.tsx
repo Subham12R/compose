@@ -618,7 +618,7 @@ export function LineMap({
                 type="button"
                 aria-current={on ? "location" : undefined}
                 onClick={() => setActive(i)}
-                className={`flex h-full w-full min-w-0 cursor-pointer items-center pr-2 text-left ${
+                className={`flex h-full w-full min-w-0 cursor-pointer items-center rounded-[6px] pr-2 text-left outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 active:opacity-80 ${
                   compact ? "text-[12.5px]" : "text-[14px]"
                 } ${
                   on

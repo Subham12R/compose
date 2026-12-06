@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckIcon } from "@/components/ui/icons";
+import { tactile } from "@/lib/tactile-sound";
 
 export function LoginBlock() {
   const [email, setEmail] = useState("subham@compose.dev");
@@ -29,7 +30,10 @@ export function LoginBlock() {
               </p>
               <button
                 type="button"
-                onClick={() => setSignedInUser(null)}
+                onClick={() => {
+                  tactile.off();
+                  setSignedInUser(null);
+                }}
                 className="bevel-btn mt-5 w-full cursor-pointer rounded-[10px] py-2 text-xs font-medium text-zinc-800 dark:text-zinc-100"
               >
                 Sign out
@@ -50,7 +54,10 @@ export function LoginBlock() {
               <div className="mt-5 grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
-                  onClick={() => setSignedInUser("github/subham12r")}
+                  onClick={() => {
+                    tactile.chime();
+                    setSignedInUser("github/subham12r");
+                  }}
                   className="bevel-btn flex cursor-pointer items-center justify-center gap-2 rounded-[10px] py-2 text-xs font-medium text-zinc-800 dark:text-zinc-100"
                 >
                   <svg
@@ -65,7 +72,10 @@ export function LoginBlock() {
 
                 <button
                   type="button"
-                  onClick={() => setSignedInUser("google/subham")}
+                  onClick={() => {
+                    tactile.chime();
+                    setSignedInUser("google/subham");
+                  }}
                   className="bevel-btn flex cursor-pointer items-center justify-center gap-2 rounded-[10px] py-2 text-xs font-medium text-zinc-800 dark:text-zinc-100"
                 >
                   <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
@@ -102,7 +112,12 @@ export function LoginBlock() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  if (email.trim()) setSignedInUser(email.trim());
+                  if (email.trim()) {
+                    tactile.chime();
+                    setSignedInUser(email.trim());
+                  } else {
+                    tactile.deny();
+                  }
                 }}
                 className="space-y-3.5"
               >
@@ -134,7 +149,13 @@ export function LoginBlock() {
                     </label>
                     <button
                       type="button"
-                      onClick={() => setShowPassword((v) => !v)}
+                      onClick={() => {
+                        setShowPassword((v) => {
+                          if (!v) tactile.pop();
+                          else tactile.off();
+                          return !v;
+                        });
+                      }}
                       className="cursor-pointer font-mono text-[10px] text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                     >
                       {showPassword ? "Hide" : "Show"}

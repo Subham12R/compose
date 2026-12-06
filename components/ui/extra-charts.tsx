@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { tactile } from "@/lib/tactile-sound";
 import { ArrowUpIcon, ArrowUpRightIcon } from "./icons";
 
 function useRevealOnce<T extends HTMLElement>(initiallyRevealed = false) {
@@ -189,14 +190,20 @@ export function SalesGoalGauge({
               <g
                 key={w.index}
                 onMouseEnter={() => {
+                  if (hoveredWedge !== w.index) {
+                    tactile.tick(w.index / (WEDGE_COUNT - 1), 28);
+                  }
                   setHoveredWedge(w.index);
                   setActiveCount(w.index + 1);
                 }}
-                onClick={() => setActiveCount(w.index + 1)}
+                onClick={() => {
+                  tactile.tick(w.index / (WEDGE_COUNT - 1), 28);
+                  setActiveCount(w.index + 1);
+                }}
                 style={{
                   transform: `scale(${scale})`,
                   transformOrigin: "128px 122px",
-                  transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  transition: "transform 280ms cubic-bezier(0.34, 1.45, 0.64, 1)",
                 }}
                 className="cursor-pointer"
               >
@@ -350,7 +357,7 @@ export function HatchedRevenueChart({
       <div className="relative my-2 pt-16 pb-1">
         {/* Flat gliding floating tooltip */}
         <div
-          className="pointer-events-none absolute top-1 z-20 -translate-x-1/2 rounded-[10px] border border-black/[0.07] bg-white px-2.5 py-1.5 shadow-[0_6px_18px_-6px_rgba(0,0,0,0.12)] transition-[left] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/[0.1] dark:bg-zinc-800"
+          className="pointer-events-none absolute top-1 z-20 -translate-x-1/2 rounded-[10px] border border-black/[0.07] bg-white px-2.5 py-1.5 shadow-[0_6px_18px_-6px_rgba(0,0,0,0.12)] transition-[left] duration-300 ease-[cubic-bezier(0.34,1.32,0.64,1)] dark:border-white/[0.1] dark:bg-zinc-800"
           style={{ left: `${tooltipLeftPct}%` }}
         >
           <p className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
@@ -442,15 +449,23 @@ export function HatchedRevenueChart({
             return (
               <g
                 key={m.month}
-                onMouseEnter={() => setActiveIdx(i)}
-                onClick={() => setActiveIdx(i)}
+                onMouseEnter={() => {
+                  if (activeIdx !== i) {
+                    tactile.tick((m.base + m.cap) / 90, 32);
+                    setActiveIdx(i);
+                  }
+                }}
+                onClick={() => {
+                  tactile.tick((m.base + m.cap) / 90, 32);
+                  setActiveIdx(i);
+                }}
                 className={`cursor-pointer ${
                   revealed ? "chart-bar-rise" : "opacity-0"
                 }`}
-                style={{ animationDelay: `${i * 55}ms` }}
+                style={{ animationDelay: `${i * 40}ms` }}
               >
                 <g
-                  className="transition-[transform,opacity] duration-240 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="transition-[transform,opacity] duration-280 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
                   style={{
                     transform: isSelected ? "scale(1.04)" : "scale(0.985)",
                     transformOrigin: `${cx}px ${baseline}px`,
@@ -629,12 +644,18 @@ export function SegmentedMetricsChart({
             <button
               key={grp.id}
               type="button"
-              onMouseEnter={() => setHoveredGroup(grp.id)}
+              onMouseEnter={() => {
+                if (hoveredGroup !== grp.id) {
+                  tactile.tick(grp.bars / 10, 32);
+                }
+                setHoveredGroup(grp.id);
+              }}
               onMouseLeave={() => setHoveredGroup(null)}
-              onClick={() =>
-                setHoveredGroup((prev) => (prev === grp.id ? null : grp.id))
-              }
-              className={`cursor-pointer text-left transition-opacity duration-200 ${
+              onClick={() => {
+                tactile.tick(grp.bars / 10, 32);
+                setHoveredGroup((prev) => (prev === grp.id ? null : grp.id));
+              }}
+              className={`cursor-pointer text-left transition-[opacity,transform] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96] ${
                 isDimmed ? "opacity-40" : "opacity-100"
               }`}
             >
@@ -662,7 +683,12 @@ export function SegmentedMetricsChart({
           return (
             <div
               key={grp.id}
-              onMouseEnter={() => setHoveredGroup(grp.id)}
+              onMouseEnter={() => {
+                if (hoveredGroup !== grp.id) {
+                  tactile.tick(grp.bars / 10, 32);
+                }
+                setHoveredGroup(grp.id);
+              }}
               onMouseLeave={() => setHoveredGroup(null)}
               style={{ flex: grp.bars }}
               className={`flex cursor-pointer items-stretch gap-[3px] transition-opacity duration-200 ${

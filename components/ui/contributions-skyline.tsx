@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { tactile } from "@/lib/tactile-sound";
 import { ArrowUpRightIcon } from "./icons";
 
 /* -------------------------------------------------------------------------- */
@@ -676,6 +677,10 @@ export function ContributionsSkyline({
     s.hovered = index;
     setHovered(index);
     if (index !== null) {
+      const cell = model.cells[index];
+      const maxCount = model.stats.busiest?.count ?? 1;
+      const frac = cell && maxCount > 0 ? cell.count / maxCount : 0.3;
+      tactile.tick(frac, 34);
       const q = s.tops.get(index);
       const canvas = canvasRef.current;
       const root = rootRef.current;

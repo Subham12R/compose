@@ -14,6 +14,7 @@ import { AutoFit } from "@/components/showcase/mockup-kit";
 import { SqueezeCarouselBlock } from "@/components/showcase/squeeze-block";
 import { TestimonialSpotlight } from "@/components/showcase/motion-text-dev";
 import { COMPONENTS_CATALOG } from "@/lib/components-catalog";
+import { tactile } from "@/lib/tactile-sound";
 import { cn } from "@/lib/utils";
 import { BarChart } from "./charts";
 import { ContributionsSkyline } from "./contributions-skyline";
@@ -307,6 +308,7 @@ function BlockShowcaseCard({
   async function handleCopyCli() {
     try {
       await navigator.clipboard.writeText(cliCommand);
+      tactile.chime();
       setCopied(true);
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -354,7 +356,10 @@ function BlockShowcaseCard({
                 <button
                   key={mode}
                   type="button"
-                  onClick={() => setViewport(mode)}
+                  onClick={() => {
+                    tactile.tick(mode === "mobile" ? 0.2 : mode === "tablet" ? 0.55 : 0.9, 28);
+                    setViewport(mode);
+                  }}
                   aria-label={`Preview ${mode} width`}
                   title={
                     mode === "desktop"
@@ -364,7 +369,7 @@ function BlockShowcaseCard({
                         : "Mobile (390px)"
                   }
                   className={cn(
-                    "flex h-6 w-7 cursor-pointer items-center justify-center rounded-full transition-colors",
+                    "flex h-6 w-7 cursor-pointer items-center justify-center rounded-full transition-[color,transform] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.94]",
                     viewport === mode
                       ? "bevel-tab-thumb text-zinc-950 dark:text-zinc-50"
                       : "text-zinc-400 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200"

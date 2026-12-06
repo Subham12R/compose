@@ -1,7 +1,7 @@
 # ComposeUI — Complete LLM & Agent Reference
 
 > Canonical URL: https://compose.subham12r.dev
-> Total Entries: 164 (155 components + 9 blocks)
+> Total Entries: 175 (166 components + 9 blocks)
 
 ## Design System Rules
 
@@ -379,6 +379,110 @@
   - `bare` (`boolean`, default `false`): Omit the outer card wrapper when embedding inside a stage.
   - `href` (`string`): Optional link rendered beside the title.
 
+### Credit Card (`credit-card`)
+- URL: https://compose.subham12r.dev/components/credit-card
+- Registry JSON: https://compose.subham12r.dev/r/credit-card.json
+- CLI: `npx compose-ui-cli add credit-card`
+- Category: composed / Cards
+- Description: Flippable 3D physical credit card with authentic bank and network logos, metallic EMV chip, live 3D tilt sheen, and full inspector customization.
+- Props:
+  - `config` (`Partial<CreditCardConfig>`): Customize bank, network, metallic finish, holder, expiry, CVV, masking, and flip state.
+
+### Thermal Heatmap (`thermal-heatmap`)
+- URL: https://compose.subham12r.dev/components/thermal-heatmap
+- Registry JSON: https://compose.subham12r.dev/r/thermal-heatmap.json
+- CLI: `npx compose-ui-cli add thermal-heatmap`
+- Category: composed / Surface
+- Description: Interactive metaball contour density field that reacts to pointer heat with aurora, infrared, and cobalt palettes.
+- Props:
+  - Standard HTML/React attributes
+
+### Image Compare (`image-compare`)
+- URL: https://compose.subham12r.dev/components/image-compare
+- Registry JSON: https://compose.subham12r.dev/r/image-compare.json
+- CLI: `npx compose-ui-cli add image-compare`
+- Category: composed / Media
+- Description: Sculpted before/after image comparison previewer built on @ui-sdk/react/slider with keyboard scrubbing and tactile detents.
+- Props:
+  - `src` (`string`, default `"/lakeside.png"`): Image URL to compare.
+  - `beforeLabel` (`string`, default `"Raw"`): Label for the left side.
+  - `afterLabel` (`string`, default `"Graded"`): Label for the right side.
+
+### Emoji Reactor (`emoji-reactor`)
+- URL: https://compose.subham12r.dev/components/emoji-reactor
+- Registry JSON: https://compose.subham12r.dev/r/emoji-reactor.json
+- CLI: `npx compose-ui-cli add emoji-reactor`
+- Category: composed / Motion
+- Description: Tactile message reaction bar with a floating picker and flying emoji particles that arc and pop into the reaction pills.
+- Props:
+  - `message` (`string`, default `"Shipped the new onboarding flow"`): Message bubble text above the reactions.
+
+### Tick Slider (`tick-slider`)
+- URL: https://compose.subham12r.dev/components/tick-slider
+- Registry JSON: https://compose.subham12r.dev/r/tick-slider.json
+- CLI: `npx compose-ui-cli add tick-slider`
+- Category: primitives / Inputs
+- Description: Segmented vertical tick-bar slider built on @ui-sdk/react/slider with keyboard support and value-pitched detent ticks.
+- Props:
+  - `defaultValue` (`number`, default `50`): Initial slider value.
+  - `min` (`number`, default `0`): Minimum value.
+  - `max` (`number`, default `100`): Maximum value.
+  - `step` (`number`, default `1`): Step increment.
+
+### Scroll Word Reveal (`scroll-text-reveal`)
+- URL: https://compose.subham12r.dev/components/scroll-text-reveal
+- Registry JSON: https://compose.subham12r.dev/r/scroll-text-reveal.json
+- CLI: `npx compose-ui-cli add scroll-text-reveal`
+- Category: primitives / Text
+- Description: Scroll-driven paragraph illumination where each word sharpens from muted blur into full ink.
+- Props:
+  - `text` (`string`): Paragraph text revealed word by word as you scroll.
+
+### Paragraph Line Mask (`paragraph-mask-reveal`)
+- URL: https://compose.subham12r.dev/components/paragraph-mask-reveal
+- Registry JSON: https://compose.subham12r.dev/r/paragraph-mask-reveal.json
+- CLI: `npx compose-ui-cli add paragraph-mask-reveal`
+- Category: primitives / Text
+- Description: Multi-line editorial paragraph rising cleanly from baseline masks with staggered cadence.
+- Props:
+  - `lines` (`readonly string[]`): Lines of the paragraph revealed in sequence.
+
+### Scroll Highlight (`scroll-highlight-paragraph`)
+- URL: https://compose.subham12r.dev/components/scroll-highlight-paragraph
+- Registry JSON: https://compose.subham12r.dev/r/scroll-highlight-paragraph.json
+- CLI: `npx compose-ui-cli add scroll-highlight-paragraph`
+- Category: primitives / Text
+- Description: Editorial paragraph with scroll-scrubbed highlighter sweeps across key phrases.
+- Props:
+  - Standard HTML/React attributes
+
+### 3D Split Flip (`split-headline-flip`)
+- URL: https://compose.subham12r.dev/components/split-headline-flip
+- Registry JSON: https://compose.subham12r.dev/r/split-headline-flip.json
+- CLI: `npx compose-ui-cli add split-headline-flip`
+- Category: primitives / Text
+- Description: Perspective 3D character flip headline with overshoot spring cadence and click-to-cycle.
+- Props:
+  - `phrases` (`readonly string[]`): Headlines cycled on an interval or click.
+
+### Scroll Velocity Text (`scroll-velocity-marquee`)
+- URL: https://compose.subham12r.dev/components/scroll-velocity-marquee
+- Registry JSON: https://compose.subham12r.dev/r/scroll-velocity-marquee.json
+- CLI: `npx compose-ui-cli add scroll-velocity-marquee`
+- Category: primitives / Text
+- Description: Kinetic display ribbon whose speed and slant respond dynamically to scroll velocity.
+- Props:
+  - `text` (`string`): Repeating display phrase driven by scroll momentum.
+
+### Proximity Weight & Lift (`magnetic-proximity-text`)
+- URL: https://compose.subham12r.dev/components/magnetic-proximity-text
+- Registry JSON: https://compose.subham12r.dev/r/magnetic-proximity-text.json
+- CLI: `npx compose-ui-cli add magnetic-proximity-text`
+- Category: primitives / Text
+- Description: Variable-font headline where letters swell in weight and lift with Gaussian pointer falloff.
+- Props:
+  - `text` (`string`): Display line that reacts to pointer proximity.
+
 ### Text Reveal (`text-reveal`)
 - URL: https://compose.subham12r.dev/components/text-reveal
 - Registry JSON: https://compose.subham12r.dev/r/text-reveal.json
@@ -570,7 +674,7 @@
 - URL: https://compose.subham12r.dev/components/editor-toolbar
 - Registry JSON: https://compose.subham12r.dev/r/editor-toolbar.json
 - CLI: `npx compose-ui-cli add editor-toolbar`
-- Category: primitives / Controls
+- Category: composed / Controls
 - Description: Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text.
 - Props:
   - `onChange` (`(state: DocState) => void`): Called with the formatting state after each change.

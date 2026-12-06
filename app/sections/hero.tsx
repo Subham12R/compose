@@ -225,7 +225,7 @@ export default function Hero() {
                 </span>
               </div>
 
-              <h1 className="font-serif text-[34px] leading-[1.04] min-[400px]:text-[40px] tracking-[-0.02em] text-zinc-950 sm:text-[60px] lg:text-[66px] dark:text-zinc-50">
+              <h1 className="font-serif text-[34px] leading-[1.06] font-semibold tracking-[-0.035em] text-zinc-950 min-[400px]:text-[40px] sm:text-[52px] lg:text-[58px] dark:text-zinc-50">
                 <span className="sr-only">Compose interfaces with uncommon taste</span>
                 <span aria-hidden="true">
                   {headlineWords.map((w, i) => (

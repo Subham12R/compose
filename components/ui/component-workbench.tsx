@@ -17,6 +17,13 @@ import {
 } from "./icons";
 import SegmentedTabs from "./segmented-tabs";
 import type { SignatureConfig } from "./signature";
+import {
+  DEFAULT_CREDIT_CARD_CONFIG,
+  type CreditCardBank,
+  type CreditCardConfig,
+  type CreditCardFinish,
+  type CreditCardNetwork,
+} from "@/components/showcase/credit-card";
 
 type CodeTab = "usage" | "code";
 type InstallMode = "cli" | "manual";
@@ -218,6 +225,9 @@ export default function ComponentWorkbench({
     inkMode: "calligraphy",
     showCaption: true,
   });
+  const [creditCardConfig, setCreditCardConfig] = useState<CreditCardConfig>(
+    DEFAULT_CREDIT_CARD_CONFIG
+  );
   const inspectorControlsRef = useRef<HTMLDivElement | null>(null);
 
   const [codeTab, setCodeTab] = useState<CodeTab>("usage");
@@ -457,6 +467,15 @@ export function ColophonSignature() {
                   replayKey={replayKey}
                   signatureConfig={
                     item.slug === "signature" ? signatureConfig : undefined
+                  }
+                  creditCardConfig={
+                    item.slug === "credit-card" ? creditCardConfig : undefined
+                  }
+                  onCreditCardFlip={
+                    item.slug === "credit-card"
+                      ? (flipped) =>
+                          setCreditCardConfig((prev) => ({ ...prev, flipped }))
+                      : undefined
                   }
                 />
               </div>
@@ -979,6 +998,133 @@ export function ColophonSignature() {
                             className="bevel-btn cursor-pointer rounded-md px-2.5 py-0.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
                           >
                             {signatureConfig.showCaption ? "Shown" : "Hidden"}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Credit Card Inspector Controls */}
+                    {item.slug === "credit-card" && (
+                      <div className="space-y-2.5 border-t border-black/[0.06] pt-2.5 dark:border-white/[0.08]">
+                        <div className="bevel-well space-y-2 rounded-[10px] px-3 py-2.5">
+                          <span className="block text-xs text-zinc-500 dark:text-zinc-400">Bank</span>
+                          <div className="flex flex-wrap gap-1">
+                            {(["mercury", "chase", "stripe", "revolut", "amex"] as CreditCardBank[]).map(
+                              (bank) => (
+                                <button
+                                  key={bank}
+                                  type="button"
+                                  onClick={() =>
+                                    setCreditCardConfig((prev) => ({ ...prev, bank }))
+                                  }
+                                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-medium capitalize transition-colors ${
+                                    creditCardConfig.bank === bank
+                                      ? "bevel-tab-thumb text-zinc-950 dark:text-zinc-50"
+                                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                                  }`}
+                                >
+                                  {bank}
+                                </button>
+                              )
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="bevel-well space-y-2 rounded-[10px] px-3 py-2.5">
+                          <span className="block text-xs text-zinc-500 dark:text-zinc-400">Network</span>
+                          <div className="flex flex-wrap gap-1">
+                            {(["mastercard", "visa", "amex"] as CreditCardNetwork[]).map(
+                              (network) => (
+                                <button
+                                  key={network}
+                                  type="button"
+                                  onClick={() =>
+                                    setCreditCardConfig((prev) => ({ ...prev, network }))
+                                  }
+                                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-medium capitalize transition-colors ${
+                                    creditCardConfig.network === network
+                                      ? "bevel-tab-thumb text-zinc-950 dark:text-zinc-50"
+                                      : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                                  }`}
+                                >
+                                  {network}
+                                </button>
+                              )
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="bevel-well space-y-2 rounded-[10px] px-3 py-2.5">
+                          <span className="block text-xs text-zinc-500 dark:text-zinc-400">Finish</span>
+                          <div className="flex flex-wrap gap-1">
+                            {(
+                              [
+                                ["obsidian", "Obsidian"],
+                                ["titanium", "Titanium"],
+                                ["midnight", "Midnight"],
+                                ["emerald", "Emerald"],
+                                ["rosegold", "Rose Gold"],
+                              ] as readonly [CreditCardFinish, string][]
+                            ).map(([id, label]) => (
+                              <button
+                                key={id}
+                                type="button"
+                                onClick={() =>
+                                  setCreditCardConfig((prev) => ({ ...prev, finish: id }))
+                                }
+                                className={`cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-medium transition-colors ${
+                                  creditCardConfig.finish === id
+                                    ? "bevel-tab-thumb text-zinc-950 dark:text-zinc-50"
+                                    : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                                }`}
+                              >
+                                {label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="bevel-well space-y-1.5 rounded-[10px] px-3 py-2.5">
+                          <span className="block text-xs text-zinc-500 dark:text-zinc-400">Cardholder</span>
+                          <input
+                            type="text"
+                            value={creditCardConfig.holder}
+                            maxLength={24}
+                            onChange={(e) =>
+                              setCreditCardConfig((prev) => ({
+                                ...prev,
+                                holder: e.target.value,
+                              }))
+                            }
+                            aria-label="Cardholder name"
+                            className="bevel-surface w-full rounded-md px-2.5 py-1 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCreditCardConfig((prev) => ({
+                                ...prev,
+                                masked: !prev.masked,
+                              }))
+                            }
+                            className="bevel-btn cursor-pointer rounded-md px-2 py-1.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
+                          >
+                            {creditCardConfig.masked ? "Unmask" : "Mask #"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setCreditCardConfig((prev) => ({
+                                ...prev,
+                                flipped: !prev.flipped,
+                              }))
+                            }
+                            className="bevel-btn cursor-pointer rounded-md px-2 py-1.5 text-[11px] font-medium text-zinc-800 dark:text-zinc-100"
+                          >
+                            {creditCardConfig.flipped ? "Show front" : "Flip card"}
                           </button>
                         </div>
                       </div>

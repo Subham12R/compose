@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { useInView } from "@/lib/use-in-view";
+import { tactile } from "@/lib/tactile-sound";
 import { ArrowUpRightIcon } from "./icons";
 
 type Sample = { label: string; value: number };
@@ -76,7 +77,13 @@ function Chart({
     if (kind === "Pie" || !current) return;
     const box = event.currentTarget.getBoundingClientRect();
     const plotX = ((event.clientX - box.left) * 256) / box.width - 8;
-    select(Math.max(0, Math.min(samples.length - 1, Math.floor(plotX / step))));
+    const next = Math.max(0, Math.min(samples.length - 1, Math.floor(plotX / step)));
+    if (next !== index) {
+      const sample = samples[next];
+      const frac = sample ? (sample.value - low) / (high - low || 1) : 0.5;
+      tactile.tick(frac, 28);
+      select(next);
+    }
   }
 
   let angle = -Math.PI / 2;

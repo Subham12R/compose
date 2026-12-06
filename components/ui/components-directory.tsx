@@ -5,6 +5,7 @@ import { labelColor } from "@/lib/label-colors";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { COMPONENTS_CATALOG } from "@/lib/components-catalog";
 import { LineMap } from "@/components/showcase/motion-text-dev";
+import { tactile } from "@/lib/tactile-sound";
 import ComponentPreview, { isFullBleed } from "./component-preview";
 import { ArrowRightIcon } from "./icons";
 import SegmentedTabs from "./segmented-tabs";
@@ -55,6 +56,43 @@ const SECTION_DEFS: readonly {
 ];
 
 const sectionId = (title: string) => `section-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+const SUGGESTED_QUERIES = [
+  "Credit Card",
+  "Tick Slider",
+  "Emoji Reactor",
+  "Scroll Word Reveal",
+  "Liquid Glass",
+] as const;
+
+const normalizeSearch = (raw: string) =>
+  raw
+    .toLowerCase()
+    .replace(/[-_]+/g, " ")
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+function scoreMatch(
+  item: (typeof COMPONENTS_CATALOG)[number],
+  normQuery: string,
+  tokens: string[]
+): number {
+  const name = normalizeSearch(item.name);
+  const slug = normalizeSearch(item.slug);
+  const sub = normalizeSearch(item.subCategory);
+  const cat = normalizeSearch(item.category);
+  const desc = normalizeSearch(item.description);
+  const haystack = `${name} ${slug} ${sub} ${cat} ${desc}`;
+
+  if (!tokens.every((t) => haystack.includes(t))) return -1;
+  if (name === normQuery || slug === normQuery) return 100;
+  if (name.startsWith(normQuery)) return 85;
+  if (name.split(" ").some((w) => w.startsWith(normQuery))) return 70;
+  if (name.includes(normQuery) || slug.includes(normQuery)) return 55;
+  if (sub.includes(normQuery) || cat.includes(normQuery)) return 35;
+  return 15;
+}
 
 const KEYCAP_CLASS =
   "bevel-btn inline-flex h-5 min-w-5 items-center justify-center rounded-[5px] px-1 font-sans text-[10.5px] leading-none font-medium text-zinc-500 dark:text-zinc-400";
@@ -130,7 +168,7 @@ export default function ComponentsDirectory() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         const input =
-          window.innerWidth >= 1360
+          window.innerWidth >= 1024
             ? desktopSearchRef.current
             : mobileSearchRef.current;
         input?.focus();
@@ -138,7 +176,7 @@ export default function ComponentsDirectory() {
       } else if (e.key === "/" && !isTyping) {
         e.preventDefault();
         const input =
-          window.innerWidth >= 1360
+          window.innerWidth >= 1024
             ? desktopSearchRef.current
             : mobileSearchRef.current;
         input?.focus();
@@ -156,24 +194,27 @@ export default function ComponentsDirectory() {
     };
   }, []);
 
-  const trimmed = query.trim().toLowerCase();
-  const filteredItems = useMemo(
-    () =>
-      COMPONENT_ITEMS.filter((item) => {
-        // Crafted ("composed") pieces live under Primitives; there is no separate top filter.
-        const itemCat = item.category === "composed" ? "primitives" : item.category;
-        const matchesCat = category === "all" || itemCat === category;
-        if (!matchesCat) return false;
-        if (!trimmed) return true;
-        return (
-          item.name.toLowerCase().includes(trimmed) ||
-          item.description.toLowerCase().includes(trimmed) ||
-          item.subCategory.toLowerCase().includes(trimmed) ||
-          item.category.toLowerCase().includes(trimmed)
-        );
-      }),
-    [category, trimmed]
+  const trimmed = query.trim();
+  const normQuery = normalizeSearch(trimmed);
+  const searchTokens = useMemo(
+    () => (normQuery ? normQuery.split(" ") : []),
+    [normQuery]
   );
+  const isInvalidQuery = trimmed.length > 0 && normQuery.length === 0;
+
+  const filteredItems = useMemo(() => {
+    const base = COMPONENT_ITEMS.filter((item) => {
+      const itemCat = item.category === "composed" ? "primitives" : item.category;
+      return category === "all" || itemCat === category;
+    });
+    if (isInvalidQuery) return [];
+    if (searchTokens.length === 0) return base;
+    return base
+      .map((item) => ({ item, score: scoreMatch(item, normQuery, searchTokens) }))
+      .filter((entry) => entry.score >= 0)
+      .sort((a, b) => b.score - a.score)
+      .map((entry) => entry.item);
+  }, [category, isInvalidQuery, normQuery, searchTokens]);
 
   // Fold items into properly divided sections for every view (with Crafted first).
   const sections = useMemo(() => {
@@ -268,8 +309,8 @@ export default function ComponentsDirectory() {
         key={`${category}-${item.slug}`}
         id={`card-${item.slug}`}
         href={`/components/${item.slug}`}
-        style={{ animationDelay: `${Math.min(idx * 25, 180)}ms` }}
-        className={`ai-fade-up flat-card group relative block scroll-mt-28 cursor-pointer rounded-[16px] transition-[box-shadow] duration-300 ${
+        style={{ animationDelay: `${Math.min(idx * 40, 200)}ms` }}
+        className={`ai-fade-up flat-card group relative block scroll-mt-28 cursor-pointer rounded-[16px] transition-[transform,box-shadow] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.988] motion-reduce:active:scale-100 ${
           isLarge ? "sm:col-span-2" : ""
         } ${
           isHighlighted
@@ -321,55 +362,94 @@ export default function ComponentsDirectory() {
   };
 
   return (
-    <div className="relative mx-auto max-w-4xl px-4 pt-12 pb-20 sm:pt-16">
+    <div className="mx-auto max-w-[1220px] px-4 pt-12 pb-24 sm:px-6 sm:pt-16 lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-10">
       {/* Sticky left sidebar: fixed search + category LineMap on top, scrollable LineMap sections below */}
-      <aside className="absolute top-0 right-full bottom-0 mr-6 hidden w-[248px] min-[1360px]:block">
-        <div className="sticky top-24 flex h-[calc(100vh-6rem)] flex-col overflow-x-hidden">
+      <aside className="hidden lg:sticky lg:top-24 lg:block">
+        <div className="flex h-[calc(100vh-6rem)] flex-col overflow-x-hidden">
           {/* Upper sticky part: Search with kbd + Category LineMap */}
           <div className="shrink-0 space-y-5 pr-2">
-            <div className="bevel-surface flex w-full items-center gap-2 rounded-[10px] px-2.5 py-2">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 16 16"
-                fill="none"
-                className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500"
+            <div className="space-y-1.5">
+              <div
+                className={`bevel-surface flex w-full items-center gap-2 rounded-[10px] px-2.5 py-2 transition-shadow ${
+                  trimmed && filteredItems.length === 0
+                    ? "ring-1 ring-amber-500/50 dark:ring-amber-400/40"
+                    : ""
+                }`}
               >
-                <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.35" />
-                <path
-                  d="m10.5 10.5 3 3"
-                  stroke="currentColor"
-                  strokeWidth="1.35"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <input
-                ref={desktopSearchRef}
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") {
-                    if (query) setQuery("");
-                    else e.currentTarget.blur();
-                  }
-                }}
-                placeholder={`Search ${COMPONENT_ITEMS.length}...`}
-                aria-label="Search components"
-                className="min-w-0 flex-1 bg-transparent text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
-              />
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  className="shrink-0 cursor-pointer text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500"
                 >
-                  Clear
-                </button>
-              ) : (
-                <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1">
-                  <kbd className={KEYCAP_CLASS}>{modKey}</kbd>
-                  <kbd className={KEYCAP_CLASS}>K</kbd>
-                </span>
+                  <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.35" />
+                  <path
+                    d="m10.5 10.5 3 3"
+                    stroke="currentColor"
+                    strokeWidth="1.35"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <input
+                  ref={desktopSearchRef}
+                  type="search"
+                  maxLength={64}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      if (query) setQuery("");
+                      else e.currentTarget.blur();
+                    } else if (e.key === "Enter" && trimmed) {
+                      e.preventDefault();
+                      const firstSecIdx = sections.findIndex((s) => s.items.length > 0);
+                      if (firstSecIdx !== -1) {
+                        tactile.pop();
+                        scrollToComponent(sections[firstSecIdx].items[0].slug, firstSecIdx);
+                      } else {
+                        tactile.deny();
+                      }
+                    }
+                  }}
+                  placeholder={`Search ${COMPONENT_ITEMS.length}...`}
+                  aria-label="Search components"
+                  aria-invalid={trimmed.length > 0 && filteredItems.length === 0}
+                  className="min-w-0 flex-1 bg-transparent text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500 [&::-webkit-search-cancel-button]:hidden"
+                />
+                {query ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      tactile.off();
+                      setQuery("");
+                    }}
+                    className="shrink-0 cursor-pointer text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  >
+                    Clear
+                  </button>
+                ) : (
+                  <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-1">
+                    <kbd className={KEYCAP_CLASS}>{modKey}</kbd>
+                    <kbd className={KEYCAP_CLASS}>K</kbd>
+                  </span>
+                )}
+              </div>
+              {trimmed && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`px-1 text-[11px] ${
+                    filteredItems.length === 0
+                      ? "text-amber-600 dark:text-amber-400"
+                      : "text-zinc-500 dark:text-zinc-400"
+                  }`}
+                >
+                  {isInvalidQuery
+                    ? "Use letters or numbers to search."
+                    : filteredItems.length === 0
+                      ? "No matching components"
+                      : `${filteredItems.length} ${filteredItems.length === 1 ? "match" : "matches"} · Enter to jump`}
+                </p>
               )}
             </div>
 
@@ -426,6 +506,7 @@ export default function ComponentsDirectory() {
           )}
         </div>
       </aside>
+      <div className="mx-auto w-full max-w-4xl min-w-0">
       <header className="max-w-xl">
         <h1 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[36px] dark:text-zinc-50">
           Animated React components
@@ -444,8 +525,8 @@ export default function ComponentsDirectory() {
         </Link>
       </header>
 
-      {/* Narrow screens have no gutter for the sidebar, so keep category tabs + search inline */}
-      <div className="mt-8 space-y-3 min-[1360px]:hidden">
+      {/* Narrow screens have no sidebar, so keep category tabs + search inline */}
+      <div className="mt-8 space-y-3 lg:hidden">
         <SegmentedTabs
           options={FILTER_OPTIONS}
           value={category}
@@ -510,14 +591,33 @@ export default function ComponentsDirectory() {
           <div className="flat-card rounded-[16px]">
             <div className="flex flex-col items-center justify-center rounded-[8px] px-6 py-14 text-center">
               <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                No matching components
+                {isInvalidQuery
+                  ? "Enter letters or numbers to search"
+                  : `No components match "${trimmed}"`}
               </p>
               <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                Try clearing your search or switching back to All categories.
+                Try one of these or reset your filters.
               </p>
+              <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                {SUGGESTED_QUERIES.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => {
+                      tactile.pop();
+                      setCategory("all");
+                      setQuery(s);
+                    }}
+                    className="bevel-pill cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium text-zinc-700 transition-transform active:scale-95 dark:text-zinc-200"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 onClick={() => {
+                  tactile.off();
                   selectCategory("all");
                   setQuery("");
                 }}
@@ -547,6 +647,7 @@ export default function ComponentsDirectory() {
           </div>
         )}
       </section>
+      </div>
 
       {/* Seamless full-width noisy progressive blur along the bottom of the viewport */}
       <div

@@ -14,7 +14,7 @@
 ## Core Documentation & Directories
 
 - [Home](https://compose.subham12r.dev/): Interactive overview of primitives, AI-native traces, sculpted charts, and blocks.
-- [Components Directory](https://compose.subham12r.dev/components): Browse all 155 primitives, motion widgets, AI-native components, and charts.
+- [Components Directory](https://compose.subham12r.dev/components): Browse all 166 primitives, motion widgets, AI-native components, and charts.
 - [Application & Marketing Blocks](https://compose.subham12r.dev/blocks): Ready-to-ship full-width shells, chat interfaces, auth flows, and tables.
 - [Interactive Charts](https://compose.subham12r.dev/charts): Animated SVG & Recharts data visualizations with scrubbing tooltips.
 - [Documentation](https://compose.subham12r.dev/docs): Installation guide, concentric bevel geometry rules, and CSS token reference.
@@ -30,6 +30,11 @@
 - [Signature](https://compose.subham12r.dev/components/signature): Customizable calligraphy SVG reveal combining nib outline drawing with stroke-masked ink fill across any custom text. (Install: `npx compose-ui-cli add signature`)
 - [Rolling Counter](https://compose.subham12r.dev/components/rolling-counter): Tactile odometer stepper with vertical digit slot transitions, press-and-hold repeat, and edge-fade masking. (Install: `npx compose-ui-cli add rolling-counter`)
 - [Blur Sweep Logos](https://compose.subham12r.dev/components/logo-cloud): Social-proof partner strip over a faded dot matrix with staggered left-to-right blur-sweep transitions. (Install: `npx compose-ui-cli add logo-cloud`)
+- [Credit Card](https://compose.subham12r.dev/components/credit-card): Flippable 3D physical credit card with authentic bank and network logos, metallic EMV chip, live 3D tilt sheen, and full inspector customization. (Install: `npx compose-ui-cli add credit-card`)
+- [Thermal Heatmap](https://compose.subham12r.dev/components/thermal-heatmap): Interactive metaball contour density field that reacts to pointer heat with aurora, infrared, and cobalt palettes. (Install: `npx compose-ui-cli add thermal-heatmap`)
+- [Image Compare](https://compose.subham12r.dev/components/image-compare): Sculpted before/after image comparison previewer built on @ui-sdk/react/slider with keyboard scrubbing and tactile detents. (Install: `npx compose-ui-cli add image-compare`)
+- [Emoji Reactor](https://compose.subham12r.dev/components/emoji-reactor): Tactile message reaction bar with a floating picker and flying emoji particles that arc and pop into the reaction pills. (Install: `npx compose-ui-cli add emoji-reactor`)
+- [Editor Toolbar](https://compose.subham12r.dev/components/editor-toolbar): Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text. (Install: `npx compose-ui-cli add editor-toolbar`)
 
 ## AI-Native Agent Primitives
 
@@ -88,6 +93,13 @@
 - [Input](https://compose.subham12r.dev/components/input): Recessed bevel search and command input with inline tactile keycap shortcut hint. (Install: `npx compose-ui-cli add input`)
 - [Slider](https://compose.subham12r.dev/components/slider): Smooth range track with wide beveled squircle thumb and overlapping scale hover feedback. (Install: `npx compose-ui-cli add slider`)
 - [Status Badge](https://compose.subham12r.dev/components/badge): Interactive beveled telemetry pill cycling live status indicators with soft glow dots. (Install: `npx compose-ui-cli add status-badge`)
+- [Tick Slider](https://compose.subham12r.dev/components/tick-slider): Segmented vertical tick-bar slider built on @ui-sdk/react/slider with keyboard support and value-pitched detent ticks. (Install: `npx compose-ui-cli add tick-slider`)
+- [Scroll Word Reveal](https://compose.subham12r.dev/components/scroll-text-reveal): Scroll-driven paragraph illumination where each word sharpens from muted blur into full ink. (Install: `npx compose-ui-cli add scroll-text-reveal`)
+- [Paragraph Line Mask](https://compose.subham12r.dev/components/paragraph-mask-reveal): Multi-line editorial paragraph rising cleanly from baseline masks with staggered cadence. (Install: `npx compose-ui-cli add paragraph-mask-reveal`)
+- [Scroll Highlight](https://compose.subham12r.dev/components/scroll-highlight-paragraph): Editorial paragraph with scroll-scrubbed highlighter sweeps across key phrases. (Install: `npx compose-ui-cli add scroll-highlight-paragraph`)
+- [3D Split Flip](https://compose.subham12r.dev/components/split-headline-flip): Perspective 3D character flip headline with overshoot spring cadence and click-to-cycle. (Install: `npx compose-ui-cli add split-headline-flip`)
+- [Scroll Velocity Text](https://compose.subham12r.dev/components/scroll-velocity-marquee): Kinetic display ribbon whose speed and slant respond dynamically to scroll velocity. (Install: `npx compose-ui-cli add scroll-velocity-marquee`)
+- [Proximity Weight & Lift](https://compose.subham12r.dev/components/magnetic-proximity-text): Variable-font headline where letters swell in weight and lift with Gaussian pointer falloff. (Install: `npx compose-ui-cli add magnetic-proximity-text`)
 - [Text Reveal](https://compose.subham12r.dev/components/text-reveal): Each line slides up from behind a mask with a slight rotation, staggered per line. (Install: `npx compose-ui-cli add text-reveal`)
 - [Letter Stagger](https://compose.subham12r.dev/components/text-stagger): Every letter springs up from below with blur, scale and a small rotation, one after another. (Install: `npx compose-ui-cli add text-stagger`)
 - [Blur In](https://compose.subham12r.dev/components/text-blur): Words fade in from a heavy blur and settle upward, staggered across the line. (Install: `npx compose-ui-cli add text-blur`)
@@ -105,7 +117,6 @@
 - [Music Player](https://compose.subham12r.dev/components/music-player): A "last played" chip that pours into a player card through an SVG goo filter: cover art with the track over a fade, a play/pause button that morphs, elapsed time, a scrubbable progress bar and duration. Playback is simulated, so it runs on dummy data. (Install: `npx compose-ui-cli add music-player`)
 - [Progress Bars](https://compose.subham12r.dev/components/progress-bars): Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%. (Install: `npx compose-ui-cli add progress-bars`)
 - [Stars Button](https://compose.subham12r.dev/components/stars-button): Repository star button: hover pops a spring tooltip whose count rolls up digit by digit; clicking bursts sparks and bumps the total. (Install: `npx compose-ui-cli add stars-button`)
-- [Editor Toolbar](https://compose.subham12r.dev/components/editor-toolbar): Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text. (Install: `npx compose-ui-cli add editor-toolbar`)
 - [Toast Stack](https://compose.subham12r.dev/components/toast-stack): Stacked answer toasts: the front card flies off and the rest spring forward, with words fading in and key terms highlighted. (Install: `npx compose-ui-cli add toast-stack`)
 - [Profile Card](https://compose.subham12r.dev/components/profile-card): Profile card in light and dark tones with a drifting banner, popping avatar, counting stats and a button that flips to a sent state. (Install: `npx compose-ui-cli add profile-card`)
 - [Balance Card](https://compose.subham12r.dev/components/balance-card): Account balance with odometer digits, a floating delta chip on top up or transfer, and a currency flip. (Install: `npx compose-ui-cli add balance-card`)

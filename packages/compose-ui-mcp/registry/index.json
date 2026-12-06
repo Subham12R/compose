@@ -393,6 +393,7 @@
     "files": [
       "components/ui/charts.tsx",
       "lib/use-in-view.ts",
+      "lib/tactile-sound.ts",
       "components/ui/icons.tsx"
     ]
   },
@@ -411,6 +412,7 @@
     "files": [
       "components/ui/dashboardcn-donut-chart.tsx",
       "lib/reduced-motion.ts",
+      "lib/tactile-sound.ts",
       "components/ui/chart.tsx"
     ]
   },
@@ -424,6 +426,7 @@
     "dependencies": [],
     "files": [
       "components/ui/extra-charts.tsx",
+      "lib/tactile-sound.ts",
       "components/ui/icons.tsx"
     ]
   },
@@ -437,6 +440,7 @@
     "dependencies": [],
     "files": [
       "components/ui/extra-charts.tsx",
+      "lib/tactile-sound.ts",
       "components/ui/icons.tsx"
     ]
   },
@@ -450,6 +454,7 @@
     "dependencies": [],
     "files": [
       "components/ui/extra-charts.tsx",
+      "lib/tactile-sound.ts",
       "components/ui/icons.tsx"
     ]
   },
@@ -463,7 +468,159 @@
     "dependencies": [],
     "files": [
       "components/ui/contributions-skyline.tsx",
+      "lib/tactile-sound.ts",
       "components/ui/icons.tsx"
+    ]
+  },
+  {
+    "slug": "credit-card",
+    "cliSlug": "credit-card",
+    "name": "Credit Card",
+    "category": "composed",
+    "subCategory": "Cards",
+    "description": "Flippable 3D physical credit card with authentic bank and network logos, metallic EMV chip, live 3D tilt sheen, and full inspector customization.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/credit-card.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "thermal-heatmap",
+    "cliSlug": "thermal-heatmap",
+    "name": "Thermal Heatmap",
+    "category": "composed",
+    "subCategory": "Surface",
+    "description": "Interactive metaball contour density field that reacts to pointer heat with aurora, infrared, and cobalt palettes.",
+    "dependencies": [
+      "@ui-sdk/react"
+    ],
+    "files": [
+      "components/showcase/crafted-widgets.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "image-compare",
+    "cliSlug": "image-compare",
+    "name": "Image Compare",
+    "category": "composed",
+    "subCategory": "Media",
+    "description": "Sculpted before/after image comparison previewer built on @ui-sdk/react/slider with keyboard scrubbing and tactile detents.",
+    "dependencies": [
+      "@ui-sdk/react"
+    ],
+    "files": [
+      "components/showcase/crafted-widgets.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "emoji-reactor",
+    "cliSlug": "emoji-reactor",
+    "name": "Emoji Reactor",
+    "category": "composed",
+    "subCategory": "Motion",
+    "description": "Tactile message reaction bar with a floating picker and flying emoji particles that arc and pop into the reaction pills.",
+    "dependencies": [
+      "@ui-sdk/react"
+    ],
+    "files": [
+      "components/showcase/crafted-widgets.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "tick-slider",
+    "cliSlug": "tick-slider",
+    "name": "Tick Slider",
+    "category": "primitives",
+    "subCategory": "Inputs",
+    "description": "Segmented vertical tick-bar slider built on @ui-sdk/react/slider with keyboard support and value-pitched detent ticks.",
+    "dependencies": [
+      "@ui-sdk/react"
+    ],
+    "files": [
+      "components/showcase/tick-slider.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "scroll-text-reveal",
+    "cliSlug": "scroll-text-reveal",
+    "name": "Scroll Word Reveal",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Scroll-driven paragraph illumination where each word sharpens from muted blur into full ink.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/text-scroll-animations.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "paragraph-mask-reveal",
+    "cliSlug": "paragraph-mask-reveal",
+    "name": "Paragraph Line Mask",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Multi-line editorial paragraph rising cleanly from baseline masks with staggered cadence.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/text-scroll-animations.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "scroll-highlight-paragraph",
+    "cliSlug": "scroll-highlight-paragraph",
+    "name": "Scroll Highlight",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Editorial paragraph with scroll-scrubbed highlighter sweeps across key phrases.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/text-scroll-animations.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "split-headline-flip",
+    "cliSlug": "split-headline-flip",
+    "name": "3D Split Flip",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Perspective 3D character flip headline with overshoot spring cadence and click-to-cycle.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/text-scroll-animations.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "scroll-velocity-marquee",
+    "cliSlug": "scroll-velocity-marquee",
+    "name": "Scroll Velocity Text",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Kinetic display ribbon whose speed and slant respond dynamically to scroll velocity.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/text-scroll-animations.tsx",
+      "lib/tactile-sound.ts"
+    ]
+  },
+  {
+    "slug": "magnetic-proximity-text",
+    "cliSlug": "magnetic-proximity-text",
+    "name": "Proximity Weight & Lift",
+    "category": "primitives",
+    "subCategory": "Text",
+    "description": "Variable-font headline where letters swell in weight and lift with Gaussian pointer falloff.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/text-scroll-animations.tsx",
+      "lib/tactile-sound.ts"
     ]
   },
   {
@@ -710,7 +867,7 @@
     "slug": "editor-toolbar",
     "cliSlug": "editor-toolbar",
     "name": "Editor Toolbar",
-    "category": "primitives",
+    "category": "composed",
     "subCategory": "Controls",
     "description": "Grouped formatting toolbar with undo and redo history, toggle pops, a sliding alignment thumb and an AI rewrite that shimmers the text.",
     "dependencies": [],
@@ -2107,7 +2264,8 @@
     ],
     "files": [
       "components/blocks/otp-block.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "lib/tactile-sound.ts"
     ]
   },
   {
@@ -2120,7 +2278,8 @@
     "dependencies": [],
     "files": [
       "components/blocks/login-block.tsx",
-      "components/ui/icons.tsx"
+      "components/ui/icons.tsx",
+      "lib/tactile-sound.ts"
     ]
   },
   {
@@ -2199,7 +2358,8 @@
       "tailwind-merge"
     ],
     "files": [
-      "components/ui/faq-section.tsx"
+      "components/ui/faq-section.tsx",
+      "lib/tactile-sound.ts"
     ]
   }
 ]
