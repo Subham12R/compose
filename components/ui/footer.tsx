@@ -1,7 +1,6 @@
 "use client";
 
 import { getCalApi } from "@calcom/embed-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import BottomScrollGlow from "./bottom-scroll-glow";
@@ -94,14 +93,8 @@ export default function Footer() {
                 revealed ? "ai-fade-up" : "opacity-0"
               }`}
             >
-              <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                <Image
-                  src="/subham-avatar.png"
-                  alt="Subham avatar"
-                  width={32}
-                  height={32}
-                  className="h-full w-full object-cover"
-                />
+              <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-700 dark:text-zinc-200">
+                <Icon name="message-circle" size={16} variant="outline" animate="hover" />
               </span>
               <div className="bevel-well rounded-[18px] px-3.5 py-2 text-xs text-zinc-800 sm:text-[13px] dark:text-zinc-200">
                 Want to work together? Just want to chat?
@@ -115,14 +108,8 @@ export default function Footer() {
                 revealed ? "ai-fade-up" : "opacity-0"
               }`}
             >
-              <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                <Image
-                  src="/subham-avatar.png"
-                  alt="Subham avatar"
-                  width={32}
-                  height={32}
-                  className="h-full w-full object-cover"
-                />
+              <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-700 dark:text-zinc-200">
+                <Icon name="globe" size={16} variant="outline" animate="hover" />
               </span>
 
               <div className="bevel-well rounded-[18px] px-3.5 py-2 text-xs text-zinc-800 sm:text-[13px] dark:text-zinc-200">
@@ -156,14 +143,8 @@ export default function Footer() {
                 revealed ? "ai-fade-up" : "opacity-0"
               }`}
             >
-              <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                <Image
-                  src="/subham-avatar.png"
-                  alt="Subham avatar"
-                  width={32}
-                  height={32}
-                  className="h-full w-full object-cover"
-                />
+              <span className="bevel-btn flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-700 dark:text-zinc-200">
+                <Icon name="coffee" size={16} variant="outline" animate="hover" />
               </span>
 
               <div className="bevel-well rounded-[18px] px-3.5 py-2 text-xs text-zinc-800 sm:text-[13px] dark:text-zinc-200">
