@@ -442,7 +442,7 @@ export function Bookshelf() {
                     animationDelay: `${i * 70}ms`,
                     transform: `translateY(${-lift}px) rotate(${isHover ? -1.2 : 0}deg)`,
                     zIndex: isPicked ? 5 : isHover ? 4 : 1,
-                    transition: `width 640ms ${SPRING}, transform 520ms ${SPRING}`,
+                    transition: `width ${isPicked ? 640 : 540}ms ${isPicked ? SPRING : EASE_OUT}, transform 520ms ${SPRING}`,
                   }}
                 >
                   {/* the book as a box: spine faces out, the cover sits 90° round the corner */}
@@ -454,7 +454,8 @@ export function Bookshelf() {
                       height: b.h,
                       transformStyle: "preserve-3d",
                       transform: `rotateY(${isPicked ? -90 : 0}deg)`,
-                      transition: `transform 760ms ${SPRING}`,
+                      // Avoid overshoot when closing so the page-block face never swings past 0deg and leaks.
+                      transition: `transform ${isPicked ? 760 : 620}ms ${isPicked ? SPRING : EASE_OUT}`,
                     }}
                   >
                     <span
@@ -495,6 +496,8 @@ export function Bookshelf() {
                         height: b.h - 6,
                         background: "repeating-linear-gradient(90deg, #f7f3ea 0 1px, #e8e1d1 1px 2px), #f3eee2",
                         transform: `rotateY(-90deg) translateZ(${b.w / 2 - 1}px)`,
+                        opacity: isPicked ? 1 : 0,
+                        transition: `opacity ${isPicked ? 120 : 220}ms ease`,
                       })}
                     />
                   </span>

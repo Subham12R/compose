@@ -1,7 +1,7 @@
 # ComposeUI — Complete LLM & Agent Reference
 
 > Canonical URL: https://compose.subham12r.dev
-> Total Entries: 179 (167 components + 12 blocks)
+> Total Entries: 193 (181 components + 12 blocks)
 
 ## Design System Rules
 
@@ -378,6 +378,64 @@
   - `bare` (`boolean`, default `false`): Omit the outer card wrapper when embedding inside a stage.
   - `href` (`string`): Optional link rendered beside the title.
 
+### Activity Rings (`activity-rings`)
+- URL: https://compose.subham12r.dev/components/activity-rings
+- Registry JSON: https://compose.subham12r.dev/r/activity-rings.json
+- CLI: `npx compose-ui-cli add activity-rings`
+- Category: primitives / Charts
+- Description: Ticked goal rings with a selectable week and quick activity logging.
+- Props:
+  - `initialWeek` (`ActivityWeek`): Seven days of starting values in deep work, writing, and reading order.
+
+### Radar Comparison (`radar-comparison`)
+- URL: https://compose.subham12r.dev/components/radar-comparison
+- Registry JSON: https://compose.subham12r.dev/r/radar-comparison.json
+- CLI: `npx compose-ui-cli add radar-comparison`
+- Category: primitives / Charts
+- Description: An animated radar chart for comparing two profiles across six criteria.
+- Props:
+  - `baseline` (`RadarProfile`): Reference profile with six scores.
+  - `profiles` (`readonly RadarProfile[]`): Profiles available for comparison.
+  - `axes` (`readonly [string, string, string, string, string, string]`): Labels in clockwise order from the top.
+
+### Calendar Schedule (`calendar-schedule`)
+- URL: https://compose.subham12r.dev/components/calendar-schedule
+- Registry JSON: https://compose.subham12r.dev/r/calendar-schedule.json
+- CLI: `npx compose-ui-cli add calendar-schedule`
+- Category: primitives / Date & Time
+- Description: A timed agenda with week, work-week and day views plus an event editor.
+- Props:
+  - `initialDate` (`string`): Starting date as YYYY-MM-DD.
+  - `initialEvents` (`readonly ScheduleEvent[]`): Events with UTC dates, start minutes, and durations.
+  - `onEventsChange` (`(events: readonly ScheduleEvent[]) => void`): Receives the updated events after a save or delete.
+
+### Model Picker (`model-picker`)
+- URL: https://compose.subham12r.dev/components/model-picker
+- Registry JSON: https://compose.subham12r.dev/r/model-picker.json
+- CLI: `npx compose-ui-cli add model-picker`
+- Category: primitives / AI
+- Description: A keyboard-navigable model menu with a nested reasoning-effort picker.
+- Props:
+  - `onChange` (`(selection: { model: string; effort: string }) => void`): Receives the selected model and reasoning effort.
+
+### Spotlight Command (`spotlight-command`)
+- URL: https://compose.subham12r.dev/components/spotlight-command
+- Registry JSON: https://compose.subham12r.dev/r/spotlight-command.json
+- CLI: `npx compose-ui-cli add spotlight-command`
+- Category: primitives / Overlays
+- Description: Grouped project commands with search, shortcuts, and keyboard selection.
+- Props:
+  - `onAction` (`(command: string) => void`): Called when a command is activated.
+
+### Notification Center (`notification-center`)
+- URL: https://compose.subham12r.dev/components/notification-center
+- Registry JSON: https://compose.subham12r.dev/r/notification-center.json
+- CLI: `npx compose-ui-cli add notification-center`
+- Category: primitives / Overlays
+- Description: A notification popover with unread filtering, read markers, and bulk actions.
+- Props:
+  - `initialNotices` (`readonly Notice[]`): Starting list of read and unread notifications.
+
 ### Credit Card (`credit-card`)
 - URL: https://compose.subham12r.dev/components/credit-card
 - Registry JSON: https://compose.subham12r.dev/r/credit-card.json
@@ -633,6 +691,104 @@
   - `tone` (`"contrast" | "soft"`, default `"contrast"`): Inverted or soft surface.
   - `dot` (`"match" | "red"`, default `"match"`): Bubble colour.
   - `onClick` (`() => void`): Called when the pill is pressed.
+
+### Activity Toasts (`activity-toasts`)
+- URL: https://compose.subham12r.dev/components/activity-toasts
+- Registry JSON: https://compose.subham12r.dev/r/activity-toasts.json
+- CLI: `npx compose-ui-cli add activity-toasts`
+- Category: primitives / Feedback
+- Description: Sonner-style toast stack where each card carries a live animated status glyph (test grid, merge graph, deploy pipeline, build bars, context meter). Hovering fans the stack out, actions update toasts in place with a blur swap, and swiping right dismisses.
+- Props:
+  - `toasts` (`readonly ActivityToastData[]`): Ordered oldest first; the last toast sits at the front of the stack.
+  - `onDismiss` (`(id: string) => void`): Called when a toast is swiped away or closed.
+  - `visible` (`number`, default `3`): How many cards peek in the collapsed stack.
+  - `expanded` (`boolean`, default `false`): Keep the stack fanned out.
+  - `width` (`number`, default `380`): Toast card width in pixels.
+
+### Bending TOC (`bending-toc`)
+- URL: https://compose.subham12r.dev/components/bending-toc
+- Registry JSON: https://compose.subham12r.dev/r/bending-toc.json
+- CLI: `npx compose-ui-cli add bending-toc`
+- Category: primitives / Navigation
+- Description: An 'On this page' table of contents whose hairline rail bends outward around the active item. The blue highlight springs along the rail and stretches with velocity, while hovering raises a softer grey bend.
+- Props:
+  - `items` (`readonly TocItem[]`): Sections to list ({ id, label, href? }).
+  - `activeId` (`string`): Controlled active section id.
+  - `defaultActiveId` (`string`): Initial active section id when uncontrolled.
+  - `onActiveChange` (`(id: string) => void`): Called when a section is selected.
+  - `spy` (`boolean`, default `false`): Track the heading currently crossing the upper viewport.
+  - `bend` (`number`, default `8`): Outward bend depth of the rail in pixels.
+  - `accent` (`string`, default `"#2563eb"`): Active rail highlight color.
+
+### Isometric Sales Chart (`isometric-sales-chart`)
+- URL: https://compose.subham12r.dev/components/isometric-sales-chart
+- Registry JSON: https://compose.subham12r.dev/r/isometric-sales-chart.json
+- CLI: `npx compose-ui-cli add isometric-sales-chart`
+- Category: primitives / Charts
+- Description: Dashed 3D wireframe prisms mark each period's target; hovering or focusing a column springs a solid royal-blue 3D prism up from the floor inside the wireframe while the hero currency figure blur-rolls to match.
+- Props:
+  - `title` (`string`, default `"Average sales"`): Card heading.
+  - `series` (`readonly SalesRangeSeries[]`, default `DEFAULT_SALES_SERIES`): Timeframe tabs and their target/sales bars.
+  - `defaultRange` (`string`, default `"month"`): Initial timeframe tab id.
+  - `currency` (`string`, default `"$"`): Currency symbol prefix.
+
+### Avatar Status Picker (`avatar-status-picker`)
+- URL: https://compose.subham12r.dev/components/avatar-status-picker
+- Registry JSON: https://compose.subham12r.dev/r/avatar-status-picker.json
+- CLI: `npx compose-ui-cli add avatar-status-picker`
+- Category: primitives / Motion
+- Description: Circular avatar with a shoulder status dot that springs open into a floating pill tray of presence options (Online, Focus, Do Not Disturb). Hovering reveals a label pill above with a per-character blur wave.
+- Props:
+  - `src` (`string`): Avatar image URL. Omit to show the illustrated placeholder.
+  - `alt` (`string`, default `"User avatar"`): Accessible image alt text.
+  - `size` (`number`, default `84`): Avatar diameter in pixels.
+  - `value` (`string`): Controlled active status id.
+  - `defaultValue` (`string`, default `"online"`): Initial status id when uncontrolled.
+  - `onChange` (`(statusId: string) => void`): Called when a status is selected.
+  - `options` (`readonly PresenceStatusOption[]`, default `DEFAULT_STATUS_OPTIONS`): Custom status options.
+
+### AI Effort Slider (`ai-effort-slider`)
+- URL: https://compose.subham12r.dev/components/ai-effort-slider
+- Registry JSON: https://compose.subham12r.dev/r/ai-effort-slider.json
+- CLI: `npx compose-ui-cli add ai-effort-slider`
+- Category: primitives / AI
+- Description: Concentric-bevel AI reasoning effort slider with a squarish machined thumb, real ComposeUI motion icons per tier, and an ordered Bayer-dither pixel trail that scales from slow to fast with effort.
+- Props:
+  - `levels` (`readonly EffortLevel[]`, default `DEFAULT_EFFORT_LEVELS`): Effort stops with color, trail gradient, token budget, and latency.
+  - `value` (`string`): Controlled active effort level id.
+  - `defaultValue` (`string`, default `"medium"`): Initial effort level id.
+  - `onChange` (`(levelId: string) => void`): Called when the selected effort tier changes.
+
+### Merge PR Button (`merge-pr-button`)
+- URL: https://compose.subham12r.dev/components/merge-pr-button
+- Registry JSON: https://compose.subham12r.dev/r/merge-pr-button.json
+- CLI: `npx compose-ui-cli add merge-pr-button`
+- Category: primitives / Actions
+- Description: Concentric-bevel split action button for merging pull requests. Switch between Squash, Merge Commit, and Rebase strategies, then merge with a kinetic sheen into a purple Merged state.
+- Props:
+  - `prNumber` (`number`, default `482`): Pull request number shown during and after merge.
+  - `defaultMethod` (`"squash" | "merge" | "rebase"`, default `"squash"`): Initial merge strategy.
+  - `onMerge` (`(method: MergeMethod) => void`): Called once the merge animation completes.
+
+### Review PR Button (`review-pr-button`)
+- URL: https://compose.subham12r.dev/components/review-pr-button
+- Registry JSON: https://compose.subham12r.dev/r/review-pr-button.json
+- CLI: `npx compose-ui-cli add review-pr-button`
+- Category: primitives / Actions
+- Description: Pull request review trigger with a changed-files badge that opens a concentric-bevel review composer (Approve, Comment, Request changes) and morphs into a color-coded verdict pill.
+- Props:
+  - `filesChanged` (`number`, default `8`): Changed file count displayed on the trigger pill.
+  - `onSubmit` (`(verdict: ReviewVerdict, note: string) => void`): Called when a review verdict is submitted.
+
+### Voice Record Button (`voice-record-button`)
+- URL: https://compose.subham12r.dev/components/voice-record-button
+- Registry JSON: https://compose.subham12r.dev/r/voice-record-button.json
+- CLI: `npx compose-ui-cli add voice-record-button`
+- Category: primitives / Motion
+- Description: Tactile pill button that morphs into a live voice recorder with an animated 22-bar audio waveform track, rolling MM:SS timer, pause/stop controls, and recorded playback scrubbing.
+- Props:
+  - `label` (`string`, default `"Record voice"`): Idle pill label.
+  - `onStateChange` (`(state: VoiceRecordState, durationSec: number) => void`): Called when recording state changes.
 
 ### Music Player (`music-player`)
 - URL: https://compose.subham12r.dev/components/music-player

@@ -546,6 +546,100 @@
     ]
   },
   {
+    "slug": "activity-rings",
+    "cliSlug": "activity-rings",
+    "name": "Activity Rings",
+    "category": "primitives",
+    "subCategory": "Charts",
+    "description": "Ticked goal rings with a selectable week and quick activity logging.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/activity-rings.tsx",
+      "components/showcase/apple-surface.ts"
+    ]
+  },
+  {
+    "slug": "radar-comparison",
+    "cliSlug": "radar-comparison",
+    "name": "Radar Comparison",
+    "category": "primitives",
+    "subCategory": "Charts",
+    "description": "An animated radar chart for comparing two profiles across six criteria.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/radar-comparison.tsx",
+      "components/showcase/apple-surface.ts"
+    ]
+  },
+  {
+    "slug": "calendar-schedule",
+    "cliSlug": "calendar-schedule",
+    "name": "Calendar Schedule",
+    "category": "primitives",
+    "subCategory": "Date & Time",
+    "description": "A timed agenda with week, work-week and day views plus an event editor.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/calendar-schedule.tsx",
+      "components/showcase/apple-surface.ts"
+    ]
+  },
+  {
+    "slug": "model-picker",
+    "cliSlug": "model-picker",
+    "name": "Model Picker",
+    "category": "primitives",
+    "subCategory": "AI",
+    "description": "A keyboard-navigable model menu with a nested reasoning-effort picker.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/model-picker.tsx",
+      "components/ui/brand-icons.tsx",
+      "components/showcase/apple-surface.ts"
+    ]
+  },
+  {
+    "slug": "spotlight-command",
+    "cliSlug": "spotlight-command",
+    "name": "Spotlight Command",
+    "category": "primitives",
+    "subCategory": "Overlays",
+    "description": "Grouped project commands with search, shortcuts, and keyboard selection.",
+    "dependencies": [
+      "clsx",
+      "lucide-react",
+      "tailwind-merge"
+    ],
+    "files": [
+      "components/showcase/spotlight-command.tsx",
+      "components/compose/kbd.tsx",
+      "components/showcase/apple-surface.ts"
+    ]
+  },
+  {
+    "slug": "notification-center",
+    "cliSlug": "notification-center",
+    "name": "Notification Center",
+    "category": "primitives",
+    "subCategory": "Overlays",
+    "description": "A notification popover with unread filtering, read markers, and bulk actions.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/notification-center.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/showcase/apple-surface.ts"
+    ]
+  },
+  {
     "slug": "credit-card",
     "cliSlug": "credit-card",
     "name": "Credit Card",
@@ -897,6 +991,119 @@
     "files": [
       "components/showcase/notification-pill.tsx",
       "lib/use-in-view.ts"
+    ]
+  },
+  {
+    "slug": "activity-toasts",
+    "cliSlug": "activity-toasts",
+    "name": "Activity Toasts",
+    "category": "primitives",
+    "subCategory": "Feedback",
+    "description": "Sonner-style toast stack where each card carries a live animated status glyph (test grid, merge graph, deploy pipeline, build bars, context meter). Hovering fans the stack out, actions update toasts in place with a blur swap, and swiping right dismisses.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/activity-toasts.tsx",
+      "lib/use-in-view.ts"
+    ]
+  },
+  {
+    "slug": "bending-toc",
+    "cliSlug": "bending-toc",
+    "name": "Bending TOC",
+    "category": "primitives",
+    "subCategory": "Navigation",
+    "description": "An 'On this page' table of contents whose hairline rail bends outward around the active item. The blue highlight springs along the rail and stretches with velocity, while hovering raises a softer grey bend.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/bending-toc.tsx",
+      "lib/use-in-view.ts"
+    ]
+  },
+  {
+    "slug": "isometric-sales-chart",
+    "cliSlug": "isometric-sales-chart",
+    "name": "Isometric Sales Chart",
+    "category": "primitives",
+    "subCategory": "Charts",
+    "description": "Dashed 3D wireframe prisms mark each period's target; hovering or focusing a column springs a solid royal-blue 3D prism up from the floor inside the wireframe while the hero currency figure blur-rolls to match.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/isometric-sales-chart.tsx",
+      "lib/use-in-view.ts"
+    ]
+  },
+  {
+    "slug": "avatar-status-picker",
+    "cliSlug": "avatar-status-picker",
+    "name": "Avatar Status Picker",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Circular avatar with a shoulder status dot that springs open into a floating pill tray of presence options (Online, Focus, Do Not Disturb). Hovering reveals a label pill above with a per-character blur wave.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/avatar-status-picker.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "lib/use-in-view.ts"
+    ]
+  },
+  {
+    "slug": "ai-effort-slider",
+    "cliSlug": "ai-effort-slider",
+    "name": "AI Effort Slider",
+    "category": "primitives",
+    "subCategory": "AI",
+    "description": "Concentric-bevel AI reasoning effort slider with a squarish machined thumb, real ComposeUI motion icons per tier, and an ordered Bayer-dither pixel trail that scales from slow to fast with effort.",
+    "dependencies": [],
+    "files": [
+      "components/showcase/ai-effort-slider.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "lib/use-in-view.ts"
+    ]
+  },
+  {
+    "slug": "merge-pr-button",
+    "cliSlug": "merge-pr-button",
+    "name": "Merge PR Button",
+    "category": "primitives",
+    "subCategory": "Actions",
+    "description": "Concentric-bevel split action button for merging pull requests. Switch between Squash, Merge Commit, and Rebase strategies, then merge with a kinetic sheen into a purple Merged state.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/merge-pr-button.tsx"
+    ]
+  },
+  {
+    "slug": "review-pr-button",
+    "cliSlug": "review-pr-button",
+    "name": "Review PR Button",
+    "category": "primitives",
+    "subCategory": "Actions",
+    "description": "Pull request review trigger with a changed-files badge that opens a concentric-bevel review composer (Approve, Comment, Request changes) and morphs into a color-coded verdict pill.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/review-pr-button.tsx"
+    ]
+  },
+  {
+    "slug": "voice-record-button",
+    "cliSlug": "voice-record-button",
+    "name": "Voice Record Button",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Tactile pill button that morphs into a live voice recorder with an animated 22-bar audio waveform track, rolling MM:SS timer, pause/stop controls, and recorded playback scrubbing.",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      "components/showcase/voice-record-button.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx"
     ]
   },
   {

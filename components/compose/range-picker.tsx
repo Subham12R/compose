@@ -36,13 +36,13 @@ function RangePicker({
     <DatePicker mode="range" {...props}>
       {children ?? (
         <>
-          <DatePickerField>
-            <DatePickerInput aria-label={startLabel} placeholder="Start" className="w-[10.5ch] flex-none" />
-            <span aria-hidden="true" className="flex-1 text-center text-zinc-400">
+          <DatePickerField className="gap-1.5 pr-1.5 pl-3">
+            <DatePickerInput aria-label={startLabel} placeholder="Start" className="min-w-[9.5ch] flex-1" />
+            <span aria-hidden="true" className="shrink-0 text-zinc-400">
               –
             </span>
-            <DatePickerInput end aria-label={endLabel} placeholder="End" className="w-[10.5ch] flex-none" />
-            <DatePickerTrigger />
+            <DatePickerInput end aria-label={endLabel} placeholder="End" className="min-w-[9.5ch] flex-1 text-right" />
+            <DatePickerTrigger className="ml-1 shrink-0" />
           </DatePickerField>
           <DatePickerContent>
             <CalendarHeader />

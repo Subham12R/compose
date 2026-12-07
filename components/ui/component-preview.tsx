@@ -1,5 +1,11 @@
 "use client";
 
+import { ActivityRings } from "@/components/showcase/activity-rings";
+import { RadarComparison } from "@/components/showcase/radar-comparison";
+import { CalendarSchedule } from "@/components/showcase/calendar-schedule";
+import { ModelPicker } from "@/components/showcase/model-picker";
+import { SpotlightCommand } from "@/components/showcase/spotlight-command";
+import { NotificationCenter } from "@/components/showcase/notification-center";
 import DonutChartDemo from "@/app/sections/donut-demo";
 import VisitorArea from "@/app/sections/visitor-area";
 import {
@@ -151,6 +157,14 @@ import { SelectionFrameDemo } from "@/components/showcase/selection-frame";
 import { StatusBadgesDemo } from "@/components/showcase/status-badges";
 import { LogoGridDemo } from "@/components/showcase/logo-grid";
 import { NotificationPillDemo } from "@/components/showcase/notification-pill";
+import { ActivityToastsDemo } from "@/components/showcase/activity-toasts";
+import { BendingTocDemo } from "@/components/showcase/bending-toc";
+import { IsometricSalesChartDemo } from "@/components/showcase/isometric-sales-chart";
+import { AvatarStatusPickerDemo } from "@/components/showcase/avatar-status-picker";
+import { AiEffortSliderDemo } from "@/components/showcase/ai-effort-slider";
+import { MergePrButtonDemo } from "@/components/showcase/merge-pr-button";
+import { ReviewPrButtonDemo } from "@/components/showcase/review-pr-button";
+import { VoiceRecordButtonDemo } from "@/components/showcase/voice-record-button";
 import { MusicPlayerDemo } from "@/components/showcase/music-player";
 import { WalletDemo } from "@/components/showcase/wallet";
 import { ProgressBarsDemo } from "@/components/showcase/progress-bars";
@@ -239,6 +253,12 @@ const WEEK_DATA = [
 
 function workbenchWidthClass(slug: string): string {
   switch (slug) {
+    case "calendar-schedule":
+      return "w-full max-w-[980px]";
+    case "activity-rings":
+    case "radar-comparison":
+    case "spotlight-command":
+      return "w-full max-w-[550px]";
     case "glass-controls":
       return "w-full max-w-[480px]";
     case "button":
@@ -355,6 +375,20 @@ function workbenchWidthClass(slug: string): string {
       return "w-full max-w-[820px]";
     case "notification-pill":
       return "w-full max-w-[360px]";
+    case "activity-toasts":
+      return "w-full max-w-[460px]";
+    case "bending-toc":
+      return "w-full max-w-[320px]";
+    case "isometric-sales-chart":
+      return "w-full max-w-[440px]";
+    case "avatar-status-picker":
+      return "w-full max-w-[380px]";
+    case "ai-effort-slider":
+      return "w-full max-w-[440px]";
+    case "merge-pr-button":
+    case "review-pr-button":
+    case "voice-record-button":
+      return "w-full max-w-[400px]";
     case "music-player":
       return "w-full max-w-[420px]";
     case "wallet":
@@ -459,6 +493,18 @@ export default function ComponentPreview({
 
   function renderSotComponent() {
     switch (slug) {
+      case "activity-rings":
+        return compactWrap(<ActivityRings />, "w-[320px] scale-[0.7]");
+      case "radar-comparison":
+        return compactWrap(<RadarComparison />, "w-[280px] scale-[0.56]");
+      case "calendar-schedule":
+        return compactWrap(<CalendarSchedule />, "w-[600px] scale-[0.39]");
+      case "model-picker":
+        return <ModelPicker />;
+      case "spotlight-command":
+        return compactWrap(<SpotlightCommand />, "w-[350px] scale-[0.6]");
+      case "notification-center":
+        return <NotificationCenter />;
       case "liquid-pay-button":
         return <LiquidPayPreview compact={compact} />;
       case "glass-controls":
@@ -592,6 +638,22 @@ export default function ComponentPreview({
         return compact ? compactWrap(<LogoGridDemo compact variant="cells" />, "w-[640px] scale-[0.42]") : <LogoGridDemo />;
       case "notification-pill":
         return compact ? compactWrap(<NotificationPillDemo compact />, "w-[260px] scale-[0.9]") : <NotificationPillDemo />;
+      case "activity-toasts":
+        return compact ? compactWrap(<ActivityToastsDemo compact />, "w-[360px] scale-[0.68]") : <ActivityToastsDemo />;
+      case "bending-toc":
+        return compact ? compactWrap(<BendingTocDemo compact />, "w-[220px] scale-[0.72]") : <BendingTocDemo />;
+      case "isometric-sales-chart":
+        return compact ? compactWrap(<IsometricSalesChartDemo compact />, "w-[390px] scale-[0.58]") : <IsometricSalesChartDemo />;
+      case "avatar-status-picker":
+        return compact ? compactWrap(<AvatarStatusPickerDemo compact />, "w-[280px] scale-[0.82]") : <AvatarStatusPickerDemo />;
+      case "ai-effort-slider":
+        return compact ? compactWrap(<AiEffortSliderDemo compact />, "w-[420px] scale-[0.64]") : <AiEffortSliderDemo />;
+      case "merge-pr-button":
+        return compact ? compactWrap(<MergePrButtonDemo compact />, "w-[260px] scale-[0.9]") : <MergePrButtonDemo />;
+      case "review-pr-button":
+        return compact ? compactWrap(<ReviewPrButtonDemo compact />, "w-[260px] scale-[0.9]") : <ReviewPrButtonDemo />;
+      case "voice-record-button":
+        return compact ? compactWrap(<VoiceRecordButtonDemo compact />, "w-[340px] scale-[0.8]") : <VoiceRecordButtonDemo />;
       case "music-player":
         return compact ? compactWrap(<MusicPlayerDemo compact />, "w-[380px] scale-[0.62]") : <MusicPlayerDemo />;
       case "wallet":

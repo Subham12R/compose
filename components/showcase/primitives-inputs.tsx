@@ -141,7 +141,7 @@ const RANGE_PRESETS: RangePreset[] = [
 
 export function RangePickerDemo() {
   return (
-    <div className="w-full max-w-[270px]">
+    <div className="w-full max-w-[300px]">
       <RangePicker defaultValue={["2026-12-04", "2026-12-10"]} presets={RANGE_PRESETS} />
     </div>
   );
