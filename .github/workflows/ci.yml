@@ -22,6 +22,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:registry
+      - run: npm run verify:registry
+      - run: git diff --exit-code -- public/r public/llms.txt public/llms-full.txt packages/compose-ui/registry packages/compose-ui-mcp/registry
       - run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm run lint

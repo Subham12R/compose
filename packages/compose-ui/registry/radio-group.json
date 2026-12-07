@@ -11,6 +11,12 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "\"use client\";\n\nimport { Radio, RadioCard, RadioGroup } from \"@/components/compose/radio-group\";\n\nexport function PlanPicker() {\n  return (\n    <RadioGroup name=\"plan\" defaultValue=\"pro\" aria-label=\"Plan tier\">\n      <RadioCard value=\"starter\" hint=\"$0\">Starter</RadioCard>\n      <RadioCard value=\"pro\" hint=\"$24\">Pro</RadioCard>\n      <RadioCard value=\"enterprise\" hint=\"$99\">Enterprise</RadioCard>\n    </RadioGroup>\n  );\n}\n\n// A bare radio, for your own layout:\n// <Radio value=\"monthly\" aria-label=\"Monthly\" />",
   "files": [
@@ -22,5 +28,6 @@
       "path": "lib/styled-part.tsx",
       "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
-  ]
+  ],
+  "assets": []
 }

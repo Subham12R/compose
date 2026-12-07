@@ -1,6 +1,7 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { fetchComponentItem, fetchIndex } from "../registry.mjs";
+import { fetchComponentItem, fetchIndex, fetchRegistryJson } from "../registry.mjs";
 import {
   c,
   detectPackageManager,
@@ -31,6 +32,7 @@ export async function runAdd(slugs, flags) {
   }
 
   const allDeps = new Set();
+  const versions = {};
   const written = [];
   const skipped = [];
   const missing = [];
@@ -45,6 +47,7 @@ export async function runAdd(slugs, flags) {
 
     for (const dep of item.dependencies ?? []) {
       allDeps.add(dep);
+      if (item.dependencyVersions?.[dep]) versions[dep] = item.dependencyVersions[dep];
     }
 
     for (const file of item.files ?? []) {
@@ -67,12 +70,28 @@ export async function runAdd(slugs, flags) {
       written.push(targetRel);
     }
 
-    if (item.slug === "liquid-glass") {
-      console.log(
-        c.dim(
-          '  Note: Liquid Glass supports built-in "aurora" and "obsidian" backdrops. For the scenic alpine demo photo, add public/liquid-glass-bg.jpg.'
-        )
-      );
+    for (const asset of item.assets ?? []) {
+      if (!/^public\/(?:[\w-]+\/)*[\w.-]+\.(?:webp|png|jpe?g|gif|svg|avif|wav|mp3|mp4|woff2?)$/i.test(asset.path) ||
+          !/^[a-f0-9]{64}$/.test(asset.sha256)) {
+        throw new Error(`Invalid asset in ${slug}`);
+      }
+      const target = path.join(cwd, asset.path);
+      if (fs.existsSync(target)) {
+        const hash = createHash("sha256").update(fs.readFileSync(target)).digest("hex");
+        if (hash === asset.sha256) continue;
+        if (!flags.overwrite) {
+          skipped.push(`${asset.path} (exists, use --overwrite to replace)`);
+          continue;
+        }
+      }
+      const encoded = await fetchRegistryJson(`assets/${asset.sha256}.json`, registryOpts);
+      const bytes = typeof encoded === "string" ? Buffer.from(encoded, "base64") : null;
+      if (!bytes || createHash("sha256").update(bytes).digest("hex") !== asset.sha256) {
+        throw new Error(`Missing or corrupt asset: ${asset.path}`);
+      }
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, bytes);
+      written.push(asset.path);
     }
   }
 
@@ -91,7 +110,7 @@ export async function runAdd(slugs, flags) {
   }
 
   if (flags.install && allDeps.size > 0) {
-    installPackages(pm, Array.from(allDeps), cwd);
+    installPackages(pm, Array.from(allDeps), cwd, versions);
   } else if (!flags.install && allDeps.size > 0) {
     console.log(
       c.dim(`\nDependencies needed (skipped with --no-install): ${Array.from(allDeps).join(", ")}`)

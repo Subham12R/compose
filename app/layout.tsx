@@ -7,6 +7,7 @@ import ClickSound from "@/components/ui/click-sound";
 import Footer from "@/components/ui/footer";
 import Navbar from "@/components/ui/navbar";
 import ScrollReveal from "@/components/ui/scroll-reveal";
+import StarPrompt from "@/components/ui/star-prompt";
 import VisitTracker from "@/components/ui/visit-tracker";
 import {
   CORE_KEYWORDS,
@@ -137,6 +138,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollReveal />
         <VisitTracker />
         <ClickSound />
+        <StarPrompt />
       </body>
     </html>
   );

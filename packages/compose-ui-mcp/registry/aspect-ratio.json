@@ -9,12 +9,22 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
-  "usageCode": "import { AspectRatio } from \"@/components/compose/aspect-ratio\";\n\nexport function Cover() {\n  return (\n    <AspectRatio ratio={16 / 9} className=\"w-72 overflow-hidden rounded-lg\">\n      <img src=\"/cover.jpg\" alt=\"Project cover\" />\n    </AspectRatio>\n  );\n}",
+  "usageCode": "import { AspectRatio } from \"@/components/compose/aspect-ratio\";\n\nexport function Cover() {\n  return (\n    <AspectRatio ratio={16 / 9} className=\"w-72 overflow-hidden rounded-lg\">\n      <img src=\"/photos/sebastian-schuster-qT5bUfsDLlU.webp\" alt=\"Project cover\" />\n    </AspectRatio>\n  );\n}",
   "files": [
     {
       "path": "components/compose/aspect-ratio.tsx",
       "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Aspect Ratio: holds its box to a ratio as the width changes, and\n * eases between ratios when you swap them. Children fill the box.\n */\n\nfunction AspectRatio({\n  ratio = 16 / 9,\n  className,\n  style,\n  ...props\n}: ComponentProps<\"div\"> & { ratio?: number }) {\n  return (\n    <div\n      data-slot=\"aspect-ratio\"\n      style={{ aspectRatio: String(ratio), ...style }}\n      className={cn(\n        \"relative overflow-hidden transition-[aspect-ratio,width] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] [&>img]:absolute [&>img]:inset-0 [&>img]:h-full [&>img]:w-full [&>img]:object-cover\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { AspectRatio };\n"
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/photos/sebastian-schuster-qT5bUfsDLlU.webp",
+      "sha256": "3bd7fed8909ec70d48ba2e9f3b698e6879f209f35c470ecd6222f95eabec6552"
     }
   ]
 }

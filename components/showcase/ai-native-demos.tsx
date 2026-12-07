@@ -38,7 +38,7 @@ const taskViewModes: readonly { id: TaskViewMode; label: string }[] = [
   { id: "list", label: "List" },
 ];
 
-const LOADER_FRAMES: Record<LoaderMode, readonly number[][]> = {
+export const LOADER_FRAMES: Record<LoaderMode, readonly number[][]> = {
   drive: [
     [0, 3, 6],
     [1, 4, 7],

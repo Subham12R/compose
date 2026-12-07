@@ -35,7 +35,7 @@ export function detectPackageManager(cwd) {
   return "npm";
 }
 
-export function installPackages(pm, deps, cwd) {
+export function installPackages(pm, deps, cwd, versions = {}) {
   if (!deps || deps.length === 0) return;
 
   const pkg = readJsonSafe(path.join(cwd, "package.json"));
@@ -46,15 +46,16 @@ export function installPackages(pm, deps, cwd) {
   const missing = deps.filter((d) => !installed.has(d));
   if (missing.length === 0) return;
 
+  const specs = missing.map((name) => versions[name] ? `${name}@${versions[name]}` : name);
   const argsByPm = {
-    bun: ["add", ...missing],
-    pnpm: ["add", ...missing],
-    yarn: ["add", ...missing],
-    npm: ["install", ...missing],
+    bun: ["add", ...specs],
+    pnpm: ["add", ...specs],
+    yarn: ["add", ...specs],
+    npm: ["install", ...specs],
   };
 
   console.log(c.dim(`  Installing dependencies with ${pm}: ${missing.join(", ")}...`));
-  execFileSync(pm, argsByPm[pm] ?? ["install", ...missing], {
+  execFileSync(pm, argsByPm[pm] ?? ["install", ...specs], {
     cwd,
     stdio: "inherit",
   });

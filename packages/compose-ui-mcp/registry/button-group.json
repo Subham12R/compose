@@ -11,6 +11,12 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "\"use client\";\n\nimport { ButtonGroup, ButtonGroupItem } from \"@/components/compose/button-group\";\n\nexport function BranchAction() {\n  return (\n    <ButtonGroup defaultValue=\"merge\" aria-label=\"Branch action\" onValueChange={(value) => console.log(value)}>\n      <ButtonGroupItem value=\"split\">Split</ButtonGroupItem>\n      <ButtonGroupItem value=\"merge\">Merge</ButtonGroupItem>\n      <ButtonGroupItem value=\"archive\">Archive</ButtonGroupItem>\n    </ButtonGroup>\n  );\n}",
   "files": [
@@ -18,5 +24,6 @@
       "path": "components/compose/button-group.tsx",
       "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  SegmentedControl,\n  SegmentedControlIndicator,\n  SegmentedControlItem,\n} from \"@ui-sdk/react/segmented-control\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Button Group: pick one of a few actions. The thumb slides to\n * the choice; arrow keys move it and the value submits with a form.\n */\n\nfunction ButtonGroup({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof SegmentedControl>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <SegmentedControl\n      className={cn(\"bevel-well relative inline-flex items-center rounded-[10px] p-1\", className)}\n      {...props}\n    >\n      <SegmentedControlIndicator className=\"bevel-tab-thumb pointer-events-none absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) z-0 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-[7px] transition-[left,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] not-data-visible:opacity-0 motion-reduce:transition-none\" />\n      {children}\n    </SegmentedControl>\n  );\n}\n\nfunction ButtonGroupItem({\n  className,\n  ...props\n}: Omit<ComponentProps<typeof SegmentedControlItem>, \"className\"> & { className?: string }) {\n  return (\n    <SegmentedControlItem\n      className={cn(\n        \"relative z-10 cursor-pointer rounded-[7px] px-3 py-1.5 text-xs font-medium text-zinc-500 transition-colors duration-200 outline-none hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-900/20 data-checked:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 dark:focus-visible:ring-white/25 dark:data-checked:text-zinc-50\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { ButtonGroup, ButtonGroupItem };\n"
     }
-  ]
+  ],
+  "assets": []
 }

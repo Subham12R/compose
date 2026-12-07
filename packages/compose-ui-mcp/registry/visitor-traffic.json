@@ -10,6 +10,11 @@
     "recharts",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "recharts": "^2.15.4",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [
     {
       "name": "bare",
@@ -53,5 +58,6 @@
       "path": "lib/reduced-motion.ts",
       "content": "const reducedMotionQuery = \"(prefers-reduced-motion: reduce)\"\n\nexport function subscribeToReducedMotion(onChange: () => void) {\n  const query = window.matchMedia(reducedMotionQuery)\n  query.addEventListener(\"change\", onChange)\n  return () => query.removeEventListener(\"change\", onChange)\n}\n\nexport function getReducedMotionSnapshot() {\n  return window.matchMedia(reducedMotionQuery).matches\n}\n\nexport function getReducedMotionServerSnapshot() {\n  return true\n}\n\n"
     }
-  ]
+  ],
+  "assets": []
 }

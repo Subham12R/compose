@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -10,6 +11,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
+const manifest = require("../package.json");
+const dependencyRanges = { ...manifest.dependencies, ...manifest.devDependencies };
 
 function loadTsCatalogModules() {
   const cache = new Map();
@@ -215,6 +218,7 @@ const BLOCK_ITEMS = [
     subCategory: "Sidebar",
     description:
       "Standalone sidebar with connected routes, a workspace switcher, route search, and compact flyouts.",
+    component: "SidebarBlock",
     repoPath: "components/blocks/sidebar-block.tsx",
     targetPath: "components/blocks/sidebar-block.tsx",
   },
@@ -226,6 +230,7 @@ const BLOCK_ITEMS = [
     subCategory: "AI Chat",
     description:
       "Chat demo with streamed replies, source links, model selection, and a docked composer.",
+    component: "AiChatBlock",
     repoPath: "components/blocks/ai-chat-block.tsx",
     targetPath: "components/blocks/ai-chat-block.tsx",
   },
@@ -237,6 +242,7 @@ const BLOCK_ITEMS = [
     subCategory: "Auth",
     description:
       "Focused 6-digit verification card supporting auto-advance focus, full paste, and resend timer.",
+    component: "OtpBlock",
     repoPath: "components/blocks/otp-block.tsx",
     targetPath: "components/blocks/otp-block.tsx",
   },
@@ -248,6 +254,7 @@ const BLOCK_ITEMS = [
     subCategory: "Auth",
     description:
       "Authentication card with OAuth providers, password visibility toggle, and email sign-in state.",
+    component: "LoginBlock",
     repoPath: "components/blocks/login-block.tsx",
     targetPath: "components/blocks/login-block.tsx",
   },
@@ -259,6 +266,7 @@ const BLOCK_ITEMS = [
     subCategory: "Data Table",
     description:
       "Searchable, sortable, and paginated table with status filters and multi-row selection.",
+    component: "TableBlock",
     repoPath: "components/blocks/table-block.tsx",
     targetPath: "components/blocks/table-block.tsx",
   },
@@ -270,6 +278,7 @@ const BLOCK_ITEMS = [
     subCategory: "Analytics",
     description:
       "Cookie-free traffic overview paired with a monotonic cubic dual-series scrubbing chart.",
+    component: "InsightsBlock",
     repoPath: "components/ui/insights-block.tsx",
     targetPath: "components/ui/insights-block.tsx",
   },
@@ -281,6 +290,7 @@ const BLOCK_ITEMS = [
     subCategory: "Analytics",
     description:
       "52-week activity calendar with interactive gooey hover tooltip, glow lights, and twinkle mode.",
+    component: "GithubHeatmap",
     repoPath: "components/ui/github-heatmap.tsx",
     targetPath: "components/ui/github-heatmap.tsx",
   },
@@ -292,6 +302,7 @@ const BLOCK_ITEMS = [
     subCategory: "Marketing",
     description:
       "Social-proof partner strip over a faded dot matrix with staggered left-to-right blur sweep.",
+    component: "BlurSweepLogos",
     repoPath: "components/ui/logo-cloud.tsx",
     targetPath: "components/ui/logo-cloud.tsx",
   },
@@ -303,6 +314,7 @@ const BLOCK_ITEMS = [
     subCategory: "Marketing",
     description:
       "Accessible single-open accordion section with smooth height expansion and rotating plus triggers.",
+    component: "FaqAccordion",
     repoPath: "components/ui/faq-section.tsx",
     targetPath: "components/ui/faq-section.tsx",
   },
@@ -315,6 +327,8 @@ const BLOCK_ITEMS = [
     subCategory: "Icons",
     description:
       "Animated icon set (242 icons) in five styles: outline, filled, two-tone solid, duotone, and hand-crayon. Animates on hover, loop or off, and stays still under reduced motion.",
+    component: "Icon",
+    exampleProps: ' name="search"',
     repoPath: "components/ui/compose-icons.tsx",
     targetPath: "components/ui/compose-icons.tsx",
   },
@@ -325,6 +339,8 @@ const BLOCK_ITEMS = [
     category: "primitives",
     subCategory: "Icons",
     description: "Brand and framework logos as one BrandIcon component with mono, brand-color and tile variants.",
+    component: "BrandIcon",
+    exampleProps: ' name="github"',
     repoPath: "components/ui/brand-icons.tsx",
     targetPath: "components/ui/brand-icons.tsx",
   },
@@ -335,6 +351,7 @@ const BLOCK_ITEMS = [
     category: "primitives",
     subCategory: "Icons",
     description: "Searchable grid of the icon and brand sets with category filters, a motion setting and copy-to-clipboard.",
+    component: "IconExplorer",
     repoPath: "components/showcase/icon-explorer.tsx",
     targetPath: "components/showcase/icon-explorer.tsx",
   },
@@ -385,7 +402,8 @@ function collectFilesAndDeps(entryFiles) {
       if (spec.startsWith("@/components/") || spec.startsWith("@/lib/")) {
         const relNoExt = spec.slice(2);
         const resolved = resolveExistingModule(path.join(ROOT, relNoExt));
-        if (resolved) {
+        if (!resolved) throw new Error(`Unresolved import ${spec} in ${repoRelPath}`);
+        {
           const nextRepoRel = path.relative(ROOT, resolved).replace(/\\/g, "/");
           visit(nextRepoRel, nextRepoRel);
         }
@@ -394,7 +412,8 @@ function collectFilesAndDeps(entryFiles) {
 
       if (spec.startsWith("./") || spec.startsWith("../")) {
         const resolved = resolveExistingModule(path.resolve(path.dirname(absPath), spec));
-        if (resolved) {
+        if (!resolved) throw new Error(`Unresolved import ${spec} in ${repoRelPath}`);
+        {
           const nextRepoRel = path.relative(ROOT, resolved).replace(/\\/g, "/");
           // If visitor-area was remapped to components/ui/visitor-area.tsx, helper files under components/ui/ keep their path
           visit(nextRepoRel, nextRepoRel);
@@ -412,31 +431,7 @@ function collectFilesAndDeps(entryFiles) {
   }
 
   for (const entry of entryFiles) {
-    if (entry.content !== undefined) {
-      seenFiles.set(entry.targetPath, entry.content);
-      for (const spec of extractImports(entry.content)) {
-        if (spec === "@/lib/utils") {
-          deps.add("clsx");
-          deps.add("tailwind-merge");
-        } else if (spec.startsWith("@/components/ui/") || spec.startsWith("@/lib/")) {
-          const relNoExt = spec.slice(2);
-          const resolved = resolveExistingModule(path.join(ROOT, relNoExt));
-          if (resolved) {
-            const nextRepoRel = path.relative(ROOT, resolved).replace(/\\/g, "/");
-            visit(nextRepoRel, nextRepoRel);
-          }
-        } else if (!spec.startsWith(".")) {
-          const pkgName = spec.startsWith("@")
-            ? spec.split("/").slice(0, 2).join("/")
-            : spec.split("/")[0];
-          if (!BUILTIN_SPECIFIERS.has(pkgName) && !pkgName.startsWith("node:")) {
-            deps.add(pkgName);
-          }
-        }
-      }
-    } else {
-      visit(entry.repoPath, entry.targetPath);
-    }
+    visit(entry.repoPath, entry.targetPath);
   }
 
   // @ui-sdk/core is a peer of @ui-sdk/react; list it so `compose-ui add`
@@ -447,6 +442,24 @@ function collectFilesAndDeps(entryFiles) {
     files: Array.from(seenFiles.entries()).map(([p, content]) => ({ path: p, content })),
     dependencies: Array.from(deps).sort(),
   };
+}
+
+function collectPublicAssets(files, outDir) {
+  const assets = new Map();
+  for (const { content } of files) {
+    for (const match of content.matchAll(/["'`](\/[\w./-]+\.(?:webp|png|jpe?g|gif|svg|avif|wav|mp3|mp4|woff2?))["'`]/gi)) {
+      const relative = `public${match[1]}`;
+      if (assets.has(relative)) continue;
+      const bytes = fs.readFileSync(path.join(ROOT, relative));
+      const sha256 = createHash("sha256").update(bytes).digest("hex");
+      assets.set(relative, { path: relative, sha256 });
+      const dir = path.join(outDir, "assets");
+      fs.mkdirSync(dir, { recursive: true });
+      const target = path.join(dir, `${sha256}.json`);
+      if (!fs.existsSync(target)) fs.writeFileSync(target, JSON.stringify(bytes.toString("base64")));
+    }
+  }
+  return [...assets.values()];
 }
 
 function buildTokensCss() {
@@ -598,20 +611,11 @@ function main() {
     // Primitives that ship as real components live in components/compose/<slug>.tsx
     // and install at that same path, which is where their usage code imports from.
     const composeRel = `components/compose/${item.cliSlug}.tsx`;
-    const override =
-      FILE_OVERRIDES[item.slug] ??
-      (fs.existsSync(path.join(ROOT, composeRel))
-        ? { repoPath: composeRel, targetPath: composeRel }
-        : undefined);
-    if (!override && !item.sourceCode?.trim()) throw new Error(`Missing implementation for ${item.slug}`);
-    const resolved = override
-      ? collectFilesAndDeps([override])
-      : collectFilesAndDeps([
-          {
-            targetPath: `components/ui/${item.cliSlug}.tsx`,
-            content: item.sourceCode.startsWith('"use client"') ? item.sourceCode : '"use client";\n\n' + item.sourceCode,
-          },
-        ]);
+    const uiRel = `components/ui/${item.cliSlug}.tsx`;
+    const source = [composeRel, uiRel].find((file) => fs.existsSync(path.join(ROOT, file)));
+    const entry = FILE_OVERRIDES[item.slug] ?? (source && { repoPath: source, targetPath: source });
+    if (!entry) throw new Error(`Missing implementation for ${item.slug}`);
+    const resolved = collectFilesAndDeps([entry]);
 
     if (resolved.dependencies.includes("d3-geo")) {
       resolved.dependencies.unshift("@types/d3-geo");
@@ -625,9 +629,14 @@ function main() {
       subCategory: item.subCategory,
       description: item.description,
       dependencies: resolved.dependencies,
+      dependencyVersions: Object.fromEntries(resolved.dependencies.map((name) => {
+        if (!dependencyRanges[name]) throw new Error(`Missing dependency version for ${name}`);
+        return [name, dependencyRanges[name]];
+      })),
       props: item.props ?? [],
       usageCode: item.usageCode,
       files: resolved.files,
+      assets: collectPublicAssets([...resolved.files, { content: item.usageCode }], outDir),
     };
 
     fs.writeFileSync(
@@ -668,9 +677,14 @@ function main() {
       subCategory: block.subCategory,
       description: block.description,
       dependencies: resolved.dependencies,
+      dependencyVersions: Object.fromEntries(resolved.dependencies.map((name) => {
+        if (!dependencyRanges[name]) throw new Error(`Missing dependency version for ${name}`);
+        return [name, dependencyRanges[name]];
+      })),
       props: [],
-      usageCode: "",
+      usageCode: `"use client";\n\nimport { ${block.component} } from "@/${block.targetPath.replace(/\.tsx$/, "")}";\n\nexport function Example() {\n  return <${block.component}${block.exampleProps ?? ""} />;\n}`,
       files: resolved.files,
+      assets: collectPublicAssets(resolved.files, outDir),
     };
 
     fs.writeFileSync(

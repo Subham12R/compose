@@ -11,6 +11,12 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "\"use client\";\n\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from \"@/components/compose/hover-card\";\n\nexport function ProfileLink() {\n  return (\n    <HoverCard delay={150}>\n      <HoverCardTrigger href=\"/u/composeui\">@composeui</HoverCardTrigger>\n      <HoverCardContent>\n        <p className=\"text-xs font-semibold\">ComposeUI</p>\n        <p className=\"mt-0.5 text-[11px] text-zinc-500\">Tactile components for Next.js.</p>\n      </HoverCardContent>\n    </HoverCard>\n  );\n}",
   "files": [
@@ -22,5 +28,6 @@
       "path": "lib/styled-part.tsx",
       "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
-  ]
+  ],
+  "assets": []
 }

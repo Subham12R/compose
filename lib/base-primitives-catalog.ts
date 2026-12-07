@@ -565,15 +565,17 @@ import { Wallet } from "@/components/compose/wallet";
 
 export function WalletExample() {
   return (
-    <Wallet
-      finish="onyx"
-      cards={[
-        { id: "everyday", label: "Everyday", network: "visa", last4: "4021", balance: 1240.5 },
-        { id: "travel", label: "Travel", network: "mastercard", last4: "7754", balance: 760.39 },
-        { id: "savings", label: "Savings", network: "amex", last4: "1009", balance: 200 },
-      ]}
-      onSelect={(id) => console.log("card out:", id)}
-    />
+    <div className="flex justify-center pt-40">
+      <Wallet
+        finish="onyx"
+        cards={[
+          { id: "everyday", label: "Everyday", network: "visa", last4: "4021", balance: 1240.5 },
+          { id: "travel", label: "Travel", network: "mastercard", last4: "7754", balance: 760.39 },
+          { id: "savings", label: "Savings", network: "amex", last4: "1009", balance: 200 },
+        ]}
+        onSelect={(id) => console.log("card out:", id)}
+      />
+    </div>
   );
 }`,
     props: [
@@ -1172,7 +1174,7 @@ export default function Example() {
     usageCode: `import { MacbookFrame } from "@/components/showcase/flat-mockups";
 
 export default function Example() {
-  return <MacbookFrame width={640} finish="silver" src="/screenshot.png" />;
+  return <MacbookFrame width={640} finish="silver" src="/photos/sebastian-schuster-qT5bUfsDLlU.webp" />;
 }`,
     props: [
       { name: "width", type: "number", defaultValue: "640", description: "Base width in px. Lid, bezel and notch scale with it." },
@@ -1193,7 +1195,7 @@ export default function Example() {
     usageCode: `import { IphoneFrame } from "@/components/showcase/flat-mockups";
 
 export default function Example() {
-  return <IphoneFrame width={300} finish="natural" src="/app.png" statusBarStyle="dark" />;
+  return <IphoneFrame width={300} finish="natural" src="/photos/sebastian-schuster-qT5bUfsDLlU.webp" statusBarStyle="dark" />;
 }`,
     props: [
       { name: "width", type: "number", defaultValue: "300", description: "Phone width in px; height follows 1:2.05." },
@@ -1215,7 +1217,7 @@ export default function Example() {
     usageCode: `import { IpadFrame } from "@/components/showcase/flat-mockups";
 
 export default function Example() {
-  return <IpadFrame width={560} orientation="landscape" src="/dashboard.png" />;
+  return <IpadFrame width={560} orientation="landscape" src="/photos/sebastian-schuster-qT5bUfsDLlU.webp" />;
 }`,
     props: [
       { name: "width", type: "number", defaultValue: "420", description: "Frame width in px in the current orientation." },
@@ -1237,7 +1239,7 @@ export default function Example() {
 export default function Example() {
   return (
     <BrowserFrame url="composeui.dev" appearance="dark">
-      <img src="/landing.png" alt="" className="h-full w-full object-cover" />
+      <img src="/photos/sebastian-schuster-qT5bUfsDLlU.webp" alt="" className="h-full w-full object-cover" />
     </BrowserFrame>
   );
 }`,

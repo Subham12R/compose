@@ -9,6 +9,10 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [
     {
       "name": "radius",
@@ -61,6 +65,12 @@
     {
       "path": "components/ui/glass-swap.tsx",
       "content": "\"use client\";\n\nimport { useEffect, useRef, type ReactNode } from \"react\";\n\nexport function GlassSwap({ value, children, className }: {\n  value: string;\n  children: ReactNode;\n  className?: string;\n}) {\n  const node = useRef<HTMLSpanElement>(null);\n  const previous = useRef(value);\n\n  useEffect(() => {\n    if (previous.current === value) return;\n    previous.current = value;\n    const reduce = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    const animation = node.current?.animate(\n      reduce\n        ? [{ opacity: .65 }, { opacity: 1 }]\n        : [\n            { opacity: .3, transform: \"translateY(4px) scale(.92)\", filter: \"blur(3px)\" },\n            { opacity: 1, transform: \"translateY(-1px) scale(1.035)\", filter: \"blur(0)\", offset: .68 },\n            { opacity: 1, transform: \"translateY(0) scale(1)\", filter: \"blur(0)\" },\n          ],\n      { duration: reduce ? 140 : 320, easing: \"cubic-bezier(.22,1,.36,1)\" }\n    );\n    return () => animation?.cancel();\n  }, [value]);\n\n  return <span ref={node} className={className}>{children}</span>;\n}\n"
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/liquid-glass-street.jpg",
+      "sha256": "91c2cbc97f7f52bf627f94723dd92a6d162a107387aa47389a1d20453ef2f9e6"
     }
   ]
 }

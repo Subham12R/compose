@@ -304,24 +304,7 @@ export default function ComponentWorkbench({
     }
   }
 
-  // Show the exact source `compose-ui-cli add` installs, read from the built registry.
-  const [registrySource, setRegistrySource] = useState<string | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    fetch(`/r/${item.slug}.json`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { files?: { content?: string }[] } | null) => {
-        const content = data?.files?.[0]?.content;
-        if (!cancelled) setRegistrySource(typeof content === "string" ? content : null);
-      })
-      .catch(() => {
-        if (!cancelled) setRegistrySource(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [item.slug]);
-  const sourceCode = registrySource ?? item.sourceCode;
+  const sourceCode = item.sourceCode ?? "";
 
   const effectiveUsageCode =
     item.slug === "signature"

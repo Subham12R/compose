@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toggleThemeWithTransition, useTheme } from "@/lib/theme-store";
+import { useGitHubStars } from "@/lib/use-github-stars";
+import { StarsButton } from "@/components/showcase/motion-text-dev";
 import ComposeWordmark from "./compose-wordmark";
 import FigmaFrame from "./figma-frame";
 import GeniePopover from "./genie-popover";
@@ -96,6 +98,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState<SectionId>("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const starCount = useGitHubStars();
   const { isDark } = useTheme();
   // Longest matching prefix wins, so /components/showcase lights up Mockups, not Components.
   const routeHref = links
@@ -481,6 +484,16 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
+              </div>
+
+              {/* GitHub Star */}
+              <div className="shrink-0">
+                <StarsButton
+                  base={starCount ?? 0}
+                  href="https://github.com/Subham12R/compose"
+                  compact
+                  tooltipPlacement="bottom"
+                />
               </div>
 
               {/* Theme Switcher */}

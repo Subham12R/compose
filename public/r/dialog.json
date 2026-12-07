@@ -11,6 +11,12 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [
     {
       "name": "modal",
@@ -46,5 +52,6 @@
       "path": "components/compose/dialog.tsx",
       "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  Dialog as DialogRoot,\n  DialogBackdrop as DialogBackdropPart,\n  DialogClose as DialogClosePart,\n  DialogContent as DialogContentPart,\n  DialogDescription as DialogDescriptionPart,\n  DialogTitle as DialogTitlePart,\n  DialogTrigger as DialogTriggerPart,\n} from \"@ui-sdk/react/dialog\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Dialog: traps focus, closes on Escape or an outside press,\n * and returns focus to the trigger.\n */\n\ntype WithClassName<T> = Omit<T, \"className\"> & { className?: string };\n\nconst Dialog = DialogRoot;\n\nfunction DialogTrigger({\n  className,\n  ...props\n}: WithClassName<ComponentProps<typeof DialogTriggerPart>>) {\n  return (\n    <DialogTriggerPart\n      className={cn(\n        \"bevel-btn cursor-pointer rounded-[9px] px-3.5 py-1.5 text-xs font-medium\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction DialogBackdrop({\n  className,\n  ...props\n}: WithClassName<ComponentProps<typeof DialogBackdropPart>>) {\n  return (\n    <DialogBackdropPart\n      className={cn(\n        \"fixed inset-0 bg-black/30 backdrop-blur-[2px] transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction DialogContent({\n  className,\n  children,\n  ...props\n}: Omit<WithClassName<ComponentProps<typeof DialogContentPart>>, \"children\"> & {\n  children?: ReactNode;\n}) {\n  return (\n    <DialogContentPart\n      className={cn(\n        \"bevel-frame-outer m-auto w-full max-w-[320px] rounded-[12px] p-1 text-left text-zinc-700 outline-none dark:text-zinc-200\",\n        \"transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n        \"data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-starting-style:scale-[0.96] data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"bevel-frame-inner rounded-[8px] p-3.5\">{children}</div>\n    </DialogContentPart>\n  );\n}\n\nfunction DialogTitle({\n  className,\n  ...props\n}: WithClassName<ComponentProps<typeof DialogTitlePart>>) {\n  return (\n    <DialogTitlePart\n      className={cn(\"text-xs font-semibold text-zinc-950 dark:text-zinc-50\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction DialogDescription({\n  className,\n  ...props\n}: WithClassName<ComponentProps<typeof DialogDescriptionPart>>) {\n  return (\n    <DialogDescriptionPart\n      className={cn(\"mt-1 text-[11px] text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction DialogClose({\n  className,\n  variant = \"default\",\n  ...props\n}: WithClassName<ComponentProps<typeof DialogClosePart>> & {\n  variant?: \"default\" | \"primary\";\n}) {\n  return (\n    <DialogClosePart\n      className={cn(\n        variant === \"primary\" ? \"bevel-btn-primary\" : \"bevel-btn\",\n        \"cursor-pointer rounded-[8px] px-2.5 py-1 text-[11px] font-medium\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction DialogFooter({ className, ...props }: ComponentProps<\"div\">) {\n  return <div className={cn(\"mt-3 flex justify-end gap-2\", className)} {...props} />;\n}\n\nexport {\n  Dialog,\n  DialogBackdrop,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogTitle,\n  DialogTrigger,\n};\n"
     }
-  ]
+  ],
+  "assets": []
 }

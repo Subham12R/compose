@@ -9,6 +9,10 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "import { Bubble } from \"@/components/compose/bubble\";\n\nexport function ChatExchange() {\n  return (\n    <div className=\"space-y-2\">\n      <Bubble side=\"right\">Ship the new surfaces to /components?</Bubble>\n      <Bubble side=\"left\">Already wired with live previews.</Bubble>\n    </div>\n  );\n}",
   "files": [
@@ -16,5 +20,6 @@
       "path": "components/compose/bubble.tsx",
       "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Bubble: directional chat bubble with optional tail and smooth entrance.\n */\n\nexport interface BubbleProps extends ComponentProps<\"div\"> {\n  side?: \"left\" | \"right\";\n  tail?: boolean;\n}\n\nfunction Bubble({ side = \"left\", tail = true, className, style, children, ...props }: BubbleProps) {\n  return (\n    <div\n      data-slot=\"bubble\"\n      data-side={side}\n      style={style}\n      className={cn(\n        \"ai-fade-up flex motion-reduce:animate-none\",\n        side === \"right\" ? \"justify-end\" : \"justify-start\"\n      )}\n    >\n      <div\n        className={cn(\n          \"rounded-[16px] px-3.5 py-2 text-[11px]\",\n          side === \"right\"\n            ? \"bevel-btn-primary\"\n            : \"bevel-well text-zinc-800 dark:text-zinc-200\",\n          tail && (side === \"right\" ? \"rounded-br-[5px]\" : \"rounded-bl-[5px]\"),\n          className\n        )}\n        {...props}\n      >\n        {children}\n      </div>\n    </div>\n  );\n}\n\nexport { Bubble };\n"
     }
-  ]
+  ],
+  "assets": []
 }

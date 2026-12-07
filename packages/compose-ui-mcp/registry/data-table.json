@@ -11,6 +11,12 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "\"use client\";\n\nimport { DataTable, type DataTableColumn } from \"@/components/compose/data-table\";\n\ninterface Row {\n  id: string;\n  status: string;\n  amount: number;\n}\n\nconst COLUMNS: DataTableColumn<Row>[] = [\n  { key: \"id\", header: \"Invoice\", sortable: true },\n  { key: \"status\", header: \"Status\", sortable: true },\n  { key: \"amount\", header: \"Amount\", sortable: true, align: \"right\", render: (r) => `$${r.amount}` },\n];\n\nexport function InvoicesTable() {\n  return (\n    <DataTable\n      data={[\n        { id: \"INV001\", status: \"Paid\", amount: 250 },\n        { id: \"INV002\", status: \"Pending\", amount: 150 },\n      ]}\n      columns={COLUMNS}\n      selectable\n      defaultSortKey=\"amount\"\n      filterPlaceholder=\"Filter invoices...\"\n    />\n  );\n}",
   "files": [
@@ -34,5 +40,6 @@
       "path": "components/compose/table.tsx",
       "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Table: semantic tabular grid with crisp row states and dark mode support.\n */\n\nfunction Table({ className, ...props }: ComponentProps<\"table\">) {\n  return (\n    <div data-slot=\"table-wrapper\" className=\"bevel-frame-outer w-full rounded-[12px] p-1\">\n      <div className=\"bevel-frame-inner overflow-x-auto rounded-[8px]\">\n        <table\n          data-slot=\"table\"\n          className={cn(\"w-full border-collapse text-left text-[11px]\", className)}\n          {...props}\n        />\n      </div>\n    </div>\n  );\n}\n\nfunction TableHeader({ className, ...props }: ComponentProps<\"thead\">) {\n  return (\n    <thead\n      data-slot=\"table-header\"\n      className={cn(\"bevel-well font-medium text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableBody({ className, ...props }: ComponentProps<\"tbody\">) {\n  return (\n    <tbody\n      data-slot=\"table-body\"\n      className={cn(\"divide-y divide-black/[0.06] dark:divide-white/[0.08]\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableRow({\n  selected = false,\n  className,\n  ...props\n}: ComponentProps<\"tr\"> & { selected?: boolean }) {\n  return (\n    <tr\n      data-slot=\"table-row\"\n      data-selected={selected ? \"\" : undefined}\n      className={cn(\n        \"transition-colors duration-150 motion-reduce:transition-none\",\n        selected\n          ? \"bg-black/[0.045] dark:bg-white/[0.06]\"\n          : \"hover:bg-black/[0.025] dark:hover:bg-white/[0.03]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction TableHead({ className, ...props }: ComponentProps<\"th\">) {\n  return (\n    <th\n      data-slot=\"table-head\"\n      scope=\"col\"\n      className={cn(\"px-3 py-1.5 font-medium text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableCell({ className, ...props }: ComponentProps<\"td\">) {\n  return (\n    <td\n      data-slot=\"table-cell\"\n      className={cn(\"px-3 py-1.5 align-middle text-zinc-800 dark:text-zinc-200\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableCaption({ className, ...props }: ComponentProps<\"caption\">) {\n  return (\n    <caption\n      data-slot=\"table-caption\"\n      className={cn(\"px-3 py-2 text-left text-[10.5px] text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow };\n"
     }
-  ]
+  ],
+  "assets": []
 }

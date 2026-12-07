@@ -9,6 +9,10 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "import { NativeSelect } from \"@/components/compose/native-select\";\n\nexport function ThemePreset() {\n  return (\n    <NativeSelect name=\"preset\" defaultValue=\"monochrome\" aria-label=\"Theme preset\">\n      <option value=\"monochrome\">Monochrome Zinc</option>\n      <option value=\"obsidian\">Obsidian Dark</option>\n      <option value=\"alabaster\">Alabaster Light</option>\n    </NativeSelect>\n  );\n}",
   "files": [
@@ -16,5 +20,6 @@
       "path": "components/compose/native-select.tsx",
       "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Native Select: the platform <select> styled as a button, for when\n * the OS picker is the right call (mobile forms, long lists, zero JS).\n */\n\nfunction NativeSelect({ className, children, ...props }: ComponentProps<\"select\">) {\n  return (\n    <div className=\"relative w-full\">\n      <select\n        className={cn(\n          \"bevel-btn w-full cursor-pointer appearance-none rounded-[9px] border-0 py-1.5 pr-8 pl-3 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-white/25\",\n          className\n        )}\n        {...props}\n      >\n        {children}\n      </select>\n      <svg\n        viewBox=\"0 0 16 16\"\n        fill=\"none\"\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute top-1/2 right-2.5 h-3 w-3 -translate-y-1/2 opacity-60\"\n      >\n        <path d=\"m4 6 4 4 4-4\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      </svg>\n    </div>\n  );\n}\n\nexport { NativeSelect };\n"
     }
-  ]
+  ],
+  "assets": []
 }

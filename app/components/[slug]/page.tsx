@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -89,12 +91,13 @@ async function ComponentDetailContent({
     notFound();
   }
 
+  const record = JSON.parse(await readFile(path.join(process.cwd(), "public/r", item.slug + ".json"), "utf8"));
   const related = getRelatedComponents(item);
   const { previous, next } = getAdjacentComponents(item.slug);
 
   return (
     <ComponentWorkbench
-      item={item}
+      item={{ ...item, sourceCode: record.files[0].content, usageCode: record.usageCode }}
       related={related}
       previous={previous}
       next={next}

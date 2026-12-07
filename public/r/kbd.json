@@ -9,6 +9,10 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "\"use client\";\n\nimport { Kbd, KbdGroup } from \"@/components/compose/kbd\";\n\nexport function ShortcutHint() {\n  return (\n    <KbdGroup matchKey=\"k\">\n      <Kbd>⌘</Kbd>\n      <Kbd>K</Kbd>\n    </KbdGroup>\n  );\n}",
   "files": [
@@ -16,5 +20,6 @@
       "path": "components/compose/kbd.tsx",
       "content": "\"use client\";\n\nimport { useEffect, useState, type ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Kbd: tactile keycap and shortcut group with optional live key-press response.\n */\n\nexport interface KbdProps extends ComponentProps<\"kbd\"> {\n  active?: boolean;\n}\n\nfunction Kbd({ active = false, className, ...props }: KbdProps) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      data-active={active ? \"\" : undefined}\n      className={cn(\n        \"inline-flex min-w-[20px] items-center justify-center rounded-[5px] px-1.5 py-0.5 font-mono text-[10.5px] font-medium transition-colors duration-150 motion-reduce:transition-none\",\n        active ? \"bevel-btn-primary\" : \"bevel-btn text-zinc-700 dark:text-zinc-200\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport interface KbdGroupProps extends ComponentProps<\"span\"> {\n  /** Optional key name (e.g. \"k\", \"escape\", \" \") that depresses the group while held. */\n  matchKey?: string;\n  /** Controlled pressed state. */\n  pressed?: boolean;\n}\n\nfunction KbdGroup({ matchKey, pressed, className, ...props }: KbdGroupProps) {\n  const [livePressed, setLivePressed] = useState(false);\n\n  useEffect(() => {\n    if (!matchKey) return;\n    const targetKey = matchKey.toLowerCase();\n    const onKeyDown = (e: KeyboardEvent) => {\n      const el = e.target as HTMLElement | null;\n      if (el && (el.tagName === \"INPUT\" || el.tagName === \"TEXTAREA\" || el.isContentEditable)) return;\n      if (e.key.toLowerCase() === targetKey) setLivePressed(true);\n    };\n    const onKeyUp = () => setLivePressed(false);\n    window.addEventListener(\"keydown\", onKeyDown);\n    window.addEventListener(\"keyup\", onKeyUp);\n    return () => {\n      window.removeEventListener(\"keydown\", onKeyDown);\n      window.removeEventListener(\"keyup\", onKeyUp);\n    };\n  }, [matchKey]);\n\n  const isPressed = pressed ?? livePressed;\n\n  return (\n    <span\n      data-slot=\"kbd-group\"\n      data-pressed={isPressed ? \"true\" : undefined}\n      className={cn(\n        \"motion-keycap inline-flex items-center gap-1 rounded-[8px] border border-black/[0.08] bg-zinc-50/90 p-1 shadow-[0_2px_0_rgba(0,0,0,0.06)] transition-all duration-150 motion-reduce:transition-none dark:border-white/[0.1] dark:bg-zinc-900/90 dark:shadow-[0_2px_0_rgba(0,0,0,0.5)]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Kbd, KbdGroup };\n"
     }
-  ]
+  ],
+  "assets": []
 }

@@ -52,10 +52,13 @@ function normalizeAgentName(raw) {
 
 function injectTokensIntoCss(cssPath, tokensCss) {
   fs.mkdirSync(path.dirname(cssPath), { recursive: true });
+  const sdkCss = '@import "@ui-sdk/core/web.css" layer(components);';
+  const layerCss = '@import "@ui-sdk/core/layer.css";';
+  tokensCss = tokensCss.replace(sdkCss, "");
   const wrapped = `${TOKEN_START}\n${tokensCss.trim()}\n${TOKEN_END}\n`;
 
   if (!fs.existsSync(cssPath)) {
-    fs.writeFileSync(cssPath, `@import "tailwindcss";\n\n${wrapped}`, "utf8");
+    fs.writeFileSync(cssPath, `${layerCss}\n@import "tailwindcss";\n${sdkCss}\n\n${wrapped}`, "utf8");
     return "created";
   }
 
@@ -68,13 +71,15 @@ function injectTokensIntoCss(cssPath, tokensCss) {
       existing.slice(0, startIdx) +
       wrapped +
       existing.slice(endIdx + TOKEN_END.length).replace(/^\n*/, "\n");
-    fs.writeFileSync(cssPath, existing, "utf8");
-    return "updated";
+  } else {
+    const separator = existing.endsWith("\n") ? "\n" : "\n\n";
+    existing = `${existing}${separator}${wrapped}`;
   }
-
-  const separator = existing.endsWith("\n") ? "\n" : "\n\n";
-  fs.writeFileSync(cssPath, `${existing}${separator}${wrapped}`, "utf8");
-  return "appended";
+  existing = existing.replaceAll(layerCss, "").replaceAll(sdkCss, "").trimStart();
+  const tailwind = /@import\s+["']tailwindcss["'];/;
+  existing = tailwind.test(existing) ? existing.replace(tailwind, `$&\n${sdkCss}`) : `${sdkCss}\n${existing}`;
+  fs.writeFileSync(cssPath, `${layerCss}\n${existing}`, "utf8");
+  return startIdx !== -1 && endIdx !== -1 ? "updated" : "appended";
 }
 
 function configureAgent(cwd, agentKey) {
@@ -145,7 +150,7 @@ export async function runInit(flags) {
   console.log(`  ${c.green("✓")} Tokens ${cssStatus} in ${structure.css}`);
 
   if (flags.install) {
-    installPackages(pm, ["clsx", "tailwind-merge"], cwd);
+    installPackages(pm, ["clsx", "tailwind-merge", "@ui-sdk/core"], cwd, { "@ui-sdk/core": "^0.1.0-beta.24" });
   } else {
     console.log(c.dim("  • Skipped package install (--no-install)"));
   }

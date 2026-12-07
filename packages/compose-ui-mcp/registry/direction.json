@@ -6,6 +6,7 @@
   "subCategory": "Layout",
   "description": "Toggles directional LTR / RTL context across UI subtrees.",
   "dependencies": [],
+  "dependencyVersions": {},
   "props": [],
   "usageCode": "import { Direction } from \"@/components/compose/direction\";\n\nexport function RtlRow() {\n  return (\n    <Direction dir=\"rtl\" className=\"flex items-center gap-2 text-xs\">\n      <span>مرحبا</span>\n      <span>ComposeUI</span>\n    </Direction>\n  );\n}",
   "files": [
@@ -13,5 +14,6 @@
       "path": "components/compose/direction.tsx",
       "content": "import type { ComponentProps } from \"react\";\n\n/**\n * ComposeUI Direction: sets reading direction for everything inside it.\n * ComposeUI components read the computed direction, so arrow keys, menus\n * and sliders flip on their own under `dir=\"rtl\"`.\n */\n\nfunction Direction({ dir = \"ltr\", ...props }: ComponentProps<\"div\"> & { dir?: \"ltr\" | \"rtl\" }) {\n  return <div data-slot=\"direction\" dir={dir} {...props} />;\n}\n\nexport { Direction };\n"
     }
-  ]
+  ],
+  "assets": []
 }

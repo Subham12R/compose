@@ -9,6 +9,10 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "import { Spinner } from \"@/components/compose/spinner\";\n\nexport function LoadingIndicator() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Spinner size=\"sm\" />\n      <Spinner size=\"md\" />\n      <Spinner size=\"lg\" />\n    </div>\n  );\n}",
   "files": [
@@ -16,5 +20,6 @@
       "path": "components/compose/spinner.tsx",
       "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Spinner: smooth rotating progress ring with accessible status role.\n */\n\nconst SIZE_CLASSES = {\n  sm: \"h-4 w-4\",\n  md: \"h-5 w-5\",\n  lg: \"h-7 w-7\",\n} as const;\n\nexport interface SpinnerProps extends Omit<ComponentProps<\"svg\">, \"children\"> {\n  size?: keyof typeof SIZE_CLASSES;\n}\n\nfunction Spinner({\n  size = \"md\",\n  role = \"status\",\n  \"aria-label\": ariaLabel = \"Loading\",\n  className,\n  ...props\n}: SpinnerProps) {\n  return (\n    <svg\n      data-slot=\"spinner\"\n      role={role}\n      aria-label={ariaLabel}\n      viewBox=\"0 0 24 24\"\n      className={cn(\n        \"ai-ring-spin text-zinc-900 transition-all duration-200 motion-reduce:animate-none dark:text-zinc-100\",\n        SIZE_CLASSES[size],\n        className\n      )}\n      {...props}\n    >\n      <circle\n        cx=\"12\"\n        cy=\"12\"\n        r=\"9\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeOpacity=\"0.18\"\n        strokeWidth=\"2.4\"\n      />\n      <path\n        d=\"M12 3a9 9 0 0 1 9 9\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth=\"2.4\"\n        strokeLinecap=\"round\"\n      />\n    </svg>\n  );\n}\n\nexport { Spinner };\n"
     }
-  ]
+  ],
+  "assets": []
 }

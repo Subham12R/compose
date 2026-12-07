@@ -15,6 +15,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "verify:registry": "node scripts/verify-registry.mjs",
     "build:registry": "node scripts/build-registry.mjs",
     "start": "next start",
     "lint": "eslint"

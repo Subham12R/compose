@@ -11,6 +11,12 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "\"use client\";\n\nimport { Field, FieldDescription, FieldError, FieldLabel } from \"@/components/compose/field\";\n\nexport function UsernameField() {\n  return (\n    <Field name=\"username\" className=\"flex flex-col gap-1.5\">\n      <FieldLabel>Username</FieldLabel>\n      <input\n        required\n        minLength={3}\n        autoComplete=\"username\"\n        className=\"bevel-surface rounded-[9px] px-3 py-1.5 text-xs outline-none\"\n      />\n      <FieldDescription>Your public handle.</FieldDescription>\n      <FieldError match=\"tooShort\">Minimum 3 characters</FieldError>\n    </Field>\n  );\n}",
   "files": [
@@ -22,5 +28,6 @@
       "path": "lib/styled-part.tsx",
       "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
-  ]
+  ],
+  "assets": []
 }

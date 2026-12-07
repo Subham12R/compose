@@ -770,7 +770,7 @@ export function Team() {
   return (
     <AvatarGroup>
       <Avatar status="online">
-        <AvatarImage src="/avatars/ana.png" alt="Ana" />
+        <AvatarImage src="/subham-avatar.png" alt="Subham" />
         <AvatarFallback>AN</AvatarFallback>
       </Avatar>
       <Avatar size="md" status="away">
@@ -870,7 +870,7 @@ export function Trail() {
 export function Cover() {
   return (
     <AspectRatio ratio={16 / 9} className="w-72 overflow-hidden rounded-lg">
-      <img src="/cover.jpg" alt="Project cover" />
+      <img src="/photos/sebastian-schuster-qT5bUfsDLlU.webp" alt="Project cover" />
     </AspectRatio>
   );
 }`,

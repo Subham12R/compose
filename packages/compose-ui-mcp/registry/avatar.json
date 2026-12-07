@@ -11,8 +11,14 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
-  "usageCode": "\"use client\";\n\nimport { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from \"@/components/compose/avatar\";\n\nexport function Team() {\n  return (\n    <AvatarGroup>\n      <Avatar status=\"online\">\n        <AvatarImage src=\"/avatars/ana.png\" alt=\"Ana\" />\n        <AvatarFallback>AN</AvatarFallback>\n      </Avatar>\n      <Avatar size=\"md\" status=\"away\">\n        <AvatarFallback>JK</AvatarFallback>\n      </Avatar>\n    </AvatarGroup>\n  );\n}",
+  "usageCode": "\"use client\";\n\nimport { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from \"@/components/compose/avatar\";\n\nexport function Team() {\n  return (\n    <AvatarGroup>\n      <Avatar status=\"online\">\n        <AvatarImage src=\"/subham-avatar.png\" alt=\"Subham\" />\n        <AvatarFallback>AN</AvatarFallback>\n      </Avatar>\n      <Avatar size=\"md\" status=\"away\">\n        <AvatarFallback>JK</AvatarFallback>\n      </Avatar>\n    </AvatarGroup>\n  );\n}",
   "files": [
     {
       "path": "components/compose/avatar.tsx",
@@ -21,6 +27,12 @@
     {
       "path": "lib/styled-part.tsx",
       "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/subham-avatar.png",
+      "sha256": "8b3ead692088df86c99dd78ff472adc0cb221c7781e1ba943dd3e3e7f52fe0b4"
     }
   ]
 }

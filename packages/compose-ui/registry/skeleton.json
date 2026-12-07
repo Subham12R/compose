@@ -9,6 +9,10 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "import { Skeleton, SkeletonText } from \"@/components/compose/skeleton\";\n\nexport function CardSkeleton() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Skeleton className=\"h-9 w-9 shrink-0 rounded-full\" />\n      <SkeletonText lines={2} className=\"flex-1\" />\n    </div>\n  );\n}",
   "files": [
@@ -16,5 +20,6 @@
       "path": "components/compose/skeleton.tsx",
       "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Skeleton: shimmering loading placeholder that respects reduced motion.\n */\n\nfunction Skeleton({ className, ...props }: ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\"motion-shimmer-bar block rounded motion-reduce:animate-none\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction SkeletonText({\n  lines = 2,\n  className,\n  ...props\n}: ComponentProps<\"div\"> & { lines?: number }) {\n  const count = Math.max(1, lines);\n  return (\n    <div data-slot=\"skeleton-text\" aria-hidden=\"true\" className={cn(\"space-y-2\", className)} {...props}>\n      {Array.from({ length: count }).map((_, idx) => (\n        <Skeleton\n          key={idx}\n          className={cn(\n            idx === 0 ? \"h-2.5 w-3/4\" : idx === count - 1 ? \"h-2 w-1/2\" : \"h-2 w-5/6\"\n          )}\n        />\n      ))}\n    </div>\n  );\n}\n\nexport { Skeleton, SkeletonText };\n"
     }
-  ]
+  ],
+  "assets": []
 }

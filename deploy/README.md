@@ -21,12 +21,12 @@ The current root `Dockerfile` works as is: it uses Next standalone output and ha
 
 ## 1. DNS
 
-`A` record for `compose.subham12r.dev` pointing at `169.58.4.94`.
+`A` record for `compose.subham12r.dev` pointing at `<your-vps-ip>`.
 
 ## 2. VPS (one-time)
 
 ```bash
-ssh subham@169.58.4.94
+ssh <user>@<your-vps-ip>
 # On the VPS:
 sudo install -d -m 750 -o subham -g "$(id -gn subham)" /opt/apps/composeui
 cd /opt/apps/composeui
@@ -96,7 +96,7 @@ Settings > Secrets and variables > Actions. Same secrets as the other apps on th
 
 | Secret | Value |
 |---|---|
-| `VPS_HOST` | `169.58.4.94` |
+| `VPS_HOST` | `<your-vps-ip>` |
 | `VPS_USER` | `subham` |
 | `VPS_SSH_KEY` | Private key whose public key is authorized for `subham` |
 | `VPS_PORT` | optional |

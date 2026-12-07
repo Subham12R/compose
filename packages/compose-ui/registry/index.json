@@ -154,7 +154,12 @@
     "dependencies": [],
     "files": [
       "components/ui/prompt-bar.tsx",
-      "components/ui/figma-frame.tsx"
+      "components/showcase/ai-native-demos.tsx",
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -166,7 +171,13 @@
     "description": "3×3 animated pixel-grid matrix with linear shimmer status text and live elapsed timer.",
     "dependencies": [],
     "files": [
-      "components/ui/loading-state.tsx"
+      "components/ui/loading-state.tsx",
+      "components/showcase/ai-native-demos.tsx",
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -178,7 +189,13 @@
     "description": "Collapsible reasoning trace accordion with staggered step entrance and trace-mode tabs.",
     "dependencies": [],
     "files": [
-      "components/ui/thinking.tsx"
+      "components/ui/thinking.tsx",
+      "components/showcase/ai-native-demos.tsx",
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -190,7 +207,13 @@
     "description": "Word-by-word token reveal with inline citation pills, action bar, and follow-up prompts.",
     "dependencies": [],
     "files": [
-      "components/ui/streaming-text.tsx"
+      "components/ui/streaming-text.tsx",
+      "components/showcase/ai-native-demos.tsx",
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -270,7 +293,13 @@
     "description": "Multi-step human-in-the-loop confirmation card with keyboard shortcuts and custom fallback input.",
     "dependencies": [],
     "files": [
-      "components/ui/approval-card.tsx"
+      "components/ui/approval-card.tsx",
+      "components/showcase/ai-native-demos.tsx",
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -282,7 +311,13 @@
     "description": "Structured agent execution trace with SVG tool indicators and clickable +/- file diff chips.",
     "dependencies": [],
     "files": [
-      "components/ui/tool-chips.tsx"
+      "components/ui/tool-chips.tsx",
+      "components/showcase/ai-native-demos.tsx",
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -294,7 +329,13 @@
     "description": "Multi-step agent checklist expandable between tactile capsules and clean list rows.",
     "dependencies": [],
     "files": [
-      "components/ui/task-rows.tsx"
+      "components/ui/task-rows.tsx",
+      "components/showcase/ai-native-demos.tsx",
+      "components/ui/icons.tsx",
+      "components/ui/compose-icons.tsx",
+      "components/ui/icon-motion.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts"
     ]
   },
   {
@@ -323,7 +364,9 @@
     "description": "Accessible binary toggle with recessed well track and sculpted beveled thumb.",
     "dependencies": [],
     "files": [
-      "components/ui/switch.tsx"
+      "components/ui/switch.tsx",
+      "components/showcase/explore-demos.tsx",
+      "components/ui/segmented-tabs.tsx"
     ]
   },
   {
@@ -347,7 +390,9 @@
     "description": "Recessed bevel search and command input with inline tactile keycap shortcut hint.",
     "dependencies": [],
     "files": [
-      "components/ui/input.tsx"
+      "components/ui/input.tsx",
+      "components/showcase/explore-demos.tsx",
+      "components/ui/segmented-tabs.tsx"
     ]
   },
   {
@@ -359,7 +404,9 @@
     "description": "Smooth range track with wide beveled squircle thumb and overlapping scale hover feedback.",
     "dependencies": [],
     "files": [
-      "components/ui/slider.tsx"
+      "components/ui/slider.tsx",
+      "components/showcase/explore-demos.tsx",
+      "components/ui/segmented-tabs.tsx"
     ]
   },
   {
@@ -371,7 +418,9 @@
     "description": "Interactive beveled telemetry pill cycling live status indicators with soft glow dots.",
     "dependencies": [],
     "files": [
-      "components/ui/status-badge.tsx"
+      "components/ui/status-badge.tsx",
+      "components/showcase/explore-demos.tsx",
+      "components/ui/segmented-tabs.tsx"
     ]
   },
   {

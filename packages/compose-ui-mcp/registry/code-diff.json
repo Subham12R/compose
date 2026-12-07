@@ -6,6 +6,7 @@
   "subCategory": "Review",
   "description": "Agent code-edit review block with unified and split views, staggered line entrance, add highlights, and accept or reject that collapses the losing lines.",
   "dependencies": [],
+  "dependencyVersions": {},
   "props": [
     {
       "name": "view",
@@ -38,5 +39,6 @@
       "path": "lib/use-in-view.ts",
       "content": "\"use client\"\n\nimport { useEffect, useState, type RefObject } from \"react\"\n\n/**\n * Reports whether `el` is near the viewport and the tab is in the foreground.\n * Used to park animation loops, timers and WebGL work that nobody can see.\n */\nexport function watchVisibility(\n  el: Element,\n  onChange: (visible: boolean) => void,\n  rootMargin = \"120px\"\n): () => void {\n  if (typeof IntersectionObserver === \"undefined\") {\n    onChange(true)\n    return () => {}\n  }\n  let onScreen = false\n  let last: boolean | null = null\n  const emit = () => {\n    const next = onScreen && document.visibilityState !== \"hidden\"\n    if (next === last) return\n    last = next\n    onChange(next)\n  }\n  const io = new IntersectionObserver(\n    (entries) => {\n      onScreen = entries[entries.length - 1].isIntersecting\n      emit()\n    },\n    { rootMargin }\n  )\n  io.observe(el)\n  document.addEventListener(\"visibilitychange\", emit)\n  return () => {\n    io.disconnect()\n    document.removeEventListener(\"visibilitychange\", emit)\n  }\n}\n\n/** `true` while the referenced element is on (or near) screen in a visible tab. */\nexport function useInView(ref: RefObject<Element | null>, rootMargin?: string): boolean {\n  const [inView, setInView] = useState(false)\n  useEffect(() => {\n    const el = ref.current\n    if (!el) return\n    return watchVisibility(el, setInView, rootMargin)\n  }, [ref, rootMargin])\n  return inView\n}\n\n/**\n * A requestAnimationFrame loop that only runs while `el` is visible.\n * Return `false` from `frame` to stop until the element next becomes visible.\n */\nexport function visibleLoop(\n  el: Element,\n  frame: (now: number) => boolean | void,\n  rootMargin?: string\n): () => void {\n  let raf = 0\n  const tick = (now: number) => {\n    raf = 0\n    if (frame(now) === false) return\n    raf = requestAnimationFrame(tick)\n  }\n  const stopWatching = watchVisibility(\n    el,\n    (visible) => {\n      if (visible && !raf) raf = requestAnimationFrame(tick)\n      else if (!visible && raf) {\n        cancelAnimationFrame(raf)\n        raf = 0\n      }\n    },\n    rootMargin\n  )\n  return () => {\n    stopWatching()\n    if (raf) cancelAnimationFrame(raf)\n  }\n}\n"
     }
-  ]
+  ],
+  "assets": []
 }

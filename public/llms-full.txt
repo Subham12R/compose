@@ -146,7 +146,6 @@
 - Description: Collapsible reasoning trace accordion with staggered step entrance and trace-mode tabs.
 - Props:
   - `summary` (`string`): Shimmer header label summarizing duration or phase count.
-  - `mode` (`"steps" | "reasoning" | "search" | "coding"`, default `"steps"`): Controls which reasoning trace preset is active.
   - `defaultOpen` (`boolean`, default `true`): Whether the step list starts expanded on initial mount.
   - `items` (`{ text: string; meta?: string }[]`): Ordered reasoning milestones revealed with staggered fade-up motion.
 

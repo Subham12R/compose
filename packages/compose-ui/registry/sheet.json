@@ -11,6 +11,12 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "\"use client\";\n\nimport {\n  Sheet,\n  SheetBackdrop,\n  SheetClose,\n  SheetContent,\n  SheetDescription,\n  SheetTitle,\n  SheetTrigger,\n} from \"@/components/compose/sheet\";\n\nexport function InspectorSheet() {\n  return (\n    <Sheet side=\"right\">\n      <SheetTrigger>Open inspector</SheetTrigger>\n      <SheetBackdrop />\n      <SheetContent className=\"flex flex-col justify-between pt-4\">\n        <div>\n          <SheetTitle>Inspector</SheetTitle>\n          <SheetDescription>Edit properties</SheetDescription>\n        </div>\n        <SheetClose variant=\"primary\">Done</SheetClose>\n      </SheetContent>\n    </Sheet>\n  );\n}",
   "files": [
@@ -26,5 +32,6 @@
       "path": "lib/styled-part.tsx",
       "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
-  ]
+  ],
+  "assets": []
 }

@@ -20,7 +20,7 @@ export interface ComponentItem {
   updatedAt: string;
   cliSlug: string;
   usageCode: string;
-  sourceCode: string;
+  sourceCode?: string;
   props: readonly PropDoc[];
   relatedSlugs: readonly string[];
   defaultFill?: "surface" | "dark" | "light";
@@ -550,57 +550,6 @@ export function ComposerExample() {
     />
   );
 }`,
-    sourceCode: `import { useState } from "react";
-import FigmaFrame from "@/components/ui/figma-frame";
-
-export interface PromptBarProps {
-  model?: string;
-  onModelChange?: (id: string) => void;
-  shape?: "rounded" | "pill";
-  placeholder?: string;
-  onSubmit?: (prompt: string, sources: string[]) => void;
-}
-
-export function PromptBar({
-  model = "compose-pro",
-  onModelChange,
-  shape = "rounded",
-  placeholder = "Type @ to attach tools, files or integrations...",
-  onSubmit,
-}: PromptBarProps) {
-  const [value, setValue] = useState("@");
-  const [sourcesOpen, setSourcesOpen] = useState(true);
-
-  return (
-    <div className="bevel-frame-outer group relative rounded-[16px] p-1">
-      <FigmaFrame radiusLabel="R 16" showDimensions />
-      <div className="bevel-frame-inner rounded-[12px] p-3">
-        <input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder={placeholder}
-          className="w-full bg-transparent text-xs outline-none"
-        />
-        <div className="mt-2.5 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => setSourcesOpen((prev) => !prev)}
-            className="bevel-btn rounded-full px-2.5 py-1 text-[11px]"
-          >
-            @ Sources ({sourcesOpen ? "open" : "closed"})
-          </button>
-          <button
-            type="button"
-            onClick={() => onSubmit?.(value, [])}
-            className="bevel-btn-primary rounded-full px-3 py-1 text-[11px]"
-          >
-            Send ({model}, {shape})
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}`,
     props: [
       {
         name: "model",
@@ -649,42 +598,6 @@ export function LoaderDemo() {
       pattern="drive"
       showElapsed
     />
-  );
-}`,
-    sourceCode: `import { useEffect, useState } from "react";
-
-export type LoaderPattern = "drive" | "dots" | "orbit" | "surfer";
-
-export function LoadingState({
-  label = "Churning",
-  pattern = "drive",
-  showElapsed = true,
-}: {
-  label?: string;
-  pattern?: LoaderPattern;
-  showElapsed?: boolean;
-}) {
-  const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    const id = window.setInterval(() => setTick((t) => (t + 1) % 600), 120);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return (
-    <div className="inline-flex items-center gap-3" role="status">
-      <div className="grid h-4 w-4 grid-cols-3 gap-[2px]" data-pattern={pattern}>
-        {Array.from({ length: 9 }, (_, i) => (
-          <span key={i} className="rounded-[1px] bg-current opacity-80" />
-        ))}
-      </div>
-      <span className="ai-shimmer-text text-xs font-medium">{label}</span>
-      {showElapsed && (
-        <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
-          {((tick % 100) * 0.12).toFixed(1)}s
-        </span>
-      )}
-    </div>
   );
 }`,
     props: [
@@ -736,57 +649,11 @@ export function TraceExample() {
     />
   );
 }`,
-    sourceCode: `import { useState } from "react";
-
-export interface TraceStep {
-  text: string;
-  meta?: string;
-}
-
-export function ThinkingTrace({
-  summary,
-  items,
-  defaultOpen = true,
-}: {
-  summary: string;
-  items: readonly TraceStep[];
-  defaultOpen?: boolean;
-}) {
-  const [open, setOpen] = useState(defaultOpen);
-
-  return (
-    <div className="w-full max-w-sm">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="flex cursor-pointer items-center gap-2 text-xs font-medium"
-      >
-        <span className="ai-shimmer-text">{summary}</span>
-      </button>
-      {open && (
-        <ul className="mt-3 ml-1.5 space-y-2 border-l border-zinc-200 pl-4 dark:border-zinc-800">
-          {items.map((item, idx) => (
-            <li key={idx} className="ai-fade-up text-xs">
-              {item.text}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}`,
     props: [
       {
         name: "summary",
         type: "string",
         description: "Shimmer header label summarizing duration or phase count.",
-      },
-      {
-        name: "mode",
-        type: '"steps" | "reasoning" | "search" | "coding"',
-        defaultValue: '"steps"',
-        description: "Controls which reasoning trace preset is active.",
       },
       {
         name: "defaultOpen",
@@ -822,42 +689,6 @@ export function AnswerStream() {
       text="Concentric bevels improve contrast and clarity across light and dark surfaces."
       sourceDomain="compose.subham12r.dev"
     />
-  );
-}`,
-    sourceCode: `import { useState } from "react";
-
-export function StreamingText({
-  text,
-  sourceDomain,
-}: {
-  text: string;
-  sourceDomain?: string;
-}) {
-  const words = text.split(" ");
-  const [copied, setCopied] = useState(false);
-
-  return (
-    <div className="space-y-3">
-      <p className="text-[13px] leading-relaxed">
-        {words.map((word, i) => (
-          <span key={i} className="ai-token-in inline">
-            {word}{" "}
-          </span>
-        ))}
-        {sourceDomain && (
-          <span className="bevel-pill ml-1 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[11px]">
-            {sourceDomain}
-          </span>
-        )}
-      </p>
-      <button
-        type="button"
-        onClick={() => setCopied((c) => !c)}
-        className="bevel-btn rounded-md px-2 py-1 text-[11px]"
-      >
-        {copied ? "Copied" : "Copy"}
-      </button>
-    </div>
   );
 }`,
     props: [
@@ -1120,48 +951,6 @@ export function HumanGate() {
     />
   );
 }`,
-    sourceCode: `import { useState } from "react";
-
-export interface ApprovalQuestion {
-  prompt: string;
-  options: readonly string[];
-}
-
-export function ApprovalCard({
-  questions,
-  onComplete,
-}: {
-  questions: readonly ApprovalQuestion[];
-  onComplete?: (answers: Record<number, string>) => void;
-}) {
-  const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
-  const current = questions[step];
-
-  if (!current) return null;
-
-  return (
-    <div className="bevel-surface rounded-xl p-4">
-      <p className="text-xs font-medium">{current.prompt}</p>
-      <div className="mt-3 space-y-2">
-        {current.options.map((opt) => (
-          <button
-            key={opt}
-            type="button"
-            onClick={() => {
-              const next = { ...answers, [step]: opt };
-              setAnswers(next);
-              if (step + 1 >= questions.length) onComplete?.(next);
-            }}
-            className="bevel-btn block w-full rounded-lg px-3 py-2 text-left text-xs"
-          >
-            {opt}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}`,
     props: [
       {
         name: "questions",
@@ -1200,41 +989,12 @@ import { ToolChips } from "@/components/ui/tool-chips";
 export function DiffTrace() {
   return (
     <ToolChips
+      traces={[{ icon: "edit", label: "Updated component", pill: "SegmentedTabs.tsx" }]}
       diffs={[
         { file: "globals.css", add: "+13", del: null },
         { file: "SegmentedTabs.tsx", add: "+74", del: "-41" },
       ]}
     />
-  );
-}`,
-    sourceCode: `import { useState } from "react";
-
-export interface DiffChip {
-  file: string;
-  add?: string | null;
-  del?: string | null;
-}
-
-export function ToolChips({ diffs }: { diffs: readonly DiffChip[] }) {
-  const [selected, setSelected] = useState<string | null>(diffs[0]?.file ?? null);
-
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {diffs.map((chip) => (
-        <button
-          key={chip.file}
-          type="button"
-          onClick={() => setSelected(chip.file)}
-          className={\`bevel-pill cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] \${
-            selected === chip.file ? "ring-1 ring-zinc-500/40" : ""
-          }\`}
-        >
-          <span>{chip.file}</span>
-          {chip.add && <span className="ml-1.5 text-emerald-600">{chip.add}</span>}
-          {chip.del && <span className="ml-1 text-rose-500">{chip.del}</span>}
-        </button>
-      ))}
-    </div>
   );
 }`,
     props: [
@@ -1277,36 +1037,9 @@ export function ChecklistExample() {
       view="capsules"
       tasks={[
         { id: "1", title: "Verified token records", status: "Completed" },
-        { id: "2", title: "Build AI-native task list", status: "Running" },
+        { id: "2", title: "Build AI-native task list", status: "Running", substeps: [{ label: "Compile examples", value: "In progress" }] },
       ]}
     />
-  );
-}`,
-    sourceCode: `import { useState } from "react";
-
-export function TaskRows({
-  tasks,
-  view = "capsules",
-}: {
-  tasks: readonly { id: string; title: string; status: "Running" | "Completed" }[];
-  view?: "capsules" | "list";
-}) {
-  const [openId, setOpenId] = useState<string | null>(tasks[1]?.id ?? null);
-
-  return (
-    <div className={view === "capsules" ? "space-y-2" : "divide-y divide-zinc-200/70"}>
-      {tasks.map((task) => (
-        <button
-          key={task.id}
-          type="button"
-          onClick={() => setOpenId(openId === task.id ? null : task.id)}
-          className="bevel-surface flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs"
-        >
-          <span>{task.title}</span>
-          <span className="font-mono text-[10px] text-zinc-500">{task.status}</span>
-        </button>
-      ))}
-    </div>
   );
 }`,
     props: [
@@ -1413,34 +1146,6 @@ import { Switch } from "@/components/ui/switch";
 export function ToggleDemo() {
   const [enabled, setEnabled] = useState(true);
   return <Switch checked={enabled} onCheckedChange={setEnabled} />;
-}`,
-    sourceCode: `export function Switch({
-  checked,
-  onCheckedChange,
-  label = "Toggle option",
-}: {
-  checked: boolean;
-  onCheckedChange: (next: boolean) => void;
-  label?: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={label}
-      onClick={() => onCheckedChange(!checked)}
-      className={\`bevel-well relative flex h-7 w-12 cursor-pointer items-center rounded-full p-1 transition-colors duration-200 \${
-        checked ? "!bg-zinc-900 dark:!bg-zinc-100" : ""
-      }\`}
-    >
-      <span
-        className={\`bevel-btn block h-5 w-5 rounded-full transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] \${
-          checked ? "translate-x-5" : "translate-x-0"
-        }\`}
-      />
-    </button>
-  );
 }`,
     props: [
       {
@@ -1573,42 +1278,6 @@ export function SearchField() {
   const [query, setQuery] = useState("");
   return <CommandInput value={query} onChange={setQuery} shortcut="⌘K" />;
 }`,
-    sourceCode: `export function CommandInput({
-  value,
-  onChange,
-  placeholder = "Search primitives...",
-  shortcut = "⌘K",
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  shortcut?: string;
-}) {
-  return (
-    <div className="bevel-surface flex w-full items-center gap-2 rounded-[10px] px-2.5 py-1.5">
-      <input
-        type="text"
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="w-full bg-transparent text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100"
-      />
-      {value ? (
-        <button
-          type="button"
-          onClick={() => onChange("")}
-          className="cursor-pointer font-mono text-[10px] text-zinc-500"
-        >
-          clear
-        </button>
-      ) : (
-        <kbd className="bevel-btn shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px]">
-          {shortcut}
-        </kbd>
-      )}
-    </div>
-  );
-}`,
     props: [
       {
         name: "value",
@@ -1649,53 +1318,6 @@ export function OpacityControl() {
   const [opacity, setOpacity] = useState(64);
   return <SquircleSlider label="opacity" value={opacity} onChange={setOpacity} />;
 }`,
-    sourceCode: `export function SquircleSlider({
-  label = "opacity",
-  value,
-  onChange,
-  min = 0,
-  max = 100,
-}: {
-  label?: string;
-  value: number;
-  onChange: (value: number) => void;
-  min?: number;
-  max?: number;
-}) {
-  const pct = ((value - min) / (max - min || 1)) * 100;
-
-  return (
-    <div className="flex w-full max-w-[220px] flex-col gap-2">
-      <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500">
-        <span>{label}</span>
-        <span>{value}%</span>
-      </div>
-      <div className="relative flex h-6 items-center">
-        <div className="bevel-well h-2.5 w-full overflow-hidden rounded-full">
-          <div
-            className="h-full rounded-full bg-zinc-800 dark:bg-zinc-200"
-            style={{ width: \`calc(\${pct}% - \${(pct / 100) * 26}px + 13px)\` }}
-          />
-        </div>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          value={value}
-          onChange={(e) => onChange(Number(e.target.value))}
-          className="peer absolute inset-0 z-20 h-full w-full cursor-pointer opacity-0"
-        />
-        <span
-          aria-hidden="true"
-          className="bevel-tab-thumb pointer-events-none absolute z-10 flex h-[18px] w-[26px] items-center justify-center rounded-[6px] transition-transform duration-150 peer-hover:scale-[1.06]"
-          style={{ left: \`calc(\${pct}% - \${(pct / 100) * 26}px)\` }}
-        >
-          <span className="h-2 w-[1.5px] rounded-full bg-zinc-400/70" />
-        </span>
-      </div>
-    </div>
-  );
-}`,
     props: [
       {
         name: "value",
@@ -1735,34 +1357,7 @@ import { StatusBadge, type BadgeStatus } from "@/components/ui/status-badge";
 
 export function HealthIndicator() {
   const [status, setStatus] = useState<BadgeStatus>("operational");
-  return <StatusBadge status={status} onClick={() => setStatus(status === "operational" ? "syncing" : status === "syncing" ? "idle" : "operational")} />;
-}`,
-    sourceCode: `export type BadgeStatus = "operational" | "syncing" | "idle";
-
-const STATUS_MAP = {
-  operational: { label: "Operational", dot: "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.55)]" },
-  syncing: { label: "Syncing", dot: "bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.55)]" },
-  idle: { label: "Idle", dot: "bg-zinc-400" },
-} as const;
-
-export function StatusBadge({
-  status = "operational",
-  onClick,
-}: {
-  status?: BadgeStatus;
-  onClick?: () => void;
-}) {
-  const item = STATUS_MAP[status];
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="bevel-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5"
-    >
-      <span className={\`h-2 w-2 rounded-full \${item.dot}\`} />
-      <span className="font-mono text-[11px] font-medium">{item.label}</span>
-    </button>
-  );
+  return <StatusBadge status={status} onCycle={setStatus} />;
 }`,
     props: [
       {

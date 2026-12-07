@@ -9,6 +9,10 @@
     "clsx",
     "tailwind-merge"
   ],
+  "dependencyVersions": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "props": [],
   "usageCode": "import {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from \"@/components/compose/breadcrumb\";\n\nexport function Trail() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"/components\">Components</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  );\n}",
   "files": [
@@ -16,5 +20,6 @@
       "path": "components/compose/breadcrumb.tsx",
       "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Breadcrumb: the path to the current page. The last item is marked\n * aria-current and raised; separators are hidden from screen readers.\n */\n\nfunction Breadcrumb({ className, ...props }: ComponentProps<\"nav\">) {\n  return <nav aria-label=\"Breadcrumb\" data-slot=\"breadcrumb\" className={cn(\"bevel-surface inline-flex rounded-full px-3 py-1.5\", className)} {...props} />;\n}\n\nfunction BreadcrumbList({ className, ...props }: ComponentProps<\"ol\">) {\n  return <ol data-slot=\"breadcrumb-list\" className={cn(\"m-0 flex list-none items-center gap-1 p-0 text-xs\", className)} {...props} />;\n}\n\nfunction BreadcrumbItem({ className, ...props }: ComponentProps<\"li\">) {\n  return <li data-slot=\"breadcrumb-item\" className={cn(\"flex items-center gap-1\", className)} {...props} />;\n}\n\nconst CRUMB =\n  \"rounded-full px-2 py-0.5 no-underline transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20 dark:focus-visible:ring-white/25\";\n\nfunction BreadcrumbLink({ className, ...props }: ComponentProps<\"a\">) {\n  return (\n    <a\n      data-slot=\"breadcrumb-link\"\n      className={cn(\n        CRUMB,\n        \"cursor-pointer text-zinc-500 hover:bg-black/[0.04] hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-zinc-100\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction BreadcrumbPage({ className, ...props }: ComponentProps<\"span\">) {\n  return (\n    <span\n      aria-current=\"page\"\n      data-slot=\"breadcrumb-page\"\n      className={cn(CRUMB, \"bevel-tab-thumb micro-pop font-semibold text-zinc-950 dark:text-zinc-50\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction BreadcrumbSeparator({ className, children, ...props }: ComponentProps<\"li\">) {\n  return (\n    <li role=\"presentation\" aria-hidden=\"true\" data-slot=\"breadcrumb-separator\" className={cn(\"flex text-zinc-400 dark:text-zinc-600\", className)} {...props}>\n      {children ?? (\n        <svg viewBox=\"0 0 16 16\" fill=\"none\" className=\"h-3 w-3 rtl:rotate-180\">\n          <path d=\"m6 4 4 4-4 4\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n        </svg>\n      )}\n    </li>\n  );\n}\n\nexport { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator };\n"
     }
-  ]
+  ],
+  "assets": []
 }
