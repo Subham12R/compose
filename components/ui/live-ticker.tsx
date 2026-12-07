@@ -16,7 +16,7 @@ const quoteMark = "text-zinc-400 not-italic dark:text-zinc-600";
 export default function LiveTicker({
   latest,
 }: {
-  latest: readonly { slug: string; name: string }[];
+  latest: readonly { slug: string; name: string; href?: string }[];
 }) {
   const [tick, setTick] = useState(0);
 
@@ -49,7 +49,7 @@ export default function LiveTicker({
         )}
         <Link
           key={`in-${tick}`}
-          href={`/components/${current.slug}`}
+          href={current.href ?? `/components/${current.slug}`}
           style={{ animationDelay: leaving ? "110ms" : "0ms" }}
           className={`${nameClass} logo-sweep-in decoration-zinc-400/60 decoration-dotted decoration-1 underline-offset-[6px] hover:underline`}
         >

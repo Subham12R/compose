@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Book3DDemo } from "@/components/showcase/books";
 import { CreditCard } from "@/components/showcase/credit-card";
 import {
   EmojiReactor,
@@ -6,6 +7,10 @@ import {
   ThermalHeatmap,
 } from "@/components/showcase/crafted-widgets";
 import { LiquidPayPreview } from "@/components/showcase/liquid-pay-preview";
+import { LiveOrbDemo } from "@/components/showcase/live-orb";
+import { MusicPlayerDemo } from "@/components/showcase/music-player";
+import { NotificationPillDemo } from "@/components/showcase/notification-pill";
+import { WalletDemo } from "@/components/showcase/wallet";
 import { GlassControls } from "@/components/ui/glass-controls";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
 import GalleryPreview from "./gallery-preview";
@@ -54,27 +59,42 @@ export default function Crafted() {
       <GalleryPreview
         href="/components"
         label="Explore all crafted"
-        fullCount={4}
+        fullCount={6}
         teaserCount={2}
         grid="sm:grid-cols-2"
       >
+        <CraftedCard title="Wallet" href="/components/wallet">
+          <WalletDemo compact />
+        </CraftedCard>
         <CraftedCard title="Swipe to Pay" href="/components/liquid-pay-button">
           <LiquidPayPreview />
         </CraftedCard>
-        <CraftedCard title="Glass Controls" href="/components/glass-controls">
-          <GlassControls />
+        <CraftedCard title="Live Orb" href="/components/live-orb">
+          <LiveOrbDemo compact />
+        </CraftedCard>
+        <CraftedCard title="3D Book" href="/components/book-3d">
+          <Book3DDemo compact />
         </CraftedCard>
         <CraftedCard title="Credit Card" href="/components/credit-card">
           <CreditCard compact />
         </CraftedCard>
-        <CraftedCard title="Emoji Reactor" href="/components/emoji-reactor">
-          <EmojiReactor />
+        <CraftedCard title="Music Player" href="/components/music-player">
+          <MusicPlayerDemo compact />
+        </CraftedCard>
+        <CraftedCard title="Glass Controls" href="/components/glass-controls">
+          <GlassControls />
+        </CraftedCard>
+        <CraftedCard title="Notification Pill" href="/components/notification-pill">
+          <NotificationPillDemo compact />
         </CraftedCard>
         <CraftedCard title="Thermal Heatmap" href="/components/thermal-heatmap">
           <ThermalHeatmap compact />
         </CraftedCard>
         <CraftedCard title="Image Compare" href="/components/image-compare">
           <ImageCompare compact />
+        </CraftedCard>
+        <CraftedCard title="Emoji Reactor" href="/components/emoji-reactor">
+          <EmojiReactor />
         </CraftedCard>
       </GalleryPreview>
     </section>
