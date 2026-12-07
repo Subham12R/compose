@@ -39,5 +39,8 @@
   "bugs": {
     "url": "https://github.com/Subham12R/compose/issues"
   },
-  "homepage": "https://compose.subham12r.dev"
+  "homepage": "https://compose.subham12r.dev",
+  "scripts": {
+    "prepublishOnly": "npm --prefix ../.. run build:registry && npm --prefix ../.. run verify:registry"
+  }
 }

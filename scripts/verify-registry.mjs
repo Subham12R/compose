@@ -10,11 +10,15 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "compose-consumer-"));
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const registry = path.join(root, "public/r");
+// Files the registry installs at a different path than they live at in the repo.
+const REMAPPED = { "components/ui/visitor-area.tsx": "app/sections/visitor-area.tsx" };
 
 try {
   for (const pkg of ["compose-ui", "compose-ui-mcp"]) {
     const archive = execFileSync("npm", ["pack", "--silent", "--cache", path.join(fixture, "cache"), "--pack-destination", fixture], {
       cwd: path.join(root, "packages", pkg), encoding: "utf8",
+      // Under `npm publish --dry-run` this env flag would stop `npm pack` writing the tarball.
+      env: { ...process.env, npm_config_dry_run: "false" },
     }).trim();
     const dest = path.join(fixture, pkg);
     fs.mkdirSync(dest);
@@ -40,6 +44,12 @@ try {
     assert.ok(record.usageCode.trim(), `Missing example for ${slug}`);
     assert.ok(record.files[0]?.content.trim(), `Missing source for ${slug}`);
     assert.doesNotMatch(record.files[0].content, /const surface = variant === "bevel"/);
+    // Release gate: every file must be the real repo source, never a generated placeholder.
+    for (const file of record.files) {
+      const repoFile = path.join(root, REMAPPED[file.path] ?? file.path);
+      assert.ok(fs.existsSync(repoFile), `${slug}: ships ${file.path}, which is not a real file in the repo`);
+      assert.equal(file.content, fs.readFileSync(repoFile, "utf8"), `${slug}: ${file.path} differs from the repo source`);
+    }
     for (const asset of record.assets ?? []) {
       assert.deepEqual(fs.readFileSync(path.join(cwd, asset.path)), fs.readFileSync(path.join(root, asset.path)));
     }
