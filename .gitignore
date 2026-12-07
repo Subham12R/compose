@@ -13,10 +13,12 @@
 # testing & playwright
 /coverage
 /playwright-report/
+
 /test-results/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/.playwright-mcp/
 audit-report.json
 
 # next.js
@@ -54,6 +56,7 @@ sponsor-import.json
 
 # local launch video workspace, temp & scratch artifacts
 /launch-video/
+/icons-launch/
 /.claude-tmp/
 *.tmp
 *.tgz
