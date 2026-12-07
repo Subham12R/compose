@@ -19,7 +19,7 @@
       "description": "Replays the effect on this interval."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { LetterStagger } from \"@/components/ui/text-stagger\";\n\nexport function LetterStaggerExample() {\n  return <LetterStagger />;\n}",
+  "usageCode": "\"use client\";\n\nimport { LoopingText } from \"@/components/showcase/media-primitives\";\n\nexport function LetterStaggerExample() {\n  return <LoopingText effect=\"stagger\" />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

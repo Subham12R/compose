@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Navigation",
   "description": "Horizontal navigation links with expandable multi-column descriptions.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { NavigationMenu } from \"@/components/ui/navigation-menu\";\n\nexport function NavigationMenuExample() {\n  return <NavigationMenu />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from \"@/components/compose/navigation-menu\";\n\nexport function DocsNav() {\n  return (\n    <NavigationMenu aria-label=\"Docs\">\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"guide\">\n          <NavigationMenuTrigger>Guide</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink href=\"/docs\">Getting started</NavigationMenuLink>\n            <NavigationMenuLink href=\"/docs/theming\">Theming</NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/navigation-menu.tsx",
-      "content": "\"use client\";\n\nexport interface NavigationMenuProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function NavigationMenu({ className = \"\", variant = \"bevel\" }: NavigationMenuProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Navigation Menu\n    </div>\n  );\n}"
+      "path": "components/compose/navigation-menu.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  NavigationMenu as NavigationMenuRoot,\n  NavigationMenuContent as NavigationMenuContentPart,\n  NavigationMenuItem,\n  NavigationMenuLink as NavigationMenuLinkPart,\n  NavigationMenuList as NavigationMenuListPart,\n  NavigationMenuTrigger as NavigationMenuTriggerPart,\n} from \"@ui-sdk/react/navigation-menu\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Navigation Menu: site links grouped into panels that open on hover\n * or press, with arrow keys across the row and Escape back to the trigger.\n */\n\nconst NavigationMenu = NavigationMenuRoot;\n\nconst NavigationMenuList = styledPart(\n  NavigationMenuListPart,\n  \"bevel-surface m-0 inline-flex list-none gap-1 rounded-[10px] p-1\",\n  \"NavigationMenuList\"\n);\n\nfunction NavigationMenuTrigger({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof NavigationMenuTriggerPart>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <NavigationMenuTriggerPart\n      className={(state) =>\n        cn(\n          \"group relative inline-flex cursor-pointer items-center gap-1 overflow-hidden rounded-[7px] px-2.5 py-1 text-xs font-medium transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/15\",\n          state.open ? \"bevel-tab-thumb\" : \"text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100\",\n          className\n        )\n      }\n      {...props}\n    >\n      <span>{children}</span>\n      <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\" className=\"h-3 w-3 transition-transform duration-200 group-data-open:rotate-180\">\n        <path d=\"m4 6 4 4 4-4\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      </svg>\n    </NavigationMenuTriggerPart>\n  );\n}\n\nfunction NavigationMenuContent({\n  className,\n  sideOffset = 8,\n  align = \"start\",\n  ...props\n}: Omit<ComponentProps<typeof NavigationMenuContentPart>, \"className\"> & { className?: string }) {\n  return (\n    <NavigationMenuContentPart\n      sideOffset={sideOffset}\n      align={align}\n      className={cn(\n        \"bevel-well m-0 w-64 rounded-[10px] border-0 p-3 text-left text-[11px] text-zinc-600 dark:text-zinc-300\",\n        \"origin-(--transform-origin) transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n        \"data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nconst NavigationMenuLink = styledPart(\n  NavigationMenuLinkPart,\n  \"block rounded-md px-2 py-1.5 font-medium text-zinc-950 no-underline transition-colors hover:bg-black/[0.04] focus-visible:bg-black/[0.04] dark:text-zinc-50 dark:hover:bg-white/[0.06] dark:focus-visible:bg-white/[0.06]\",\n  \"NavigationMenuLink\"\n);\n\nexport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n};\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

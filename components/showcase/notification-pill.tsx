@@ -200,19 +200,19 @@ export function NotificationPill({
         </span>
       </span>
 
-      {/* Crisp layer: rim light, bell and number sit above the filter. */}
-      <span aria-hidden="true" className={`pointer-events-none absolute inset-0 rounded-full ${t.rim}`} />
+      {/* Crisp layer: rim light, bell and number bubble sit above the filter. */}
+      <span aria-hidden="true" className={`pointer-events-none absolute inset-0 z-[1] rounded-full ${t.rim}`} />
       {ring > 0 && visible && (
         <span
           key={`ripple-${ring}`}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full border border-current opacity-0"
+          className="pointer-events-none absolute inset-0 z-[1] rounded-full border border-current opacity-0"
           style={{ animation: "np-ripple 800ms cubic-bezier(.2,.7,.3,1) both" }}
         />
       )}
       <span
         key={`bell-${ring}`}
-        className="relative flex"
+        className="relative z-[2] flex"
         style={{
           transformOrigin: "50% 8%",
           animation: ring ? "np-ring 900ms cubic-bezier(.3,.7,.4,1) both" : undefined,
@@ -220,15 +220,16 @@ export function NotificationPill({
       >
         <BellGlyph size={s.icon} ringing={ring > 0} />
       </span>
-      <span aria-hidden="true" className="pointer-events-none absolute" style={{ ...bubbleStyle }}>
+      <span aria-hidden="true" className="pointer-events-none absolute z-10" style={{ ...bubbleStyle }}>
         <span
-          className={`absolute inset-0 flex items-center justify-center font-semibold tabular-nums transition-opacity ${d.ink}`}
+          key={bump}
+          className={`absolute inset-0 flex items-center justify-center rounded-full font-semibold tabular-nums transition-opacity ${t.goo} ${d.goo} ${t.rim} ${d.ink}`}
           style={{
             ...bumpStyle,
             fontSize: s.font,
             opacity: visible ? 1 : 0,
-            transitionDuration: visible ? "300ms" : "120ms",
-            transitionDelay: visible ? "160ms" : "0ms",
+            transitionDuration: visible ? "240ms" : "120ms",
+            transitionDelay: visible ? "100ms" : "0ms",
           }}
         >
           <span key={text} style={{ animation: ring ? "np-roll 360ms 120ms cubic-bezier(.2,.8,.2,1) both" : undefined }}>

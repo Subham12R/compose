@@ -14,7 +14,7 @@
       "description": "Starting balance."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { BalanceCard } from \"@/components/ui/balance-card\";\n\nexport function BalanceCardExample() {\n  return <BalanceCard />;\n}",
+  "usageCode": "\"use client\";\n\nimport { BalanceCard } from \"@/components/showcase/motion-cards\";\n\nexport function BalanceCardExample() {\n  return <BalanceCard />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-cards.tsx",

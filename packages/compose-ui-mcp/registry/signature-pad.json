@@ -13,7 +13,7 @@
       "description": "Called with the signature when Continue is pressed."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { SignaturePad } from \"@/components/ui/signature-pad\";\n\nexport function SignaturePadExample() {\n  return <SignaturePad />;\n}",
+  "usageCode": "\"use client\";\n\nimport { SignaturePad } from \"@/components/showcase/motion-cards\";\n\nexport function SignaturePadExample() {\n  return <SignaturePad />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-cards.tsx",

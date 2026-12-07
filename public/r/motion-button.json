@@ -19,7 +19,7 @@
       "description": "Optional utility classes merged onto the root element."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { MotionButton } from \"@/components/ui/motion-button\";\n\nexport function MotionButtonExample() {\n  return <MotionButton />;\n}",
+  "usageCode": "\"use client\";\n\nimport { MotionButtonDemo } from \"@/components/showcase/motion-primitives\";\n\nexport function MotionButtonExample() {\n  return <MotionButtonDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-primitives.tsx",

@@ -304,7 +304,12 @@
     "category": "primitives",
     "subCategory": "Controls",
     "description": "Tactile primary & secondary beveled triggers with subtle bottom noise illumination.",
-    "dependencies": [],
+    "dependencies": [
+      "@radix-ui/react-slot",
+      "class-variance-authority",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
       "components/ui/button.tsx"
     ]
@@ -512,6 +517,7 @@
     "subCategory": "Surface",
     "description": "Interactive metaball contour density field that reacts to pointer heat with aurora, infrared, and cobalt palettes.",
     "dependencies": [
+      "@ui-sdk/core",
       "@ui-sdk/react"
     ],
     "files": [
@@ -525,8 +531,9 @@
     "name": "Image Compare",
     "category": "composed",
     "subCategory": "Media",
-    "description": "Sculpted before/after image comparison previewer built on @ui-sdk/react/slider with keyboard scrubbing and tactile detents.",
+    "description": "Sculpted before/after image comparison previewer with keyboard scrubbing and tactile detents.",
     "dependencies": [
+      "@ui-sdk/core",
       "@ui-sdk/react"
     ],
     "files": [
@@ -542,6 +549,7 @@
     "subCategory": "Motion",
     "description": "Tactile message reaction bar with a floating picker and flying emoji particles that arc and pop into the reaction pills.",
     "dependencies": [
+      "@ui-sdk/core",
       "@ui-sdk/react"
     ],
     "files": [
@@ -555,8 +563,9 @@
     "name": "Tick Slider",
     "category": "primitives",
     "subCategory": "Inputs",
-    "description": "Segmented vertical tick-bar slider built on @ui-sdk/react/slider with keyboard support and value-pitched detent ticks.",
+    "description": "Segmented vertical tick-bar slider with keyboard support and value-pitched detent ticks.",
     "dependencies": [
+      "@ui-sdk/core",
       "@ui-sdk/react"
     ],
     "files": [
@@ -807,7 +816,7 @@
     "name": "Status Badges",
     "category": "primitives",
     "subCategory": "Feedback",
-    "description": "Soft-tinted beveled status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.",
+    "description": "Soft-tinted status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.",
     "dependencies": [],
     "files": [
       "components/showcase/status-badges.tsx"
@@ -857,12 +866,27 @@
     ]
   },
   {
+    "slug": "wallet",
+    "cliSlug": "wallet",
+    "name": "Wallet",
+    "category": "primitives",
+    "subCategory": "Motion",
+    "description": "Stitched leather wallet with cards tucked in its pocket. Hover lifts them straight up; clicking one pulls it free with a real spring while the WebGL2-shaded padded cover puffs a little, and the balance rolls to that card. The eye toggle masks every amount and tucks the cards deeper into the pocket. Cards are real toggles, so arrows, Space and Esc work.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react"
+    ],
+    "files": [
+      "components/compose/wallet.tsx"
+    ]
+  },
+  {
     "slug": "progress-bars",
     "cliSlug": "progress-bars",
     "name": "Progress Bars",
     "category": "primitives",
     "subCategory": "Feedback",
-    "description": "Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.",
+    "description": "Progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.",
     "dependencies": [],
     "files": [
       "components/showcase/progress-bars.tsx",
@@ -1028,7 +1052,10 @@
     "description": "Six text effects with replay: masked line reveal, spring letter stagger, blur-in words, glyph scramble, typewriter caret and a looping wave.",
     "dependencies": [],
     "files": [
-      "components/ui/text-animations.tsx"
+      "components/showcase/media-primitives.tsx",
+      "components/ui/segmented-tabs.tsx",
+      "lib/use-in-view.ts",
+      "components/showcase/books.tsx"
     ]
   },
   {
@@ -1080,7 +1107,7 @@
     "name": "Button with Icon",
     "category": "primitives",
     "subCategory": "Controls",
-    "description": "shadcn/ui Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.",
+    "description": "ComposeUI Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.",
     "dependencies": [
       "@radix-ui/react-slot",
       "class-variance-authority",
@@ -1440,9 +1467,15 @@
     "category": "primitives",
     "subCategory": "Disclosure",
     "description": "Vertically stacked interactive headings expanding recessed content panels.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/accordion.tsx"
+      "components/compose/accordion.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1452,9 +1485,12 @@
     "category": "primitives",
     "subCategory": "Layout",
     "description": "Maintains locked geometric proportions across responsive containers.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/aspect-ratio.tsx"
+      "components/compose/aspect-ratio.tsx"
     ]
   },
   {
@@ -1464,9 +1500,15 @@
     "category": "primitives",
     "subCategory": "Display",
     "description": "Circular user identity frame with live status indicator and fallback.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/avatar.tsx"
+      "components/compose/avatar.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1476,9 +1518,12 @@
     "category": "primitives",
     "subCategory": "Navigation",
     "description": "Interactive hierarchy trail revealing current route depth.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/breadcrumb.tsx"
+      "components/compose/breadcrumb.tsx"
     ]
   },
   {
@@ -1487,10 +1532,13 @@
     "name": "Card",
     "category": "primitives",
     "subCategory": "Container",
-    "description": "Concentric 12px/8px surface container for headers, wells, and footers.",
-    "dependencies": [],
+    "description": "Ready-to-use container with header, content and footer slots.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/card.tsx"
+      "components/compose/card.tsx"
     ]
   },
   {
@@ -1500,9 +1548,15 @@
     "category": "primitives",
     "subCategory": "Display",
     "description": "Interactive deck slider with tactile circular triggers and dot indicators.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/carousel.tsx"
+      "components/compose/carousel.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1512,9 +1566,14 @@
     "category": "primitives",
     "subCategory": "Disclosure",
     "description": "Smooth animated container expanding or hiding secondary details.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/collapsible.tsx"
+      "components/compose/collapsible.tsx"
     ]
   },
   {
@@ -1526,7 +1585,7 @@
     "description": "Toggles directional LTR / RTL context across UI subtrees.",
     "dependencies": [],
     "files": [
-      "components/ui/direction.tsx"
+      "components/compose/direction.tsx"
     ]
   },
   {
@@ -1536,9 +1595,12 @@
     "category": "primitives",
     "subCategory": "Feedback",
     "description": "Dashed blank-state surface prompting creation or recovery actions.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/empty.tsx"
+      "components/compose/empty.tsx"
     ]
   },
   {
@@ -1547,10 +1609,13 @@
     "name": "Item",
     "category": "primitives",
     "subCategory": "Container",
-    "description": "Compact actionable list row pairing metadata with trailing bevel triggers.",
-    "dependencies": [],
+    "description": "Compact actionable list row pairing metadata with trailing actions.",
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/item.tsx"
+      "components/compose/item.tsx"
     ]
   },
   {
@@ -1560,9 +1625,12 @@
     "category": "primitives",
     "subCategory": "Display",
     "description": "Keycap badge rendering sculpted shortcut combinations.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/kbd.tsx"
+      "components/compose/kbd.tsx"
     ]
   },
   {
@@ -1572,9 +1640,15 @@
     "category": "primitives",
     "subCategory": "Forms",
     "description": "Accessible form label paired seamlessly with recessed text inputs.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/label.tsx"
+      "components/compose/label.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1584,9 +1658,15 @@
     "category": "primitives",
     "subCategory": "Layout",
     "description": "Adjustable multi-pane split container with preset ratio triggers.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/resizable.tsx"
+      "components/compose/resizable.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1596,9 +1676,14 @@
     "category": "primitives",
     "subCategory": "Layout",
     "description": "Tactile wheel-blur scrollable container with progressive edge depth.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/scroll-area.tsx"
+      "components/compose/scroll-area.tsx"
     ]
   },
   {
@@ -1608,9 +1693,15 @@
     "category": "primitives",
     "subCategory": "Layout",
     "description": "Subtle 1px horizontal and vertical hairline dividers.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/separator.tsx"
+      "components/compose/separator.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1620,9 +1711,12 @@
     "category": "primitives",
     "subCategory": "Display",
     "description": "Geist Sans and Geist Mono scale pairings for clear hierarchy.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/typography.tsx"
+      "components/compose/typography.tsx"
     ]
   },
   {
@@ -1631,10 +1725,15 @@
     "name": "Button Group",
     "category": "primitives",
     "subCategory": "Controls",
-    "description": "Attached multi-action beveled group sharing a unified recessed rail.",
-    "dependencies": [],
+    "description": "Attached group of actions with a thumb that slides to the chosen one.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/button-group.tsx"
+      "components/compose/button-group.tsx"
     ]
   },
   {
@@ -1644,9 +1743,15 @@
     "category": "primitives",
     "subCategory": "Inputs",
     "description": "Interactive day grid selector for scheduling and range workflows.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/calendar.tsx"
+      "components/compose/calendar.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1656,9 +1761,15 @@
     "category": "primitives",
     "subCategory": "Controls",
     "description": "Tactile square control with animated SVG checkmark transition.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/checkbox.tsx"
+      "components/compose/checkbox.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1668,9 +1779,15 @@
     "category": "primitives",
     "subCategory": "Inputs",
     "description": "Filterable autocomplete dropdown menu with live keyboard search.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/combobox.tsx"
+      "components/compose/combobox.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1680,9 +1797,16 @@
     "category": "primitives",
     "subCategory": "Inputs",
     "description": "Popover calendar trigger updating formatted date strings live.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/date-picker.tsx"
+      "components/compose/date-picker.tsx",
+      "lib/styled-part.tsx",
+      "components/compose/calendar.tsx"
     ]
   },
   {
@@ -1734,9 +1858,17 @@
     "category": "primitives",
     "subCategory": "Date",
     "description": "Dual-endpoint calendar range selector with live hover span preview and quick presets.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/range-picker.tsx"
+      "components/compose/range-picker.tsx",
+      "components/compose/date-picker.tsx",
+      "lib/styled-part.tsx",
+      "components/compose/calendar.tsx"
     ]
   },
   {
@@ -1746,9 +1878,15 @@
     "category": "primitives",
     "subCategory": "Forms",
     "description": "Complete form input wrapper with label and live validation copy.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/field.tsx"
+      "components/compose/field.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1758,9 +1896,15 @@
     "category": "primitives",
     "subCategory": "Inputs",
     "description": "Recessed input paired with inline leading protocol prefix and suffix.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/input-group.tsx"
+      "components/compose/input-group.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1770,9 +1914,15 @@
     "category": "primitives",
     "subCategory": "Inputs",
     "description": "Multi-digit one-time verification code slots with auto-advance focus.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/input-otp.tsx"
+      "components/compose/input-otp.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1782,9 +1932,12 @@
     "category": "primitives",
     "subCategory": "Inputs",
     "description": "Accessible browser-native select wrapped in tactile ComposeUI styling.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/native-select.tsx"
+      "components/compose/native-select.tsx"
     ]
   },
   {
@@ -1793,10 +1946,16 @@
     "name": "Radio Group",
     "category": "primitives",
     "subCategory": "Controls",
-    "description": "Mutually exclusive beveled option cards with animated dot selection.",
-    "dependencies": [],
+    "description": "Mutually exclusive option cards with an animated dot.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/radio-group.tsx"
+      "components/compose/radio-group.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1806,9 +1965,15 @@
     "category": "primitives",
     "subCategory": "Inputs",
     "description": "Custom floating menu selector with animated checkmark state.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/select.tsx"
+      "components/compose/select.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1817,10 +1982,16 @@
     "name": "Textarea",
     "category": "primitives",
     "subCategory": "Inputs",
-    "description": "Multiline beveled text editor with live character counter and reset.",
-    "dependencies": [],
+    "description": "Multiline text field that grows with its text, with a live character counter.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/textarea.tsx"
+      "components/compose/textarea.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1830,9 +2001,14 @@
     "category": "primitives",
     "subCategory": "Controls",
     "description": "Two-state pressed button for toolbar modes and pin toggles.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/toggle.tsx"
+      "components/compose/toggle.tsx"
     ]
   },
   {
@@ -1841,10 +2017,16 @@
     "name": "Toggle Group",
     "category": "primitives",
     "subCategory": "Controls",
-    "description": "Multi-select formatting bar with active beveled thumb pills.",
-    "dependencies": [],
+    "description": "Multi-select formatting bar with pressed-state pills.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/toggle-group.tsx"
+      "components/compose/toggle-group.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1871,9 +2053,15 @@
     "category": "primitives",
     "subCategory": "Navigation",
     "description": "Page index switcher with directional previous and next triggers.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/pagination.tsx"
+      "components/compose/pagination.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1913,9 +2101,12 @@
     "category": "primitives",
     "subCategory": "Feedback",
     "description": "Flat callout banner communicating neutral, success, or error states.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/alert.tsx"
+      "components/compose/alert.tsx"
     ]
   },
   {
@@ -1925,9 +2116,15 @@
     "category": "primitives",
     "subCategory": "Overlay",
     "description": "Blocking confirmation modal requiring explicit user confirmation.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/alert-dialog.tsx"
+      "components/compose/alert-dialog.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1937,9 +2134,15 @@
     "category": "primitives",
     "subCategory": "Overlay",
     "description": "Fast filterable command menu with shortcut badges and action rows.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/command.tsx"
+      "components/compose/command.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1948,10 +2151,17 @@
     "name": "Context Menu",
     "category": "primitives",
     "subCategory": "Overlay",
-    "description": "Right-click triggered action menu sculpted in concentric frames.",
-    "dependencies": [],
+    "description": "Right-click action menu with submenus, checkbox items and keyboard navigation.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/context-menu.tsx"
+      "components/compose/context-menu.tsx",
+      "lib/styled-part.tsx",
+      "components/compose/dropdown-menu.tsx"
     ]
   },
   {
@@ -1960,10 +2170,15 @@
     "name": "Dialog",
     "category": "primitives",
     "subCategory": "Overlay",
-    "description": "Focused modal container overlaid over inactive page surfaces.",
-    "dependencies": [],
+    "description": "Focused modal that traps focus, closes on Escape or an outside press, and returns focus to its trigger.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/dialog.tsx"
+      "components/compose/dialog.tsx"
     ]
   },
   {
@@ -1973,9 +2188,15 @@
     "category": "primitives",
     "subCategory": "Overlay",
     "description": "Spring-loaded bottom sheet with a scaled-back page, dimmed backdrop and drag-to-dismiss handle.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/drawer.tsx"
+      "components/compose/drawer.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1984,10 +2205,16 @@
     "name": "Dropdown Menu",
     "category": "primitives",
     "subCategory": "Overlay",
-    "description": "Floating account and action menu triggered cleanly from a bevel button.",
-    "dependencies": [],
+    "description": "Floating account and action menu with keyboard navigation and typeahead.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/dropdown-menu.tsx"
+      "components/compose/dropdown-menu.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -1997,9 +2224,15 @@
     "category": "primitives",
     "subCategory": "Overlay",
     "description": "Preview card surfacing rich context on pointer hover or focus.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/hover-card.tsx"
+      "components/compose/hover-card.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2009,9 +2242,16 @@
     "category": "primitives",
     "subCategory": "Navigation",
     "description": "Desktop-style persistent top menu bar with expandable sub-options.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/menubar.tsx"
+      "components/compose/menubar.tsx",
+      "lib/styled-part.tsx",
+      "components/compose/dropdown-menu.tsx"
     ]
   },
   {
@@ -2021,9 +2261,15 @@
     "category": "primitives",
     "subCategory": "Navigation",
     "description": "Horizontal navigation links with expandable multi-column descriptions.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/navigation-menu.tsx"
+      "components/compose/navigation-menu.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2032,10 +2278,16 @@
     "name": "Popover",
     "category": "primitives",
     "subCategory": "Overlay",
-    "description": "Floating concentric container for compact inline editing.",
-    "dependencies": [],
+    "description": "Floating panel for compact inline editing.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/popover.tsx"
+      "components/compose/popover.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2045,9 +2297,15 @@
     "category": "primitives",
     "subCategory": "Feedback",
     "description": "Smooth animated completion bar tracking async tasks and builds.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/progress.tsx"
+      "components/compose/progress.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2057,9 +2315,16 @@
     "category": "primitives",
     "subCategory": "Overlay",
     "description": "Slide-out side panel extending the main dialog pattern cleanly.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/sheet.tsx"
+      "components/compose/sheet.tsx",
+      "components/compose/drawer.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2069,9 +2334,12 @@
     "category": "primitives",
     "subCategory": "Feedback",
     "description": "Pulsing placeholder frame displayed while async content hydrates.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/skeleton.tsx"
+      "components/compose/skeleton.tsx"
     ]
   },
   {
@@ -2081,9 +2349,12 @@
     "category": "primitives",
     "subCategory": "Feedback",
     "description": "Crisp SVG radial activity ring across small, medium, and large sizes.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/spinner.tsx"
+      "components/compose/spinner.tsx"
     ]
   },
   {
@@ -2093,9 +2364,15 @@
     "category": "primitives",
     "subCategory": "Feedback",
     "description": "Transient notification pill with inline Undo trigger.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/toast.tsx"
+      "components/compose/toast.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2105,9 +2382,15 @@
     "category": "primitives",
     "subCategory": "Overlay",
     "description": "Compact high-contrast helper label shown on hover or keyboard focus.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/tooltip.tsx"
+      "components/compose/tooltip.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2117,9 +2400,12 @@
     "category": "ai-native",
     "subCategory": "Composer",
     "description": "Removable file chips displaying filename, size, and quick restore.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/attachment.tsx"
+      "components/compose/attachment.tsx"
     ]
   },
   {
@@ -2129,9 +2415,12 @@
     "category": "ai-native",
     "subCategory": "Conversation",
     "description": "Opposing user and assistant message bubbles tuned for chat threads.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/bubble.tsx"
+      "components/compose/bubble.tsx"
     ]
   },
   {
@@ -2141,9 +2430,12 @@
     "category": "primitives",
     "subCategory": "Display",
     "description": "Syntax-framed code card with language dot, filename header, and copy trigger.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/code-block.tsx"
+      "components/compose/code-block.tsx"
     ]
   },
   {
@@ -2152,10 +2444,19 @@
     "name": "Data Table",
     "category": "primitives",
     "subCategory": "Data",
-    "description": "Filterable and sortable invoice grid wrapped in concentric frames.",
-    "dependencies": [],
+    "description": "Filterable and sortable invoice grid.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/data-table.tsx"
+      "components/compose/data-table.tsx",
+      "components/compose/checkbox.tsx",
+      "lib/styled-part.tsx",
+      "components/compose/empty.tsx",
+      "components/compose/table.tsx"
     ]
   },
   {
@@ -2165,9 +2466,16 @@
     "category": "ai-native",
     "subCategory": "Traces",
     "description": "Inline numbered citation markers revealing clickable source cards.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/marker.tsx"
+      "components/compose/marker.tsx",
+      "components/compose/hover-card.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2177,9 +2485,16 @@
     "category": "ai-native",
     "subCategory": "Conversation",
     "description": "Structured assistant response block with inline helpful action.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/message.tsx"
+      "components/compose/message.tsx",
+      "components/compose/avatar.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2189,9 +2504,15 @@
     "category": "ai-native",
     "subCategory": "Conversation",
     "description": "Scrollable message viewport supporting live stream append actions.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/message-scroller.tsx"
+      "components/compose/message-scroller.tsx",
+      "components/compose/scroll-area.tsx"
     ]
   },
   {
@@ -2201,9 +2522,16 @@
     "category": "ai-native",
     "subCategory": "Workflow",
     "description": "Interactive single- or multi-step intake card with submission state.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/questionnaire.tsx"
+      "components/compose/questionnaire.tsx",
+      "components/compose/radio-group.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2213,9 +2541,12 @@
     "category": "primitives",
     "subCategory": "Data",
     "description": "Responsive flat hairline table for structured metrics and inventories.",
-    "dependencies": [],
+    "dependencies": [
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/table.tsx"
+      "components/compose/table.tsx"
     ]
   },
   {
@@ -2224,10 +2555,16 @@
     "name": "Tabs",
     "category": "primitives",
     "subCategory": "Navigation",
-    "description": "Beveled tab bar switching cleanly between stacked content views.",
-    "dependencies": [],
+    "description": "Tab bar with a sliding indicator between content views.",
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/tabs.tsx"
+      "components/compose/tabs.tsx",
+      "lib/styled-part.tsx"
     ]
   },
   {
@@ -2237,9 +2574,15 @@
     "category": "ai-native",
     "subCategory": "Traces",
     "description": "Nested execution span waterfall showing timing bars across agent phases.",
-    "dependencies": [],
+    "dependencies": [
+      "@ui-sdk/core",
+      "@ui-sdk/react",
+      "clsx",
+      "tailwind-merge"
+    ],
     "files": [
-      "components/ui/trace.tsx"
+      "components/compose/trace.tsx",
+      "components/compose/collapsible.tsx"
     ]
   },
   {
@@ -2404,7 +2747,7 @@
     "name": "Compose Icons",
     "category": "primitives",
     "subCategory": "Icons",
-    "description": "Animated stroke icon set with a per-icon motion (ring, nudge, spin, pop). Animates on hover, loop or off, and stays still under reduced motion.",
+    "description": "Animated icon set (242 icons) in five styles: outline, filled, two-tone solid, duotone, and hand-crayon. Animates on hover, loop or off, and stays still under reduced motion.",
     "dependencies": [],
     "files": [
       "components/ui/compose-icons.tsx",
@@ -2431,6 +2774,7 @@
     "subCategory": "Icons",
     "description": "Searchable grid of the icon and brand sets with category filters, a motion setting and copy-to-clipboard.",
     "dependencies": [
+      "@ui-sdk/core",
       "@ui-sdk/react"
     ],
     "files": [

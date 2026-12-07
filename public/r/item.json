@@ -4,26 +4,17 @@
   "name": "Item",
   "category": "primitives",
   "subCategory": "Container",
-  "description": "Compact actionable list row pairing metadata with trailing bevel triggers.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "description": "Compact actionable list row pairing metadata with trailing actions.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Item } from \"@/components/ui/item\";\n\nexport function ItemExample() {\n  return <Item />;\n}",
+  "props": [],
+  "usageCode": "import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from \"@/components/compose/item\";\n\nexport function PasskeyRow() {\n  return (\n    <Item interactive>\n      <div className=\"flex min-w-0 items-center gap-2.5\">\n        <ItemMedia>✓</ItemMedia>\n        <ItemContent>\n          <ItemTitle>Security key synced</ItemTitle>\n          <ItemDescription>Verified via hardware passkey</ItemDescription>\n        </ItemContent>\n      </div>\n      <ItemActions>\n        <button type=\"button\" className=\"rounded-lg px-2.5 py-1 text-xs font-medium\">\n          Verify\n        </button>\n      </ItemActions>\n    </Item>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/item.tsx",
-      "content": "\"use client\";\n\nexport interface ItemProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Item({ className = \"\", variant = \"bevel\" }: ItemProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Item\n    </div>\n  );\n}"
+      "path": "components/compose/item.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Item: structured list row with media, content and trailing actions.\n */\n\nexport interface ItemProps extends ComponentProps<\"div\"> {\n  interactive?: boolean;\n}\n\nfunction Item({ interactive = false, className, ...props }: ItemProps) {\n  return (\n    <div\n      data-slot=\"item\"\n      data-interactive={interactive ? \"\" : undefined}\n      className={cn(\n        \"bevel-surface flex w-full items-center justify-between gap-3 rounded-[12px] p-3\",\n        interactive &&\n          \"cursor-pointer transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ItemMedia({ className, ...props }: ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"item-media\"\n      className={cn(\n        \"flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-zinc-200/70 text-zinc-500 transition-colors duration-250 dark:bg-zinc-800 dark:text-zinc-400\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction ItemContent({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"item-content\" className={cn(\"min-w-0 flex-1 text-left\", className)} {...props} />;\n}\n\nfunction ItemTitle({ className, ...props }: ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"item-title\"\n      className={cn(\"m-0 truncate text-xs font-medium text-zinc-950 dark:text-zinc-50\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction ItemDescription({ className, ...props }: ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"item-description\"\n      className={cn(\"m-0 truncate text-[11px] text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction ItemActions({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div data-slot=\"item-actions\" className={cn(\"flex shrink-0 items-center gap-1.5\", className)} {...props} />\n  );\n}\n\nexport { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle };\n"
     }
   ]
 }

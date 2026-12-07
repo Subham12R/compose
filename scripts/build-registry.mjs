@@ -91,6 +91,7 @@ const FILE_OVERRIDES = {
   "text-scramble": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "text-typewriter": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "text-wave": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
+  "text-animations": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "image-carousel": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "animated-table": { repoPath: "components/showcase/media-primitives.tsx", targetPath: "components/showcase/media-primitives.tsx" },
   "selection-frame": { repoPath: "components/showcase/selection-frame.tsx", targetPath: "components/showcase/selection-frame.tsx" },
@@ -131,6 +132,7 @@ const FILE_OVERRIDES = {
   "flip-calendar": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
   "range-selector": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
   "motion-switch": { repoPath: "components/showcase/motion-primitives.tsx", targetPath: "components/showcase/motion-primitives.tsx" },
+  "button": { repoPath: "components/ui/button.tsx", targetPath: "components/ui/button.tsx" },
   "button-with-icon": { repoPath: "components/ui/button-witn-icon.tsx", targetPath: "components/ui/button-witn-icon.tsx" },
   "liquid-pay-button": { repoPath: "components/ui/liquid-pay-button.tsx", targetPath: "components/ui/liquid-pay-button.tsx" },
   "glass-controls": { repoPath: "components/ui/glass-controls.tsx", targetPath: "components/ui/glass-controls.tsx" },
@@ -312,7 +314,7 @@ const BLOCK_ITEMS = [
     category: "primitives",
     subCategory: "Icons",
     description:
-      "Animated stroke icon set with a per-icon motion (ring, nudge, spin, pop). Animates on hover, loop or off, and stays still under reduced motion.",
+      "Animated icon set (242 icons) in five styles: outline, filled, two-tone solid, duotone, and hand-crayon. Animates on hover, loop or off, and stays still under reduced motion.",
     repoPath: "components/ui/compose-icons.tsx",
     targetPath: "components/ui/compose-icons.tsx",
   },
@@ -436,6 +438,10 @@ function collectFilesAndDeps(entryFiles) {
       visit(entry.repoPath, entry.targetPath);
     }
   }
+
+  // @ui-sdk/core is a peer of @ui-sdk/react; list it so `compose-ui add`
+  // installs both on package managers that skip peers (pnpm, yarn).
+  if (deps.has("@ui-sdk/react")) deps.add("@ui-sdk/core");
 
   return {
     files: Array.from(seenFiles.entries()).map(([p, content]) => ({ path: p, content })),
@@ -589,13 +595,21 @@ function main() {
   const index = [];
 
   for (const item of COMPONENTS_CATALOG) {
-    const override = FILE_OVERRIDES[item.slug];
+    // Primitives that ship as real components live in components/compose/<slug>.tsx
+    // and install at that same path, which is where their usage code imports from.
+    const composeRel = `components/compose/${item.cliSlug}.tsx`;
+    const override =
+      FILE_OVERRIDES[item.slug] ??
+      (fs.existsSync(path.join(ROOT, composeRel))
+        ? { repoPath: composeRel, targetPath: composeRel }
+        : undefined);
+    if (!override && !item.sourceCode?.trim()) throw new Error(`Missing implementation for ${item.slug}`);
     const resolved = override
       ? collectFilesAndDeps([override])
       : collectFilesAndDeps([
           {
             targetPath: `components/ui/${item.cliSlug}.tsx`,
-            content: item.sourceCode,
+            content: item.sourceCode.startsWith('"use client"') ? item.sourceCode : '"use client";\n\n' + item.sourceCode,
           },
         ]);
 
@@ -612,7 +626,7 @@ function main() {
       description: item.description,
       dependencies: resolved.dependencies,
       props: item.props ?? [],
-      usageCode: (item.usageCode ?? "").replaceAll("@/components/compose/", "@/components/ui/"),
+      usageCode: item.usageCode,
       files: resolved.files,
     };
 

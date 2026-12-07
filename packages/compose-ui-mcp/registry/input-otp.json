@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Inputs",
   "description": "Multi-digit one-time verification code slots with auto-advance focus.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { InputOTP } from \"@/components/ui/input-otp\";\n\nexport function InputOTPExample() {\n  return <InputOTP />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from \"@/components/compose/input-otp\";\n\nexport function VerifyCode() {\n  return (\n    <InputOTP maxLength={6} aria-label=\"Verification code\" onValueCommit={(code) => console.log(\"verify\", code)}>\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n      </InputOTPGroup>\n      <InputOTPSeparator />\n      <InputOTPGroup>\n        <InputOTPSlot index={3} />\n        <InputOTPSlot index={4} />\n        <InputOTPSlot index={5} />\n      </InputOTPGroup>\n    </InputOTP>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/input-otp.tsx",
-      "content": "\"use client\";\n\nexport interface InputOTPProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function InputOTP({ className = \"\", variant = \"bevel\" }: InputOTPProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Input OTP\n    </div>\n  );\n}"
+      "path": "components/compose/input-otp.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport {\n  OTPInput as OTPInputPart,\n  OTPInputGroup as OTPInputGroupPart,\n  OTPInputSeparator as OTPInputSeparatorPart,\n  OTPInputSlot as OTPInputSlotPart,\n} from \"@ui-sdk/react/otp-input\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Input OTP: one slot per character. Paste, autofill\n * (one-time-code), arrow keys and undo all work; `onValueCommit` fires when full.\n */\n\nfunction InputOTP({\n  autoComplete = \"one-time-code\",\n  pattern = \"digits\",\n  ...props\n}: ComponentProps<typeof OTPInputPart>) {\n  return <OTPInputPart autoComplete={autoComplete} pattern={pattern} {...props} />;\n}\n\nconst InputOTPGroup = styledPart(OTPInputGroupPart, \"flex items-center gap-1.5\", \"InputOTPGroup\");\n\nfunction InputOTPSlot({\n  className,\n  ...props\n}: Omit<ComponentProps<typeof OTPInputSlotPart>, \"className\"> & { className?: string }) {\n  return (\n    <OTPInputSlotPart\n      className={cn(\n        \"bevel-well relative flex h-9 w-8 items-center justify-center rounded-[8px] font-mono text-xs font-semibold text-zinc-950 transition-[transform,box-shadow] duration-150 dark:text-zinc-50\",\n        \"data-filled:scale-[1.03] data-active:ring-2 data-active:ring-zinc-900/20 dark:data-active:ring-white/25\",\n        \"data-fake-caret:after:absolute data-fake-caret:after:h-3.5 data-fake-caret:after:w-px data-fake-caret:after:animate-pulse data-fake-caret:after:bg-current\",\n        \"data-disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nconst InputOTPSeparator = styledPart(\n  OTPInputSeparatorPart,\n  \"flex w-3 items-center justify-center text-zinc-400 before:h-[1.5px] before:w-2.5 before:rounded-full before:bg-current dark:text-zinc-500\",\n  \"InputOTPSeparator\"\n);\n\nexport { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

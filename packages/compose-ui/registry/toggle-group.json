@@ -4,26 +4,23 @@
   "name": "Toggle Group",
   "category": "primitives",
   "subCategory": "Controls",
-  "description": "Multi-select formatting bar with active beveled thumb pills.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "description": "Multi-select formatting bar with pressed-state pills.",
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { ToggleGroup } from \"@/components/ui/toggle-group\";\n\nexport function ToggleGroupExample() {\n  return <ToggleGroup />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/compose/toggle-group\";\n\nexport function FormatBar() {\n  return (\n    <ToggleGroup multiple defaultValue={[\"bold\"]} aria-label=\"Text formatting\">\n      <ToggleGroupItem value=\"bold\">B</ToggleGroupItem>\n      <ToggleGroupItem value=\"italic\">I</ToggleGroupItem>\n      <ToggleGroupItem value=\"underline\">U</ToggleGroupItem>\n    </ToggleGroup>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/toggle-group.tsx",
-      "content": "\"use client\";\n\nexport interface ToggleGroupProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function ToggleGroup({ className = \"\", variant = \"bevel\" }: ToggleGroupProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Toggle Group\n    </div>\n  );\n}"
+      "path": "components/compose/toggle-group.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { Toggle, ToggleGroup as ToggleGroupPart } from \"@ui-sdk/react/toggle\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/** ComposeUI Toggle Group: one tab stop, arrow keys between toggles, single or multiple pressed. */\n\nconst ToggleGroup = styledPart(ToggleGroupPart, \"bevel-well relative inline-flex gap-1 rounded-[10px] p-1\", \"ToggleGroup\");\n\nfunction ToggleGroupItem({\n  className,\n  ...props\n}: Omit<ComponentProps<typeof Toggle>, \"className\"> & { className?: string }) {\n  return (\n    <Toggle\n      className={(state) =>\n        cn(\n          \"relative cursor-pointer overflow-hidden rounded-[7px] px-2.5 py-1 text-[11px] font-medium transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none active:scale-95 focus-visible:ring-2 focus-visible:ring-zinc-900/20 dark:focus-visible:ring-white/25\",\n          state.pressed\n            ? \"bevel-tab-thumb text-zinc-950 dark:text-zinc-50\"\n            : \"text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100\",\n          className\n        )\n      }\n      {...props}\n    />\n  );\n}\n\nexport { ToggleGroup, ToggleGroupItem };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

@@ -26,7 +26,7 @@
       "description": "Diameter in px."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { AIOrb } from \"@/components/ui/ai-orb\";\n\nexport function AIOrbExample() {\n  return <AIOrb />;\n}",
+  "usageCode": "\"use client\";\n\nimport { AiOrb } from \"@/components/showcase/ai-extras\";\n\nexport function AIOrbExample() {\n  return <AiOrb />;\n}",
   "files": [
     {
       "path": "components/showcase/ai-extras.tsx",

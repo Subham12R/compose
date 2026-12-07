@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Overlay",
   "description": "Blocking confirmation modal requiring explicit user confirmation.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { AlertDialog } from \"@/components/ui/alert-dialog\";\n\nexport function AlertDialogExample() {\n  return <AlertDialog />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport {\n  AlertDialog,\n  AlertDialogBackdrop,\n  AlertDialogClose,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@/components/compose/alert-dialog\";\n\nexport function DeleteWorkspace() {\n  return (\n    <AlertDialog\n      onOpenChange={(open, details) => {\n        if (!open && details.returnValue === \"confirm\") {\n          // delete the workspace\n        }\n      }}\n    >\n      <AlertDialogTrigger>Delete workspace</AlertDialogTrigger>\n      <AlertDialogBackdrop />\n      <AlertDialogContent>\n        <AlertDialogTitle>Delete this workspace?</AlertDialogTitle>\n        <AlertDialogDescription>This can't be undone.</AlertDialogDescription>\n        <AlertDialogFooter>\n          <AlertDialogClose>Cancel</AlertDialogClose>\n          <AlertDialogClose value=\"confirm\" variant=\"primary\">Delete</AlertDialogClose>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/alert-dialog.tsx",
-      "content": "\"use client\";\n\nexport interface AlertDialogProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function AlertDialog({ className = \"\", variant = \"bevel\" }: AlertDialogProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Alert Dialog\n    </div>\n  );\n}"
+      "path": "components/compose/alert-dialog.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  AlertDialog,\n  AlertDialogBackdrop as AlertDialogBackdropPart,\n  AlertDialogClose as AlertDialogClosePart,\n  AlertDialogContent as AlertDialogContentPart,\n  AlertDialogDescription as AlertDialogDescriptionPart,\n  AlertDialogTitle as AlertDialogTitlePart,\n  AlertDialogTrigger as AlertDialogTriggerPart,\n} from \"@ui-sdk/react/alert-dialog\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Alert Dialog: always modal, never closes on an outside press, and\n * reports which answer closed it, so destructive actions need a deliberate choice.\n */\n\nconst AlertDialogTrigger = styledPart(\n  AlertDialogTriggerPart,\n  \"bevel-btn cursor-pointer rounded-[9px] px-3.5 py-1.5 text-xs font-medium\",\n  \"AlertDialogTrigger\"\n);\n\nconst AlertDialogBackdrop = styledPart(\n  AlertDialogBackdropPart,\n  \"fixed inset-0 bg-black/30 backdrop-blur-[2px] transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0\",\n  \"AlertDialogBackdrop\"\n);\n\nfunction AlertDialogContent({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof AlertDialogContentPart>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <AlertDialogContentPart\n      className={cn(\n        \"bevel-frame-outer m-auto w-full max-w-[320px] rounded-[12px] p-1 text-left text-zinc-700 outline-none dark:text-zinc-200\",\n        \"transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n        \"data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-starting-style:scale-[0.96] data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"bevel-frame-inner rounded-[8px] p-3.5\">{children}</div>\n    </AlertDialogContentPart>\n  );\n}\n\nconst AlertDialogTitle = styledPart(\n  AlertDialogTitlePart,\n  \"text-xs font-semibold text-zinc-950 dark:text-zinc-50\",\n  \"AlertDialogTitle\"\n);\nconst AlertDialogDescription = styledPart(\n  AlertDialogDescriptionPart,\n  \"mt-1 text-[11px] text-zinc-500 dark:text-zinc-400\",\n  \"AlertDialogDescription\"\n);\n\nfunction AlertDialogClose({\n  className,\n  variant = \"default\",\n  ...props\n}: Omit<ComponentProps<typeof AlertDialogClosePart>, \"className\"> & {\n  className?: string;\n  variant?: \"default\" | \"primary\" | \"destructive\";\n}) {\n  return (\n    <AlertDialogClosePart\n      className={cn(\n        variant === \"default\" ? \"bevel-btn\" : \"bevel-btn-primary\",\n        variant === \"destructive\" && \"text-rose-50 dark:text-rose-950\",\n        \"cursor-pointer rounded-[8px] px-2.5 py-1 text-[11px] font-medium\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction AlertDialogFooter({ className, ...props }: ComponentProps<\"div\">) {\n  return <div className={cn(\"mt-3 flex justify-end gap-2\", className)} {...props} />;\n}\n\nexport {\n  AlertDialog,\n  AlertDialogBackdrop,\n  AlertDialogClose,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n};\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

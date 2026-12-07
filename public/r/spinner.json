@@ -5,25 +5,16 @@
   "category": "primitives",
   "subCategory": "Feedback",
   "description": "Crisp SVG radial activity ring across small, medium, and large sizes.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Spinner } from \"@/components/ui/spinner\";\n\nexport function SpinnerExample() {\n  return <Spinner />;\n}",
+  "props": [],
+  "usageCode": "import { Spinner } from \"@/components/compose/spinner\";\n\nexport function LoadingIndicator() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Spinner size=\"sm\" />\n      <Spinner size=\"md\" />\n      <Spinner size=\"lg\" />\n    </div>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/spinner.tsx",
-      "content": "\"use client\";\n\nexport interface SpinnerProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Spinner({ className = \"\", variant = \"bevel\" }: SpinnerProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Spinner\n    </div>\n  );\n}"
+      "path": "components/compose/spinner.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Spinner: smooth rotating progress ring with accessible status role.\n */\n\nconst SIZE_CLASSES = {\n  sm: \"h-4 w-4\",\n  md: \"h-5 w-5\",\n  lg: \"h-7 w-7\",\n} as const;\n\nexport interface SpinnerProps extends Omit<ComponentProps<\"svg\">, \"children\"> {\n  size?: keyof typeof SIZE_CLASSES;\n}\n\nfunction Spinner({\n  size = \"md\",\n  role = \"status\",\n  \"aria-label\": ariaLabel = \"Loading\",\n  className,\n  ...props\n}: SpinnerProps) {\n  return (\n    <svg\n      data-slot=\"spinner\"\n      role={role}\n      aria-label={ariaLabel}\n      viewBox=\"0 0 24 24\"\n      className={cn(\n        \"ai-ring-spin text-zinc-900 transition-all duration-200 motion-reduce:animate-none dark:text-zinc-100\",\n        SIZE_CLASSES[size],\n        className\n      )}\n      {...props}\n    >\n      <circle\n        cx=\"12\"\n        cy=\"12\"\n        r=\"9\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeOpacity=\"0.18\"\n        strokeWidth=\"2.4\"\n      />\n      <path\n        d=\"M12 3a9 9 0 0 1 9 9\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth=\"2.4\"\n        strokeLinecap=\"round\"\n      />\n    </svg>\n  );\n}\n\nexport { Spinner };\n"
     }
   ]
 }

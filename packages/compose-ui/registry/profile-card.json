@@ -14,7 +14,7 @@
       "description": "Card colourway; scopes its own theme."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { ProfileCard } from \"@/components/ui/profile-card\";\n\nexport function ProfileCardExample() {\n  return <ProfileCard />;\n}",
+  "usageCode": "\"use client\";\n\nimport { ProfileCard } from \"@/components/showcase/motion-cards\";\n\nexport function ProfileCardExample() {\n  return <ProfileCard />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-cards.tsx",

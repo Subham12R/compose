@@ -534,7 +534,7 @@ export function CustomerLogosBlock() {
     usageCode: `"use client";
 
 import { useState } from "react";
-import { PromptBar } from "@/components/compose/prompt-bar";
+import { PromptBar } from "@/components/ui/prompt-bar";
 
 export function ComposerExample() {
   const [model, setModel] = useState("compose-pro");
@@ -640,7 +640,7 @@ export function PromptBar({
     defaultFill: "surface",
     usageCode: `"use client";
 
-import { LoadingState } from "@/components/compose/loading-state";
+import { LoadingState } from "@/components/ui/loading-state";
 
 export function LoaderDemo() {
   return (
@@ -721,13 +721,12 @@ export function LoadingState({
     defaultFill: "surface",
     usageCode: `"use client";
 
-import { ThinkingTrace } from "@/components/compose/thinking";
+import { ThinkingTrace } from "@/components/ui/thinking";
 
 export function TraceExample() {
   return (
     <ThinkingTrace
       summary="Thought for 4 seconds"
-      mode="steps"
       defaultOpen
       items={[
         { text: "Reading design briefs" },
@@ -815,14 +814,13 @@ export function ThinkingTrace({
     defaultFill: "surface",
     usageCode: `"use client";
 
-import { StreamingText } from "@/components/compose/streaming-text";
+import { StreamingText } from "@/components/ui/streaming-text";
 
 export function AnswerStream() {
   return (
     <StreamingText
       text="Concentric bevels improve contrast and clarity across light and dark surfaces."
       sourceDomain="compose.subham12r.dev"
-      followUps={["Compare bevels vs flat hairlines"]}
     />
   );
 }`,
@@ -1107,7 +1105,7 @@ export function PullRequestReviewers() {
     defaultFill: "surface",
     usageCode: `"use client";
 
-import { ApprovalCard } from "@/components/compose/approval-card";
+import { ApprovalCard } from "@/components/ui/approval-card";
 
 export function HumanGate() {
   return (
@@ -1197,15 +1195,11 @@ export function ApprovalCard({
     defaultFill: "surface",
     usageCode: `"use client";
 
-import { ToolChips } from "@/components/compose/tool-chips";
+import { ToolChips } from "@/components/ui/tool-chips";
 
 export function DiffTrace() {
   return (
     <ToolChips
-      traces={[
-        { icon: "edit", label: "Write 204 lines", pill: "SegmentedTabs.tsx" },
-        { icon: "term", label: "Verify build", pill: "npm run lint" },
-      ]}
       diffs={[
         { file: "globals.css", add: "+13", del: null },
         { file: "SegmentedTabs.tsx", add: "+74", del: "-41" },
@@ -1275,7 +1269,7 @@ export function ToolChips({ diffs }: { diffs: readonly DiffChip[] }) {
     defaultFill: "surface",
     usageCode: `"use client";
 
-import { TaskRows } from "@/components/compose/task-rows";
+import { TaskRows } from "@/components/ui/task-rows";
 
 export function ChecklistExample() {
   return (
@@ -1344,7 +1338,7 @@ export function TaskRows({
     updatedAt: "December 2026",
     cliSlug: "button",
     defaultFill: "surface",
-    usageCode: `import { Button } from "@/components/compose/button";
+    usageCode: `import { Button } from "@/components/ui/button";
 
 export function ActionRow() {
   return (
@@ -1414,7 +1408,7 @@ export function Button({
     usageCode: `"use client";
 
 import { useState } from "react";
-import { Switch } from "@/components/compose/switch";
+import { Switch } from "@/components/ui/switch";
 
 export function ToggleDemo() {
   const [enabled, setEnabled] = useState(true);
@@ -1573,7 +1567,7 @@ export function SegmentedTabs<T extends string>({
     usageCode: `"use client";
 
 import { useState } from "react";
-import { CommandInput } from "@/components/compose/input";
+import { CommandInput } from "@/components/ui/input";
 
 export function SearchField() {
   const [query, setQuery] = useState("");
@@ -1649,7 +1643,7 @@ export function SearchField() {
     usageCode: `"use client";
 
 import { useState } from "react";
-import { SquircleSlider } from "@/components/compose/slider";
+import { SquircleSlider } from "@/components/ui/slider";
 
 export function OpacityControl() {
   const [opacity, setOpacity] = useState(64);
@@ -1737,11 +1731,11 @@ export function OpacityControl() {
     usageCode: `"use client";
 
 import { useState } from "react";
-import { StatusBadge, type BadgeStatus } from "@/components/compose/status-badge";
+import { StatusBadge, type BadgeStatus } from "@/components/ui/status-badge";
 
 export function HealthIndicator() {
   const [status, setStatus] = useState<BadgeStatus>("operational");
-  return <StatusBadge status={status} onCycle={setStatus} />;
+  return <StatusBadge status={status} onClick={() => setStatus(status === "operational" ? "syncing" : status === "syncing" ? "idle" : "operational")} />;
 }`,
     sourceCode: `export type BadgeStatus = "operational" | "syncing" | "idle";
 
@@ -1800,7 +1794,7 @@ export function StatusBadge({
     updatedAt: "December 2026",
     cliSlug: "visitor-area",
     defaultFill: "surface",
-    usageCode: `import VisitorArea from "@/app/sections/visitor-area";
+    usageCode: `import VisitorArea from "@/components/ui/visitor-area";
 
 export function TrafficCard() {
   return <VisitorArea />;
@@ -1889,10 +1883,16 @@ export { BarChart };`,
     updatedAt: "December 2026",
     cliSlug: "donut-chart",
     defaultFill: "surface",
-    usageCode: `import DonutChartDemo from "@/app/sections/donut-demo";
+    usageCode: `import { DonutChart } from "@/components/ui/dashboardcn-donut-chart";
+
+const BROWSERS = [
+  { name: "Chrome", value: 420 },
+  { name: "Safari", value: 280 },
+  { name: "Firefox", value: 140 },
+];
 
 export function BrowserBreakdown() {
-  return <DonutChartDemo />;
+  return <DonutChart data={BROWSERS} centerLabel="Visitors" />;
 }`,
     sourceCode: `// Sculpted 3D SVG bevel filter applied over Recharts PieChart
 import { DonutChart } from "@/components/ui/dashboardcn-donut-chart";

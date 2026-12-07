@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Layout",
   "description": "Subtle 1px horizontal and vertical hairline dividers.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Separator } from \"@/components/ui/separator\";\n\nexport function SeparatorExample() {\n  return <Separator />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Separator } from \"@/components/compose/separator\";\n\nexport function LinkRow() {\n  return (\n    <div className=\"flex h-5 items-center gap-2.5 text-xs\">\n      <a href=\"/docs\">Docs</a>\n      <Separator orientation=\"vertical\" />\n      <a href=\"/api\">API</a>\n    </div>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/separator.tsx",
-      "content": "\"use client\";\n\nexport interface SeparatorProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Separator({ className = \"\", variant = \"bevel\" }: SeparatorProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Separator\n    </div>\n  );\n}"
+      "path": "components/compose/separator.tsx",
+      "content": "\"use client\";\n\nimport { Separator as SeparatorPart } from \"@ui-sdk/react/separator\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/** ComposeUI Separator: a hairline divider, horizontal or vertical, announced to screen readers unless decorative. */\nconst Separator = styledPart(\n  SeparatorPart,\n  \"shrink-0 border-0 bg-black/[0.08] data-[orientation=horizontal]:my-2.5 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-3.5 data-[orientation=vertical]:w-px dark:bg-white/[0.08]\",\n  \"Separator\"\n);\n\nexport { Separator };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

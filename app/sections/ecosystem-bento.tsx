@@ -643,7 +643,7 @@ export function EcosystemBento() {
                 <span className="font-mono text-[10px] text-zinc-500 dark:text-[#52525b]">SKILL.md</span>
               </div>
               <p className="text-[12.5px] leading-[1.45] text-zinc-600 dark:text-[#888888]">
-                Give your AI agent good taste and concentric bevel defaults. Toggle rules to preview.
+                Give your AI agent good taste and ready-to-use defaults. Toggle rules to preview.
               </p>
             </div>
 

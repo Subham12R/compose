@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Overlay",
   "description": "Spring-loaded bottom sheet with a scaled-back page, dimmed backdrop and drag-to-dismiss handle.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Drawer } from \"@/components/ui/drawer\";\n\nexport function DrawerExample() {\n  return <Drawer />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport {\n  Drawer,\n  DrawerBackdrop,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/components/compose/drawer\";\n\nexport function GoalDrawer() {\n  return (\n    <Drawer>\n      <DrawerTrigger>Edit goal</DrawerTrigger>\n      <DrawerBackdrop />\n      <DrawerContent className=\"mx-auto max-w-[420px]\">\n        <DrawerTitle>Move goal</DrawerTitle>\n        <DrawerDescription>Set your daily activity goal.</DrawerDescription>\n        <DrawerClose variant=\"primary\" value=\"submit\" className=\"mt-4\">\n          Set goal\n        </DrawerClose>\n      </DrawerContent>\n    </Drawer>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/drawer.tsx",
-      "content": "\"use client\";\n\nexport interface DrawerProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Drawer({ className = \"\", variant = \"bevel\" }: DrawerProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Drawer\n    </div>\n  );\n}"
+      "path": "components/compose/drawer.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  Drawer,\n  DrawerBackdrop as DrawerBackdropPart,\n  DrawerClose as DrawerClosePart,\n  DrawerContent as DrawerContentPart,\n  DrawerDescription as DrawerDescriptionPart,\n  DrawerTitle as DrawerTitlePart,\n  DrawerTrigger as DrawerTriggerPart,\n} from \"@ui-sdk/react/drawer\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Drawer: a sheet that slides from any edge, follows the finger,\n * snaps, and dismisses on a fling, Escape or an outside press. Focus is\n * trapped while it's open and returns to the trigger after.\n */\n\nconst DrawerTrigger = styledPart(\n  DrawerTriggerPart,\n  \"bevel-btn cursor-pointer rounded-[12px] px-3.5 py-2 text-[12.5px] font-medium active:scale-[0.97]\",\n  \"DrawerTrigger\"\n);\n\nconst DrawerBackdrop = styledPart(DrawerBackdropPart, \"bg-black/45\", \"DrawerBackdrop\");\n\nconst SIDE_SHAPE = [\n  \"data-[side=bottom]:max-h-[85dvh] data-[side=bottom]:w-full data-[side=bottom]:rounded-t-[22px] data-[side=bottom]:border-t\",\n  \"data-[side=top]:max-h-[85dvh] data-[side=top]:w-full data-[side=top]:rounded-b-[22px] data-[side=top]:border-b\",\n  \"data-[side=right]:h-full data-[side=right]:w-[min(360px,90vw)] data-[side=right]:rounded-l-[22px] data-[side=right]:border-l\",\n  \"data-[side=left]:h-full data-[side=left]:w-[min(360px,90vw)] data-[side=left]:rounded-r-[22px] data-[side=left]:border-r\",\n].join(\" \");\n\nfunction DrawerContent({\n  className,\n  children,\n  grip = true,\n  ...props\n}: Omit<ComponentProps<typeof DrawerContentPart>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n  /** Show the drag grip at the leading edge of a top or bottom sheet. */\n  grip?: boolean;\n}) {\n  return (\n    <DrawerContentPart\n      className={cn(\n        \"border-white/60 bg-white px-4 pt-2 pb-4 text-left text-zinc-700 shadow-[0_-12px_40px_-12px_rgba(0,0,0,0.45)] outline-none dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200\",\n        SIDE_SHAPE,\n        className\n      )}\n      {...props}\n    >\n      {grip && (\n        <div aria-hidden=\"true\" className=\"flex justify-center pt-0.5 pb-2.5\">\n          <span className=\"block h-1.5 w-9 rounded-full bg-zinc-300 dark:bg-zinc-600\" />\n        </div>\n      )}\n      {children}\n    </DrawerContentPart>\n  );\n}\n\nconst DrawerTitle = styledPart(\n  DrawerTitlePart,\n  \"text-[14px] font-semibold text-zinc-950 dark:text-zinc-50\",\n  \"DrawerTitle\"\n);\nconst DrawerDescription = styledPart(DrawerDescriptionPart, \"text-[11px] text-zinc-500\", \"DrawerDescription\");\n\nfunction DrawerClose({\n  className,\n  variant = \"default\",\n  ...props\n}: Omit<ComponentProps<typeof DrawerClosePart>, \"className\"> & {\n  className?: string;\n  variant?: \"default\" | \"primary\" | \"icon\";\n}) {\n  return (\n    <DrawerClosePart\n      className={cn(\n        \"cursor-pointer active:scale-[0.97]\",\n        variant === \"primary\" &&\n          \"w-full rounded-[12px] bg-zinc-950 py-2.5 text-[12.5px] font-medium text-white dark:bg-white dark:text-zinc-950\",\n        variant === \"default\" && \"bevel-btn rounded-[10px] px-3 py-1.5 text-[12px] font-medium\",\n        variant === \"icon\" &&\n          \"grid h-6 w-6 place-items-center rounded-full bg-zinc-100 text-[12px] text-zinc-500 hover:text-zinc-900 dark:bg-white/[0.07] dark:hover:text-zinc-100\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle, DrawerTrigger };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

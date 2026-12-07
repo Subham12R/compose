@@ -13,7 +13,7 @@
       "description": "Display line that reacts to pointer proximity."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { ProximityWeightLift } from \"@/components/ui/magnetic-proximity-text\";\n\nexport function ProximityWeightLiftExample() {\n  return <ProximityWeightLift />;\n}",
+  "usageCode": "\"use client\";\n\nimport { MagneticProximityText } from \"@/components/showcase/text-scroll-animations\";\n\nexport function ProximityWeightLiftExample() {\n  return <MagneticProximityText />;\n}",
   "files": [
     {
       "path": "components/showcase/text-scroll-animations.tsx",

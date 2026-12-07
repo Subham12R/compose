@@ -19,7 +19,7 @@
       "description": "Replays the effect on this interval."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { Typewriter } from \"@/components/ui/text-typewriter\";\n\nexport function TypewriterExample() {\n  return <Typewriter />;\n}",
+  "usageCode": "\"use client\";\n\nimport { LoopingText } from \"@/components/showcase/media-primitives\";\n\nexport function TypewriterExample() {\n  return <LoopingText effect=\"typewriter\" />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

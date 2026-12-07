@@ -28,7 +28,7 @@
       "description": "Toggles interactive color legend below the chart."
     }
   ],
-  "usageCode": "import DonutChartDemo from \"@/app/sections/donut-demo\";\n\nexport function BrowserBreakdown() {\n  return <DonutChartDemo />;\n}",
+  "usageCode": "import { DonutChart } from \"@/components/ui/dashboardcn-donut-chart\";\n\nconst BROWSERS = [\n  { name: \"Chrome\", value: 420 },\n  { name: \"Safari\", value: 280 },\n  { name: \"Firefox\", value: 140 },\n];\n\nexport function BrowserBreakdown() {\n  return <DonutChart data={BROWSERS} centerLabel=\"Visitors\" />;\n}",
   "files": [
     {
       "path": "components/ui/dashboardcn-donut-chart.tsx",

@@ -4,8 +4,9 @@
   "name": "Tick Slider",
   "category": "primitives",
   "subCategory": "Inputs",
-  "description": "Segmented vertical tick-bar slider built on @ui-sdk/react/slider with keyboard support and value-pitched detent ticks.",
+  "description": "Segmented vertical tick-bar slider with keyboard support and value-pitched detent ticks.",
   "dependencies": [
+    "@ui-sdk/core",
     "@ui-sdk/react"
   ],
   "props": [
@@ -34,7 +35,7 @@
       "description": "Step increment."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { TickSlider } from \"@/components/ui/tick-slider\";\n\nexport function TickSliderExample() {\n  return <TickSlider />;\n}",
+  "usageCode": "\"use client\";\n\nimport { TickSlider } from \"@/components/showcase/tick-slider\";\n\nexport function TickSliderExample() {\n  return <TickSlider />;\n}",
   "files": [
     {
       "path": "components/showcase/tick-slider.tsx",

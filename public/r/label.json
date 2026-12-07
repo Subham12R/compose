@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Forms",
   "description": "Accessible form label paired seamlessly with recessed text inputs.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Label } from \"@/components/ui/label\";\n\nexport function LabelExample() {\n  return <Label />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Label } from \"@/components/compose/label\";\n\nexport function HandleField() {\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <Label htmlFor=\"handle\">Workspace handle</Label>\n      <input id=\"handle\" placeholder=\"compose-studio\" />\n    </div>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/label.tsx",
-      "content": "\"use client\";\n\nexport interface LabelProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Label({ className = \"\", variant = \"bevel\" }: LabelProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Label\n    </div>\n  );\n}"
+      "path": "components/compose/label.tsx",
+      "content": "\"use client\";\n\nimport { Label as LabelPart } from \"@ui-sdk/react/label\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/** ComposeUI Label: names a control; pressing it focuses or toggles the control. */\nconst Label = styledPart(\n  LabelPart,\n  \"flex items-center justify-between gap-2 text-xs font-medium text-zinc-800 select-none data-disabled:opacity-50 dark:text-zinc-200\",\n  \"Label\"\n);\n\nexport { Label };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

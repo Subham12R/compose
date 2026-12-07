@@ -13,7 +13,7 @@
       "description": "Lines of the paragraph revealed in sequence."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { ParagraphLineMask } from \"@/components/ui/paragraph-mask-reveal\";\n\nexport function ParagraphLineMaskExample() {\n  return <ParagraphLineMask />;\n}",
+  "usageCode": "\"use client\";\n\nimport { ParagraphMaskReveal } from \"@/components/showcase/text-scroll-animations\";\n\nexport function ParagraphLineMaskExample() {\n  return <ParagraphMaskReveal />;\n}",
   "files": [
     {
       "path": "components/showcase/text-scroll-animations.tsx",

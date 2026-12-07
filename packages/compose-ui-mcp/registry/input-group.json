@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Inputs",
   "description": "Recessed input paired with inline leading protocol prefix and suffix.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { InputGroup } from \"@/components/ui/input-group\";\n\nexport function InputGroupExample() {\n  return <InputGroup />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Input, InputAddon, InputClear, InputGroup } from \"@/components/compose/input-group\";\n\nexport function DomainInput() {\n  return (\n    <InputGroup>\n      <InputAddon>https://</InputAddon>\n      <Input aria-label=\"Domain\" defaultValue=\"composeui\" />\n      <InputClear aria-label=\"Clear\">×</InputClear>\n    </InputGroup>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/input-group.tsx",
-      "content": "\"use client\";\n\nexport interface InputGroupProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function InputGroup({ className = \"\", variant = \"bevel\" }: InputGroupProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Input Group\n    </div>\n  );\n}"
+      "path": "components/compose/input-group.tsx",
+      "content": "\"use client\";\n\nimport { Input as InputPart, InputClear as InputClearPart, InputGroup as InputGroupPart } from \"@ui-sdk/react/input\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Input: a ready-to-use text field. InputGroup sets text or buttons around it,\n * and InputClear shows only while there is text to clear.\n */\n\nconst FOCUS_RING = \"focus-visible:ring-2 focus-visible:ring-zinc-900/15 dark:focus-visible:ring-white/20\";\n\nconst Input = styledPart(\n  InputPart,\n  `bevel-surface h-auto min-h-0 w-full rounded-[9px] border-0 px-3 py-1.5 text-xs shadow-none outline-none transition-shadow duration-200 placeholder:text-zinc-400 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:ring-2 data-invalid:ring-rose-500/40 ${FOCUS_RING}`,\n  \"Input\"\n);\n\nconst InputGroup = styledPart(\n  InputGroupPart,\n  [\n    \"bevel-surface flex w-full items-center overflow-hidden rounded-[10px] transition-shadow duration-200\",\n    \"focus-within:ring-2 focus-within:ring-zinc-900/15 dark:focus-within:ring-white/20\",\n    // Inputs inside a group drop their own surface and ring.\n    \"[&_[data-slot=input]]:rounded-none [&_[data-slot=input]]:bg-transparent [&_[data-slot=input]]:shadow-none [&_[data-slot=input]]:ring-0 [&_[data-slot=input]]:[background-image:none]\",\n  ].join(\" \"),\n  \"InputGroup\"\n);\n\nconst InputClear = styledPart(\n  InputClearPart,\n  \"mr-1.5 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100\",\n  \"InputClear\"\n);\n\nfunction InputAddon({ className, ...props }: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      className={[\"bevel-well self-stretch px-2.5 py-1.5 font-mono text-[11px] text-zinc-500\", className].filter(Boolean).join(\" \")}\n      {...props}\n    />\n  );\n}\n\nexport { Input, InputAddon, InputClear, InputGroup };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

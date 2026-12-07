@@ -5,25 +5,16 @@
   "category": "ai-native",
   "subCategory": "Composer",
   "description": "Removable file chips displaying filename, size, and quick restore.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Attachment } from \"@/components/ui/attachment\";\n\nexport function AttachmentExample() {\n  return <Attachment />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Attachment, AttachmentList } from \"@/components/compose/attachment\";\n\nexport function FileAttachments() {\n  return (\n    <AttachmentList>\n      <Attachment name=\"design-tokens.json\" size=\"14 KB\" dotClassName=\"bg-amber-500\" onRemove={() => {}} />\n      <Attachment name=\"hero-spec.png\" size=\"240 KB\" dotClassName=\"bg-sky-500\" onRemove={() => {}} />\n    </AttachmentList>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/attachment.tsx",
-      "content": "\"use client\";\n\nexport interface AttachmentProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Attachment({ className = \"\", variant = \"bevel\" }: AttachmentProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Attachment\n    </div>\n  );\n}"
+      "path": "components/compose/attachment.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Attachment: compact file chip with icon/dot, filename, size and remove action.\n */\n\nexport interface AttachmentProps extends ComponentProps<\"span\"> {\n  name: string;\n  size?: string;\n  icon?: ReactNode;\n  dotClassName?: string;\n  onRemove?: () => void;\n}\n\nfunction Attachment({\n  name,\n  size,\n  icon,\n  dotClassName = \"bg-sky-500\",\n  onRemove,\n  className,\n  ...props\n}: AttachmentProps) {\n  return (\n    <span\n      data-slot=\"attachment\"\n      className={cn(\n        \"bevel-pill micro-pop inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] motion-reduce:animate-none\",\n        className\n      )}\n      {...props}\n    >\n      {icon ? (\n        <span aria-hidden=\"true\" className=\"inline-flex shrink-0 items-center text-zinc-500 dark:text-zinc-400\">\n          {icon}\n        </span>\n      ) : (\n        <span aria-hidden=\"true\" className={cn(\"h-1.5 w-1.5 shrink-0 rounded-full\", dotClassName)} />\n      )}\n      <span className=\"font-medium text-zinc-900 dark:text-zinc-100\">{name}</span>\n      {size && <span className=\"font-mono text-[10px] text-zinc-400\">{size}</span>}\n      {onRemove && (\n        <button\n          type=\"button\"\n          onClick={onRemove}\n          aria-label={`Remove ${name}`}\n          className=\"cursor-pointer font-mono text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100\"\n        >\n          ×\n        </button>\n      )}\n    </span>\n  );\n}\n\nfunction AttachmentList({ className, ...props }: ComponentProps<\"div\">) {\n  return <div data-slot=\"attachment-list\" className={cn(\"flex flex-wrap gap-1.5\", className)} {...props} />;\n}\n\nexport { Attachment, AttachmentList };\n"
     }
   ]
 }

@@ -4,26 +4,23 @@
   "name": "Textarea",
   "category": "primitives",
   "subCategory": "Inputs",
-  "description": "Multiline beveled text editor with live character counter and reset.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "description": "Multiline text field that grows with its text, with a live character counter.",
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Textarea } from \"@/components/ui/textarea\";\n\nexport function TextareaExample() {\n  return <Textarea />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Textarea } from \"@/components/compose/textarea\";\n\nexport function Notes() {\n  return (\n    <Textarea\n      name=\"notes\"\n      autoResize\n      maxLength={120}\n      placeholder=\"Design notes...\"\n      className=\"max-h-40\"\n    />\n  );\n}",
   "files": [
     {
-      "path": "components/ui/textarea.tsx",
-      "content": "\"use client\";\n\nexport interface TextareaProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Textarea({ className = \"\", variant = \"bevel\" }: TextareaProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Textarea\n    </div>\n  );\n}"
+      "path": "components/compose/textarea.tsx",
+      "content": "\"use client\";\n\nimport { Textarea as TextareaPart } from \"@ui-sdk/react/textarea\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Textarea: a multi-line field. Pass `autoResize` to grow with\n * the text up to its max height, and `submitShortcut` for Enter-to-send.\n */\n\nconst Textarea = styledPart(\n  TextareaPart,\n  [\n    \"bevel-surface block min-h-16 w-full resize-none rounded-[10px] border-0 p-2.5 text-xs text-zinc-900 shadow-none outline-none transition-shadow duration-200 placeholder:text-zinc-400 dark:text-zinc-100\",\n    \"focus-visible:ring-2 focus-visible:ring-zinc-900/15 dark:focus-visible:ring-white/20\",\n    \"data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:ring-2 data-invalid:ring-rose-500/40\",\n  ].join(\" \"),\n  \"Textarea\"\n);\n\nexport { Textarea };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

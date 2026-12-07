@@ -304,6 +304,25 @@ export default function ComponentWorkbench({
     }
   }
 
+  // Show the exact source `compose-ui-cli add` installs, read from the built registry.
+  const [registrySource, setRegistrySource] = useState<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/r/${item.slug}.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { files?: { content?: string }[] } | null) => {
+        const content = data?.files?.[0]?.content;
+        if (!cancelled) setRegistrySource(typeof content === "string" ? content : null);
+      })
+      .catch(() => {
+        if (!cancelled) setRegistrySource(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [item.slug]);
+  const sourceCode = registrySource ?? item.sourceCode;
+
   const effectiveUsageCode =
     item.slug === "signature"
       ? `"use client";
@@ -326,7 +345,7 @@ export function ColophonSignature() {
       : item.usageCode;
 
   async function handleCopyPrompt() {
-    const aiPrompt = `Build the ComposeUI "${item.name}" component (${item.description}).\n\nInstall:\nnpx compose-ui-cli add ${item.cliSlug}\n\nUsage:\n${effectiveUsageCode}\n\nSource:\n${item.sourceCode}`;
+    const aiPrompt = `Build the ComposeUI "${item.name}" component (${item.description}).\n\nInstall:\nnpx compose-ui-cli add ${item.cliSlug}\n\nUsage:\n${effectiveUsageCode}\n\nSource:\n${sourceCode}`;
     try {
       await navigator.clipboard.writeText(aiPrompt);
       setPromptCopied(true);
@@ -366,7 +385,7 @@ export function ColophonSignature() {
   const fullCliCommand = `${activeCli.prefix} ${activeCli.args}`;
 
   const displayedCode =
-    codeTab === "usage" ? effectiveUsageCode : item.sourceCode;
+    codeTab === "usage" ? effectiveUsageCode : sourceCode;
   const lineCount = displayedCode.split("\n").length;
   const durationPct = ((signatureConfig.duration - 0.6) / 1.8) * 100;
   const nibPct = ((signatureConfig.strokeWidth - 0.6) / 1.8) * 100;
@@ -1232,8 +1251,8 @@ export function ColophonSignature() {
             {/* Clipped Code Viewport */}
             <div key={codeTab} className="ai-fade-up relative mt-4">
               <div
-                className={`bevel-well overflow-hidden rounded-[10px] transition-[max-height] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  codeExpanded ? "max-h-[1200px]" : "max-h-[188px]"
+                className={`bevel-well rounded-[10px] transition-[max-height] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  codeExpanded ? "max-h-[min(640px,70vh)] overflow-auto overscroll-contain" : "max-h-[188px] overflow-hidden"
                 }`}
               >
                 <div className="overflow-x-auto p-4">

@@ -14,7 +14,7 @@
       "description": "Sell and buy tokens."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { SwapWidget } from \"@/components/ui/swap-widget\";\n\nexport function SwapWidgetExample() {\n  return <SwapWidget />;\n}",
+  "usageCode": "\"use client\";\n\nimport { SwapWidget } from \"@/components/showcase/motion-cards\";\n\nexport function SwapWidgetExample() {\n  return <SwapWidget />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-cards.tsx",

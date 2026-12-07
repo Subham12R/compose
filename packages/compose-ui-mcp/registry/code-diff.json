@@ -24,7 +24,7 @@
       "description": "Called when the reviewer rejects the change."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { CodeDiff } from \"@/components/ui/code-diff\";\n\nexport function CodeDiffExample() {\n  return <CodeDiff />;\n}",
+  "usageCode": "\"use client\";\n\nimport { CodeDiffDemo } from \"@/components/showcase/ai-extras\";\n\nexport function CodeDiffExample() {\n  return <CodeDiffDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/ai-extras.tsx",

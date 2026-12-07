@@ -19,7 +19,7 @@
       "description": "How many rows stay visible before the oldest drops off."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { FileDropzone } from \"@/components/ui/file-dropzone\";\n\nexport function FileDropzoneExample() {\n  return <FileDropzone />;\n}",
+  "usageCode": "\"use client\";\n\nimport { FileDropzoneDemo } from \"@/components/showcase/media-primitives\";\n\nexport function FileDropzoneExample() {\n  return <FileDropzoneDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

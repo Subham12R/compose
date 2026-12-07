@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Disclosure",
   "description": "Vertically stacked interactive headings expanding recessed content panels.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Accordion } from \"@/components/ui/accordion\";\n\nexport function AccordionExample() {\n  return <Accordion />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport {\n  Accordion,\n  AccordionItem,\n  AccordionPanel,\n  AccordionTrigger,\n} from \"@/components/compose/accordion\";\n\nexport function Faq() {\n  return (\n    <Accordion defaultValue={[\"install\"]} className=\"w-72\">\n      <AccordionItem value=\"install\">\n        <AccordionTrigger>How do I install it?</AccordionTrigger>\n        <AccordionPanel>Run the CLI with the component slug.</AccordionPanel>\n      </AccordionItem>\n      <AccordionItem value=\"style\">\n        <AccordionTrigger>Can I restyle it?</AccordionTrigger>\n        <AccordionPanel>The source is yours, edit any class.</AccordionPanel>\n      </AccordionItem>\n    </Accordion>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/accordion.tsx",
-      "content": "\"use client\";\n\nexport interface AccordionProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Accordion({ className = \"\", variant = \"bevel\" }: AccordionProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Accordion\n    </div>\n  );\n}"
+      "path": "components/compose/accordion.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  Accordion as AccordionRoot,\n  AccordionHeader,\n  AccordionItem as AccordionItemPart,\n  AccordionPanel as AccordionPanelPart,\n  AccordionTrigger as AccordionTriggerPart,\n} from \"@ui-sdk/react/accordion\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Accordion: stacked disclosure rows whose panels glide open to\n * their measured height. Pass `multiple` to keep several open, and\n * `hiddenUntilFound` so the browser's find-in-page can open them.\n */\n\nfunction Accordion({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof AccordionRoot>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <AccordionRoot className={cn(\"bevel-frame-outer w-full rounded-[12px] p-1\", className)} {...props}>\n      <div className=\"bevel-frame-inner divide-y divide-black/[0.06] rounded-[8px] dark:divide-white/[0.08]\">{children}</div>\n    </AccordionRoot>\n  );\n}\n\nconst AccordionItem = styledPart(AccordionItemPart, \"px-3.5 py-2.5\", \"AccordionItem\");\n\nfunction AccordionTrigger({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof AccordionTriggerPart>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <AccordionHeader className=\"m-0\">\n      <AccordionTriggerPart\n        className={cn(\n          \"group/trigger flex w-full cursor-pointer items-center justify-between gap-2 border-0 bg-transparent p-0 text-left text-xs font-medium text-zinc-950 outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-zinc-900/20 data-disabled:cursor-not-allowed data-disabled:opacity-50 dark:text-zinc-50 dark:focus-visible:ring-white/25\",\n          className\n        )}\n        {...props}\n      >\n        <span className=\"flex items-center gap-2\">\n          <span\n            aria-hidden=\"true\"\n            className=\"h-1.5 w-1.5 scale-75 rounded-full bg-zinc-300 transition-all duration-250 group-data-open/trigger:scale-100 group-data-open/trigger:bg-(--comp-solid) dark:bg-zinc-700\"\n          />\n          <span>{children}</span>\n        </span>\n        <svg\n          viewBox=\"0 0 16 16\"\n          fill=\"none\"\n          aria-hidden=\"true\"\n          className=\"h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/trigger:text-zinc-700 group-data-open/trigger:rotate-180 group-data-open/trigger:text-zinc-700 dark:group-hover/trigger:text-zinc-200 dark:group-data-open/trigger:text-zinc-200\"\n        >\n          <path d=\"m4 6 4 4 4-4\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n        </svg>\n      </AccordionTriggerPart>\n    </AccordionHeader>\n  );\n}\n\nfunction AccordionPanel({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof AccordionPanelPart>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <AccordionPanelPart\n      className={cn(\n        \"h-(--accordion-panel-height) overflow-hidden transition-[height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"pt-1.5 pl-3.5 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400\">{children}</div>\n    </AccordionPanelPart>\n  );\n}\n\nexport { Accordion, AccordionItem, AccordionPanel, AccordionTrigger };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

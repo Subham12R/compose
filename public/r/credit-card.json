@@ -13,7 +13,7 @@
       "description": "Customize bank, network, metallic finish, holder, expiry, CVV, masking, and flip state."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { CreditCard } from \"@/components/ui/credit-card\";\n\nexport function CreditCardExample() {\n  return <CreditCard />;\n}",
+  "usageCode": "\"use client\";\n\nimport { CreditCard } from \"@/components/showcase/credit-card\";\n\nexport function CreditCardExample() {\n  return <CreditCard />;\n}",
   "files": [
     {
       "path": "components/showcase/credit-card.tsx",

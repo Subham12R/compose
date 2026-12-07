@@ -10,20 +10,8 @@
     "recharts",
     "tailwind-merge"
   ],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
-  ],
-  "usageCode": "\"use client\";\n\nimport { Chart } from \"@/components/ui/chart\";\n\nexport function ChartExample() {\n  return <Chart />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { ChartContainer } from \"@/components/ui/chart\";\nimport { Bar, BarChart } from \"recharts\";\n\nexport function RequestsChart() {\n  return (\n    <ChartContainer config={{ requests: { label: \"Requests\", color: \"#6366f1\" } }}>\n      <BarChart data={[{ requests: 12 }, { requests: 18 }, { requests: 15 }]}>\n        <Bar dataKey=\"requests\" fill=\"var(--color-requests)\" />\n      </BarChart>\n    </ChartContainer>\n  );\n}",
   "files": [
     {
       "path": "components/ui/chart.tsx",

@@ -17,7 +17,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Charts",
   description:
-    "Animated React & SVG data visualizations sculpted in ComposeUI concentric bevels with scrubbing tooltips and live metrics.",
+    "Animated React & SVG data visualizations with scrubbing tooltips and live metrics.",
   path: "/charts",
   keywords: ["React charts", "SVG data visualization", "donut chart", "area chart"],
 });
@@ -43,7 +43,7 @@ export default function ChartsPage() {
             Charts
           </h1>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Animated data visualizations with sculpted 3D bevels, scrubbing
+            Animated data visualizations with scrubbing
             tooltips, and ComposeUI chart tokens.
           </p>
         </div>

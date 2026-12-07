@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconExplorer } from "@/components/showcase/icon-explorer";
+import { IconsInstallCard } from "@/components/showcase/icons-install-card";
 import { ICON_NAMES } from "@/components/ui/compose-icons";
 import { BRAND_NAMES } from "@/components/ui/brand-icons";
 import { ArrowRightIcon } from "@/components/ui/icons";
@@ -14,15 +15,6 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["React icons", "SVG icons", "brand icons", "icon library"],
 });
 
-const USAGE = `import { Icon } from "@/components/ui/compose-icons";
-import { BrandIcon } from "@/components/ui/brand-icons";
-
-<Icon name="sparkles" size={20} strokeWidth={1.5} />
-<Icon name="bell" color="#10b981" absoluteStrokeWidth />
-<Icon name="loader" animate="loop" />            // hover (default) | "loop" | false
-<BrandIcon name="github" size={24} />
-<BrandIcon name="figma" variant="tile" size={32} />`;
-
 export default function IconsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:pt-16">
@@ -32,14 +24,14 @@ export default function IconsPage() {
             <span className="bevel-pill rounded-full px-2.5 py-0.5 font-mono text-[10px] text-zinc-600 dark:text-zinc-300">
               {ICON_NAMES.length} icons · {BRAND_NAMES.length} brands
             </span>
-            <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">24px grid · currentColor</span>
+            <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">5 styles · 24px grid · currentColor</span>
           </div>
           <h1 className="text-[28px] leading-[1.15] font-semibold tracking-[-0.03em] text-zinc-950 sm:text-[34px] dark:text-zinc-50">
             Icons
           </h1>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Hairline icons and brand marks with size, stroke and colour props. Search, tune the controls, then click an
-            icon to copy its JSX.
+            Animated icons in five styles — outline, filled, two-tone solid, duotone, and hand-drawn crayon — plus brand
+            marks. Search, tune the controls, then click any icon to copy its JSX.
           </p>
         </div>
 
@@ -56,19 +48,7 @@ export default function IconsPage() {
         <IconExplorer />
       </div>
 
-      <section className="mt-6 flat-card rounded-[16px] p-4">
-        <h2 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">Usage</h2>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Icons inherit text colour by default. <code className="font-mono">absoluteStrokeWidth</code> keeps a 1.5px
-          line at any size. Every icon has its own animation that acts out what it means: the bell rings, the trash lid lifts, the
-          envelope opens, the paper plane takes off. It plays when the icon or the link or button around it is hovered,
-          or forever with <code className="font-mono">animate=&quot;loop&quot;</code>. Brand marks stay still, and
-          reduced-motion users see static icons. Brand marks come from Simple Icons (CC0); trademarks belong to their owners.
-        </p>
-        <pre className="flat-well mt-3 overflow-x-auto rounded-[10px] p-3 font-mono text-[11.5px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-          {USAGE}
-        </pre>
-      </section>
+      <IconsInstallCard />
     </div>
   );
 }

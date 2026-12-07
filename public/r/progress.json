@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Feedback",
   "description": "Smooth animated completion bar tracking async tasks and builds.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Progress } from \"@/components/ui/progress\";\n\nexport function ProgressExample() {\n  return <Progress />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport {\n  Progress,\n  ProgressIndicator,\n  ProgressLabel,\n  ProgressTrack,\n  ProgressValue,\n} from \"@/components/compose/progress\";\n\nexport function BuildProgress({ value }: { value: number | null }) {\n  return (\n    <Progress value={value}>\n      <div className=\"flex justify-between\">\n        <ProgressLabel>Bundle build</ProgressLabel>\n        <ProgressValue />\n      </div>\n      <ProgressTrack>\n        <ProgressIndicator />\n      </ProgressTrack>\n    </Progress>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/progress.tsx",
-      "content": "\"use client\";\n\nexport interface ProgressProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Progress({ className = \"\", variant = \"bevel\" }: ProgressProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Progress\n    </div>\n  );\n}"
+      "path": "components/compose/progress.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport {\n  Progress as ProgressRoot,\n  ProgressIndicator as ProgressIndicatorPart,\n  ProgressLabel as ProgressLabelPart,\n  ProgressTrack as ProgressTrackPart,\n  ProgressValue as ProgressValuePart,\n} from \"@ui-sdk/react/progress\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Progress: a recessed well with a springy fill. Leave out `value`\n * for an indeterminate shimmer; screen readers hear the value from the root.\n */\n\nconst Progress = styledPart(ProgressRoot, \"w-full space-y-2.5\", \"Progress\");\n\nconst ProgressLabel = styledPart(ProgressLabelPart, \"font-mono text-[11px] text-zinc-500\", \"ProgressLabel\");\n\nconst ProgressValue = styledPart(\n  ProgressValuePart,\n  \"font-mono text-[11px] text-zinc-500 tabular-nums\",\n  \"ProgressValue\"\n);\n\nconst ProgressTrack = styledPart(\n  ProgressTrackPart,\n  \"bevel-well block h-3 w-full overflow-hidden rounded-full p-0.5\",\n  \"ProgressTrack\"\n);\n\nfunction ProgressIndicator({\n  className,\n  shimmer = true,\n  style,\n  ...props\n}: Omit<ComponentProps<typeof ProgressIndicatorPart>, \"className\"> & {\n  className?: string;\n  /** Overlay a moving sheen while the task is still running. */\n  shimmer?: boolean;\n}) {\n  return (\n    <ProgressIndicatorPart\n      className={cn(\n        \"relative block h-full overflow-hidden rounded-full transition-[width] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n        \"group/indicator data-indeterminate:w-1/3 data-indeterminate:animate-pulse\",\n        className\n      )}\n      style={{ background: \"var(--chart-1)\", ...(typeof style === \"object\" ? style : {}) }}\n      {...props}\n    >\n      {shimmer && (\n        <span className=\"motion-shimmer-bar absolute inset-0 opacity-45 mix-blend-overlay group-data-complete/indicator:hidden\" />\n      )}\n    </ProgressIndicatorPart>\n  );\n}\n\nexport { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

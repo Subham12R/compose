@@ -41,7 +41,7 @@
       "description": "Mark shown in the chip."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { MusicPlayer } from \"@/components/ui/music-player\";\n\nexport function MusicPlayerExample() {\n  return <MusicPlayer />;\n}",
+  "usageCode": "\"use client\";\n\nimport { MusicPlayer } from \"@/components/showcase/music-player\";\n\nexport function MusicPlayerExample() {\n  return <MusicPlayer />;\n}",
   "files": [
     {
       "path": "components/showcase/music-player.tsx",

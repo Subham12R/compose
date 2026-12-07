@@ -14,7 +14,7 @@
       "description": "Time per stage in the demo loop."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { DeliveryTracker } from \"@/components/ui/delivery-tracker\";\n\nexport function DeliveryTrackerExample() {\n  return <DeliveryTracker />;\n}",
+  "usageCode": "\"use client\";\n\nimport { DeliveryTracker } from \"@/components/showcase/motion-cards\";\n\nexport function DeliveryTrackerExample() {\n  return <DeliveryTracker />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-cards.tsx",

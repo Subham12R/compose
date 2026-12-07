@@ -11,7 +11,7 @@ export default function Icons() {
         eyebrow="Icons"
         count={`${ICON_NAMES.length + BRAND_NAMES.length} icons`}
         title="Icons on one grid"
-        description={`${ICON_NAMES.length} hairline icons drawn on a 24px grid plus ${BRAND_NAMES.length} brand marks. Size, stroke and colour are props, so they fit any surface. Click one to copy it.`}
+        description={`${ICON_NAMES.length} animated icons in outline, filled, two-tone solid, duotone, and hand-crayon styles on a 24px grid plus ${BRAND_NAMES.length} brand marks. Click one to copy it.`}
         href="/icons"
         cta="All icons"
       />

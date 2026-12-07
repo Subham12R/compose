@@ -13,7 +13,7 @@
       "description": "Repeating display phrase driven by scroll momentum."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { ScrollVelocityText } from \"@/components/ui/scroll-velocity-marquee\";\n\nexport function ScrollVelocityTextExample() {\n  return <ScrollVelocityText />;\n}",
+  "usageCode": "\"use client\";\n\nimport { ScrollVelocityMarquee } from \"@/components/showcase/text-scroll-animations\";\n\nexport function ScrollVelocityTextExample() {\n  return <ScrollVelocityMarquee />;\n}",
   "files": [
     {
       "path": "components/showcase/text-scroll-animations.tsx",

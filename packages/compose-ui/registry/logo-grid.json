@@ -38,7 +38,7 @@
       "description": "Rotate extra logos through the cells."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { LogoGrid } from \"@/components/ui/logo-grid\";\n\nexport function LogoGridExample() {\n  return <LogoGrid />;\n}",
+  "usageCode": "\"use client\";\n\nimport { LogoGrid } from \"@/components/showcase/logo-grid\";\n\nexport function LogoGridExample() {\n  return <LogoGrid />;\n}",
   "files": [
     {
       "path": "components/showcase/logo-grid.tsx",

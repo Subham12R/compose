@@ -19,7 +19,7 @@ export default function Charts() {
         eyebrow="Charts"
         count="7 interactive"
         title="Charts with a pulse"
-        description="Animated data visualizations sculpted in concentric bevels: areas, bars, donuts, gauges and more."
+        description="Animated data visualizations that feel alive: areas, bars, donuts, gauges and more."
       />
 
       <GalleryPreview href="/charts" label="Explore all charts" fullCount={3} teaserCount={2} grid="sm:grid-cols-2">

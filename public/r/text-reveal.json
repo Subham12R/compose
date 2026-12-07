@@ -19,7 +19,7 @@
       "description": "Replays the effect on this interval."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { TextReveal } from \"@/components/ui/text-reveal\";\n\nexport function TextRevealExample() {\n  return <TextReveal />;\n}",
+  "usageCode": "\"use client\";\n\nimport { LoopingText } from \"@/components/showcase/media-primitives\";\n\nexport function TextRevealExample() {\n  return <LoopingText effect=\"reveal\" />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

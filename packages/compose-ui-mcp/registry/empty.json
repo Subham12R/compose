@@ -5,25 +5,16 @@
   "category": "primitives",
   "subCategory": "Feedback",
   "description": "Dashed blank-state surface prompting creation or recovery actions.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Empty } from \"@/components/ui/empty\";\n\nexport function EmptyExample() {\n  return <Empty />;\n}",
+  "props": [],
+  "usageCode": "import { Empty, EmptyActions, EmptyDescription, EmptyIcon, EmptyTitle } from \"@/components/compose/empty\";\n\nexport function EmptyPacks() {\n  return (\n    <Empty>\n      <EmptyIcon>+</EmptyIcon>\n      <EmptyTitle>No token packs</EmptyTitle>\n      <EmptyDescription>Create a pack to start tracking.</EmptyDescription>\n      <EmptyActions>\n        <button type=\"button\" className=\"rounded-full px-3 py-1 text-xs font-medium\">\n          Create pack\n        </button>\n      </EmptyActions>\n    </Empty>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/empty.tsx",
-      "content": "\"use client\";\n\nexport interface EmptyProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Empty({ className = \"\", variant = \"bevel\" }: EmptyProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Empty\n    </div>\n  );\n}"
+      "path": "components/compose/empty.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Empty: dashed empty-state frame with icon, title, description and actions.\n */\n\nfunction Empty({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty\"\n      className={cn(\n        \"flex w-full flex-col items-center rounded-[12px] border-[1.5px] border-dashed border-zinc-300/90 bg-white/50 p-5 text-center transition-colors duration-300 motion-reduce:transition-none dark:border-zinc-700 dark:bg-zinc-900/40\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyIcon({ className, ...props }: ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"empty-icon\"\n      className={cn(\n        \"bevel-btn micro-pop flex h-9 w-9 items-center justify-center rounded-[10px] font-mono text-xs motion-reduce:animate-none\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyTitle({ className, ...props }: ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"empty-title\"\n      className={cn(\n        \"ai-fade-up m-0 mt-2.5 text-xs font-semibold text-zinc-950 motion-reduce:animate-none dark:text-zinc-50\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyDescription({ className, ...props }: ComponentProps<\"p\">) {\n  return (\n    <p\n      data-slot=\"empty-description\"\n      className={cn(\"m-0 mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction EmptyActions({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"empty-actions\"\n      className={cn(\"mt-3 flex flex-wrap items-center justify-center gap-2\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Empty, EmptyActions, EmptyDescription, EmptyIcon, EmptyTitle };\n"
     }
   ]
 }

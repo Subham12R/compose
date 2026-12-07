@@ -5,25 +5,26 @@
   "category": "ai-native",
   "subCategory": "Conversation",
   "description": "Structured assistant response block with inline helpful action.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Message } from \"@/components/ui/message\";\n\nexport function MessageExample() {\n  return <Message />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Message, MessageActions, MessageAvatar, MessageContent } from \"@/components/compose/message\";\n\nexport function AssistantReply() {\n  return (\n    <Message from=\"assistant\">\n      <MessageActions>\n        <div className=\"flex items-center gap-2\">\n          <MessageAvatar fallback=\"AI\" />\n          <span className=\"font-mono text-[10px] text-zinc-500\">Assistant</span>\n        </div>\n      </MessageActions>\n      <MessageContent>\n        Generated flat chart surfaces with tabular metrics and zero overflow.\n      </MessageContent>\n    </Message>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/message.tsx",
-      "content": "\"use client\";\n\nexport interface MessageProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Message({ className = \"\", variant = \"bevel\" }: MessageProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Message\n    </div>\n  );\n}"
+      "path": "components/compose/message.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/components/compose/avatar\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Message: structured user or assistant message card with avatar,\n * content body and action bar.\n */\n\nexport interface MessageProps extends ComponentProps<\"div\"> {\n  from?: \"user\" | \"assistant\";\n}\n\nfunction Message({ from = \"assistant\", className, children, ...props }: MessageProps) {\n  return (\n    <div\n      data-slot=\"message\"\n      data-from={from}\n      className={cn(\"bevel-frame-outer ai-fade-up w-full rounded-[12px] p-1 motion-reduce:animate-none\", className)}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"bevel-frame-inner rounded-[8px] p-3 text-left\",\n          from === \"user\" && \"bg-zinc-950/[0.03] dark:bg-white/[0.04]\"\n        )}\n      >\n        {children}\n      </div>\n    </div>\n  );\n}\n\nfunction MessageAvatar({\n  src,\n  alt,\n  fallback,\n  className,\n}: {\n  src?: string;\n  alt?: string;\n  fallback: ReactNode;\n  className?: string;\n}) {\n  return (\n    <Avatar size=\"sm\" className={cn(\"h-6 w-6 text-[9px]\", className)}>\n      {src && <AvatarImage src={src} alt={alt ?? \"\"} />}\n      <AvatarFallback>{fallback}</AvatarFallback>\n    </Avatar>\n  );\n}\n\nfunction MessageContent({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"message-content\"\n      className={cn(\"mt-1.5 text-xs leading-relaxed text-zinc-800 dark:text-zinc-200\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction MessageActions({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"message-actions\"\n      className={cn(\"flex items-center justify-between gap-2\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Message, MessageActions, MessageAvatar, MessageContent };\n"
+    },
+    {
+      "path": "components/compose/avatar.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport { Avatar as AvatarRoot, AvatarFallback as AvatarFallbackPart, AvatarImage as AvatarImagePart } from \"@ui-sdk/react/avatar\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Avatar: an image that falls back to initials while it loads or\n * if it fails, with a live status dot. Stack several with AvatarGroup.\n */\n\nconst SIZES = { sm: \"h-8 w-8 text-[10px]\", md: \"h-11 w-11 text-xs\", lg: \"h-14 w-14 text-sm\" } as const;\n\nfunction Avatar({\n  className,\n  size = \"md\",\n  status,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof AvatarRoot>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n  size?: keyof typeof SIZES;\n  status?: \"online\" | \"away\" | \"busy\" | \"offline\";\n}) {\n  return (\n    <AvatarRoot\n      className={cn(\n        \"bevel-btn relative inline-flex shrink-0 items-center justify-center rounded-full font-mono font-semibold text-zinc-900 dark:text-zinc-100\",\n        SIZES[size],\n        className\n      )}\n      {...props}\n    >\n      {children}\n      {status && (\n        <span className=\"absolute right-0 bottom-0 flex h-3 w-3 items-center justify-center\" aria-label={status} role=\"img\">\n          {status === \"online\" && <span className=\"micro-pulse-ring absolute inset-0 rounded-full bg-emerald-500/60\" />}\n          <span\n            className={cn(\n              \"relative h-3 w-3 rounded-full border-2 border-white transition-colors duration-200 dark:border-zinc-900\",\n              status === \"online\" && \"bg-emerald-500\",\n              status === \"away\" && \"bg-amber-500\",\n              status === \"busy\" && \"bg-rose-500\",\n              status === \"offline\" && \"bg-zinc-400\"\n            )}\n          />\n        </span>\n      )}\n    </AvatarRoot>\n  );\n}\n\nconst AvatarImage = styledPart(AvatarImagePart, \"h-full w-full rounded-full object-cover\", \"AvatarImage\");\nconst AvatarFallback = styledPart(AvatarFallbackPart, \"select-none\", \"AvatarFallback\");\n\n/** Overlapping avatars that fan out on hover. */\nfunction AvatarGroup({ className, ...props }: ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"group/stack flex -space-x-2.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:space-x-0.5\",\n        \"[&>[data-slot=avatar]]:border [&>[data-slot=avatar]]:border-white [&>[data-slot=avatar]]:transition-transform [&>[data-slot=avatar]]:duration-250 group-hover/stack:[&>[data-slot=avatar]]:-translate-y-0.5 dark:[&>[data-slot=avatar]]:border-zinc-900\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Avatar, AvatarFallback, AvatarGroup, AvatarImage };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

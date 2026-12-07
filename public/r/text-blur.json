@@ -19,7 +19,7 @@
       "description": "Replays the effect on this interval."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { BlurIn } from \"@/components/ui/text-blur\";\n\nexport function BlurInExample() {\n  return <BlurIn />;\n}",
+  "usageCode": "\"use client\";\n\nimport { LoopingText } from \"@/components/showcase/media-primitives\";\n\nexport function BlurInExample() {\n  return <LoopingText effect=\"blur\" />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

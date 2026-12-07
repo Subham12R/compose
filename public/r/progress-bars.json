@@ -4,7 +4,7 @@
   "name": "Progress Bars",
   "category": "primitives",
   "subCategory": "Feedback",
-  "description": "Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.",
+  "description": "Progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.",
   "dependencies": [],
   "props": [
     {
@@ -37,7 +37,7 @@
       "description": "Rolling percentage, swapping to Done at 100%."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { ProgressBars } from \"@/components/ui/progress-bars\";\n\nexport function ProgressBarsExample() {\n  return <ProgressBars />;\n}",
+  "usageCode": "\"use client\";\n\nimport { ProgressBarsDemo } from \"@/components/showcase/progress-bars\";\n\nexport function ProgressBarsExample() {\n  return <ProgressBarsDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/progress-bars.tsx",

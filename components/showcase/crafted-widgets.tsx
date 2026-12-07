@@ -281,7 +281,7 @@ export function ImageCompare({
           </span>
         </div>
 
-        {/* Full-area @ui-sdk/react/slider for accessible drag + keyboard ArrowLeft/Right scrubbing */}
+        {/* Full-area slider for accessible drag + keyboard ArrowLeft/Right scrubbing */}
         <Slider
           value={split}
           min={4}

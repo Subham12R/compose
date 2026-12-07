@@ -20,7 +20,7 @@
       "description": "Delay between slides; pauses on hover and drag."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { ImageCarousel } from \"@/components/ui/image-carousel\";\n\nexport function ImageCarouselExample() {\n  return <ImageCarousel />;\n}",
+  "usageCode": "\"use client\";\n\nimport { ImageCarouselDemo } from \"@/components/showcase/media-primitives\";\n\nexport function ImageCarouselExample() {\n  return <ImageCarouselDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

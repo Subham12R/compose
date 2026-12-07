@@ -5,25 +5,16 @@
   "category": "primitives",
   "subCategory": "Data",
   "description": "Responsive flat hairline table for structured metrics and inventories.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Table } from \"@/components/ui/table\";\n\nexport function TableExample() {\n  return <Table />;\n}",
+  "props": [],
+  "usageCode": "import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from \"@/components/compose/table\";\n\nexport function ComponentsTable() {\n  return (\n    <Table>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Component</TableHead>\n          <TableHead>Status</TableHead>\n          <TableHead className=\"text-right\">Size</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell>Button</TableCell>\n          <TableCell>Stable</TableCell>\n          <TableCell className=\"text-right font-mono\">1.2 KB</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/table.tsx",
-      "content": "\"use client\";\n\nexport interface TableProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Table({ className = \"\", variant = \"bevel\" }: TableProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Table\n    </div>\n  );\n}"
+      "path": "components/compose/table.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Table: semantic tabular grid with crisp row states and dark mode support.\n */\n\nfunction Table({ className, ...props }: ComponentProps<\"table\">) {\n  return (\n    <div data-slot=\"table-wrapper\" className=\"bevel-frame-outer w-full rounded-[12px] p-1\">\n      <div className=\"bevel-frame-inner overflow-x-auto rounded-[8px]\">\n        <table\n          data-slot=\"table\"\n          className={cn(\"w-full border-collapse text-left text-[11px]\", className)}\n          {...props}\n        />\n      </div>\n    </div>\n  );\n}\n\nfunction TableHeader({ className, ...props }: ComponentProps<\"thead\">) {\n  return (\n    <thead\n      data-slot=\"table-header\"\n      className={cn(\"bevel-well font-medium text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableBody({ className, ...props }: ComponentProps<\"tbody\">) {\n  return (\n    <tbody\n      data-slot=\"table-body\"\n      className={cn(\"divide-y divide-black/[0.06] dark:divide-white/[0.08]\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableRow({\n  selected = false,\n  className,\n  ...props\n}: ComponentProps<\"tr\"> & { selected?: boolean }) {\n  return (\n    <tr\n      data-slot=\"table-row\"\n      data-selected={selected ? \"\" : undefined}\n      className={cn(\n        \"transition-colors duration-150 motion-reduce:transition-none\",\n        selected\n          ? \"bg-black/[0.045] dark:bg-white/[0.06]\"\n          : \"hover:bg-black/[0.025] dark:hover:bg-white/[0.03]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction TableHead({ className, ...props }: ComponentProps<\"th\">) {\n  return (\n    <th\n      data-slot=\"table-head\"\n      scope=\"col\"\n      className={cn(\"px-3 py-1.5 font-medium text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableCell({ className, ...props }: ComponentProps<\"td\">) {\n  return (\n    <td\n      data-slot=\"table-cell\"\n      className={cn(\"px-3 py-1.5 align-middle text-zinc-800 dark:text-zinc-200\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction TableCaption({ className, ...props }: ComponentProps<\"caption\">) {\n  return (\n    <caption\n      data-slot=\"table-caption\"\n      className={cn(\"px-3 py-2 text-left text-[10.5px] text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nexport { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow };\n"
     }
   ]
 }

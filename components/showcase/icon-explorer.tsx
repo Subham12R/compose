@@ -10,7 +10,7 @@ import {
   SliderTrack,
 } from "@ui-sdk/react/slider";
 import SegmentedTabs from "@/components/ui/segmented-tabs";
-import { ICON_CATEGORIES, ICON_NAMES, ICONS, Icon, type IconAnimate, type IconName } from "@/components/ui/compose-icons";
+import { ICON_CATEGORIES, ICON_NAMES, ICONS, Icon, type IconAnimate, type IconName, type IconVariant } from "@/components/ui/compose-icons";
 import {
   BRAND_CATEGORIES,
   BRAND_NAMES,
@@ -24,6 +24,8 @@ type SetId = "icons" | "brands";
 
 const SWATCHES = [
   { id: "ink", label: "Text colour", value: "currentColor", dot: "bg-zinc-900 dark:bg-zinc-100" },
+  { id: "terracotta", label: "Terracotta", value: "#ea8a52", dot: "bg-[#ea8a52]" },
+  { id: "periwinkle", label: "Periwinkle", value: "#6f85e8", dot: "bg-[#6f85e8]" },
   { id: "emerald", label: "Emerald", value: "#10b981", dot: "bg-[#10b981]" },
   { id: "sky", label: "Sky", value: "#0ea5e9", dot: "bg-[#0ea5e9]" },
   { id: "violet", label: "Violet", value: "#8b5cf6", dot: "bg-[#8b5cf6]" },
@@ -39,6 +41,14 @@ const MOTION_MODES: readonly { id: MotionMode; label: string }[] = [
   { id: "hover", label: "Hover" },
   { id: "loop", label: "Loop" },
   { id: "off", label: "Off" },
+];
+
+const ICON_STYLE_OPTIONS: readonly { id: IconVariant; label: string }[] = [
+  { id: "outline", label: "Outline" },
+  { id: "filled", label: "Filled" },
+  { id: "tone", label: "Tone" },
+  { id: "duotone", label: "Duotone" },
+  { id: "crayon", label: "Crayon" },
 ];
 
 const VARIANTS: readonly { id: BrandIconVariant; label: string }[] = [
@@ -108,6 +118,7 @@ function snippetFor(
   size: number,
   stroke: number,
   color: string,
+  iconVariant: IconVariant,
   variant: BrandIconVariant,
   mode: MotionMode,
 ) {
@@ -117,7 +128,9 @@ function snippetFor(
     const variantProp = variant === "mono" ? "" : ` variant="${variant}"`;
     return `<BrandIcon name="${name}" size={${size}}${variantProp}${variant === "mono" ? colorProp : ""} />`;
   }
-  return `<Icon name="${name}" size={${size}} strokeWidth={${stroke}}${colorProp}${animateProp} />`;
+  const styleProp = iconVariant === "outline" ? "" : ` variant="${iconVariant}"`;
+  const strokeProp = iconVariant === "outline" || iconVariant === "duotone" || stroke !== 1.5 ? ` strokeWidth={${stroke}}` : "";
+  return `<Icon name="${name}"${styleProp} size={${size}}${strokeProp}${colorProp}${animateProp} />`;
 }
 
 export interface IconExplorerProps {
@@ -135,6 +148,7 @@ export function IconExplorer({ limit, href = "/icons", defaultSet = "icons" }: I
   const [size, setSize] = useState(24);
   const [stroke, setStroke] = useState(1.5);
   const [swatch, setSwatch] = useState<SwatchId>("ink");
+  const [iconVariant, setIconVariant] = useState<IconVariant>("outline");
   const [variant, setVariant] = useState<BrandIconVariant>("brand");
   const [mode, setMode] = useState<MotionMode>("hover");
   const [copied, setCopied] = useState<string | null>(null);
@@ -167,7 +181,7 @@ export function IconExplorer({ limit, href = "/icons", defaultSet = "icons" }: I
   const total = set === "icons" ? ICON_NAMES.length : BRAND_NAMES.length;
 
   async function copy(name: string) {
-    const text = snippetFor(set, name, size, stroke, color, variant, mode);
+    const text = snippetFor(set, name, size, stroke, color, iconVariant, variant, mode);
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -218,11 +232,22 @@ export function IconExplorer({ limit, href = "/icons", defaultSet = "icons" }: I
         </label>
       </div>
 
-      <div className="flat-well mt-3 grid gap-x-6 gap-y-1 rounded-[12px] px-3 py-2 sm:grid-cols-2 sm:items-center">
+      <div className="flat-well mt-3 grid gap-x-6 gap-y-1.5 rounded-[12px] px-3 py-2.5 sm:grid-cols-2 sm:items-center">
+        {set === "icons" ? (
+          <div className="flex items-center gap-3 py-1 sm:col-span-2">
+            <span className="w-11 shrink-0 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Style</span>
+            <SegmentedTabs<IconVariant>
+              ariaLabel="Icon style"
+              value={iconVariant}
+              onChange={setIconVariant}
+              options={ICON_STYLE_OPTIONS}
+            />
+          </div>
+        ) : null}
         <ControlSlider label="Size" value={size} min={16} max={48} step={2} onChange={setSize} format={(v) => `${v}px`} />
         {set === "icons" ? (
           <ControlSlider
-            label="Stroke"
+            label={iconVariant === "outline" || iconVariant === "duotone" ? "Stroke" : "Weight"}
             value={stroke}
             min={0.75}
             max={3}
@@ -311,7 +336,7 @@ export function IconExplorer({ limit, href = "/icons", defaultSet = "icons" }: I
                 >
                   <span className="grid flex-1 place-items-center transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/tile:scale-110">
                     {set === "icons" ? (
-                      <Icon name={name as IconName} size={size} strokeWidth={stroke} color={color} animate={animate} />
+                      <Icon name={name as IconName} variant={iconVariant} size={size} strokeWidth={stroke} color={color} animate={animate} />
                     ) : (
                       <BrandIcon
                         name={name as BrandName}

@@ -4,26 +4,47 @@
   "name": "Dialog",
   "category": "primitives",
   "subCategory": "Overlay",
-  "description": "Focused modal container overlaid over inactive page surfaces.",
-  "dependencies": [],
+  "description": "Focused modal that traps focus, closes on Escape or an outside press, and returns focus to its trigger.",
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
+  ],
   "props": [
     {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
+      "name": "modal",
+      "type": "boolean | \"trap-focus\"",
+      "defaultValue": "true",
+      "description": "true makes the page inert; \"trap-focus\" keeps it scrollable and clickable."
     },
     {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
+      "name": "open / defaultOpen",
+      "type": "boolean",
+      "description": "Controlled or initial open state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Runs when the dialog wants to open or close."
+    },
+    {
+      "name": "closeOnOutsidePress",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Whether a press outside the content closes it."
+    },
+    {
+      "name": "inline",
+      "type": "boolean",
+      "description": "On DialogContent: render in place, inside a frame, instead of above the page."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { Dialog } from \"@/components/ui/dialog\";\n\nexport function DialogExample() {\n  return <Dialog />;\n}",
+  "usageCode": "\"use client\";\n\nimport {\n  Dialog,\n  DialogBackdrop,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/compose/dialog\";\n\nexport function EditProfileDialog() {\n  return (\n    <Dialog>\n      <DialogTrigger>Edit profile</DialogTrigger>\n      <DialogBackdrop />\n      <DialogContent>\n        <DialogTitle>Edit profile</DialogTitle>\n        <DialogDescription>Change the name shown on your profile.</DialogDescription>\n        <DialogFooter>\n          <DialogClose>Cancel</DialogClose>\n          <DialogClose variant=\"primary\">Save changes</DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/dialog.tsx",
-      "content": "\"use client\";\n\nexport interface DialogProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Dialog({ className = \"\", variant = \"bevel\" }: DialogProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Dialog\n    </div>\n  );\n}"
+      "path": "components/compose/dialog.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  Dialog as DialogRoot,\n  DialogBackdrop as DialogBackdropPart,\n  DialogClose as DialogClosePart,\n  DialogContent as DialogContentPart,\n  DialogDescription as DialogDescriptionPart,\n  DialogTitle as DialogTitlePart,\n  DialogTrigger as DialogTriggerPart,\n} from \"@ui-sdk/react/dialog\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Dialog: traps focus, closes on Escape or an outside press,\n * and returns focus to the trigger.\n */\n\ntype WithClassName<T> = Omit<T, \"className\"> & { className?: string };\n\nconst Dialog = DialogRoot;\n\nfunction DialogTrigger({\n  className,\n  ...props\n}: WithClassName<ComponentProps<typeof DialogTriggerPart>>) {\n  return (\n    <DialogTriggerPart\n      className={cn(\n        \"bevel-btn cursor-pointer rounded-[9px] px-3.5 py-1.5 text-xs font-medium\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction DialogBackdrop({\n  className,\n  ...props\n}: WithClassName<ComponentProps<typeof DialogBackdropPart>>) {\n  return (\n    <DialogBackdropPart\n      className={cn(\n        \"fixed inset-0 bg-black/30 backdrop-blur-[2px] transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction DialogContent({\n  className,\n  children,\n  ...props\n}: Omit<WithClassName<ComponentProps<typeof DialogContentPart>>, \"children\"> & {\n  children?: ReactNode;\n}) {\n  return (\n    <DialogContentPart\n      className={cn(\n        \"bevel-frame-outer m-auto w-full max-w-[320px] rounded-[12px] p-1 text-left text-zinc-700 outline-none dark:text-zinc-200\",\n        \"transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n        \"data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-starting-style:scale-[0.96] data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"bevel-frame-inner rounded-[8px] p-3.5\">{children}</div>\n    </DialogContentPart>\n  );\n}\n\nfunction DialogTitle({\n  className,\n  ...props\n}: WithClassName<ComponentProps<typeof DialogTitlePart>>) {\n  return (\n    <DialogTitlePart\n      className={cn(\"text-xs font-semibold text-zinc-950 dark:text-zinc-50\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction DialogDescription({\n  className,\n  ...props\n}: WithClassName<ComponentProps<typeof DialogDescriptionPart>>) {\n  return (\n    <DialogDescriptionPart\n      className={cn(\"mt-1 text-[11px] text-zinc-500 dark:text-zinc-400\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction DialogClose({\n  className,\n  variant = \"default\",\n  ...props\n}: WithClassName<ComponentProps<typeof DialogClosePart>> & {\n  variant?: \"default\" | \"primary\";\n}) {\n  return (\n    <DialogClosePart\n      className={cn(\n        variant === \"primary\" ? \"bevel-btn-primary\" : \"bevel-btn\",\n        \"cursor-pointer rounded-[8px] px-2.5 py-1 text-[11px] font-medium\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction DialogFooter({ className, ...props }: ComponentProps<\"div\">) {\n  return <div className={cn(\"mt-3 flex justify-end gap-2\", className)} {...props} />;\n}\n\nexport {\n  Dialog,\n  DialogBackdrop,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogTitle,\n  DialogTrigger,\n};\n"
     }
   ]
 }

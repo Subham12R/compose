@@ -98,9 +98,30 @@ export async function runAdd(slugs, flags) {
     );
   }
 
+  if (allDeps.has("@ui-sdk/core")) {
+    ensureBaseLayerImport(cwd, structure.css);
+  }
+
   if (missing.length > 0) {
     throw new Error(`Component/block not found in registry: ${missing.join(", ")}`);
   }
 
   console.log(c.green("\nComposeUI components installed cleanly."));
+}
+
+// Interactive primitives need a small base stylesheet (hidden closed popups,
+// top-layer resets). Its cascade layer must be declared before Tailwind, so
+// the import goes at the very top of the project's global CSS.
+const BASE_LAYER_IMPORT = '@import "@ui-sdk/core/layer.css";';
+
+function ensureBaseLayerImport(cwd, cssRel) {
+  const cssAbs = path.join(cwd, cssRel);
+  if (!fs.existsSync(cssAbs)) {
+    console.log(c.dim(`\n  Add this line to the top of your global CSS: ${BASE_LAYER_IMPORT}`));
+    return;
+  }
+  const css = fs.readFileSync(cssAbs, "utf8");
+  if (css.includes("@ui-sdk/core/layer.css")) return;
+  fs.writeFileSync(cssAbs, `${BASE_LAYER_IMPORT}\n${css}`, "utf8");
+  console.log(`  ${c.green("+")} ${cssRel} (base layer import)`);
 }

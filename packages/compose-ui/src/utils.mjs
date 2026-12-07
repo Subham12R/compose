@@ -110,6 +110,11 @@ export function resolveTargetPath(registryRelPath, structure) {
   if (registryRelPath.startsWith("lib/")) {
     return path.join(structure.paths.lib, registryRelPath.slice("lib/".length));
   }
+  // components/compose/, components/showcase/ and other component folders sit
+  // beside components/ui, so they follow the same src/ prefix.
+  if (registryRelPath.startsWith("components/") && structure.hasSrcDir) {
+    return path.join("src", registryRelPath);
+  }
   return registryRelPath;
 }
 

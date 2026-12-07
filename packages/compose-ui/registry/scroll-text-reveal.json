@@ -13,7 +13,7 @@
       "description": "Paragraph text revealed word by word as you scroll."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { ScrollWordReveal } from \"@/components/ui/scroll-text-reveal\";\n\nexport function ScrollWordRevealExample() {\n  return <ScrollWordReveal />;\n}",
+  "usageCode": "\"use client\";\n\nimport { ScrollTextReveal } from \"@/components/showcase/text-scroll-animations\";\n\nexport function ScrollWordRevealExample() {\n  return <ScrollTextReveal />;\n}",
   "files": [
     {
       "path": "components/showcase/text-scroll-animations.tsx",

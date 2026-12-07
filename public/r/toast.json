@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Feedback",
   "description": "Transient notification pill with inline Undo trigger.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Toast } from \"@/components/ui/toast\";\n\nexport function ToastExample() {\n  return <Toast />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Toaster, toast } from \"@/components/compose/toast\";\n\n// Put <Toaster /> once in your root layout.\nexport function SaveButton() {\n  return (\n    <>\n      <button\n        type=\"button\"\n        onClick={() =>\n          toast(\"Event scheduled\", {\n            description: \"Friday, Dec 4 at 4:30 PM\",\n            action: { label: \"Undo\", onAction: () => console.log(\"undo\") },\n          })\n        }\n      >\n        Schedule\n      </button>\n      <Toaster />\n    </>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/toast.tsx",
-      "content": "\"use client\";\n\nexport interface ToastProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Toast({ className = \"\", variant = \"bevel\" }: ToastProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Toast\n    </div>\n  );\n}"
+      "path": "components/compose/toast.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  Toast as ToastPart,\n  ToastAction as ToastActionPart,\n  ToastClose as ToastClosePart,\n  ToastDescription as ToastDescriptionPart,\n  ToastRegion,\n  ToastTitle as ToastTitlePart,\n  createToaster,\n  toast,\n} from \"@ui-sdk/react/toast\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Toast: a stacked, swipe-to-dismiss queue with timed dismissal and\n * screen reader announcements. Place <Toaster /> once near the app root, then\n * call toast(\"Saved\") from anywhere.\n */\n\nconst TOAST_CARD = [\n  \"bevel-frame-outer absolute inset-x-0 bottom-0 overflow-hidden rounded-[12px] p-1 select-none\",\n  \"h-(--toast-height) [--y:calc(var(--toast-index)*-10px)] z-[calc(100-var(--toast-index))]\",\n  \"[translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] [scale:calc(1-var(--toast-index)*0.05)]\",\n  \"transition-[translate,scale,opacity,height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n  \"not-data-front:not-data-expanded:h-(--toast-front-height)\",\n  \"data-expanded:[--y:calc(-1*(var(--toast-offset)+var(--toast-index)*10px))] data-expanded:[scale:1]\",\n  \"data-starting-style:transition-none data-starting-style:data-front:[--y:100%] data-swiping:transition-none\",\n  \"data-ending-style:opacity-0 data-starting-style:not-data-front:opacity-0\",\n  \"motion-reduce:transition-opacity\",\n].join(\" \");\n\nfunction Toaster({\n  className,\n  ...props\n}: Omit<ComponentProps<typeof ToastRegion>, \"className\" | \"children\"> & { className?: string }) {\n  return (\n    <ToastRegion\n      className={cn(\n        \"w-[min(340px,calc(100vw-2rem))] h-(--toast-front-height) data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*10px)]\",\n        className\n      )}\n      {...props}\n    >\n      {() => (\n        <Toast>\n          <div className=\"min-w-0 text-left\">\n            <ToastTitle />\n            <ToastDescription />\n          </div>\n          <ToastAction />\n        </Toast>\n      )}\n    </ToastRegion>\n  );\n}\n\nfunction Toast({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof ToastPart>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <ToastPart className={cn(TOAST_CARD, className)} {...props}>\n      <div className=\"bevel-frame-inner flex h-full items-center justify-between gap-2 rounded-[8px] px-3 py-2.5\">\n        {children}\n      </div>\n    </ToastPart>\n  );\n}\n\nconst ToastTitle = styledPart(\n  ToastTitlePart,\n  \"block truncate text-xs font-medium text-zinc-950 dark:text-zinc-50\",\n  \"ToastTitle\"\n);\nconst ToastDescription = styledPart(\n  ToastDescriptionPart,\n  \"block truncate text-[10px] text-zinc-500\",\n  \"ToastDescription\"\n);\nconst ToastAction = styledPart(\n  ToastActionPart,\n  \"bevel-btn shrink-0 cursor-pointer rounded-md px-2 py-1 text-[10px] font-medium\",\n  \"ToastAction\"\n);\nconst ToastClose = styledPart(\n  ToastClosePart,\n  \"shrink-0 cursor-pointer rounded-md px-1.5 py-1 text-[10px] text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100\",\n  \"ToastClose\"\n);\n\nexport { Toast, ToastAction, ToastClose, ToastDescription, Toaster, ToastTitle, createToaster, toast };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

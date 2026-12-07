@@ -152,6 +152,7 @@ import { StatusBadgesDemo } from "@/components/showcase/status-badges";
 import { LogoGridDemo } from "@/components/showcase/logo-grid";
 import { NotificationPillDemo } from "@/components/showcase/notification-pill";
 import { MusicPlayerDemo } from "@/components/showcase/music-player";
+import { WalletDemo } from "@/components/showcase/wallet";
 import { ProgressBarsDemo } from "@/components/showcase/progress-bars";
 import { HairlineBarChart3DDemo } from "@/components/showcase/hairline-bar-chart-3d";
 import { HairlineGlobeDemo } from "@/components/showcase/hairline-globe";
@@ -356,6 +357,8 @@ function workbenchWidthClass(slug: string): string {
       return "w-full max-w-[360px]";
     case "music-player":
       return "w-full max-w-[420px]";
+    case "wallet":
+      return "w-full max-w-[460px]";
     case "progress-bars":
       return "w-full max-w-[460px]";
     case "text-reveal":
@@ -591,6 +594,8 @@ export default function ComponentPreview({
         return compact ? compactWrap(<NotificationPillDemo compact />, "w-[260px] scale-[0.9]") : <NotificationPillDemo />;
       case "music-player":
         return compact ? compactWrap(<MusicPlayerDemo compact />, "w-[380px] scale-[0.62]") : <MusicPlayerDemo />;
+      case "wallet":
+        return compact ? compactWrap(<WalletDemo compact />, "w-[360px] scale-[0.6]") : <WalletDemo />;
       case "progress-bars":
         return compact ? compactWrap(<ProgressBarsDemo compact />, "w-[380px] scale-[0.56]") : <ProgressBarsDemo />;
       case "editor-toolbar":

@@ -19,7 +19,7 @@
       "description": "Replays the effect on this interval."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { Wave } from \"@/components/ui/text-wave\";\n\nexport function WaveExample() {\n  return <Wave />;\n}",
+  "usageCode": "\"use client\";\n\nimport { LoopingText } from \"@/components/showcase/media-primitives\";\n\nexport function WaveExample() {\n  return <LoopingText effect=\"wave\" />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

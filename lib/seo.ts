@@ -11,7 +11,7 @@ export const DEFAULT_TITLE =
   "ComposeUI — Tactile React, Motion & AI-Native Components";
 
 export const DEFAULT_DESCRIPTION =
-  "Sculpted React 19 & Tailwind CSS v4 components, WebGL surfaces, macOS genie motion primitives, interactive charts, and AI-native blocks with concentric bevels. Install via CLI or MCP.";
+  "Sculpted React 19 & Tailwind CSS v4 components, WebGL surfaces, macOS genie motion primitives, interactive charts, and AI-native blocks. Premium components that feel alive, ready to use. Install via CLI or MCP.";
 
 export const DEFAULT_OG_IMAGE = {
   url: "/og-image.jpg",
@@ -26,12 +26,12 @@ export const CORE_KEYWORDS = [
   "React components",
   "Tailwind CSS v4",
   "Next.js UI library",
-  "shadcn registry",
+  "component registry CLI",
   "AI-native UI components",
   "streaming citations UI",
   "macOS genie effect React",
   "liquid glass CSS WebGL",
-  "concentric bevel design system",
+  "premium React components",
   "interactive SVG charts",
   "MCP UI server",
 ];

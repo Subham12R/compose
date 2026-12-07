@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Display",
   "description": "Interactive deck slider with tactile circular triggers and dot indicators.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Carousel } from \"@/components/ui/carousel\";\n\nexport function CarouselExample() {\n  return <Carousel />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselIndicator,\n  CarouselIndicatorGroup,\n  CarouselItem,\n  CarouselNext,\n  CarouselPrevious,\n  CarouselViewport,\n} from \"@/components/compose/carousel\";\n\nconst slides = [\"Design\", \"Build\", \"Ship\"];\n\nexport function Steps() {\n  return (\n    <Carousel className=\"w-64\">\n      <CarouselViewport>\n        <CarouselContent>\n          {slides.map((s) => (\n            <CarouselItem key={s} className=\"grid place-items-center\">{s}</CarouselItem>\n          ))}\n        </CarouselContent>\n      </CarouselViewport>\n      <div className=\"mt-2 flex items-center justify-between\">\n        <CarouselPrevious />\n        <CarouselIndicatorGroup>\n          {slides.map((s, i) => (\n            <CarouselIndicator key={s} page={i + 1} />\n          ))}\n        </CarouselIndicatorGroup>\n        <CarouselNext />\n      </div>\n    </Carousel>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/carousel.tsx",
-      "content": "\"use client\";\n\nexport interface CarouselProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Carousel({ className = \"\", variant = \"bevel\" }: CarouselProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Carousel\n    </div>\n  );\n}"
+      "path": "components/compose/carousel.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport {\n  Carousel,\n  CarouselContent as CarouselContentPart,\n  CarouselIndicator as CarouselIndicatorPart,\n  CarouselIndicatorGroup as CarouselIndicatorGroupPart,\n  CarouselItem as CarouselItemPart,\n  CarouselNext as CarouselNextPart,\n  CarouselPrevious as CarouselPreviousPart,\n  CarouselViewport as CarouselViewportPart,\n} from \"@ui-sdk/react/carousel\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Carousel: snapping slides with swipe, drag, arrow keys and a\n * stretching pill indicator. Pass `loop`, `slidesPerPage` or `autoplay`.\n */\n\nconst CarouselViewport = styledPart(\n  CarouselViewportPart,\n  \"bevel-surface min-w-0 flex-1 overflow-hidden rounded-[10px]\",\n  \"CarouselViewport\"\n);\nconst CarouselContent = styledPart(CarouselContentPart, \"flex\", \"CarouselContent\");\nconst CarouselItem = styledPart(\n  CarouselItemPart,\n  \"flex h-20 min-w-0 shrink-0 grow-0 basis-full flex-col items-center justify-center px-3 text-center\",\n  \"CarouselItem\"\n);\n\nconst STEP =\n  \"bevel-btn group/step flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 p-0 outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20 data-disabled:cursor-not-allowed data-disabled:opacity-40 dark:focus-visible:ring-white/25\";\n\nfunction Arrow({ dir }: { dir: \"left\" | \"right\" }) {\n  return (\n    <svg\n      viewBox=\"0 0 16 16\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className={`h-3 w-3 transition-transform duration-200 ${dir === \"left\" ? \"group-hover/step:-translate-x-0.5\" : \"group-hover/step:translate-x-0.5\"}`}\n    >\n      <path\n        d={dir === \"left\" ? \"M13 8H3m4-4L3 8l4 4\" : \"M3 8h10M9 4l4 4-4 4\"}\n        stroke=\"currentColor\"\n        strokeWidth=\"1.5\"\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n      />\n    </svg>\n  );\n}\n\nconst PreviousBase = styledPart(CarouselPreviousPart, STEP, \"CarouselPrevious\");\nconst NextBase = styledPart(CarouselNextPart, STEP, \"CarouselNext\");\n\nfunction CarouselPrevious(props: ComponentProps<typeof PreviousBase>) {\n  return (\n    <PreviousBase aria-label=\"Previous slide\" {...props}>\n      {props.children ?? <Arrow dir=\"left\" />}\n    </PreviousBase>\n  );\n}\n\nfunction CarouselNext(props: ComponentProps<typeof NextBase>) {\n  return (\n    <NextBase aria-label=\"Next slide\" {...props}>\n      {props.children ?? <Arrow dir=\"right\" />}\n    </NextBase>\n  );\n}\n\nconst CarouselIndicatorGroup = styledPart(CarouselIndicatorGroupPart, \"flex items-center gap-1.5\", \"CarouselIndicatorGroup\");\nconst CarouselIndicator = styledPart(\n  CarouselIndicatorPart,\n  \"h-1.5 w-1.5 cursor-pointer rounded-full border-0 bg-zinc-300 p-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:bg-zinc-400 focus-visible:ring-2 focus-visible:ring-zinc-900/20 data-selected:w-5 data-selected:bg-(--comp-solid) dark:bg-zinc-700 dark:hover:bg-zinc-500\",\n  \"CarouselIndicator\"\n);\n\nexport {\n  Carousel,\n  CarouselContent,\n  CarouselIndicator,\n  CarouselIndicatorGroup,\n  CarouselItem,\n  CarouselNext,\n  CarouselPrevious,\n  CarouselViewport,\n};\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

@@ -280,10 +280,10 @@ function BunLogo({ className = "h-5 w-5" }: { className?: string }) {
 }
 
 const MANAGERS = [
-  { id: "pnpm", cmd: "pnpm dlx compose-ui add button", Logo: PnpmLogo, tint: "249,173,0" },
-  { id: "yarn", cmd: "yarn dlx compose-ui add button", Logo: YarnLogo, tint: "44,142,187" },
-  { id: "npm", cmd: "npx compose-ui add button", Logo: NpmLogo, tint: "203,56,55" },
-  { id: "bun", cmd: "bunx --bun compose-ui add button", Logo: BunLogo, tint: "251,226,190" },
+  { id: "pnpm", cmd: "pnpm dlx compose-ui-cli add button", Logo: PnpmLogo, tint: "249,173,0" },
+  { id: "yarn", cmd: "yarn dlx compose-ui-cli add button", Logo: YarnLogo, tint: "44,142,187" },
+  { id: "npm", cmd: "npx compose-ui-cli add button", Logo: NpmLogo, tint: "203,56,55" },
+  { id: "bun", cmd: "bunx --bun compose-ui-cli add button", Logo: BunLogo, tint: "251,226,190" },
 ] as const;
 
 export function InstallCommand() {

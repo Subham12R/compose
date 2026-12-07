@@ -19,7 +19,7 @@
       "description": "Optional utility classes merged onto the root element."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { FlipCalendar } from \"@/components/ui/flip-calendar\";\n\nexport function FlipCalendarExample() {\n  return <FlipCalendar />;\n}",
+  "usageCode": "\"use client\";\n\nimport { FlipCalendarDemo } from \"@/components/showcase/motion-primitives\";\n\nexport function FlipCalendarExample() {\n  return <FlipCalendarDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-primitives.tsx",

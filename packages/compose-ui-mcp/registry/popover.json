@@ -4,26 +4,23 @@
   "name": "Popover",
   "category": "primitives",
   "subCategory": "Overlay",
-  "description": "Floating concentric container for compact inline editing.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "description": "Floating panel for compact inline editing.",
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Popover } from \"@/components/ui/popover\";\n\nexport function PopoverExample() {\n  return <Popover />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@/components/compose/popover\";\n\nexport function DimensionsPopover() {\n  return (\n    <Popover>\n      <PopoverTrigger>Dimensions</PopoverTrigger>\n      <PopoverContent side=\"bottom\" align=\"start\">\n        <PopoverTitle>Dimensions</PopoverTitle>\n        <PopoverDescription>Set the layer's width and radius.</PopoverDescription>\n        <PopoverClose className=\"mt-2\">Done</PopoverClose>\n      </PopoverContent>\n    </Popover>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/popover.tsx",
-      "content": "\"use client\";\n\nexport interface PopoverProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Popover({ className = \"\", variant = \"bevel\" }: PopoverProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Popover\n    </div>\n  );\n}"
+      "path": "components/compose/popover.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  Popover,\n  PopoverArrow as PopoverArrowPart,\n  PopoverClose as PopoverClosePart,\n  PopoverContent as PopoverContentPart,\n  PopoverDescription as PopoverDescriptionPart,\n  PopoverTitle as PopoverTitlePart,\n  PopoverTrigger as PopoverTriggerPart,\n} from \"@ui-sdk/react/popover\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/** ComposeUI Popover: anchored to its trigger, flips at viewport edges, closes on Escape or an outside press. */\n\nconst PopoverTrigger = styledPart(\n  PopoverTriggerPart,\n  \"bevel-btn cursor-pointer rounded-[9px] px-3 py-1.5 text-xs font-medium\",\n  \"PopoverTrigger\"\n);\n\nfunction PopoverContent({\n  className,\n  children,\n  sideOffset = 8,\n  ...props\n}: Omit<ComponentProps<typeof PopoverContentPart>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <PopoverContentPart\n      sideOffset={sideOffset}\n      className={cn(\n        \"bevel-frame-outer w-56 rounded-[12px] p-1 text-left text-zinc-700 outline-none dark:text-zinc-200\",\n        \"origin-(--transform-origin) transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n        \"data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"bevel-frame-inner rounded-[8px] p-2.5 text-xs\">{children}</div>\n    </PopoverContentPart>\n  );\n}\n\nconst PopoverTitle = styledPart(\n  PopoverTitlePart,\n  \"text-xs font-semibold text-zinc-950 dark:text-zinc-50\",\n  \"PopoverTitle\"\n);\nconst PopoverDescription = styledPart(\n  PopoverDescriptionPart,\n  \"mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400\",\n  \"PopoverDescription\"\n);\nconst PopoverClose = styledPart(\n  PopoverClosePart,\n  \"bevel-btn cursor-pointer rounded-[8px] px-2.5 py-1 text-[11px] font-medium\",\n  \"PopoverClose\"\n);\nconst PopoverArrow = styledPart(\n  PopoverArrowPart,\n  \"size-2 rotate-45 bg-white dark:bg-zinc-900\",\n  \"PopoverArrow\"\n);\n\nexport { Popover, PopoverArrow, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

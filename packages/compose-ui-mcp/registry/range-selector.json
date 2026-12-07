@@ -19,7 +19,7 @@
       "description": "Optional utility classes merged onto the root element."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { RangeSelector } from \"@/components/ui/range-selector\";\n\nexport function RangeSelectorExample() {\n  return <RangeSelector />;\n}",
+  "usageCode": "\"use client\";\n\nimport { RangeSelectorDemo } from \"@/components/showcase/motion-primitives\";\n\nexport function RangeSelectorExample() {\n  return <RangeSelectorDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-primitives.tsx",

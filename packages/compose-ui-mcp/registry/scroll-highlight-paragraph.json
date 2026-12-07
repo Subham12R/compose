@@ -7,7 +7,7 @@
   "description": "Editorial paragraph with scroll-scrubbed highlighter sweeps across key phrases.",
   "dependencies": [],
   "props": [],
-  "usageCode": "\"use client\";\n\nimport { ScrollHighlight } from \"@/components/ui/scroll-highlight-paragraph\";\n\nexport function ScrollHighlightExample() {\n  return <ScrollHighlight />;\n}",
+  "usageCode": "\"use client\";\n\nimport { ScrollHighlightParagraph } from \"@/components/showcase/text-scroll-animations\";\n\nexport function ScrollHighlightExample() {\n  return <ScrollHighlightParagraph />;\n}",
   "files": [
     {
       "path": "components/showcase/text-scroll-animations.tsx",

@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Overlay",
   "description": "Compact high-contrast helper label shown on hover or keyboard focus.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Tooltip } from \"@/components/ui/tooltip\";\n\nexport function TooltipExample() {\n  return <Tooltip />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Tooltip, TooltipArrow, TooltipContent, TooltipTrigger } from \"@/components/compose/tooltip\";\n\nexport function CopyTooltip() {\n  return (\n    <Tooltip delay={200}>\n      <TooltipTrigger className=\"bevel-btn rounded-[8px] px-3 py-1.5 text-xs\">Copy</TooltipTrigger>\n      <TooltipContent sideOffset={8}>\n        Copy bevel token\n        <TooltipArrow />\n      </TooltipContent>\n    </Tooltip>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/tooltip.tsx",
-      "content": "\"use client\";\n\nexport interface TooltipProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Tooltip({ className = \"\", variant = \"bevel\" }: TooltipProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Tooltip\n    </div>\n  );\n}"
+      "path": "components/compose/tooltip.tsx",
+      "content": "\"use client\";\n\nimport {\n  Tooltip,\n  TooltipArrow as TooltipArrowPart,\n  TooltipContent as TooltipContentPart,\n  TooltipShortcut as TooltipShortcutPart,\n  TooltipTrigger as TooltipTriggerPart,\n} from \"@ui-sdk/react/tooltip\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/** ComposeUI Tooltip: opens on hover or keyboard focus, names or describes its trigger for screen readers. */\n\nconst TooltipTrigger = styledPart(TooltipTriggerPart, \"cursor-pointer\", \"TooltipTrigger\");\n\nconst TooltipContent = styledPart(\n  TooltipContentPart,\n  [\n    \"rounded-md bg-zinc-950 px-2.5 py-1 text-[11px] font-medium text-white shadow-md dark:bg-zinc-100 dark:text-zinc-950\",\n    \"origin-(--transform-origin) transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n    \"data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 data-instant:transition-none\",\n  ].join(\" \"),\n  \"TooltipContent\"\n);\n\nconst TooltipArrow = styledPart(\n  TooltipArrowPart,\n  \"size-2 rotate-45 bg-zinc-950 dark:bg-zinc-100\",\n  \"TooltipArrow\"\n);\n\nconst TooltipShortcut = styledPart(\n  TooltipShortcutPart,\n  \"ml-1.5 font-mono text-[10px] opacity-60\",\n  \"TooltipShortcut\"\n);\n\nexport { Tooltip, TooltipArrow, TooltipContent, TooltipShortcut, TooltipTrigger };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

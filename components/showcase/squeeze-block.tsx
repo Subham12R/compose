@@ -71,7 +71,7 @@ export const SQUEEZE_SLIDES: SqueezeSlide[] = [
   },
 ];
 
-/** Block: a "what we shipped" header with the shadcn icon button, over the squeeze carousel. */
+/** Block: a "what we shipped" header with an icon button, over the squeeze carousel. */
 export function SqueezeCarouselBlock({ compact = false }: { compact?: boolean }) {
   return (
     <div className="w-full">

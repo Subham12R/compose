@@ -19,7 +19,7 @@
       "description": "Optional utility classes merged onto the root element."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { FloatingInput } from \"@/components/ui/floating-input\";\n\nexport function FloatingInputExample() {\n  return <FloatingInput />;\n}",
+  "usageCode": "\"use client\";\n\nimport { FloatingInputDemo } from \"@/components/showcase/motion-primitives\";\n\nexport function FloatingInputExample() {\n  return <FloatingInputDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-primitives.tsx",

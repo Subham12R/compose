@@ -5,25 +5,22 @@
   "category": "primitives",
   "subCategory": "Overlay",
   "description": "Fast filterable command menu with shortcut badges and action rows.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Command } from \"@/components/ui/command\";\n\nexport function CommandExample() {\n  return <Command />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport {\n  Command,\n  CommandEmpty,\n  CommandGroup,\n  CommandGroupLabel,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from \"@/components/compose/command\";\n\nexport function CommandPalette() {\n  return (\n    <Command onAction={(value) => console.log(\"run\", value)}>\n      <CommandInput aria-label=\"Search commands\" placeholder=\"Type a command...\" />\n      <CommandEmpty>No matching commands</CommandEmpty>\n      <CommandList>\n        <CommandGroup>\n          <CommandGroupLabel>Project</CommandGroupLabel>\n          <CommandItem value=\"open\">Open workbench</CommandItem>\n          <CommandItem value=\"export\">Export tokens</CommandItem>\n        </CommandGroup>\n      </CommandList>\n    </Command>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/command.tsx",
-      "content": "\"use client\";\n\nexport interface CommandProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Command({ className = \"\", variant = \"bevel\" }: CommandProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Command\n    </div>\n  );\n}"
+      "path": "components/compose/command.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport {\n  Command as CommandRoot,\n  CommandEmpty as CommandEmptyPart,\n  CommandGroup,\n  CommandGroupLabel as CommandGroupLabelPart,\n  CommandInput as CommandInputPart,\n  CommandItem as CommandItemPart,\n  CommandList as CommandListPart,\n  CommandSeparator as CommandSeparatorPart,\n  CommandShortcut as CommandShortcutPart,\n} from \"@ui-sdk/react/command\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/**\n * ComposeUI Command: type to filter, arrow keys move the highlight while focus\n * stays in the field, Enter runs the command. Groups hide when filtering empties them.\n */\n\nfunction Command({\n  className,\n  children,\n  ...props\n}: Omit<ComponentProps<typeof CommandRoot>, \"className\"> & { className?: string }) {\n  return (\n    <div className={cn(\"bevel-frame-outer w-full rounded-[12px] p-1\", className)}>\n      <CommandRoot className=\"bevel-frame-inner block rounded-[8px] p-2\" {...props}>\n        {children}\n      </CommandRoot>\n    </div>\n  );\n}\n\nfunction CommandInput({\n  className,\n  ...props\n}: Omit<ComponentProps<typeof CommandInputPart>, \"className\"> & { className?: string }) {\n  return (\n    <div className=\"bevel-well flex items-center gap-2 rounded-[7px] px-2.5 py-1.5\">\n      <svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"none\" className=\"h-3 w-3 shrink-0 text-zinc-400\">\n        <circle cx=\"7\" cy=\"7\" r=\"4.5\" stroke=\"currentColor\" strokeWidth=\"1.35\" />\n        <path d=\"m10.5 10.5 3 3\" stroke=\"currentColor\" strokeWidth=\"1.35\" strokeLinecap=\"round\" />\n      </svg>\n      <CommandInputPart\n        className={cn(\"h-auto min-h-0 w-full rounded-none border-0 bg-transparent p-0 text-xs shadow-none outline-none focus:outline-none\", className)}\n        {...props}\n      />\n    </div>\n  );\n}\n\nconst CommandList = styledPart(CommandListPart, \"mt-1.5 block max-h-40 space-y-0.5 overflow-y-auto py-1\", \"CommandList\");\n\nconst CommandItem = styledPart(\n  CommandItemPart,\n  \"flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-left text-[11px] transition-colors select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-highlighted:bg-black/[0.05] dark:data-highlighted:bg-white/[0.07]\",\n  \"CommandItem\"\n);\n\nconst CommandEmpty = styledPart(\n  CommandEmptyPart,\n  \"block py-3 text-center font-mono text-[10px] text-zinc-400\",\n  \"CommandEmpty\"\n);\n\nconst CommandGroupLabel = styledPart(\n  CommandGroupLabelPart,\n  \"px-2 pt-1.5 pb-1 font-mono text-[9.5px] tracking-wide text-zinc-400 uppercase\",\n  \"CommandGroupLabel\"\n);\n\nconst CommandSeparator = styledPart(\n  CommandSeparatorPart,\n  \"my-1 block h-px bg-black/[0.06] dark:bg-white/[0.08]\",\n  \"CommandSeparator\"\n);\n\nconst CommandShortcut = styledPart(\n  CommandShortcutPart,\n  \"bevel-pill rounded-[5px] px-1.5 py-0.5 font-mono text-[9px] text-zinc-600 dark:text-zinc-300\",\n  \"CommandShortcut\"\n);\n\n/** A static key hint, for commands whose shortcut is bound elsewhere. */\nfunction CommandKbd({ className, ...props }: ComponentProps<\"kbd\">) {\n  return (\n    <kbd\n      className={cn(\n        \"bevel-pill rounded-[5px] px-1.5 py-0.5 font-mono text-[9px] text-zinc-600 dark:text-zinc-300\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Command,\n  CommandEmpty,\n  CommandGroup,\n  CommandGroupLabel,\n  CommandInput,\n  CommandItem,\n  CommandKbd,\n  CommandList,\n  CommandSeparator,\n  CommandShortcut,\n};\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

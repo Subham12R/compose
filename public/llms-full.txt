@@ -1,7 +1,7 @@
 # ComposeUI — Complete LLM & Agent Reference
 
 > Canonical URL: https://compose.subham12r.dev
-> Total Entries: 178 (166 components + 12 blocks)
+> Total Entries: 179 (167 components + 12 blocks)
 
 ## Design System Rules
 
@@ -402,7 +402,7 @@
 - Registry JSON: https://compose.subham12r.dev/r/image-compare.json
 - CLI: `npx compose-ui-cli add image-compare`
 - Category: composed / Media
-- Description: Sculpted before/after image comparison previewer built on @ui-sdk/react/slider with keyboard scrubbing and tactile detents.
+- Description: Sculpted before/after image comparison previewer with keyboard scrubbing and tactile detents.
 - Props:
   - `src` (`string`, default `"/lakeside.png"`): Image URL to compare.
   - `beforeLabel` (`string`, default `"Raw"`): Label for the left side.
@@ -422,7 +422,7 @@
 - Registry JSON: https://compose.subham12r.dev/r/tick-slider.json
 - CLI: `npx compose-ui-cli add tick-slider`
 - Category: primitives / Inputs
-- Description: Segmented vertical tick-bar slider built on @ui-sdk/react/slider with keyboard support and value-pitched detent ticks.
+- Description: Segmented vertical tick-bar slider with keyboard support and value-pitched detent ticks.
 - Props:
   - `defaultValue` (`number`, default `50`): Initial slider value.
   - `min` (`number`, default `0`): Minimum value.
@@ -601,7 +601,7 @@
 - Registry JSON: https://compose.subham12r.dev/r/status-badges.json
 - CLI: `npx compose-ui-cli add status-badges`
 - Category: primitives / Feedback
-- Description: Soft-tinted beveled status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.
+- Description: Soft-tinted status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.
 - Props:
   - `status` (`"pending" | "failed" | "success" | "in-progress" | "in-review" | "expired" | "submitted"`): Which state to show.
   - `label` (`string`, default `undefined`): Override the default label.
@@ -648,12 +648,31 @@
   - `autoAdvance` (`boolean`, default `true`): Move to the next track when one ends.
   - `icon` (`ReactNode`, default `waves disc`): Mark shown in the chip.
 
+### Wallet (`wallet`)
+- URL: https://compose.subham12r.dev/components/wallet
+- Registry JSON: https://compose.subham12r.dev/r/wallet.json
+- CLI: `npx compose-ui-cli add wallet`
+- Category: primitives / Motion
+- Description: Stitched leather wallet with cards tucked in its pocket. Hover lifts them straight up; clicking one pulls it free with a real spring while the WebGL2-shaded padded cover puffs a little, and the balance rolls to that card. The eye toggle masks every amount and tucks the cards deeper into the pocket. Cards are real toggles, so arrows, Space and Esc work.
+- Props:
+  - `cards` (`WalletCard[]`, default `DEMO_WALLET_CARDS`): { id, label, network, last4, balance, expiry?, tone?, ink? }. tone is any CSS background.
+  - `finish` (`"onyx" | "cognac" | "sand"`, default `"onyx"`): Leather colour and stitching.
+  - `peek` (`"hover" | "always" | "none"`, default `"hover"`): When the cards lift out of the pocket.
+  - `layout` (`"center" | "start"`, default `"center"`): Centered total with the eye below, or left-aligned with the eye beside the label.
+  - `label` (`string`, default `"Total Balance"`): Shown above the total when no card is out.
+  - `holder` (`string`): Optional cardholder name printed on the cards.
+  - `locale` (`string`, default `"en-US"`): Locale used to format balances.
+  - `currency` (`string`, default `"USD"`): Intl currency code for the amounts.
+  - `defaultHidden` (`boolean`, default `false`): Start with the balance masked.
+  - `onSelect` (`(id: string | null) => void`): Called when a card is pulled out or tucked back.
+  - `onHiddenChange` (`(hidden: boolean) => void`): Called when the eye button masks or reveals the amounts.
+
 ### Progress Bars (`progress-bars`)
 - URL: https://compose.subham12r.dev/components/progress-bars
 - Registry JSON: https://compose.subham12r.dev/r/progress-bars.json
 - CLI: `npx compose-ui-cli add progress-bars`
 - Category: primitives / Feedback
-- Description: Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.
+- Description: Progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.
 - Props:
   - `value` (`number`): 0 to 100.
   - `variant` (`"linear" | "striped" | "indeterminate"`, default `"linear"`): ProgressBar style.
@@ -807,9 +826,9 @@
 - Registry JSON: https://compose.subham12r.dev/r/button-with-icon.json
 - CLI: `npx compose-ui-cli add button-with-icon`
 - Category: primitives / Controls
-- Description: shadcn/ui Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.
+- Description: ComposeUI Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.
 - Props:
-  - `className` (`string`): Merged onto the shadcn Button via cn().
+  - `className` (`string`): Merged onto the Button via cn().
 
 ### Hairline MacBook (`hairline-macbook`)
 - URL: https://compose.subham12r.dev/components/hairline-macbook
@@ -1103,8 +1122,7 @@
 - Category: primitives / Disclosure
 - Description: Vertically stacked interactive headings expanding recessed content panels.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Aspect Ratio (`aspect-ratio`)
 - URL: https://compose.subham12r.dev/components/aspect-ratio
@@ -1113,8 +1131,7 @@
 - Category: primitives / Layout
 - Description: Maintains locked geometric proportions across responsive containers.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Avatar (`avatar`)
 - URL: https://compose.subham12r.dev/components/avatar
@@ -1123,8 +1140,7 @@
 - Category: primitives / Display
 - Description: Circular user identity frame with live status indicator and fallback.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Breadcrumb (`breadcrumb`)
 - URL: https://compose.subham12r.dev/components/breadcrumb
@@ -1133,18 +1149,16 @@
 - Category: primitives / Navigation
 - Description: Interactive hierarchy trail revealing current route depth.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Card (`card`)
 - URL: https://compose.subham12r.dev/components/card
 - Registry JSON: https://compose.subham12r.dev/r/card.json
 - CLI: `npx compose-ui-cli add card`
 - Category: primitives / Container
-- Description: Concentric 12px/8px surface container for headers, wells, and footers.
+- Description: Ready-to-use container with header, content and footer slots.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Carousel (`carousel`)
 - URL: https://compose.subham12r.dev/components/carousel
@@ -1153,8 +1167,7 @@
 - Category: primitives / Display
 - Description: Interactive deck slider with tactile circular triggers and dot indicators.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Collapsible (`collapsible`)
 - URL: https://compose.subham12r.dev/components/collapsible
@@ -1163,8 +1176,7 @@
 - Category: primitives / Disclosure
 - Description: Smooth animated container expanding or hiding secondary details.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Direction (`direction`)
 - URL: https://compose.subham12r.dev/components/direction
@@ -1173,8 +1185,7 @@
 - Category: primitives / Layout
 - Description: Toggles directional LTR / RTL context across UI subtrees.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Empty (`empty`)
 - URL: https://compose.subham12r.dev/components/empty
@@ -1183,18 +1194,16 @@
 - Category: primitives / Feedback
 - Description: Dashed blank-state surface prompting creation or recovery actions.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Item (`item`)
 - URL: https://compose.subham12r.dev/components/item
 - Registry JSON: https://compose.subham12r.dev/r/item.json
 - CLI: `npx compose-ui-cli add item`
 - Category: primitives / Container
-- Description: Compact actionable list row pairing metadata with trailing bevel triggers.
+- Description: Compact actionable list row pairing metadata with trailing actions.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Kbd (`kbd`)
 - URL: https://compose.subham12r.dev/components/kbd
@@ -1203,8 +1212,7 @@
 - Category: primitives / Display
 - Description: Keycap badge rendering sculpted shortcut combinations.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Label (`label`)
 - URL: https://compose.subham12r.dev/components/label
@@ -1213,8 +1221,7 @@
 - Category: primitives / Forms
 - Description: Accessible form label paired seamlessly with recessed text inputs.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Resizable (`resizable`)
 - URL: https://compose.subham12r.dev/components/resizable
@@ -1223,8 +1230,7 @@
 - Category: primitives / Layout
 - Description: Adjustable multi-pane split container with preset ratio triggers.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Scroll Area (`scroll-area`)
 - URL: https://compose.subham12r.dev/components/scroll-area
@@ -1233,8 +1239,7 @@
 - Category: primitives / Layout
 - Description: Tactile wheel-blur scrollable container with progressive edge depth.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Separator (`separator`)
 - URL: https://compose.subham12r.dev/components/separator
@@ -1243,8 +1248,7 @@
 - Category: primitives / Layout
 - Description: Subtle 1px horizontal and vertical hairline dividers.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Typography (`typography`)
 - URL: https://compose.subham12r.dev/components/typography
@@ -1253,18 +1257,16 @@
 - Category: primitives / Display
 - Description: Geist Sans and Geist Mono scale pairings for clear hierarchy.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Button Group (`button-group`)
 - URL: https://compose.subham12r.dev/components/button-group
 - Registry JSON: https://compose.subham12r.dev/r/button-group.json
 - CLI: `npx compose-ui-cli add button-group`
 - Category: primitives / Controls
-- Description: Attached multi-action beveled group sharing a unified recessed rail.
+- Description: Attached group of actions with a thumb that slides to the chosen one.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Calendar (`calendar`)
 - URL: https://compose.subham12r.dev/components/calendar
@@ -1273,8 +1275,7 @@
 - Category: primitives / Inputs
 - Description: Interactive day grid selector for scheduling and range workflows.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Checkbox (`checkbox`)
 - URL: https://compose.subham12r.dev/components/checkbox
@@ -1283,8 +1284,7 @@
 - Category: primitives / Controls
 - Description: Tactile square control with animated SVG checkmark transition.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Combobox (`combobox`)
 - URL: https://compose.subham12r.dev/components/combobox
@@ -1293,8 +1293,7 @@
 - Category: primitives / Inputs
 - Description: Filterable autocomplete dropdown menu with live keyboard search.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Date Picker (`date-picker`)
 - URL: https://compose.subham12r.dev/components/date-picker
@@ -1303,8 +1302,7 @@
 - Category: primitives / Inputs
 - Description: Popover calendar trigger updating formatted date strings live.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Animated Buttons (`animated-buttons`)
 - URL: https://compose.subham12r.dev/components/animated-buttons
@@ -1366,8 +1364,7 @@
 - Category: primitives / Forms
 - Description: Complete form input wrapper with label and live validation copy.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Input Group (`input-group`)
 - URL: https://compose.subham12r.dev/components/input-group
@@ -1376,8 +1373,7 @@
 - Category: primitives / Inputs
 - Description: Recessed input paired with inline leading protocol prefix and suffix.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Input OTP (`input-otp`)
 - URL: https://compose.subham12r.dev/components/input-otp
@@ -1386,8 +1382,7 @@
 - Category: primitives / Inputs
 - Description: Multi-digit one-time verification code slots with auto-advance focus.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Native Select (`native-select`)
 - URL: https://compose.subham12r.dev/components/native-select
@@ -1396,18 +1391,16 @@
 - Category: primitives / Inputs
 - Description: Accessible browser-native select wrapped in tactile ComposeUI styling.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Radio Group (`radio-group`)
 - URL: https://compose.subham12r.dev/components/radio-group
 - Registry JSON: https://compose.subham12r.dev/r/radio-group.json
 - CLI: `npx compose-ui-cli add radio-group`
 - Category: primitives / Controls
-- Description: Mutually exclusive beveled option cards with animated dot selection.
+- Description: Mutually exclusive option cards with an animated dot.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Select (`select`)
 - URL: https://compose.subham12r.dev/components/select
@@ -1416,18 +1409,16 @@
 - Category: primitives / Inputs
 - Description: Custom floating menu selector with animated checkmark state.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Textarea (`textarea`)
 - URL: https://compose.subham12r.dev/components/textarea
 - Registry JSON: https://compose.subham12r.dev/r/textarea.json
 - CLI: `npx compose-ui-cli add textarea`
 - Category: primitives / Inputs
-- Description: Multiline beveled text editor with live character counter and reset.
+- Description: Multiline text field that grows with its text, with a live character counter.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Toggle (`toggle`)
 - URL: https://compose.subham12r.dev/components/toggle
@@ -1436,18 +1427,16 @@
 - Category: primitives / Controls
 - Description: Two-state pressed button for toolbar modes and pin toggles.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Toggle Group (`toggle-group`)
 - URL: https://compose.subham12r.dev/components/toggle-group
 - Registry JSON: https://compose.subham12r.dev/r/toggle-group.json
 - CLI: `npx compose-ui-cli add toggle-group`
 - Category: primitives / Controls
-- Description: Multi-select formatting bar with active beveled thumb pills.
+- Description: Multi-select formatting bar with pressed-state pills.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Theme Toggle (`theme-toggle`)
 - URL: https://compose.subham12r.dev/components/theme-toggle
@@ -1467,8 +1456,7 @@
 - Category: primitives / Navigation
 - Description: Page index switcher with directional previous and next triggers.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Chart (`chart`)
 - URL: https://compose.subham12r.dev/components/chart
@@ -1477,8 +1465,7 @@
 - Category: charts / Primitives
 - Description: Composable flat bar chart container powered by ComposeUI palette tokens.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Hairline Bar Chart 3D (`hairline-bar-chart-3d`)
 - URL: https://compose.subham12r.dev/components/hairline-bar-chart-3d
@@ -1506,8 +1493,7 @@
 - Category: primitives / Feedback
 - Description: Flat callout banner communicating neutral, success, or error states.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Alert Dialog (`alert-dialog`)
 - URL: https://compose.subham12r.dev/components/alert-dialog
@@ -1516,8 +1502,7 @@
 - Category: primitives / Overlay
 - Description: Blocking confirmation modal requiring explicit user confirmation.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Command (`command`)
 - URL: https://compose.subham12r.dev/components/command
@@ -1526,28 +1511,29 @@
 - Category: primitives / Overlay
 - Description: Fast filterable command menu with shortcut badges and action rows.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Context Menu (`context-menu`)
 - URL: https://compose.subham12r.dev/components/context-menu
 - Registry JSON: https://compose.subham12r.dev/r/context-menu.json
 - CLI: `npx compose-ui-cli add context-menu`
 - Category: primitives / Overlay
-- Description: Right-click triggered action menu sculpted in concentric frames.
+- Description: Right-click action menu with submenus, checkbox items and keyboard navigation.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Dialog (`dialog`)
 - URL: https://compose.subham12r.dev/components/dialog
 - Registry JSON: https://compose.subham12r.dev/r/dialog.json
 - CLI: `npx compose-ui-cli add dialog`
 - Category: primitives / Overlay
-- Description: Focused modal container overlaid over inactive page surfaces.
+- Description: Focused modal that traps focus, closes on Escape or an outside press, and returns focus to its trigger.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - `modal` (`boolean | "trap-focus"`, default `true`): true makes the page inert; "trap-focus" keeps it scrollable and clickable.
+  - `open / defaultOpen` (`boolean`): Controlled or initial open state.
+  - `onOpenChange` (`(open: boolean) => void`): Runs when the dialog wants to open or close.
+  - `closeOnOutsidePress` (`boolean`, default `true`): Whether a press outside the content closes it.
+  - `inline` (`boolean`): On DialogContent: render in place, inside a frame, instead of above the page.
 
 ### Drawer (`drawer`)
 - URL: https://compose.subham12r.dev/components/drawer
@@ -1556,18 +1542,16 @@
 - Category: primitives / Overlay
 - Description: Spring-loaded bottom sheet with a scaled-back page, dimmed backdrop and drag-to-dismiss handle.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Dropdown Menu (`dropdown-menu`)
 - URL: https://compose.subham12r.dev/components/dropdown-menu
 - Registry JSON: https://compose.subham12r.dev/r/dropdown-menu.json
 - CLI: `npx compose-ui-cli add dropdown-menu`
 - Category: primitives / Overlay
-- Description: Floating account and action menu triggered cleanly from a bevel button.
+- Description: Floating account and action menu with keyboard navigation and typeahead.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Hover Card (`hover-card`)
 - URL: https://compose.subham12r.dev/components/hover-card
@@ -1576,8 +1560,7 @@
 - Category: primitives / Overlay
 - Description: Preview card surfacing rich context on pointer hover or focus.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Menubar (`menubar`)
 - URL: https://compose.subham12r.dev/components/menubar
@@ -1586,8 +1569,7 @@
 - Category: primitives / Navigation
 - Description: Desktop-style persistent top menu bar with expandable sub-options.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Navigation Menu (`navigation-menu`)
 - URL: https://compose.subham12r.dev/components/navigation-menu
@@ -1596,18 +1578,16 @@
 - Category: primitives / Navigation
 - Description: Horizontal navigation links with expandable multi-column descriptions.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Popover (`popover`)
 - URL: https://compose.subham12r.dev/components/popover
 - Registry JSON: https://compose.subham12r.dev/r/popover.json
 - CLI: `npx compose-ui-cli add popover`
 - Category: primitives / Overlay
-- Description: Floating concentric container for compact inline editing.
+- Description: Floating panel for compact inline editing.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Progress (`progress`)
 - URL: https://compose.subham12r.dev/components/progress
@@ -1616,8 +1596,7 @@
 - Category: primitives / Feedback
 - Description: Smooth animated completion bar tracking async tasks and builds.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Sheet (`sheet`)
 - URL: https://compose.subham12r.dev/components/sheet
@@ -1626,8 +1605,7 @@
 - Category: primitives / Overlay
 - Description: Slide-out side panel extending the main dialog pattern cleanly.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Skeleton (`skeleton`)
 - URL: https://compose.subham12r.dev/components/skeleton
@@ -1636,8 +1614,7 @@
 - Category: primitives / Feedback
 - Description: Pulsing placeholder frame displayed while async content hydrates.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Spinner (`spinner`)
 - URL: https://compose.subham12r.dev/components/spinner
@@ -1646,8 +1623,7 @@
 - Category: primitives / Feedback
 - Description: Crisp SVG radial activity ring across small, medium, and large sizes.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Toast (`toast`)
 - URL: https://compose.subham12r.dev/components/toast
@@ -1656,8 +1632,7 @@
 - Category: primitives / Feedback
 - Description: Transient notification pill with inline Undo trigger.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Tooltip (`tooltip`)
 - URL: https://compose.subham12r.dev/components/tooltip
@@ -1666,8 +1641,7 @@
 - Category: primitives / Overlay
 - Description: Compact high-contrast helper label shown on hover or keyboard focus.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Attachment (`attachment`)
 - URL: https://compose.subham12r.dev/components/attachment
@@ -1676,8 +1650,7 @@
 - Category: ai-native / Composer
 - Description: Removable file chips displaying filename, size, and quick restore.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Bubble (`bubble`)
 - URL: https://compose.subham12r.dev/components/bubble
@@ -1686,8 +1659,7 @@
 - Category: ai-native / Conversation
 - Description: Opposing user and assistant message bubbles tuned for chat threads.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Code Block (`code-block`)
 - URL: https://compose.subham12r.dev/components/code-block
@@ -1696,18 +1668,16 @@
 - Category: primitives / Display
 - Description: Syntax-framed code card with language dot, filename header, and copy trigger.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Data Table (`data-table`)
 - URL: https://compose.subham12r.dev/components/data-table
 - Registry JSON: https://compose.subham12r.dev/r/data-table.json
 - CLI: `npx compose-ui-cli add data-table`
 - Category: primitives / Data
-- Description: Filterable and sortable invoice grid wrapped in concentric frames.
+- Description: Filterable and sortable invoice grid.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Marker (`marker`)
 - URL: https://compose.subham12r.dev/components/marker
@@ -1716,8 +1686,7 @@
 - Category: ai-native / Traces
 - Description: Inline numbered citation markers revealing clickable source cards.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Message (`message`)
 - URL: https://compose.subham12r.dev/components/message
@@ -1726,8 +1695,7 @@
 - Category: ai-native / Conversation
 - Description: Structured assistant response block with inline helpful action.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Message Scroller (`message-scroller`)
 - URL: https://compose.subham12r.dev/components/message-scroller
@@ -1736,8 +1704,7 @@
 - Category: ai-native / Conversation
 - Description: Scrollable message viewport supporting live stream append actions.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Questionnaire (`questionnaire`)
 - URL: https://compose.subham12r.dev/components/questionnaire
@@ -1746,8 +1713,7 @@
 - Category: ai-native / Workflow
 - Description: Interactive single- or multi-step intake card with submission state.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Table (`table`)
 - URL: https://compose.subham12r.dev/components/table
@@ -1756,18 +1722,16 @@
 - Category: primitives / Data
 - Description: Responsive flat hairline table for structured metrics and inventories.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Tabs (`tabs`)
 - URL: https://compose.subham12r.dev/components/tabs
 - Registry JSON: https://compose.subham12r.dev/r/tabs.json
 - CLI: `npx compose-ui-cli add tabs`
 - Category: primitives / Navigation
-- Description: Beveled tab bar switching cleanly between stacked content views.
+- Description: Tab bar with a sliding indicator between content views.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ### Trace (`trace`)
 - URL: https://compose.subham12r.dev/components/trace
@@ -1776,8 +1740,7 @@
 - Category: ai-native / Traces
 - Description: Nested execution span waterfall showing timing bars across agent phases.
 - Props:
-  - `variant` (`"bevel" | "flat"`, default `"bevel"`): Switches between concentric sculpted bevel and flat hairline surface.
-  - `className` (`string`): Optional utility classes merged onto the root container.
+  - Standard HTML/React attributes
 
 ## Block Specifications
 
@@ -1849,7 +1812,7 @@
 - Registry JSON: https://compose.subham12r.dev/r/compose-icons.json
 - CLI: `npx compose-ui-cli add compose-icons`
 - Category: Icons
-- Description: Animated stroke icon set with a per-icon motion (ring, nudge, spin, pop). Animates on hover, loop or off, and stays still under reduced motion.
+- Description: Animated icon set (242 icons) in five styles: outline, filled, two-tone solid, duotone, and hand-crayon. Animates on hover, loop or off, and stays still under reduced motion.
 
 ### Brand Icons (`brand-icons`)
 - URL: https://compose.subham12r.dev/blocks#brand-icons

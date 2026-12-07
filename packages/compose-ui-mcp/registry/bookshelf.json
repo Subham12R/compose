@@ -18,7 +18,7 @@
       "description": "Called when a book is pulled out."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { Bookshelf } from \"@/components/ui/bookshelf\";\n\nexport function BookshelfExample() {\n  return <Bookshelf />;\n}",
+  "usageCode": "\"use client\";\n\nimport { Bookshelf } from \"@/components/showcase/books\";\n\nexport function BookshelfExample() {\n  return <Bookshelf />;\n}",
   "files": [
     {
       "path": "components/showcase/books.tsx",

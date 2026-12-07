@@ -13,7 +13,7 @@
       "description": "Headlines cycled on an interval or click."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { 3DSplitFlip } from \"@/components/ui/split-headline-flip\";\n\nexport function 3DSplitFlipExample() {\n  return <3DSplitFlip />;\n}",
+  "usageCode": "\"use client\";\n\nimport { SplitHeadlineFlip } from \"@/components/showcase/text-scroll-animations\";\n\nexport function SplitFlip3DExample() {\n  return <SplitHeadlineFlip />;\n}",
   "files": [
     {
       "path": "components/showcase/text-scroll-animations.tsx",

@@ -25,7 +25,7 @@
       "description": "Cover width in px; height follows a 1:1.42 ratio."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { 3DBook } from \"@/components/ui/book-3d\";\n\nexport function 3DBookExample() {\n  return <3DBook />;\n}",
+  "usageCode": "\"use client\";\n\nimport { Book3D } from \"@/components/showcase/books\";\n\nexport function Book3DExample() {\n  return <Book3D />;\n}",
   "files": [
     {
       "path": "components/showcase/books.tsx",

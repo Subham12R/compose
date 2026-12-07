@@ -1,6 +1,9 @@
 /** hover: plays when the icon or the link/button around it is hovered. loop: plays forever. false: static. */
 export type IconAnimate = "hover" | "loop" | false;
 
+/** Visual style of an icon: hairline outline (default), solid filled without outlines, two-tone solid without outlines, layered duotone, or hand-drawn crayon texture. */
+export type IconVariant = "outline" | "filled" | "tone" | "duotone" | "crayon";
+
 /** One moving part of an icon: which element, how it moves, and when. */
 export interface IconPartAnim {
   /** CSS selector inside the svg (".a", "circle"), or "self" for the whole icon. */
@@ -103,5 +106,35 @@ export function buildIconCss(anims: Record<string, readonly IconPartAnim[]>) {
   const play =
     `${HOVER_PARENTS}:hover ${hover},${HOVER_PARENTS}:hover ${hover} *,${hover}:hover,${hover}:hover *{animation:var(--cih)}` +
     `.cicon[data-animate=loop],.cicon[data-animate=loop] *{animation:var(--cil)}`;
-  return `${props}.cicon{overflow:visible}.cicon *{transform-origin:50% 50%}${keyframes.join("")}${rules.join("")}@media (prefers-reduced-motion:no-preference){${play}.cicon-drawn :is(path,polyline){stroke-dasharray:1;animation:cicon-draw 260ms ${EASE} both}}@keyframes cicon-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}`;
+  const variants =
+    ".cicon[data-variant=filled]{stroke-width:var(--cicon-bold,2.45)}" +
+    ".cicon[data-variant=filled] .ci-b,.cicon[data-variant=filled] .ci-p{fill:currentColor;stroke:currentColor;stroke-width:.95;stroke-linejoin:round;stroke-linecap:round}" +
+    ".cicon[data-variant=filled] .ci-d{fill:currentColor;stroke:none}" +
+    ".cicon[data-variant=filled] .ci-s{fill:none;stroke:currentColor;stroke-width:var(--cicon-bold,2.45)}" +
+    ".cicon[data-variant=filled] .ci-k{fill:none;stroke:#000;stroke-width:var(--cicon-cut-sw,2.2)}" +
+    ".cicon[data-variant=filled] .ci-kd{fill:#000;stroke:none}" +
+    ".cicon[data-variant=tone]{stroke-width:var(--cicon-bold,2.45)}" +
+    ".cicon[data-variant=tone] .ci-b{fill:currentColor;stroke:currentColor;stroke-width:.95;stroke-linejoin:round;stroke-linecap:round;opacity:.32}" +
+    ".cicon[data-variant=tone] .ci-p{fill:currentColor;stroke:currentColor;stroke-width:.95;stroke-linejoin:round;stroke-linecap:round}" +
+    ".cicon[data-variant=tone]:not([data-layered]) .ci-b{opacity:.88}" +
+    ".cicon[data-variant=tone] .ci-d{fill:currentColor;stroke:none}" +
+    ".cicon[data-variant=tone] .ci-s{fill:none;stroke:currentColor;stroke-width:var(--cicon-bold,2.45)}" +
+    ".cicon[data-variant=tone] .ci-m{fill:none;stroke:currentColor;stroke-width:var(--cicon-bold,2.45);opacity:.34}" +
+    ".cicon[data-variant=tone] .ci-k{fill:none;stroke:currentColor;stroke-width:var(--cicon-cut-sw,2.25)}" +
+    ".cicon[data-variant=tone] .ci-kd{fill:currentColor;stroke:none}" +
+    ".cicon[data-variant=duotone] .ci-b{fill:currentColor;fill-opacity:.22;stroke:currentColor}" +
+    ".cicon[data-variant=duotone] .ci-p{fill:currentColor;fill-opacity:.32;stroke:currentColor}" +
+    ".cicon[data-variant=duotone] .ci-d{fill:currentColor;fill-opacity:.3;stroke:currentColor}" +
+    ".cicon[data-variant=duotone] .ci-m{opacity:.36}" +
+    ".cicon[data-variant=duotone] .ci-k{fill:none;stroke:currentColor}" +
+    ".cicon[data-variant=duotone] .ci-kd{fill:currentColor;fill-opacity:.22;stroke:currentColor}" +
+    ".cicon[data-variant=crayon]{stroke-width:var(--cicon-crayon-sw,2.7)}" +
+    ".cicon[data-variant=crayon] .ci-b,.cicon[data-variant=crayon] .ci-p{fill:currentColor;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}" +
+    ".cicon[data-variant=crayon] .ci-d{fill:currentColor;stroke:currentColor;stroke-width:.75}" +
+    ".cicon[data-variant=crayon] .ci-s{fill:none;stroke:currentColor;stroke-width:var(--cicon-crayon-sw,2.7)}" +
+    ".cicon[data-variant=crayon] .ci-k{fill:none;stroke:var(--cicon-cut,var(--surface-well,#f5f1ec));stroke-width:var(--cicon-cut-sw,2.4)}" +
+    ".cicon[data-variant=crayon] .ci-kd{fill:var(--cicon-cut,var(--surface-well,#f5f1ec));stroke:none}" +
+    ".cicon:not([data-variant]) .ci-solid,.cicon[data-variant=outline] .ci-solid{display:none}" +
+    ".cicon[data-variant=filled] .ci-out,.cicon[data-variant=tone] .ci-out,.cicon[data-variant=crayon] .ci-out,.cicon[data-variant=duotone] .ci-out{display:none}";
+  return `${props}.cicon{overflow:visible}.cicon *{transform-origin:50% 50%}${variants}${keyframes.join("")}${rules.join("")}@media (prefers-reduced-motion:no-preference){${play}.cicon-drawn :is(path,polyline){stroke-dasharray:1;animation:cicon-draw 260ms ${EASE} both}}@keyframes cicon-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}`;
 }

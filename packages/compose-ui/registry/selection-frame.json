@@ -38,7 +38,7 @@
       "description": "Smaller ticks and handles for small targets."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { SelectionFrame } from \"@/components/ui/selection-frame\";\n\nexport function SelectionFrameExample() {\n  return <SelectionFrame />;\n}",
+  "usageCode": "\"use client\";\n\nimport { SelectionFrameDemo } from \"@/components/showcase/selection-frame\";\n\nexport function SelectionFrameExample() {\n  return <SelectionFrameDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/selection-frame.tsx",

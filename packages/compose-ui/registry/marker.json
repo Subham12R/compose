@@ -5,25 +5,26 @@
   "category": "ai-native",
   "subCategory": "Traces",
   "description": "Inline numbered citation markers revealing clickable source cards.",
-  "dependencies": [],
-  "props": [
-    {
-      "name": "variant",
-      "type": "\"bevel\" | \"flat\"",
-      "defaultValue": "\"bevel\"",
-      "description": "Switches between concentric sculpted bevel and flat hairline surface."
-    },
-    {
-      "name": "className",
-      "type": "string",
-      "description": "Optional utility classes merged onto the root container."
-    }
+  "dependencies": [
+    "@ui-sdk/core",
+    "@ui-sdk/react",
+    "clsx",
+    "tailwind-merge"
   ],
-  "usageCode": "\"use client\";\n\nimport { Marker } from \"@/components/ui/marker\";\n\nexport function MarkerExample() {\n  return <Marker />;\n}",
+  "props": [],
+  "usageCode": "\"use client\";\n\nimport { Marker } from \"@/components/compose/marker\";\n\nexport function CitedCopy() {\n  return (\n    <p className=\"text-xs leading-relaxed\">\n      Nested corners align smoothly{\" \"}\n      <Marker index={1} title=\"ComposeUI Tokens Guide\" host=\"compose.subham12r.dev\" /> without\n      optical distortion.\n    </p>\n  );\n}",
   "files": [
     {
-      "path": "components/ui/marker.tsx",
-      "content": "\"use client\";\n\nexport interface MarkerProps {\n  className?: string;\n  variant?: \"bevel\" | \"flat\";\n}\n\nexport function Marker({ className = \"\", variant = \"bevel\" }: MarkerProps) {\n  const surface = variant === \"bevel\" ? \"bevel-surface\" : \"border border-black/[0.08]\";\n  return (\n    <div className={`rounded-[10px] p-3 ${surface} ${className}`}>\n      Marker\n    </div>\n  );\n}"
+      "path": "components/compose/marker.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from \"@/components/compose/hover-card\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * ComposeUI Marker: inline citation badge with hover/focus source preview card.\n */\n\nexport interface MarkerProps {\n  index: number | string;\n  title?: string;\n  host?: string;\n  href?: string;\n  active?: boolean;\n  onClick?: () => void;\n  children?: ReactNode;\n  className?: string;\n}\n\nfunction Marker({\n  index,\n  title,\n  host,\n  href,\n  active = false,\n  onClick,\n  children,\n  className,\n}: MarkerProps) {\n  const trigger = (\n    <button\n      type=\"button\"\n      onClick={onClick}\n      aria-label={title ? `Citation ${index}: ${title}` : `Citation ${index}`}\n      aria-pressed={onClick ? active : undefined}\n      className={cn(\n        \"mx-0.5 inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded font-mono text-[10px] no-underline transition-all duration-150 motion-reduce:transition-none\",\n        active ? \"bevel-btn-primary micro-pop\" : \"bevel-pill text-zinc-700 dark:text-zinc-200\",\n        className\n      )}\n    >\n      {index}\n    </button>\n  );\n\n  if (!title && !children) return trigger;\n\n  return (\n    <HoverCard>\n      <HoverCardTrigger\n        render={trigger}\n        className=\"no-underline\"\n      />\n      <HoverCardContent className=\"w-56\">\n        {children ?? (\n          <div className=\"space-y-1 text-[11px]\">\n            <p className=\"m-0 font-medium text-zinc-900 dark:text-zinc-100\">\n              [{index}] {title}\n            </p>\n            {host && (\n              <p className=\"m-0 font-mono text-[10px] text-zinc-400\">\n                {href ? (\n                  <a href={href} target=\"_blank\" rel=\"noreferrer\" className=\"underline underline-offset-2\">\n                    {host}\n                  </a>\n                ) : (\n                  host\n                )}\n              </p>\n            )}\n          </div>\n        )}\n      </HoverCardContent>\n    </HoverCard>\n  );\n}\n\nfunction MarkerSource({\n  index,\n  title,\n  host,\n  href,\n  className,\n}: {\n  index: number | string;\n  title: string;\n  host?: string;\n  href?: string;\n  className?: string;\n}) {\n  const inner = (\n    <>\n      <div className=\"min-w-0 truncate\">\n        <span className=\"font-medium text-zinc-900 dark:text-zinc-100\">\n          [{index}] {title}\n        </span>\n        {host && <span className=\"ml-2 font-mono text-[10px] text-zinc-400\">{host}</span>}\n      </div>\n      <svg\n        viewBox=\"0 0 16 16\"\n        fill=\"none\"\n        aria-hidden=\"true\"\n        className=\"h-3 w-3 shrink-0 text-zinc-400\"\n      >\n        <path\n          d=\"M5 11 11 5M6 5h5v5\"\n          stroke=\"currentColor\"\n          strokeWidth=\"1.5\"\n          strokeLinecap=\"round\"\n          strokeLinejoin=\"round\"\n        />\n      </svg>\n    </>\n  );\n\n  const classes = cn(\n    \"bevel-surface motion-pop-in flex items-center justify-between rounded-[9px] px-3 py-1.5 text-[11px] motion-reduce:animate-none\",\n    className\n  );\n\n  if (href) {\n    return (\n      <a href={href} target=\"_blank\" rel=\"noreferrer\" data-slot=\"marker-source\" className={classes}>\n        {inner}\n      </a>\n    );\n  }\n\n  return (\n    <div data-slot=\"marker-source\" className={classes}>\n      {inner}\n    </div>\n  );\n}\n\nexport { Marker, MarkerSource };\n"
+    },
+    {
+      "path": "components/compose/hover-card.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps, ReactNode } from \"react\";\nimport {\n  HoverCard,\n  HoverCardContent as HoverCardContentPart,\n  HoverCardTrigger as HoverCardTriggerPart,\n} from \"@ui-sdk/react/hover-card\";\nimport { cn } from \"@/lib/utils\";\nimport { styledPart } from \"@/lib/styled-part\";\n\n/** ComposeUI Hover Card: previews a link on hover or keyboard focus, while the link still navigates. */\n\nconst HoverCardTrigger = styledPart(\n  HoverCardTriggerPart,\n  \"cursor-pointer text-xs font-medium text-zinc-950 underline decoration-zinc-400 decoration-dotted underline-offset-[4px] transition-colors hover:decoration-zinc-900 dark:text-zinc-50\",\n  \"HoverCardTrigger\"\n);\n\nfunction HoverCardContent({\n  className,\n  children,\n  sideOffset = 8,\n  ...props\n}: Omit<ComponentProps<typeof HoverCardContentPart>, \"className\" | \"children\"> & {\n  className?: string;\n  children?: ReactNode;\n}) {\n  return (\n    <HoverCardContentPart\n      sideOffset={sideOffset}\n      className={cn(\n        \"bevel-frame-outer w-56 rounded-[12px] p-1 text-left text-zinc-700 outline-none dark:text-zinc-200\",\n        \"origin-(--transform-origin) transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]\",\n        \"data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0\",\n        className\n      )}\n      {...props}\n    >\n      <div className=\"bevel-frame-inner rounded-[8px] p-3\">{children}</div>\n    </HoverCardContentPart>\n  );\n}\n\nexport { HoverCard, HoverCardContent, HoverCardTrigger };\n"
+    },
+    {
+      "path": "lib/styled-part.tsx",
+      "content": "import type { ComponentProps, ElementType } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StyledPartProps<C extends ElementType> = Omit<ComponentProps<C>, \"className\"> & {\n  className?: string;\n};\n\n/**\n * Wraps a behavior part with ComposeUI's base classes. A `className` passed at\n * the call site is merged last, so it can override any base utility.\n */\nexport function styledPart<C extends ElementType>(Part: C, base: string, displayName?: string) {\n  function StyledPart({ className, ...props }: StyledPartProps<C>) {\n    const Component = Part as ElementType;\n    return <Component className={cn(base, className)} {...props} />;\n  }\n  StyledPart.displayName = displayName;\n  return StyledPart;\n}\n"
     }
   ]
 }

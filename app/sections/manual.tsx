@@ -35,7 +35,7 @@ export default function Manual() {
                     Initialize tokens
                   </h3>
                   <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                    Scaffold bevel surface utilities and monochrome theme tokens.
+                    Scaffold the theme tokens and surface utilities every component uses.
                   </p>
                 </div>
               </div>

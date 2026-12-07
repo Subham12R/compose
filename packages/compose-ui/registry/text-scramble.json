@@ -19,7 +19,7 @@
       "description": "Replays the effect on this interval."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { Scramble } from \"@/components/ui/text-scramble\";\n\nexport function ScrambleExample() {\n  return <Scramble />;\n}",
+  "usageCode": "\"use client\";\n\nimport { LoopingText } from \"@/components/showcase/media-primitives\";\n\nexport function ScrambleExample() {\n  return <LoopingText effect=\"scramble\" />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

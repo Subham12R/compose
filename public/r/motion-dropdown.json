@@ -19,7 +19,7 @@
       "description": "Optional utility classes merged onto the root element."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { MotionDropdown } from \"@/components/ui/motion-dropdown\";\n\nexport function MotionDropdownExample() {\n  return <MotionDropdown />;\n}",
+  "usageCode": "\"use client\";\n\nimport { MotionDropdownDemo } from \"@/components/showcase/motion-primitives\";\n\nexport function MotionDropdownExample() {\n  return <MotionDropdownDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-primitives.tsx",

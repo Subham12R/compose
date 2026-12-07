@@ -19,7 +19,7 @@
       "description": "Optional utility classes merged onto the root element."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { MotionSwitch } from \"@/components/ui/motion-switch\";\n\nexport function MotionSwitchExample() {\n  return <MotionSwitch />;\n}",
+  "usageCode": "\"use client\";\n\nimport { MotionSwitchDemo } from \"@/components/showcase/motion-primitives\";\n\nexport function MotionSwitchExample() {\n  return <MotionSwitchDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/motion-primitives.tsx",

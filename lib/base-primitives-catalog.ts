@@ -3,6 +3,7 @@ import type {
   ComponentItem,
   PropDoc,
 } from "./components-catalog";
+import { PRIMITIVE_USAGE } from "./primitive-usage";
 
 interface PrimitiveSeed {
   slug: string;
@@ -13,13 +14,17 @@ interface PrimitiveSeed {
   isNew?: boolean;
   props?: readonly PropDoc[];
   relatedSlugs: readonly [string, string, string];
-  /** Real source/usage when the component ships as-is (otherwise a stub is generated). */
+  example?: { from: string; component: string; props?: string; defaultImport?: boolean };
   sourceCode?: string;
   usageCode?: string;
 }
 
 function makeItem(seed: PrimitiveSeed): ComponentItem {
-  const pascal = seed.name.replace(/[^a-zA-Z0-9]+/g, "");
+  const pascal = seed.name
+    .replace(/^(\d+[A-Za-z]*)\s+(.*)$/, "$2 $1")
+    .replace(/[^a-zA-Z0-9]+/g, "")
+    .replace(/^(\d)/, "C$1");
+  const component = seed.example?.component ?? pascal;
   return {
     slug: seed.slug,
     name: seed.name,
@@ -30,42 +35,15 @@ function makeItem(seed: PrimitiveSeed): ComponentItem {
     updatedAt: "December 2026",
     cliSlug: seed.slug,
     defaultFill: "surface",
-    usageCode: seed.usageCode ?? `"use client";
+    usageCode: seed.usageCode ?? PRIMITIVE_USAGE[seed.slug] ?? `"use client";
 
-import { ${pascal} } from "@/components/compose/${seed.slug}";
+import ${seed.example?.defaultImport ? component : `{ ${component} }`} from "${seed.example?.from ?? `@/components/compose/${seed.slug}`}";
 
 export function ${pascal}Example() {
-  return <${pascal} />;
+  return <${component}${seed.example?.props ? ` ${seed.example.props}` : ""} />;
 }`,
-    sourceCode: seed.sourceCode ?? `"use client";
-
-export interface ${pascal}Props {
-  className?: string;
-  variant?: "bevel" | "flat";
-}
-
-export function ${pascal}({ className = "", variant = "bevel" }: ${pascal}Props) {
-  const surface = variant === "bevel" ? "bevel-surface" : "border border-black/[0.08]";
-  return (
-    <div className={\`rounded-[10px] p-3 \${surface} \${className}\`}>
-      ${seed.name}
-    </div>
-  );
-}`,
-    props:
-      seed.props ?? [
-        {
-          name: "variant",
-          type: '"bevel" | "flat"',
-          defaultValue: '"bevel"',
-          description: "Switches between concentric sculpted bevel and flat hairline surface.",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "Optional utility classes merged onto the root container.",
-        },
-      ],
+    sourceCode: seed.sourceCode ?? "",
+    props: seed.props ?? [],
     relatedSlugs: seed.relatedSlugs,
   };
 }
@@ -74,6 +52,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   /* ---------------------------- Crafted (4) ------------------------------ */
   {
     slug: "credit-card",
+    example: { from: "@/components/showcase/credit-card", component: "CreditCard" },
     name: "Credit Card",
     category: "composed",
     subCategory: "Cards",
@@ -90,6 +69,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "thermal-heatmap",
+    example: { from: "@/components/showcase/crafted-widgets", component: "ThermalHeatmap" },
     name: "Thermal Heatmap",
     category: "composed",
     subCategory: "Surface",
@@ -100,11 +80,12 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "image-compare",
+    example: { from: "@/components/showcase/crafted-widgets", component: "ImageCompare" },
     name: "Image Compare",
     category: "composed",
     subCategory: "Media",
     isNew: true,
-    description: "Sculpted before/after image comparison previewer built on @ui-sdk/react/slider with keyboard scrubbing and tactile detents.",
+    description: "Sculpted before/after image comparison previewer with keyboard scrubbing and tactile detents.",
     relatedSlugs: ["liquid-glass", "genie-viewer", "tick-slider"],
     props: [
       {
@@ -129,6 +110,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "emoji-reactor",
+    example: { from: "@/components/showcase/crafted-widgets", component: "EmojiReactor" },
     name: "Emoji Reactor",
     category: "composed",
     subCategory: "Motion",
@@ -147,10 +129,11 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   /* ------------------------------ Text (12) ------------------------------ */
   {
     slug: "tick-slider",
+    example: { from: "@/components/showcase/tick-slider", component: "TickSlider" },
     name: "Tick Slider",
     subCategory: "Inputs",
     isNew: true,
-    description: "Segmented vertical tick-bar slider built on @ui-sdk/react/slider with keyboard support and value-pitched detent ticks.",
+    description: "Segmented vertical tick-bar slider with keyboard support and value-pitched detent ticks.",
     relatedSlugs: ["slider", "range-selector", "line-map"],
     props: [
       {
@@ -181,6 +164,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "scroll-text-reveal",
+    example: { from: "@/components/showcase/text-scroll-animations", component: "ScrollTextReveal" },
     name: "Scroll Word Reveal",
     subCategory: "Text",
     isNew: true,
@@ -196,6 +180,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "paragraph-mask-reveal",
+    example: { from: "@/components/showcase/text-scroll-animations", component: "ParagraphMaskReveal" },
     name: "Paragraph Line Mask",
     subCategory: "Text",
     isNew: true,
@@ -211,6 +196,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "scroll-highlight-paragraph",
+    example: { from: "@/components/showcase/text-scroll-animations", component: "ScrollHighlightParagraph" },
     name: "Scroll Highlight",
     subCategory: "Text",
     isNew: true,
@@ -220,6 +206,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "split-headline-flip",
+    example: { from: "@/components/showcase/text-scroll-animations", component: "SplitHeadlineFlip" },
     name: "3D Split Flip",
     subCategory: "Text",
     isNew: true,
@@ -235,6 +222,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "scroll-velocity-marquee",
+    example: { from: "@/components/showcase/text-scroll-animations", component: "ScrollVelocityMarquee" },
     name: "Scroll Velocity Text",
     subCategory: "Text",
     isNew: true,
@@ -250,6 +238,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "magnetic-proximity-text",
+    example: { from: "@/components/showcase/text-scroll-animations", component: "MagneticProximityText" },
     name: "Proximity Weight & Lift",
     subCategory: "Text",
     isNew: true,
@@ -265,6 +254,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "text-reveal",
+    example: { from: "@/components/showcase/media-primitives", component: "LoopingText", props: "effect=\"reveal\"" },
     name: "Text Reveal",
     subCategory: "Text",
     isNew: true,
@@ -286,6 +276,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "text-stagger",
+    example: { from: "@/components/showcase/media-primitives", component: "LoopingText", props: "effect=\"stagger\"" },
     name: "Letter Stagger",
     subCategory: "Text",
     isNew: true,
@@ -307,6 +298,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "text-blur",
+    example: { from: "@/components/showcase/media-primitives", component: "LoopingText", props: "effect=\"blur\"" },
     name: "Blur In",
     subCategory: "Text",
     isNew: true,
@@ -328,6 +320,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "text-scramble",
+    example: { from: "@/components/showcase/media-primitives", component: "LoopingText", props: "effect=\"scramble\"" },
     name: "Scramble",
     subCategory: "Text",
     isNew: true,
@@ -349,6 +342,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "text-typewriter",
+    example: { from: "@/components/showcase/media-primitives", component: "LoopingText", props: "effect=\"typewriter\"" },
     name: "Typewriter",
     subCategory: "Text",
     isNew: true,
@@ -370,6 +364,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "text-wave",
+    example: { from: "@/components/showcase/media-primitives", component: "LoopingText", props: "effect=\"wave\"" },
     name: "Wave",
     subCategory: "Text",
     isNew: true,
@@ -391,6 +386,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "bookshelf",
+    example: { from: "@/components/showcase/books", component: "Bookshelf" },
     name: "Bookshelf",
     subCategory: "Media",
     isNew: true,
@@ -412,6 +408,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   /* ---------------------------- Motion set 3 ----------------------------- */
   {
     slug: "word-swap",
+    example: { from: "@/components/showcase/motion-text-dev", component: "WordSwap" },
     name: "Word Swap",
     subCategory: "Text",
     isNew: true,
@@ -439,6 +436,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "line-map",
+    example: { from: "@/components/showcase/motion-text-dev", component: "LineMap" },
     name: "Line Map",
     subCategory: "Media",
     isNew: true,
@@ -460,6 +458,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "install-command",
+    example: { from: "@/components/showcase/motion-text-dev", component: "InstallCommand" },
     name: "Install Command",
     subCategory: "Controls",
     isNew: true,
@@ -475,6 +474,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "selection-frame",
+    example: { from: "@/components/showcase/selection-frame", component: "SelectionFrameDemo" },
     name: "Selection Frame",
     subCategory: "Motion",
     isNew: true,
@@ -490,10 +490,11 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "status-badges",
+    example: { from: "@/components/showcase/status-badges", component: "StatusBadgesDemo" },
     name: "Status Badges",
     subCategory: "Feedback",
     isNew: true,
-    description: "Soft-tinted beveled status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.",
+    description: "Soft-tinted status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.",
     relatedSlugs: ["badge", "progress-bars", "toast"],
     props: [
       { name: "status", type: '"pending" | "failed" | "success" | "in-progress" | "in-review" | "expired" | "submitted"', description: "Which state to show." },
@@ -504,6 +505,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "logo-grid",
+    example: { from: "@/components/showcase/logo-grid", component: "LogoGrid" },
     name: "Logo Grid",
     subCategory: "Marketing",
     isNew: true,
@@ -519,6 +521,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "notification-pill",
+    example: { from: "@/components/showcase/notification-pill", component: "NotificationPill", props: "count={3}" },
     name: "Notification Pill",
     subCategory: "Motion",
     isNew: true,
@@ -535,6 +538,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "music-player",
+    example: { from: "@/components/showcase/music-player", component: "MusicPlayer" },
     name: "Music Player",
     subCategory: "Motion",
     isNew: true,
@@ -549,11 +553,50 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     ],
   },
   {
+    slug: "wallet",
+    name: "Wallet",
+    subCategory: "Motion",
+    isNew: true,
+    description: "Stitched leather wallet with cards tucked in its pocket. Hover lifts them straight up; clicking one pulls it free with a real spring while the WebGL2-shaded padded cover puffs a little, and the balance rolls to that card. The eye toggle masks every amount and tucks the cards deeper into the pocket. Cards are real toggles, so arrows, Space and Esc work.",
+    relatedSlugs: ["credit-card", "music-player", "rolling-counter"],
+    usageCode: `"use client";
+
+import { Wallet } from "@/components/compose/wallet";
+
+export function WalletExample() {
+  return (
+    <Wallet
+      finish="onyx"
+      cards={[
+        { id: "everyday", label: "Everyday", network: "visa", last4: "4021", balance: 1240.5 },
+        { id: "travel", label: "Travel", network: "mastercard", last4: "7754", balance: 760.39 },
+        { id: "savings", label: "Savings", network: "amex", last4: "1009", balance: 200 },
+      ]}
+      onSelect={(id) => console.log("card out:", id)}
+    />
+  );
+}`,
+    props: [
+      { name: "cards", type: "WalletCard[]", defaultValue: "DEMO_WALLET_CARDS", description: "{ id, label, network, last4, balance, expiry?, tone?, ink? }. tone is any CSS background." },
+      { name: "finish", type: '"onyx" | "cognac" | "sand"', defaultValue: '"onyx"', description: "Leather colour and stitching." },
+      { name: "peek", type: '"hover" | "always" | "none"', defaultValue: '"hover"', description: "When the cards lift out of the pocket." },
+      { name: "layout", type: '"center" | "start"', defaultValue: '"center"', description: "Centered total with the eye below, or left-aligned with the eye beside the label." },
+      { name: "label", type: "string", defaultValue: '"Total Balance"', description: "Shown above the total when no card is out." },
+      { name: "holder", type: "string", description: "Optional cardholder name printed on the cards." },
+      { name: "locale", type: "string", defaultValue: '"en-US"', description: "Locale used to format balances." },
+      { name: "currency", type: "string", defaultValue: '"USD"', description: "Intl currency code for the amounts." },
+      { name: "defaultHidden", type: "boolean", defaultValue: "false", description: "Start with the balance masked." },
+      { name: "onSelect", type: "(id: string | null) => void", description: "Called when a card is pulled out or tucked back." },
+      { name: "onHiddenChange", type: "(hidden: boolean) => void", description: "Called when the eye button masks or reveals the amounts." },
+    ],
+  },
+  {
     slug: "progress-bars",
+    example: { from: "@/components/showcase/progress-bars", component: "ProgressBarsDemo" },
     name: "Progress Bars",
     subCategory: "Feedback",
     isNew: true,
-    description: "Beveled progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.",
+    description: "Progress set: shining linear bar, moving stripes, segmented blocks, a value tooltip that rides the fill, an indeterminate sweep and circular rings that check off at 100%.",
     relatedSlugs: ["progress", "status-badges", "spinner"],
     props: [
       { name: "value", type: "number", description: "0 to 100." },
@@ -565,6 +608,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "stars-button",
+    example: { from: "@/components/showcase/motion-text-dev", component: "StarsButton" },
     name: "Stars Button",
     subCategory: "Controls",
     isNew: true,
@@ -581,6 +625,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "editor-toolbar",
+    example: { from: "@/components/showcase/motion-text-dev", component: "EditorToolbar" },
     name: "Editor Toolbar",
     category: "composed",
     subCategory: "Controls",
@@ -597,6 +642,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "toast-stack",
+    example: { from: "@/components/showcase/motion-text-dev", component: "ToastStack" },
     name: "Toast Stack",
     subCategory: "Feedback",
     isNew: true,
@@ -613,6 +659,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "profile-card",
+    example: { from: "@/components/showcase/motion-cards", component: "ProfileCard" },
     name: "Profile Card",
     subCategory: "Cards",
     isNew: true,
@@ -629,6 +676,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "balance-card",
+    example: { from: "@/components/showcase/motion-cards", component: "BalanceCard" },
     name: "Balance Card",
     subCategory: "Cards",
     isNew: true,
@@ -645,6 +693,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "swap-widget",
+    example: { from: "@/components/showcase/motion-cards", component: "SwapWidget" },
     name: "Swap Widget",
     subCategory: "Cards",
     isNew: true,
@@ -661,6 +710,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "delivery-tracker",
+    example: { from: "@/components/showcase/motion-cards", component: "DeliveryTracker" },
     name: "Delivery Tracker",
     subCategory: "Cards",
     isNew: true,
@@ -677,6 +727,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "signature-pad",
+    example: { from: "@/components/showcase/motion-cards", component: "SignaturePad" },
     name: "Signature Pad",
     subCategory: "Cards",
     isNew: true,
@@ -692,6 +743,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "testimonial",
+    example: { from: "@/components/showcase/motion-text-dev", component: "TestimonialSpotlight" },
     name: "Testimonial Spotlight",
     subCategory: "Marketing",
     isNew: true,
@@ -708,6 +760,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "coverage-scanner",
+    example: { from: "@/components/showcase/motion-text-dev", component: "CoverageScanner" },
     name: "Coverage Scanner",
     category: "ai-native",
     subCategory: "Traces",
@@ -726,6 +779,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   /* ----------------------------- Media (5) ------------------------------- */
   {
     slug: "file-dropzone",
+    example: { from: "@/components/showcase/media-primitives", component: "FileDropzoneDemo" },
     name: "File Dropzone",
     subCategory: "Media",
     isNew: true,
@@ -747,6 +801,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "text-animations",
+    example: { from: "@/components/showcase/media-primitives", component: "TextAnimationsDemo" },
     name: "Text Animations",
     subCategory: "Text",
     isNew: true,
@@ -768,6 +823,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "image-carousel",
+    example: { from: "@/components/showcase/media-primitives", component: "ImageCarouselDemo" },
     name: "Image Carousel",
     subCategory: "Media",
     isNew: true,
@@ -790,6 +846,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "animated-table",
+    example: { from: "@/components/showcase/media-primitives", component: "AnimatedTableDemo" },
     name: "Animated Table",
     subCategory: "Media",
     isNew: true,
@@ -811,6 +868,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
   },
   {
     slug: "book-3d",
+    example: { from: "@/components/showcase/books", component: "Book3D" },
     name: "3D Book",
     subCategory: "Media",
     isNew: true,
@@ -841,7 +899,7 @@ const PRIMITIVE_SEEDS: readonly PrimitiveSeed[] = [
     name: "Button with Icon",
     subCategory: "Controls",
     isNew: true,
-    description: "shadcn/ui Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.",
+    description: "ComposeUI Button with an arrow that switches sides and rotates 45° on hover or keyboard focus.",
     relatedSlugs: ["button", "motion-button", "button-group"],
     sourceCode: `import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
@@ -882,7 +940,7 @@ export default function Example() {
       {
         name: "className",
         type: 'string',
-        description: "Merged onto the shadcn Button via cn().",
+        description: "Merged onto the Button via cn().",
       },
     ],
   },
@@ -1222,6 +1280,7 @@ export default function Example() {
   /* ---------------------------- AI-native (2) ---------------------------- */
   {
     slug: "ai-orb",
+    example: { from: "@/components/showcase/ai-extras", component: "AiOrb" },
     name: "AI Orb",
     category: "ai-native",
     subCategory: "Voice",
@@ -1251,6 +1310,7 @@ export default function Example() {
   },
   {
     slug: "code-diff",
+    example: { from: "@/components/showcase/ai-extras", component: "CodeDiffDemo" },
     name: "Code Diff",
     category: "ai-native",
     subCategory: "Review",
@@ -1279,6 +1339,7 @@ export default function Example() {
   /* ----------------------------- Motion (6) ------------------------------ */
   {
     slug: "motion-button",
+    example: { from: "@/components/showcase/motion-primitives", component: "MotionButtonDemo" },
     name: "Motion Button",
     subCategory: "Motion",
     isNew: true,
@@ -1300,6 +1361,7 @@ export default function Example() {
   },
   {
     slug: "floating-input",
+    example: { from: "@/components/showcase/motion-primitives", component: "FloatingInputDemo" },
     name: "Floating Input",
     subCategory: "Motion",
     isNew: true,
@@ -1321,6 +1383,7 @@ export default function Example() {
   },
   {
     slug: "motion-dropdown",
+    example: { from: "@/components/showcase/motion-primitives", component: "MotionDropdownDemo" },
     name: "Motion Dropdown",
     subCategory: "Motion",
     isNew: true,
@@ -1342,6 +1405,7 @@ export default function Example() {
   },
   {
     slug: "flip-calendar",
+    example: { from: "@/components/showcase/motion-primitives", component: "FlipCalendarDemo" },
     name: "Flip Calendar",
     subCategory: "Motion",
     isNew: true,
@@ -1363,6 +1427,7 @@ export default function Example() {
   },
   {
     slug: "range-selector",
+    example: { from: "@/components/showcase/motion-primitives", component: "RangeSelectorDemo" },
     name: "Range Selector",
     subCategory: "Motion",
     isNew: true,
@@ -1384,6 +1449,7 @@ export default function Example() {
   },
   {
     slug: "motion-switch",
+    example: { from: "@/components/showcase/motion-primitives", component: "MotionSwitchDemo" },
     name: "Motion Switch",
     subCategory: "Motion",
     isNew: true,
@@ -1436,7 +1502,7 @@ export default function Example() {
     slug: "card",
     name: "Card",
     subCategory: "Container",
-    description: "Concentric 12px/8px surface container for headers, wells, and footers.",
+    description: "Ready-to-use container with header, content and footer slots.",
     relatedSlugs: ["item", "separator", "empty"],
   },
   {
@@ -1471,7 +1537,7 @@ export default function Example() {
     slug: "item",
     name: "Item",
     subCategory: "Container",
-    description: "Compact actionable list row pairing metadata with trailing bevel triggers.",
+    description: "Compact actionable list row pairing metadata with trailing actions.",
     relatedSlugs: ["card", "table", "badge"],
   },
   {
@@ -1522,7 +1588,7 @@ export default function Example() {
     slug: "button-group",
     name: "Button Group",
     subCategory: "Controls",
-    description: "Attached multi-action beveled group sharing a unified recessed rail.",
+    description: "Attached group of actions with a thumb that slides to the chosen one.",
     relatedSlugs: ["button", "segmented-control", "toggle-group"],
   },
   {
@@ -1561,14 +1627,14 @@ export default function Example() {
     description: "Primary, secondary, outline, ghost, destructive, icon-only and link buttons with a spring press, shine sweep, ink ripple, per-icon hover motion and loading/done states.",
     relatedSlugs: ["button", "motion-button", "button-with-icon"],
     usageCode: `import { AnimatedButton, AnimatedButtonStyles } from "@/components/showcase/animated-buttons";
-import { ArrowRight, Download } from "lucide-react";
+
 
 export default function Example() {
   return (
     <>
       <AnimatedButtonStyles />
-      <AnimatedButton trailingIcon={<ArrowRight />}>Get started</AnimatedButton>
-      <AnimatedButton variant="secondary" size="lg" trailingIcon={<Download />} iconMotion="drop">
+      <AnimatedButton trailingIcon={<span aria-hidden>→</span>}>Get started</AnimatedButton>
+      <AnimatedButton variant="secondary" size="lg" trailingIcon={<span aria-hidden>↓</span>} iconMotion="drop">
         Download
       </AnimatedButton>
     </>
@@ -1693,7 +1759,7 @@ export default function Example() {
     slug: "radio-group",
     name: "Radio Group",
     subCategory: "Controls",
-    description: "Mutually exclusive beveled option cards with animated dot selection.",
+    description: "Mutually exclusive option cards with an animated dot.",
     relatedSlugs: ["checkbox", "approval-card", "switch"],
   },
   {
@@ -1707,7 +1773,7 @@ export default function Example() {
     slug: "textarea",
     name: "Textarea",
     subCategory: "Inputs",
-    description: "Multiline beveled text editor with live character counter and reset.",
+    description: "Multiline text field that grows with its text, with a live character counter.",
     relatedSlugs: ["input", "field", "prompt-bar"],
   },
   {
@@ -1721,11 +1787,12 @@ export default function Example() {
     slug: "toggle-group",
     name: "Toggle Group",
     subCategory: "Controls",
-    description: "Multi-select formatting bar with active beveled thumb pills.",
+    description: "Multi-select formatting bar with pressed-state pills.",
     relatedSlugs: ["toggle", "segmented-control", "button-group"],
   },
   {
     slug: "theme-toggle",
+    example: { from: "@/components/ui/theme-toggle", component: "ThemeToggleControl", defaultImport: true },
     name: "Theme Toggle",
     subCategory: "Controls",
     isNew: true,
@@ -1761,6 +1828,20 @@ export default function Example() {
   },
   {
     slug: "chart",
+    usageCode: `"use client";
+
+import { ChartContainer } from "@/components/ui/chart";
+import { Bar, BarChart } from "recharts";
+
+export function RequestsChart() {
+  return (
+    <ChartContainer config={{ requests: { label: "Requests", color: "#6366f1" } }}>
+      <BarChart data={[{ requests: 12 }, { requests: 18 }, { requests: 15 }]}>
+        <Bar dataKey="requests" fill="var(--color-requests)" />
+      </BarChart>
+    </ChartContainer>
+  );
+}`,
     name: "Chart",
     category: "charts",
     subCategory: "Primitives",
@@ -1827,15 +1908,22 @@ export default function Example() {
     slug: "context-menu",
     name: "Context Menu",
     subCategory: "Overlay",
-    description: "Right-click triggered action menu sculpted in concentric frames.",
+    description: "Right-click action menu with submenus, checkbox items and keyboard navigation.",
     relatedSlugs: ["dropdown-menu", "menubar", "popover"],
   },
   {
     slug: "dialog",
     name: "Dialog",
     subCategory: "Overlay",
-    description: "Focused modal container overlaid over inactive page surfaces.",
+    description: "Focused modal that traps focus, closes on Escape or an outside press, and returns focus to its trigger.",
     relatedSlugs: ["alert-dialog", "sheet", "drawer"],
+    props: [
+      { name: "modal", type: 'boolean | "trap-focus"', defaultValue: "true", description: "true makes the page inert; \"trap-focus\" keeps it scrollable and clickable." },
+      { name: "open / defaultOpen", type: "boolean", description: "Controlled or initial open state." },
+      { name: "onOpenChange", type: "(open: boolean) => void", description: "Runs when the dialog wants to open or close." },
+      { name: "closeOnOutsidePress", type: "boolean", defaultValue: "true", description: "Whether a press outside the content closes it." },
+      { name: "inline", type: "boolean", description: "On DialogContent: render in place, inside a frame, instead of above the page." },
+    ],
   },
   {
     slug: "drawer",
@@ -1848,7 +1936,7 @@ export default function Example() {
     slug: "dropdown-menu",
     name: "Dropdown Menu",
     subCategory: "Overlay",
-    description: "Floating account and action menu triggered cleanly from a bevel button.",
+    description: "Floating account and action menu with keyboard navigation and typeahead.",
     relatedSlugs: ["context-menu", "select", "menubar"],
   },
   {
@@ -1876,7 +1964,7 @@ export default function Example() {
     slug: "popover",
     name: "Popover",
     subCategory: "Overlay",
-    description: "Floating concentric container for compact inline editing.",
+    description: "Floating panel for compact inline editing.",
     relatedSlugs: ["hover-card", "tooltip", "date-picker"],
   },
   {
@@ -1951,7 +2039,7 @@ export default function Example() {
     slug: "data-table",
     name: "Data Table",
     subCategory: "Data",
-    description: "Filterable and sortable invoice grid wrapped in concentric frames.",
+    description: "Filterable and sortable invoice grid.",
     relatedSlugs: ["table", "pagination", "combobox"],
   },
   {
@@ -1997,7 +2085,7 @@ export default function Example() {
     slug: "tabs",
     name: "Tabs",
     subCategory: "Navigation",
-    description: "Beveled tab bar switching cleanly between stacked content views.",
+    description: "Tab bar with a sliding indicator between content views.",
     relatedSlugs: ["segmented-control", "accordion", "navigation-menu"],
   },
   {

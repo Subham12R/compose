@@ -19,7 +19,7 @@
       "description": "Hides the spend column and limits the row count."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { AnimatedTable } from \"@/components/ui/animated-table\";\n\nexport function AnimatedTableExample() {\n  return <AnimatedTable />;\n}",
+  "usageCode": "\"use client\";\n\nimport { AnimatedTableDemo } from \"@/components/showcase/media-primitives\";\n\nexport function AnimatedTableExample() {\n  return <AnimatedTableDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/media-primitives.tsx",

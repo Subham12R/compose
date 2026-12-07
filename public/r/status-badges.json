@@ -4,7 +4,7 @@
   "name": "Status Badges",
   "category": "primitives",
   "subCategory": "Feedback",
-  "description": "Soft-tinted beveled status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.",
+  "description": "Soft-tinted status pills (pending, failed, success, in progress, in review, expired, submitted) with looping icon motion, plus a live badge that morphs between states.",
   "dependencies": [],
   "props": [
     {
@@ -31,7 +31,7 @@
       "description": "Stagger index for the entrance."
     }
   ],
-  "usageCode": "\"use client\";\n\nimport { StatusBadges } from \"@/components/ui/status-badges\";\n\nexport function StatusBadgesExample() {\n  return <StatusBadges />;\n}",
+  "usageCode": "\"use client\";\n\nimport { StatusBadgesDemo } from \"@/components/showcase/status-badges\";\n\nexport function StatusBadgesExample() {\n  return <StatusBadgesDemo />;\n}",
   "files": [
     {
       "path": "components/showcase/status-badges.tsx",
