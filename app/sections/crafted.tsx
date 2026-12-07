@@ -39,7 +39,7 @@ function CraftedCard({
           <ArrowUpRightIcon className="h-3 w-3" />
         </Link>
       </header>
-      <div className="flat-well flex min-h-60 items-center justify-center overflow-hidden rounded-[10px] p-4">
+      <div className="flat-well flex min-h-60 flex-1 items-center justify-center overflow-hidden rounded-[10px] p-4">
         {children}
       </div>
     </article>
